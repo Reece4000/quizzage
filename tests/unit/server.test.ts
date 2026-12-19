@@ -1,0 +1,335 @@
+// The server over real sockets, with a real log on disk.
+import assert from 'node:assert/strict';
+import { appendFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { after, test, type TestContext } from 'node:test';
+import type { ClientMessage } from '../../game/protocol.ts';
+import { settingsWith } from '../../game/settings.ts';
+import type { CreatedEvent } from '../../game/types.ts';
+import { type Config, networkAddresses, readConfig } from '../../server/config.ts';
+import { readLog, rebuild } from '../../server/log.ts';
+import { cleanName, parseMessage } from '../../server/messages.ts';
+import { loadQuestions } from '../../server/questions.ts';
+import { startServer } from '../../server/server.ts';
+import { report } from '../../server/story.ts';
+import { TestClient } from '../client.ts';
+
+const KEY = 'a key for tests';
+const fixtures = resolve(import.meta.dirname, '../fixtures');
+const scratch = mkdtempSync(join(tmpdir(), 'quizzage-test-'));
+after(() => rmSync(scratch, { recursive: true, force: true }));
+
+let folders = 0;
+const config = (settings: object = {}, changes: Partial<Config> = {}): Config => ({
+  port: 0,
+  publicUrl: 'http://quiz.example',
+  hostKey: KEY,
+  questionsDir: join(fixtures, 'questions'),
+  dataDir: join(scratch, `${(folders += 1)}`),
+  pagesDir: join(fixtures, 'pages'),
+  settings: settingsWith(settings),
+  dev: false,
+  ...changes,
+});
+
+async function running(t: TestContext, using: Config) {
+  const server = await startServer(using);
+  let open = true;
+  const close = async () => {
+    if (open) await server.close();
+    open = false;
+  };
+  t.after(close);
+  return { url: `http://localhost:${server.port}`, close };
+}
+
+const logOf = (using: Config, code: string) => join(using.dataDir, 'games', `${code}.jsonl`);
+
+/** A game with two teams, at its first question. */
+async function atFirstQuestion(t: TestContext, using: Config) {
+  const { url, close } = await running(t, using);
+  const host = await TestClient.host(url, KEY);
+  const code = host.view?.code ?? '';
+  const a = await TestClient.team(url, code, 'Tinsel');
+  const b = await TestClient.team(url, code, 'Baubles');
+  const next = async (name: 'intro' | 'joker' | 'answer') => {
+    host.send({ t: 'next', step: host.view?.step ?? -1 });
+    await Promise.all([host.stage(name), a.stage(name), b.stage(name)]);
+  };
+  await next('intro');
+  await next('joker');
+  await next('answer');
+  const { question } = await a.stage('answer');
+  const { lines } = readLog(logOf(using, code));
+  const { correct } = (lines[0] as CreatedEvent).rounds[0]?.questions[0] ?? { correct: -1 };
+  return { url, close, host, code, a, b, question, correct };
+}
+
+test('two teams play a question, and the log says who answered what, in what order', async (t) => {
+  const using = config();
+  const { code, a, b, question, correct } = await atFirstQuestion(t, using);
+  const wrong = (correct + 1) % 4;
+  const second = await b.answer(question.q, wrong);
+  const first = await a.answer(question.q, correct);
+  assert.deepEqual([second.outcome, first.outcome], ['locked', 'locked']);
+  assert.ok(second.seq < first.seq);
+  const { result } = await a.stage('reveal');
+  assert.equal(result.gained, 15);
+
+  const { lines } = readLog(logOf(using, code));
+  const answers = lines.filter((line) => line.type === 'answer');
+  assert.deepEqual(
+    answers.map(({ team, choice, seq, outcome }) => [team, choice, seq, outcome]),
+    [
+      ['t2', wrong, second.seq, 'locked'],
+      ['t1', correct, first.seq, 'locked'],
+    ],
+  );
+  const story = report(lines as [CreatedEvent, ...typeof lines]);
+  assert.match(story, /Baubles: .*, wrong\n.*Tinsel: .*, right\n\s+Tinsel \+15, now 15/);
+});
+
+test('the same answer sent twice is logged once and gets the same reply', async (t) => {
+  const using = config();
+  const { code, a, question, correct } = await atFirstQuestion(t, using);
+  const first = await a.answer(question.q, correct, 'same');
+  const again = await a.answer(question.q, correct, 'same');
+  assert.deepEqual(again, first);
+  const { lines } = readLog(logOf(using, code));
+  assert.equal(lines.filter((line) => line.type === 'answer').length, 1);
+});
+
+test('a phone that comes back is the same team, on the same screen', async (t) => {
+  const { url, code, host, a, question, correct } = await atFirstQuestion(t, config());
+  await a.answer(question.q, correct);
+  const before = await a.until((view) => view.stage.name === 'answer' && view.stage.locked !== null);
+  await a.close();
+  await host.until((view) => view.teams.some((team) => team.name === 'Tinsel' && !team.here));
+  const back = await TestClient.team(url, code, 'Tinsel');
+  assert.deepEqual(back.view, before);
+  await host.until((view) => view.teams.every((team) => team.here));
+  assert.equal(host.view?.teams.length, 2);
+});
+
+test('after a restart the game is where it was, and goes on', async (t) => {
+  const using = config();
+  const { close, code, a, b, host, question, correct } = await atFirstQuestion(t, using);
+  await a.answer(question.q, correct);
+  const before = await a.until((view) => view.stage.name === 'answer' && view.stage.locked !== null);
+  const [screenBefore, bBefore] = [host.view?.stage, b.view];
+  await close();
+  // A crash can leave half a line behind.
+  appendFileSync(logOf(using, code), '{"type":"answer","team":"t2","q":"0.0","cho');
+
+  const { url } = await running(t, using);
+  const again = await TestClient.team(url, code, 'Tinsel');
+  const other = await TestClient.team(url, code, 'Baubles');
+  const deadline = (view: typeof before | undefined) =>
+    view?.stage.name === 'answer' ? view.stage.deadline : 0;
+  assert.ok(deadline(again.view) > deadline(before), 'the time it was down is given back');
+  const still = (view: object | undefined) =>
+    JSON.stringify(view).replaceAll(/"deadline":\d+/g, '"deadline"');
+  assert.equal(still(again.view), still(before));
+  assert.equal(still(other.view), still(bBefore));
+  const master = await TestClient.host(url, KEY, code);
+  assert.equal(still(master.view?.stage), still(screenBefore));
+
+  assert.equal((await other.answer(question.q, correct)).outcome, 'locked');
+  const { result } = await other.stage('reveal');
+  assert.equal(result.gained, 13, 'the first answer, from before the restart, is still first');
+  rebuild(readLog(logOf(using, code)).lines);
+});
+
+test('a log that was tampered with isn’t picked up, and the others are', async (t) => {
+  const using = config();
+  const first = await running(t, using);
+  const codes = [];
+  for (let i = 0; i < 2; i++) {
+    const host = await TestClient.host(first.url, KEY);
+    const code = host.view?.code ?? '';
+    await TestClient.team(first.url, code, 'Tinsel');
+    codes.push(code);
+  }
+  await first.close();
+  const [bad = '', good = ''] = codes;
+  const lines = readFileSync(logOf(using, bad), 'utf8').split('\n');
+  writeFileSync(logOf(using, bad), [lines[0], lines[1]?.replace('"seq":2', '"seq":3'), ''].join('\n'));
+  t.mock.method(console, 'error', () => {});
+  const { url } = await running(t, using);
+  await TestClient.host(url, KEY, good);
+  const refused = await TestClient.open(url, { t: 'hello', role: 'screen', code: bad });
+  assert.deepEqual(await refused.next(() => true), { t: 'refused', why: 'no-game' });
+});
+
+test('creating and running a game needs the key', async (t) => {
+  const { url } = await running(t, config());
+  const host = await TestClient.host(url, KEY);
+  const code = host.view?.code ?? '';
+  const wrong = await TestClient.open(url, { t: 'hello', role: 'host', key: 'guess', code });
+  assert.deepEqual(await wrong.next(() => true), { t: 'refused', why: 'wrong-key' });
+
+  // A team, and the big screen, asking for what only the quiz master may do.
+  const team = await TestClient.team(url, code, 'Tinsel');
+  const screen = await TestClient.screen(url, code);
+  const step = host.view?.step ?? -1;
+  for (const client of [team, screen]) {
+    client.send({ t: 'next', step });
+    client.send({ t: 'create' });
+    client.send({ t: 'hello', role: 'host', key: KEY, code });
+    client.send({ t: 'ping', c: 1 });
+    await client.next((m) => m.t === 'pong');
+  }
+  assert.equal(host.view?.stage.name, 'lobby');
+  assert.ok(!team.received.join().includes('"host"'));
+  for (const text of [...team.received, ...screen.received]) assert.ok(!text.includes(KEY));
+});
+
+test('guessing the key is cut short', async (t) => {
+  const { url } = await running(t, config());
+  const guess = async (key: string) => {
+    const client = await TestClient.open(url, { t: 'hello', role: 'host', key });
+    const reply = await client.next(() => true);
+    return reply.t === 'refused' ? reply.why : reply.t;
+  };
+  for (let i = 0; i < 10; i++) assert.equal(await guess(`guess ${i}`), 'wrong-key');
+  assert.equal(await guess(KEY), 'too-many-tries');
+});
+
+test('joining twice on a bad connection is one team', async (t) => {
+  const { url } = await running(t, config());
+  const host = await TestClient.host(url, KEY);
+  const code = host.view?.code ?? '';
+  const token = 'one-secret-of-one-phone-';
+  const twice = await Promise.all([
+    TestClient.team(url, code, 'Tinsel', token),
+    TestClient.team(url, code, 'Tinsel', token),
+  ]);
+  assert.deepEqual(twice.map((client) => client.view?.team.id), ['t1', 't1']);
+  await host.until((view) => view.teams.length > 0);
+  assert.equal(host.view?.teams.length, 1);
+});
+
+test('the clock ends a question by itself', async (t) => {
+  const { a, question, correct } = await atFirstQuestion(t, config({ answerSeconds: 1 }));
+  const { deadline } = await a.stage('answer');
+  await a.stage('reveal');
+  const reply = await a.answer(question.q, correct);
+  assert.equal(reply.outcome, 'late');
+  a.send({ t: 'ping', c: 7 });
+  const pong = await a.next((m) => m.t === 'pong');
+  assert.ok(pong.t === 'pong' && pong.c === 7 && pong.now >= deadline);
+});
+
+test('nonsense is ignored, and a flood is cut off', async (t) => {
+  const { url } = await running(t, config());
+  const host = await TestClient.host(url, KEY);
+  const client = await TestClient.team(url, host.view?.code ?? '', 'Tinsel');
+  for (const text of ['', '{', '[]', 'null', '7', '{"t":"nothing"}', '{"t":"answer"}']) {
+    client.send(text);
+  }
+  client.send({ t: 'ping', c: 1 });
+  await client.next((m) => m.t === 'pong');
+  const closed = new Promise((done) => client.socket.once('close', done));
+  for (let i = 0; i < 60; i++) client.send({ t: 'ping', c: i });
+  assert.equal(await closed, 4001);
+  assert.equal(host.view?.stage.name, 'lobby');
+});
+
+test('without enough questions, the quiz master is told', async (t) => {
+  t.mock.method(console, 'warn', () => {});
+  const { url } = await running(t, config({}, { questionsDir: join(scratch, 'nowhere') }));
+  const host = await TestClient.open(url, { t: 'hello', role: 'host', key: KEY });
+  await host.next((m) => m.t === 'home');
+  host.send({ t: 'create' });
+  const reply = await host.next(() => true);
+  assert.ok(reply.t === 'problem' && /enough questions/.test(reply.text));
+});
+
+test('the pages: the app for its own addresses, and nothing else', async (t) => {
+  const { url } = await running(t, config());
+  for (const path of ['/', '/host', '/screen/BCDF', '/BCDF']) {
+    const response = await fetch(url + path);
+    assert.equal(response.status, 200, path);
+    assert.match(await response.text(), /<title>pages/);
+  }
+  for (const path of ['/data/host-key.txt', '/..%2f..%2fpackage.json', '/missing.js']) {
+    assert.equal((await fetch(url + path)).status, 404, path);
+  }
+  assert.equal((await fetch(url, { method: 'POST' })).status, 405);
+});
+
+test('a bad question is left out, and the rest are used', () => {
+  const dir = mkdtempSync(join(scratch, 'bank-'));
+  const good = (id: string) => ({
+    id,
+    category: 'x',
+    difficulty: 1,
+    question: `${id}?`,
+    correct: 'a',
+    wrong: ['b', 'c', 'd'],
+  });
+  writeFileSync(join(dir, 'a.json'), JSON.stringify([good('1'), { ...good('2'), wrong: [] }, good('3')]));
+  writeFileSync(join(dir, 'b.json'), JSON.stringify([good('1'), good('4')]));
+  writeFileSync(join(dir, 'c.json'), '[');
+  writeFileSync(join(dir, 'd.json'), '{}');
+  writeFileSync(join(dir, 'README.md'), 'Not a question');
+  const { questions, problems } = loadQuestions(dir);
+  assert.deepEqual(
+    questions.map((question) => question.id),
+    ['1', '3', '4'],
+  );
+  assert.equal(problems.length, 4);
+});
+
+test('the address in the QR code is the one phones can reach', () => {
+  const at = (address: string, internal = false, family = 'IPv4') =>
+    ({ address, internal, family }) as never;
+  assert.deepEqual(
+    networkAddresses({
+      lo0: [at('127.0.0.1', true)],
+      bridge100: [at('192.168.64.1')],
+      utun4: [at('10.8.0.2')],
+      en5: [at('169.254.3.4')],
+      en0: [at('fe80::1', false, 'IPv6'), at('192.168.1.20')],
+    }),
+    ['192.168.1.20', '192.168.64.1', '10.8.0.2'],
+  );
+  assert.equal(readConfig({ QUIZZAGE_URL: 'https://quiz.example/' }).publicUrl, 'https://quiz.example');
+  assert.throws(() => readConfig({ QUIZZAGE_SETTINGS: '{"jokerSecond":5}' }), /jokerSecond/);
+  assert.throws(() => readConfig({ PORT: 'x' }), /PORT/);
+});
+
+test('names are tidied', () => {
+  assert.equal(cleanName('  The \n  Elves '), 'The Elves');
+  assert.equal(cleanName('\u202eevil'), 'evil');
+  assert.equal(cleanName('\u200b \u2066'), '');
+  assert.equal(cleanName('x'.repeat(50)).length, 20);
+  assert.equal(cleanName('👨‍👩‍👧 Smiths'), '👨‍👩‍👧 Smiths');
+});
+
+test('only messages in the right shape get through', () => {
+  const parse = (message: object) => parseMessage(JSON.stringify(message));
+  const good: ClientMessage[] = [
+    { t: 'hello', role: 'team', code: 'BCDF', token: 'x'.repeat(24) },
+    { t: 'hello', role: 'host', key: 'k', code: 'BCDF' },
+    { t: 'join', name: 'Elves', people: 3 },
+    { t: 'joker', q: '0.1', joker: 'thief', target: 't2' },
+    { t: 'answer', q: '0.1', choice: 3, tap: 'x' },
+    { t: 'next', step: 4 },
+  ];
+  for (const message of good) assert.deepEqual(parse(message), message);
+  for (const message of [
+    { t: 'hello', role: 'team', code: '../x', token: 'x'.repeat(24) },
+    { t: 'hello', role: 'team', code: 'BCDF', token: 'short' },
+    { t: 'hello', role: 'screen' },
+    { t: 'join', name: '   ', people: 1 },
+    { t: 'joker', q: '0.1', joker: 'bomb' },
+    { t: 'joker', q: '0.1', joker: 'thief', target: 7 },
+    { t: 'answer', q: '0.1', choice: '3', tap: 'x' },
+    { t: 'answer', q: '0.1', choice: 3 },
+    { t: 'next' },
+  ]) {
+    assert.equal(parse(message), undefined, JSON.stringify(message));
+  }
+});

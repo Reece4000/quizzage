@@ -1,0 +1,146 @@
+// Every number a game runs on. To tune one after a try-out, change it here, or for one run with
+// QUIZZAGE_SETTINGS (see the README).
+import type { Joker } from './types.ts';
+
+/**
+ * How one round scores an answer. The order is the one in which answers reached the server, counted
+ * among the right ones only.
+ */
+export interface Scoring {
+  /** What the quickest right team gets, then the next, and so on. */
+  right: number[];
+  /** What every right team after those gets. */
+  rightAfter: number;
+  /** What a wrong answer does to the score: 0, or less than 0 to take points off. */
+  wrong: number;
+}
+
+export type RoundPlan =
+  | { kind: 'round'; name: string; scoring: Scoring }
+  /** Pays in jokers: the quickest team gets the first number, and so on. After the last, 0. */
+  | { kind: 'speed'; name: string; jokers: number[] };
+
+export type RoundKind = RoundPlan['kind'];
+
+export interface Settings {
+  /** The rounds of a game, in order, each with its own scoring. */
+  rounds: RoundPlan[];
+  questionsPerRound: number;
+  questionsPerSpeedRound: number;
+  /** A round climbs through these, the same number of questions at each. */
+  roundDifficulties: number[];
+  /** A speed round uses only these. */
+  speedDifficulties: number[];
+  /** What an x2 multiplies by. */
+  doubleBy: number;
+  /** How many of each joker a team starts with. */
+  startingJokers: Record<Joker, number>;
+  /** The wait after a wrong answer in a speed round. */
+  speedWaitSeconds: number;
+  /** A speed round stops here even if some teams haven't finished. They win nothing. */
+  speedLimitSeconds: number;
+  /** How many people can share a phone. */
+  maxTeamSize: number;
+  maxTeams: number;
+  jokerSeconds: number;
+  answerSeconds: number;
+  /** Stop waiting once every team that can act has. */
+  endEarly: boolean;
+}
+
+const ROUND_1: Scoring = { right: [15, 13, 11], rightAfter: 10, wrong: 0 };
+const ROUND_2: Scoring = { right: [15, 10, 5], rightAfter: 0, wrong: -5 };
+const ROUND_3: Scoring = { right: [20], rightAfter: 0, wrong: -10 };
+
+const SPEED_JOKERS = [5, 4, 3, 2, 1];
+
+export const DEFAULT_SETTINGS: Settings = {
+  rounds: [
+    { kind: 'round', name: 'Everyone scores', scoring: ROUND_1 },
+    { kind: 'speed', name: 'Win more jokers', jokers: SPEED_JOKERS },
+    { kind: 'round', name: 'Top three', scoring: ROUND_2 },
+    { kind: 'speed', name: 'Win more jokers', jokers: SPEED_JOKERS },
+    { kind: 'round', name: 'Fastest takes all', scoring: ROUND_3 },
+  ],
+  questionsPerRound: 10,
+  questionsPerSpeedRound: 5,
+  roundDifficulties: [1, 2, 3, 4, 5],
+  speedDifficulties: [1, 2],
+  doubleBy: 2,
+  startingJokers: { fifty: 2, double: 2, thief: 2, block: 2 },
+  speedWaitSeconds: 3,
+  speedLimitSeconds: 120,
+  maxTeamSize: 3,
+  maxTeams: 60,
+  jokerSeconds: 10,
+  answerSeconds: 20,
+  endEarly: true,
+};
+
+type Check = (value: unknown) => boolean;
+
+const isNumber: Check = (value) => typeof value === 'number' && Number.isFinite(value);
+const isPositive: Check = (value) => isNumber(value) && Number(value) >= 0;
+const isCount: Check = (value) => Number.isInteger(value) && Number(value) >= 1;
+const isHowMany: Check = (value) => Number.isInteger(value) && Number(value) >= 0;
+const listOf =
+  (check: Check, min = 0): Check =>
+  (value) =>
+    Array.isArray(value) && value.length >= min && value.every(check);
+/** An object with exactly these fields. */
+const shape =
+  (fields: Record<string, Check>): Check =>
+  (value) =>
+    typeof value === 'object' &&
+    value !== null &&
+    Object.keys(value).length === Object.keys(fields).length &&
+    Object.entries(fields).every(([name, check]) => check((value as Record<string, unknown>)[name]));
+
+const isScoring = shape({ right: listOf(isNumber), rightAfter: isNumber, wrong: isNumber });
+const isText: Check = (value) => typeof value === 'string';
+const isRound = shape({
+  kind: (value) => value === 'round',
+  name: isText,
+  scoring: isScoring,
+});
+const isSpeedRound = shape({
+  kind: (value) => value === 'speed',
+  name: isText,
+  jokers: listOf(isHowMany),
+});
+const isDifficulty: Check = (value) => isCount(value) && Number(value) <= 5;
+
+const CHECKS: Record<keyof Settings, Check> = {
+  rounds: listOf((value) => isRound(value) || isSpeedRound(value), 1),
+  questionsPerRound: isCount,
+  questionsPerSpeedRound: isCount,
+  roundDifficulties: listOf(isDifficulty, 1),
+  speedDifficulties: listOf(isDifficulty, 1),
+  doubleBy: isPositive,
+  startingJokers: shape({
+    fifty: isHowMany,
+    double: isHowMany,
+    thief: isHowMany,
+    block: isHowMany,
+  }),
+  speedWaitSeconds: isPositive,
+  speedLimitSeconds: isCount,
+  maxTeamSize: isCount,
+  maxTeams: isCount,
+  jokerSeconds: isPositive,
+  answerSeconds: isCount,
+  endEarly: (value) => typeof value === 'boolean',
+};
+
+/** The defaults with some of them replaced. Throws on a name or a value that makes no sense. */
+export function settingsWith(overrides: unknown): Settings {
+  if (typeof overrides !== 'object' || overrides === null || Array.isArray(overrides)) {
+    throw new Error('Settings must be an object, such as {"answerSeconds": 30}');
+  }
+  for (const [name, value] of Object.entries(overrides)) {
+    const check = Object.hasOwn(CHECKS, name) ? CHECKS[name as keyof Settings] : undefined;
+    if (!check) throw new Error(`There is no setting called "${name}"`);
+    if (!check(value)) throw new Error(`"${name}" can't be ${JSON.stringify(value)}`);
+  }
+  return { ...DEFAULT_SETTINGS, ...overrides };
+}
