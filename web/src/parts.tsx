@@ -1,0 +1,98 @@
+// Pieces that more than one screen uses.
+import type { ReactNode } from 'react';
+import type { Joker } from '../../game/types.ts';
+import type { TeamLabel, Where } from '../../game/views.ts';
+import { JOKER_WORDS, payTable, ruleOf, signed } from '../../game/words.ts';
+import { useGame, useTimeLeft } from './game.tsx';
+
+export const LETTERS = ['A', 'B', 'C', 'D'];
+
+/** Each answer has a shape, a colour and a letter of its own: bauble, present, star, tree. */
+const SHAPES = [
+  <circle key="bauble" cx="50" cy="50" r="44" />,
+  <rect key="present" x="8" y="8" width="84" height="84" rx="8" />,
+  <path key="star" d="M50 2 64 35l35 3-27 23 9 35-31-19-31 19 9-35L1 38l35-3z" />,
+  <path key="tree" d="M50 3 97 92H3z" />,
+];
+/** Where the letter sits, as a triangle is widest lower down. */
+const LETTER_Y = [68, 68, 70, 80];
+
+export function Shape({ choice }: { choice: number }) {
+  return (
+    <svg className="shape" viewBox="0 0 100 100" aria-hidden="true">
+      {SHAPES[choice]}
+      <text x="50" y={LETTER_Y[choice]}>
+        {LETTERS[choice]}
+      </text>
+    </svg>
+  );
+}
+
+export function Countdown({ deadline, seconds }: { deadline: number; seconds: number }) {
+  const left = useTimeLeft(deadline);
+  const whole = Math.ceil(left / 1000);
+  const part = Math.min(1, left / (seconds * 1000));
+  return (
+    <div
+      className={`countdown ${whole <= 5 ? 'hurry' : ''}`}
+      style={{ '--part': part }}
+      role="timer"
+      aria-label={`${whole} seconds left`}
+    >
+      <span>{whole}</span>
+    </div>
+  );
+}
+
+export const TeamName = ({ team }: { team: TeamLabel }) => (
+  <span className="team-name">
+    <span aria-hidden="true">{team.emoji}</span> <b>{team.name}</b>
+  </span>
+);
+
+export const JokerIcon = ({ joker }: { joker: Joker }) => (
+  <span className={`joker-icon ${joker}`} aria-hidden="true">
+    {JOKER_WORDS[joker].icon}
+  </span>
+);
+
+export const roundTitle = ({ plan, number }: Where) =>
+  plan.kind === 'speed' ? `Speed round ${number}` : `Round ${number}`;
+
+/** What a round is called, how it scores in one sentence, and the numbers. */
+export function RoundRule({ where }: { where: Where }) {
+  const { plan, questions } = where;
+  return (
+    <div className="round-rule">
+      <p className="kicker">{roundTitle(where)}</p>
+      <h1>{plan.name}</h1>
+      <p className="rule">{ruleOf(plan, questions)}</p>
+      <ul className="pay">
+        {payTable(plan).map(([who, pays]) => (
+          <li key={who} className={pays < 0 ? 'minus' : ''}>
+            <span>{who}</span>
+            <b>{plan.kind === 'speed' ? `${pays} ${pays === 1 ? 'joker' : 'jokers'}` : signed(pays)}</b>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Says so when the line is down. The last screen stays up behind it. */
+export function OfflineNote() {
+  const { online, refused } = useGame();
+  if (online || refused) return null;
+  return (
+    <output className="offline">Reconnecting…</output>
+  );
+}
+
+export function Message({ title, children }: { title: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="message">
+      <h1>{title}</h1>
+      {children}
+    </div>
+  );
+}
