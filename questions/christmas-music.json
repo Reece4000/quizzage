@@ -1,0 +1,247 @@
+[
+  {
+    "id": "christmas-music-001",
+    "category": "christmas-music",
+    "difficulty": 1,
+    "question": "In the song, which reindeer has a very shiny nose?",
+    "correct": "Rudolph",
+    "wrong": ["Dasher", "Prancer", "Blitzen"],
+    "source": "https://en.wikipedia.org/wiki/Rudolph_the_Red-Nosed_Reindeer_(song)"
+  },
+  {
+    "id": "christmas-music-002",
+    "category": "christmas-music",
+    "difficulty": 1,
+    "question": "In the Christmas song, what is Frosty?",
+    "correct": "A snowman",
+    "wrong": ["A penguin", "A polar bear", "An elf"],
+    "fact": "He comes to life when a magic hat is put on his head.",
+    "source": "https://en.wikipedia.org/wiki/Frosty_the_Snowman"
+  },
+  {
+    "id": "christmas-music-003",
+    "category": "christmas-music",
+    "difficulty": 1,
+    "question": "In The Twelve Days of Christmas, which bird is in the pear tree?",
+    "correct": "A partridge",
+    "wrong": ["A robin", "A turtle dove", "An owl"],
+    "source": "https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)"
+  },
+  {
+    "id": "christmas-music-004",
+    "category": "christmas-music",
+    "difficulty": 1,
+    "question": "Which song begins with dashing through the snow?",
+    "correct": "Jingle Bells",
+    "wrong": ["Let It Snow", "Sleigh Ride", "White Christmas"],
+    "source": "https://en.wikipedia.org/wiki/Jingle_Bells"
+  },
+  {
+    "id": "christmas-music-005",
+    "category": "christmas-music",
+    "difficulty": 1,
+    "question": "In Away in a Manger, what is the baby Jesus asleep on?",
+    "correct": "Hay",
+    "wrong": ["Wool", "Leaves", "Feathers"],
+    "source": "https://en.wikipedia.org/wiki/Away_in_a_Manger"
+  },
+  {
+    "id": "christmas-music-006",
+    "category": "christmas-music",
+    "difficulty": 2,
+    "question": "Who first sang All I Want for Christmas Is You, in 1994?",
+    "correct": "Mariah Carey",
+    "wrong": ["Whitney Houston", "Celine Dion", "Janet Jackson"],
+    "fact": "It took 26 years to reach number one in the UK, in 2020.",
+    "source": "https://en.wikipedia.org/wiki/All_I_Want_for_Christmas_Is_You"
+  },
+  {
+    "id": "christmas-music-007",
+    "category": "christmas-music",
+    "difficulty": 2,
+    "question": "Who sang Last Christmas in 1984?",
+    "correct": "Wham!",
+    "wrong": ["A-ha", "Bros", "Duran Duran"],
+    "fact": "George Michael wrote it, sang it and played every part himself.",
+    "source": "https://en.wikipedia.org/wiki/Last_Christmas"
+  },
+  {
+    "id": "christmas-music-008",
+    "category": "christmas-music",
+    "difficulty": 2,
+    "question": "Which band had the 1973 Christmas number one, Merry Xmas Everybody?",
+    "correct": "Slade",
+    "wrong": ["Wizzard", "Mud", "T. Rex"],
+    "fact": "It was recorded in New York, in the late summer.",
+    "source": "https://en.wikipedia.org/wiki/Merry_Xmas_Everybody"
+  },
+  {
+    "id": "christmas-music-009",
+    "category": "christmas-music",
+    "difficulty": 2,
+    "question": "Good King Wenceslas looked out on the feast of which saint?",
+    "correct": "Stephen",
+    "wrong": ["Nicholas", "Andrew", "Patrick"],
+    "fact": "St Stephen's Day is 26 December.",
+    "source": "https://en.wikipedia.org/wiki/Good_King_Wenceslas"
+  },
+  {
+    "id": "christmas-music-010",
+    "category": "christmas-music",
+    "difficulty": 2,
+    "question": "Which film gave us the song Walking in the Air?",
+    "correct": "The Snowman",
+    "wrong": ["The Polar Express", "The Grinch", "The Snow Queen"],
+    "fact": "A choirboy, Peter Auty, sang it in the film. Aled Jones had the hit.",
+    "source": "https://en.wikipedia.org/wiki/Walking_in_the_Air"
+  },
+  {
+    "id": "christmas-music-011",
+    "category": "christmas-music",
+    "difficulty": 3,
+    "question": "In The Twelve Days of Christmas, how many lords are a-leaping?",
+    "correct": "Ten",
+    "wrong": ["Nine", "Eleven", "Twelve"],
+    "fact": "Add up every present in the song and you get 364.",
+    "source": "https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)"
+  },
+  {
+    "id": "christmas-music-012",
+    "category": "christmas-music",
+    "difficulty": 3,
+    "question": "Which children's TV character had the UK Christmas number one in 2000?",
+    "correct": "Bob the Builder",
+    "wrong": ["Mr Blobby", "Postman Pat", "Fireman Sam"],
+    "fact": "The song was Can We Fix It? It was the UK's best-selling single of the year.",
+    "source": "https://en.wikipedia.org/wiki/Can_We_Fix_It%3F"
+  },
+  {
+    "id": "christmas-music-013",
+    "category": "christmas-music",
+    "difficulty": 3,
+    "question": "Who sang the original Rockin' Around the Christmas Tree?",
+    "correct": "Brenda Lee",
+    "wrong": ["Connie Francis", "Patsy Cline", "Dusty Springfield"],
+    "fact": "She was only 13 when she recorded it, in 1958.",
+    "source": "https://en.wikipedia.org/wiki/Rockin%27_Around_the_Christmas_Tree"
+  },
+  {
+    "id": "christmas-music-014",
+    "category": "christmas-music",
+    "difficulty": 3,
+    "question": "Who wrote the song White Christmas?",
+    "correct": "Irving Berlin",
+    "wrong": ["Cole Porter", "George Gershwin", "Bing Crosby"],
+    "fact": "Bing Crosby's version has sold about 50 million copies.",
+    "source": "https://en.wikipedia.org/wiki/White_Christmas_(song)"
+  },
+  {
+    "id": "christmas-music-015",
+    "category": "christmas-music",
+    "difficulty": 3,
+    "question": "In which country was Silent Night first sung, in 1818?",
+    "correct": "Austria",
+    "wrong": ["Germany", "Switzerland", "Norway"],
+    "fact": "It was first sung in the village church at Oberndorf, near Salzburg.",
+    "source": "https://en.wikipedia.org/wiki/Silent_Night"
+  },
+  {
+    "id": "christmas-music-016",
+    "category": "christmas-music",
+    "difficulty": 4,
+    "question": "Which poet wrote the words of In the Bleak Midwinter?",
+    "correct": "Christina Rossetti",
+    "wrong": ["Emily Brontë", "Emily Dickinson", "Thomas Hardy"],
+    "fact": "Gustav Holst wrote the best-known tune.",
+    "source": "https://en.wikipedia.org/wiki/In_the_Bleak_Midwinter"
+  },
+  {
+    "id": "christmas-music-017",
+    "category": "christmas-music",
+    "difficulty": 4,
+    "question": "Which instrument plays the tune in the Dance of the Sugar Plum Fairy?",
+    "correct": "Celesta",
+    "wrong": ["Harpsichord", "Xylophone", "Harp"],
+    "fact": "It looks like a small piano, but its hammers hit metal plates.",
+    "source": "https://en.wikipedia.org/wiki/Celesta"
+  },
+  {
+    "id": "christmas-music-018",
+    "category": "christmas-music",
+    "difficulty": 4,
+    "question": "Who composed Walking in the Air?",
+    "correct": "Howard Blake",
+    "wrong": ["Mike Batt", "John Rutter", "Andrew Lloyd Webber"],
+    "source": "https://en.wikipedia.org/wiki/Walking_in_the_Air"
+  },
+  {
+    "id": "christmas-music-019",
+    "category": "christmas-music",
+    "difficulty": 4,
+    "question": "Which composer's music became the usual tune for Hark! The Herald Angels Sing?",
+    "correct": "Mendelssohn",
+    "wrong": ["Schubert", "Haydn", "Beethoven"],
+    "fact": "It comes from a piece he wrote to celebrate the invention of printing.",
+    "source": "https://en.wikipedia.org/wiki/Hark!_The_Herald_Angels_Sing"
+  },
+  {
+    "id": "christmas-music-020",
+    "category": "christmas-music",
+    "difficulty": 4,
+    "question": "Have Yourself a Merry Little Christmas was first sung in which film?",
+    "correct": "Meet Me in St. Louis",
+    "wrong": ["It's a Wonderful Life", "Miracle on 34th Street", "The Wizard of Oz"],
+    "fact": "Judy Garland sang it, in 1944, after asking for happier words.",
+    "source": "https://en.wikipedia.org/wiki/Have_Yourself_a_Merry_Little_Christmas"
+  },
+  {
+    "id": "christmas-music-021",
+    "category": "christmas-music",
+    "difficulty": 5,
+    "question": "St Winifred's School Choir had the 1980 Christmas number one. Which town was it from?",
+    "correct": "Stockport",
+    "wrong": ["Rochdale", "Wigan", "Blackburn"],
+    "fact": "The song was There's No One Quite Like Grandma.",
+    "source": "https://en.wikipedia.org/wiki/St_Winifred%27s_School_Choir"
+  },
+  {
+    "id": "christmas-music-022",
+    "category": "christmas-music",
+    "difficulty": 5,
+    "question": "Who wrote A Holly Jolly Christmas and Rockin' Around the Christmas Tree?",
+    "correct": "Johnny Marks",
+    "wrong": ["Sammy Cahn", "Mel Tormé", "Leroy Anderson"],
+    "fact": "He specialised in Christmas songs.",
+    "source": "https://en.wikipedia.org/wiki/Johnny_Marks"
+  },
+  {
+    "id": "christmas-music-023",
+    "category": "christmas-music",
+    "difficulty": 5,
+    "question": "When it was first published in 1857, what was Jingle Bells called?",
+    "correct": "One Horse Open Sleigh",
+    "wrong": ["Over the Fields We Go", "The Sleighing Song", "Bells Across the Snow"],
+    "fact": "It was written by James Lord Pierpont, an American organist.",
+    "source": "https://en.wikipedia.org/wiki/Jingle_Bells"
+  },
+  {
+    "id": "christmas-music-024",
+    "category": "christmas-music",
+    "difficulty": 5,
+    "question": "The tune of Good King Wenceslas began as a medieval song about what?",
+    "correct": "Spring",
+    "wrong": ["Harvest", "Sailing", "Hunting"],
+    "fact": "Its Latin name means: the blooming time is here.",
+    "source": "https://en.wikipedia.org/wiki/Good_King_Wenceslas"
+  },
+  {
+    "id": "christmas-music-025",
+    "category": "christmas-music",
+    "difficulty": 5,
+    "question": "Which cathedral held the first Nine Lessons and Carols, on Christmas Eve 1880?",
+    "correct": "Truro",
+    "wrong": ["Canterbury", "Exeter", "Winchester"],
+    "fact": "The cathedral was still being built, so it was held in a temporary wooden building.",
+    "source": "https://en.wikipedia.org/wiki/Nine_Lessons_and_Carols"
+  }
+]

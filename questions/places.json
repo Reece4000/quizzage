@@ -1,0 +1,246 @@
+[
+  {
+    "id": "places-001",
+    "category": "places",
+    "difficulty": 1,
+    "question": "In which city would you find Big Ben?",
+    "correct": "London",
+    "wrong": ["Edinburgh", "Paris", "New York"],
+    "fact": "Big Ben is really the name of the bell, not the tower.",
+    "source": "https://en.wikipedia.org/wiki/Big_Ben"
+  },
+  {
+    "id": "places-002",
+    "category": "places",
+    "difficulty": 1,
+    "question": "Which country has the Great Sphinx and the Pyramids of Giza?",
+    "correct": "Egypt",
+    "wrong": ["Greece", "India", "China"],
+    "source": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
+  },
+  {
+    "id": "places-003",
+    "category": "places",
+    "difficulty": 1,
+    "question": "In which country do kangaroos live in the wild?",
+    "correct": "Australia",
+    "wrong": ["South Africa", "Canada", "Brazil"],
+    "fact": "A baby kangaroo is called a joey.",
+    "source": "https://en.wikipedia.org/wiki/Kangaroo"
+  },
+  {
+    "id": "places-004",
+    "category": "places",
+    "difficulty": 1,
+    "question": "What kind of place is the Sahara?",
+    "correct": "A desert",
+    "wrong": ["A jungle", "An island", "A mountain"],
+    "fact": "It is about 3,000 miles from one side to the other.",
+    "source": "https://en.wikipedia.org/wiki/Sahara"
+  },
+  {
+    "id": "places-005",
+    "category": "places",
+    "difficulty": 1,
+    "question": "In which country is the Eiffel Tower?",
+    "correct": "France",
+    "wrong": ["Spain", "Italy", "Germany"],
+    "source": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+  },
+  {
+    "id": "places-006",
+    "category": "places",
+    "difficulty": 2,
+    "question": "Which country looks like a boot on the map?",
+    "correct": "Italy",
+    "wrong": ["Greece", "Norway", "Portugal"],
+    "source": "https://en.wikipedia.org/wiki/Italian_Peninsula"
+  },
+  {
+    "id": "places-007",
+    "category": "places",
+    "difficulty": 2,
+    "question": "What is the capital city of Australia?",
+    "correct": "Canberra",
+    "wrong": ["Sydney", "Melbourne", "Perth"],
+    "fact": "It was a compromise: Sydney and Melbourne both wanted to be the capital.",
+    "source": "https://en.wikipedia.org/wiki/Canberra"
+  },
+  {
+    "id": "places-008",
+    "category": "places",
+    "difficulty": 2,
+    "question": "Which is the highest mountain in Britain?",
+    "correct": "Ben Nevis",
+    "wrong": ["Snowdon", "Scafell Pike", "Cairn Gorm"],
+    "source": "https://en.wikipedia.org/wiki/Ben_Nevis"
+  },
+  {
+    "id": "places-009",
+    "category": "places",
+    "difficulty": 2,
+    "question": "Which river runs through the middle of Paris?",
+    "correct": "Seine",
+    "wrong": ["Rhine", "Danube", "Loire"],
+    "source": "https://en.wikipedia.org/wiki/Seine"
+  },
+  {
+    "id": "places-010",
+    "category": "places",
+    "difficulty": 2,
+    "question": "Which ocean is the North Pole in?",
+    "correct": "Arctic",
+    "wrong": ["Atlantic", "Pacific", "Southern"],
+    "fact": "There is no land there, only the sea and floating ice.",
+    "source": "https://en.wikipedia.org/wiki/North_Pole"
+  },
+  {
+    "id": "places-011",
+    "category": "places",
+    "difficulty": 3,
+    "question": "Which is the smallest country in the world?",
+    "correct": "Vatican City",
+    "wrong": ["Monaco", "San Marino", "Liechtenstein"],
+    "fact": "The whole country is inside the city of Rome.",
+    "source": "https://en.wikipedia.org/wiki/Vatican_City"
+  },
+  {
+    "id": "places-012",
+    "category": "places",
+    "difficulty": 3,
+    "question": "What is the capital city of New Zealand?",
+    "correct": "Wellington",
+    "wrong": ["Auckland", "Christchurch", "Queenstown"],
+    "fact": "It is the most southerly capital of any country.",
+    "source": "https://en.wikipedia.org/wiki/Wellington"
+  },
+  {
+    "id": "places-013",
+    "category": "places",
+    "difficulty": 3,
+    "question": "In which country is the Inca city of Machu Picchu?",
+    "correct": "Peru",
+    "wrong": ["Mexico", "Chile", "Colombia"],
+    "fact": "It is on a mountain ridge, 2,430 metres up.",
+    "source": "https://en.wikipedia.org/wiki/Machu_Picchu"
+  },
+  {
+    "id": "places-014",
+    "category": "places",
+    "difficulty": 3,
+    "question": "Which is the largest of the Channel Islands?",
+    "correct": "Jersey",
+    "wrong": ["Guernsey", "Alderney", "Sark"],
+    "source": "https://en.wikipedia.org/wiki/Channel_Islands"
+  },
+  {
+    "id": "places-015",
+    "category": "places",
+    "difficulty": 3,
+    "question": "Rovaniemi calls itself the home town of Father Christmas. Which country is it in?",
+    "correct": "Finland",
+    "wrong": ["Norway", "Sweden", "Iceland"],
+    "fact": "It is a few miles south of the Arctic Circle.",
+    "source": "https://en.wikipedia.org/wiki/Rovaniemi"
+  },
+  {
+    "id": "places-016",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Christmas Island, a territory of Australia, is in which ocean?",
+    "correct": "Indian Ocean",
+    "wrong": ["Pacific Ocean", "Southern Ocean", "Atlantic Ocean"],
+    "fact": "It is famous for its red crabs, which march to the sea to breed.",
+    "source": "https://en.wikipedia.org/wiki/Christmas_Island"
+  },
+  {
+    "id": "places-017",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Which sea has no coast, because it is surrounded by ocean currents?",
+    "correct": "Sargasso Sea",
+    "wrong": ["Caspian Sea", "Coral Sea", "Tasman Sea"],
+    "fact": "It is named after its floating seaweed.",
+    "source": "https://en.wikipedia.org/wiki/Sargasso_Sea"
+  },
+  {
+    "id": "places-018",
+    "category": "places",
+    "difficulty": 4,
+    "question": "What is the capital city of Mongolia?",
+    "correct": "Ulaanbaatar",
+    "wrong": ["Tashkent", "Bishkek", "Astana"],
+    "fact": "It is the coldest capital city in the world.",
+    "source": "https://en.wikipedia.org/wiki/Ulaanbaatar"
+  },
+  {
+    "id": "places-019",
+    "category": "places",
+    "difficulty": 4,
+    "question": "In which English county does the River Thames begin?",
+    "correct": "Gloucestershire",
+    "wrong": ["Oxfordshire", "Wiltshire", "Berkshire"],
+    "fact": "It starts as a spring in a field in the Cotswolds.",
+    "source": "https://en.wikipedia.org/wiki/Thames_Head"
+  },
+  {
+    "id": "places-020",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Mount Rushmore has four presidents carved in it. Which US state is it in?",
+    "correct": "South Dakota",
+    "wrong": ["Wyoming", "Montana", "Colorado"],
+    "fact": "Each head is about 18 metres tall.",
+    "source": "https://en.wikipedia.org/wiki/Mount_Rushmore"
+  },
+  {
+    "id": "places-021",
+    "category": "places",
+    "difficulty": 5,
+    "question": "Liechtenstein and which other country are surrounded only by landlocked countries?",
+    "correct": "Uzbekistan",
+    "wrong": ["Switzerland", "Kyrgyzstan", "Paraguay"],
+    "fact": "From either one, you must cross at least two borders to reach the sea.",
+    "source": "https://en.wikipedia.org/wiki/Landlocked_country"
+  },
+  {
+    "id": "places-022",
+    "category": "places",
+    "difficulty": 5,
+    "question": "Which African country used to be called Upper Volta?",
+    "correct": "Burkina Faso",
+    "wrong": ["Ivory Coast", "Benin", "Niger"],
+    "fact": "It took its new name in 1984.",
+    "source": "https://en.wikipedia.org/wiki/Burkina_Faso"
+  },
+  {
+    "id": "places-023",
+    "category": "places",
+    "difficulty": 5,
+    "question": "The world's biggest island in a lake, Manitoulin, is in which of the Great Lakes?",
+    "correct": "Lake Huron",
+    "wrong": ["Lake Superior", "Lake Michigan", "Lake Ontario"],
+    "fact": "It has more than 100 lakes of its own, some with islands in them.",
+    "source": "https://en.wikipedia.org/wiki/Manitoulin_Island"
+  },
+  {
+    "id": "places-024",
+    "category": "places",
+    "difficulty": 5,
+    "question": "Which is the most northerly of Britain's islands where people live?",
+    "correct": "Unst",
+    "wrong": ["Fair Isle", "Yell", "Westray"],
+    "fact": "It is in Shetland, and has a bus shelter with its own television.",
+    "source": "https://en.wikipedia.org/wiki/Unst"
+  },
+  {
+    "id": "places-025",
+    "category": "places",
+    "difficulty": 5,
+    "question": "Longyearbyen, one of the most northerly towns in the world, is on which islands?",
+    "correct": "Svalbard",
+    "wrong": ["Faroe Islands", "Lofoten", "Shetland"],
+    "fact": "In winter, the Sun does not rise there for nearly four months.",
+    "source": "https://en.wikipedia.org/wiki/Longyearbyen"
+  }
+]
