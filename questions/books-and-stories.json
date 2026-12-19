@@ -1,0 +1,241 @@
+[
+  {
+    "id": "books-and-stories-001",
+    "category": "books-and-stories",
+    "difficulty": 1,
+    "question": "What is the name of Harry Potter's school?",
+    "correct": "Hogwarts",
+    "wrong": ["Malory Towers", "St Trinian's", "Crunchem Hall"],
+    "source": "https://en.wikipedia.org/wiki/Hogwarts"
+  },
+  {
+    "id": "books-and-stories-002",
+    "category": "books-and-stories",
+    "difficulty": 1,
+    "question": "Which food does Paddington Bear love most?",
+    "correct": "Marmalade",
+    "wrong": ["Honey", "Peanut butter", "Lemon curd"],
+    "fact": "He came to London from darkest Peru.",
+    "source": "https://en.wikipedia.org/wiki/Paddington_Bear"
+  },
+  {
+    "id": "books-and-stories-003",
+    "category": "books-and-stories",
+    "difficulty": 1,
+    "question": "Who scares the Gruffalo away at the end of the story?",
+    "correct": "The mouse",
+    "wrong": ["The fox", "The owl", "The snake"],
+    "fact": "The mouse says his favourite food is gruffalo crumble.",
+    "source": "https://en.wikipedia.org/wiki/The_Gruffalo"
+  },
+  {
+    "id": "books-and-stories-004",
+    "category": "books-and-stories",
+    "difficulty": 1,
+    "question": "Who loses a glass slipper at the ball?",
+    "correct": "Cinderella",
+    "wrong": ["Snow White", "Rapunzel", "Sleeping Beauty"],
+    "source": "https://en.wikipedia.org/wiki/Cinderella"
+  },
+  {
+    "id": "books-and-stories-005",
+    "category": "books-and-stories",
+    "difficulty": 1,
+    "question": "What does the third little pig build his house from?",
+    "correct": "Bricks",
+    "wrong": ["Straw", "Sticks", "Mud"],
+    "source": "https://en.wikipedia.org/wiki/The_Three_Little_Pigs"
+  },
+  {
+    "id": "books-and-stories-006",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "Who wrote Charlie and the Chocolate Factory?",
+    "correct": "Roald Dahl",
+    "wrong": ["David Walliams", "Enid Blyton", "C. S. Lewis"],
+    "fact": "When he was at school, Cadbury sent the pupils new chocolate bars to test.",
+    "source": "https://en.wikipedia.org/wiki/Charlie_and_the_Chocolate_Factory"
+  },
+  {
+    "id": "books-and-stories-007",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "What is the lion called in The Lion, the Witch and the Wardrobe?",
+    "correct": "Aslan",
+    "wrong": ["Simba", "Mufasa", "Elsa"],
+    "fact": "His name is the Turkish word for lion.",
+    "source": "https://en.wikipedia.org/wiki/Aslan"
+  },
+  {
+    "id": "books-and-stories-008",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "What is Scrooge's first name in A Christmas Carol?",
+    "correct": "Ebenezer",
+    "wrong": ["Jacob", "Bob", "Silas"],
+    "source": "https://en.wikipedia.org/wiki/Ebenezer_Scrooge"
+  },
+  {
+    "id": "books-and-stories-009",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "Which doctor shares rooms with Sherlock Holmes in Baker Street?",
+    "correct": "Dr Watson",
+    "wrong": ["Dr Jekyll", "Dr Dolittle", "Dr Foster"],
+    "fact": "Their address is 221B Baker Street.",
+    "source": "https://en.wikipedia.org/wiki/Dr._Watson"
+  },
+  {
+    "id": "books-and-stories-010",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "What has the crocodile in Peter Pan swallowed, that goes tick tock?",
+    "correct": "A clock",
+    "wrong": ["A bomb", "A music box", "A drum"],
+    "fact": "It also ate Captain Hook's hand, and would like the rest of him.",
+    "source": "https://en.wikipedia.org/wiki/Captain_Hook"
+  },
+  {
+    "id": "books-and-stories-011",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "Who wrote and drew The Snowman?",
+    "correct": "Raymond Briggs",
+    "wrong": ["Quentin Blake", "Eric Carle", "Axel Scheffler"],
+    "fact": "The book tells the whole story in pictures, with no words.",
+    "source": "https://en.wikipedia.org/wiki/The_Snowman"
+  },
+  {
+    "id": "books-and-stories-012",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "What is the surname of Peter, Susan, Edmund and Lucy in the Narnia books?",
+    "correct": "Pevensie",
+    "wrong": ["Darling", "Banks", "Bastable"],
+    "source": "https://en.wikipedia.org/wiki/Pevensie"
+  },
+  {
+    "id": "books-and-stories-013",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "In Alice in Wonderland, which birds are used as croquet mallets?",
+    "correct": "Flamingos",
+    "wrong": ["Herons", "Ostriches", "Peacocks"],
+    "fact": "The balls are live hedgehogs.",
+    "source": "https://en.wikipedia.org/wiki/Alice%27s_Adventures_in_Wonderland"
+  },
+  {
+    "id": "books-and-stories-014",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "Which country does Agatha Christie's detective Hercule Poirot come from?",
+    "correct": "Belgium",
+    "wrong": ["France", "Switzerland", "Luxembourg"],
+    "fact": "He is proud of his moustache, and of his little grey cells.",
+    "source": "https://en.wikipedia.org/wiki/Hercule_Poirot"
+  },
+  {
+    "id": "books-and-stories-015",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "Which horrible vegetable does the BFG have to eat?",
+    "correct": "Snozzcumber",
+    "wrong": ["Frobscottle", "Wangdoodle", "Whizzpopper"],
+    "fact": "It looks like a cucumber, and tastes of frog skin and rotten fish.",
+    "source": "https://en.wikipedia.org/wiki/The_BFG"
+  },
+  {
+    "id": "books-and-stories-016",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "Which Shakespeare play has the stage direction, Exit, pursued by a bear?",
+    "correct": "The Winter's Tale",
+    "wrong": ["The Tempest", "As You Like It", "Twelfth Night"],
+    "source": "https://en.wikipedia.org/wiki/The_Winter%27s_Tale"
+  },
+  {
+    "id": "books-and-stories-017",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "Who throws the merry Christmas party in A Christmas Carol, as Scrooge's old boss?",
+    "correct": "Mr Fezziwig",
+    "wrong": ["Mr Pickwick", "Mr Micawber", "Mr Bumble"],
+    "source": "https://en.wikipedia.org/wiki/Mr._Fezziwig"
+  },
+  {
+    "id": "books-and-stories-018",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "What was Lewis Carroll's real name?",
+    "correct": "Charles Dodgson",
+    "wrong": ["Samuel Clemens", "Eric Blair", "David Cornwell"],
+    "fact": "He taught mathematics at Oxford.",
+    "source": "https://en.wikipedia.org/wiki/Lewis_Carroll"
+  },
+  {
+    "id": "books-and-stories-019",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "What is Long John Silver's parrot called in Treasure Island?",
+    "correct": "Captain Flint",
+    "wrong": ["Billy Bones", "Ben Gunn", "Black Dog"],
+    "fact": "It is fond of squawking pieces of eight.",
+    "source": "https://en.wikipedia.org/wiki/Long_John_Silver"
+  },
+  {
+    "id": "books-and-stories-020",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "What is the name of Captain Ahab's ship in Moby-Dick?",
+    "correct": "Pequod",
+    "wrong": ["Nautilus", "Hispaniola", "Dawn Treader"],
+    "source": "https://en.wikipedia.org/wiki/Pequod_(Moby-Dick)"
+  },
+  {
+    "id": "books-and-stories-021",
+    "category": "books-and-stories",
+    "difficulty": 5,
+    "question": "Who wrote the 1816 story that became the ballet The Nutcracker?",
+    "correct": "E. T. A. Hoffmann",
+    "wrong": ["Alexandre Dumas", "Hans Christian Andersen", "Charles Perrault"],
+    "fact": "The ballet follows a gentler version, by Alexandre Dumas.",
+    "source": "https://en.wikipedia.org/wiki/The_Nutcracker_and_the_Mouse_King"
+  },
+  {
+    "id": "books-and-stories-022",
+    "category": "books-and-stories",
+    "difficulty": 5,
+    "question": "Which is Shakespeare's shortest play?",
+    "correct": "The Comedy of Errors",
+    "wrong": ["Macbeth", "The Tempest", "Much Ado About Nothing"],
+    "fact": "It is about two sets of identical twins.",
+    "source": "https://en.wikipedia.org/wiki/The_Comedy_of_Errors"
+  },
+  {
+    "id": "books-and-stories-023",
+    "category": "books-and-stories",
+    "difficulty": 5,
+    "question": "What does Sherlock Holmes keep when he retires to the Sussex Downs?",
+    "correct": "Bees",
+    "wrong": ["Pigeons", "Roses", "Greyhounds"],
+    "source": "https://en.wikipedia.org/wiki/Sherlock_Holmes"
+  },
+  {
+    "id": "books-and-stories-024",
+    "category": "books-and-stories",
+    "difficulty": 5,
+    "question": "What is the dog called in Three Men in a Boat?",
+    "correct": "Montmorency",
+    "wrong": ["Bullseye", "Jip", "Greyfriars Bobby"],
+    "source": "https://en.wikipedia.org/wiki/Three_Men_in_a_Boat"
+  },
+  {
+    "id": "books-and-stories-025",
+    "category": "books-and-stories",
+    "difficulty": 5,
+    "question": "What does the E stand for in E. Nesbit, who wrote The Railway Children?",
+    "correct": "Edith",
+    "wrong": ["Elizabeth", "Emily", "Eleanor"],
+    "source": "https://en.wikipedia.org/wiki/E._Nesbit"
+  }
+]

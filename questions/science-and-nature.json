@@ -1,0 +1,247 @@
+[
+  {
+    "id": "science-and-nature-001",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "What can a caterpillar turn into?",
+    "correct": "A butterfly",
+    "wrong": ["A ladybird", "A bumblebee", "A grasshopper"],
+    "source": "https://en.wikipedia.org/wiki/Caterpillar"
+  },
+  {
+    "id": "science-and-nature-002",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "How many legs does a spider have?",
+    "correct": "Eight",
+    "wrong": ["Six", "Ten", "Four"],
+    "fact": "That makes it an arachnid. Insects have six.",
+    "source": "https://en.wikipedia.org/wiki/Spider"
+  },
+  {
+    "id": "science-and-nature-003",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "Which planet is famous for its big, bright rings?",
+    "correct": "Saturn",
+    "wrong": ["Mars", "Venus", "Mercury"],
+    "fact": "The rings are made of lumps of ice and rock.",
+    "source": "https://en.wikipedia.org/wiki/Saturn"
+  },
+  {
+    "id": "science-and-nature-004",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "Which is the tallest animal in the world?",
+    "correct": "Giraffe",
+    "wrong": ["Elephant", "Ostrich", "Camel"],
+    "source": "https://en.wikipedia.org/wiki/Giraffe"
+  },
+  {
+    "id": "science-and-nature-005",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "What do bees make from the nectar of flowers?",
+    "correct": "Honey",
+    "wrong": ["Syrup", "Treacle", "Jam"],
+    "fact": "They dance to tell each other where the food is.",
+    "source": "https://en.wikipedia.org/wiki/Honey_bee"
+  },
+  {
+    "id": "science-and-nature-006",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "Which is the biggest planet in the solar system?",
+    "correct": "Jupiter",
+    "wrong": ["Saturn", "Neptune", "Uranus"],
+    "fact": "It is more than twice as heavy as all the other planets put together.",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  {
+    "id": "science-and-nature-007",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "Which gas do plants take from the air to make their food?",
+    "correct": "Carbon dioxide",
+    "wrong": ["Carbon monoxide", "Oxygen", "Hydrogen"],
+    "source": "https://en.wikipedia.org/wiki/Photosynthesis"
+  },
+  {
+    "id": "science-and-nature-008",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "How many sides or arms does a snowflake usually have?",
+    "correct": "Six",
+    "wrong": ["Five", "Seven", "Eight"],
+    "source": "https://en.wikipedia.org/wiki/Snowflake"
+  },
+  {
+    "id": "science-and-nature-009",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "Which is the only mammal that can truly fly?",
+    "correct": "Bat",
+    "wrong": ["Flying squirrel", "Sugar glider", "Flying lemur"],
+    "fact": "The others only glide.",
+    "source": "https://en.wikipedia.org/wiki/Bat"
+  },
+  {
+    "id": "science-and-nature-010",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "Which scientist came up with the equation E = mc²?",
+    "correct": "Albert Einstein",
+    "wrong": ["Isaac Newton", "Stephen Hawking", "Charles Darwin"],
+    "source": "https://en.wikipedia.org/wiki/Mass%E2%80%93energy_equivalence"
+  },
+  {
+    "id": "science-and-nature-011",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "What is the chemical symbol for gold?",
+    "correct": "Au",
+    "wrong": ["Ag", "Go", "Gd"],
+    "fact": "It comes from the Latin word for gold, aurum. Ag is silver.",
+    "source": "https://en.wikipedia.org/wiki/Gold"
+  },
+  {
+    "id": "science-and-nature-012",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "How many hearts does an octopus have?",
+    "correct": "Three",
+    "wrong": ["One", "Two", "Eight"],
+    "fact": "Its blood is blue, too.",
+    "source": "https://en.wikipedia.org/wiki/Octopus"
+  },
+  {
+    "id": "science-and-nature-013",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "Where in your body is your smallest bone?",
+    "correct": "The ear",
+    "wrong": ["The nose", "The little finger", "The little toe"],
+    "fact": "It is the stirrup, and is about 3 millimetres long.",
+    "source": "https://en.wikipedia.org/wiki/Stapes"
+  },
+  {
+    "id": "science-and-nature-014",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "Which animal does cube-shaped poos?",
+    "correct": "Wombat",
+    "wrong": ["Koala", "Hedgehog", "Armadillo"],
+    "fact": "The shape is thought to stop them rolling away.",
+    "source": "https://en.wikipedia.org/wiki/Wombat"
+  },
+  {
+    "id": "science-and-nature-015",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "What colour is a polar bear's skin, under all its fur?",
+    "correct": "Black",
+    "wrong": ["White", "Pink", "Grey"],
+    "fact": "The long outer hairs are see-through and hollow.",
+    "source": "https://en.wikipedia.org/wiki/Polar_bear"
+  },
+  {
+    "id": "science-and-nature-016",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "Which part of a reindeer changes from gold in summer to blue in winter?",
+    "correct": "Its eyes",
+    "wrong": ["Its nose", "Its tongue", "Its hooves"],
+    "fact": "It helps them to see in the dark Arctic winter.",
+    "source": "https://en.wikipedia.org/wiki/Reindeer"
+  },
+  {
+    "id": "science-and-nature-017",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "Which element was found in the Sun before it was found on Earth?",
+    "correct": "Helium",
+    "wrong": ["Neon", "Hydrogen", "Argon"],
+    "fact": "It is named after Helios, the Greek word for the Sun.",
+    "source": "https://en.wikipedia.org/wiki/Helium"
+  },
+  {
+    "id": "science-and-nature-018",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "Which is the biggest moon in the solar system?",
+    "correct": "Ganymede",
+    "wrong": ["Titan", "Europa", "Callisto"],
+    "fact": "It goes round Jupiter, and is bigger than the planet Mercury.",
+    "source": "https://en.wikipedia.org/wiki/Ganymede_(moon)"
+  },
+  {
+    "id": "science-and-nature-019",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "What is a group of flamingos called?",
+    "correct": "A flamboyance",
+    "wrong": ["A carnival", "A parade", "A murmuration"],
+    "fact": "They are pink because of what they eat.",
+    "source": "https://en.wikipedia.org/wiki/Flamingo"
+  },
+  {
+    "id": "science-and-nature-020",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "Which mineral is the softest on the Mohs scale of hardness?",
+    "correct": "Talc",
+    "wrong": ["Chalk", "Graphite", "Gypsum"],
+    "fact": "Diamond is at the other end of the scale.",
+    "source": "https://en.wikipedia.org/wiki/Mohs_scale"
+  },
+  {
+    "id": "science-and-nature-021",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "Which part of the body makes melatonin, the hormone that helps you sleep?",
+    "correct": "Pineal gland",
+    "wrong": ["Thyroid gland", "Pituitary gland", "Adrenal gland"],
+    "fact": "It is named after a pine cone, because of its shape.",
+    "source": "https://en.wikipedia.org/wiki/Pineal_gland"
+  },
+  {
+    "id": "science-and-nature-022",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "Which bird has the Latin name Troglodytes troglodytes?",
+    "correct": "Wren",
+    "wrong": ["Robin", "Puffin", "Nightingale"],
+    "fact": "It means cave-dweller.",
+    "source": "https://en.wikipedia.org/wiki/Eurasian_wren"
+  },
+  {
+    "id": "science-and-nature-023",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "Which element is named after a village in Scotland?",
+    "correct": "Strontium",
+    "wrong": ["Barium", "Scandium", "Cobalt"],
+    "fact": "The village is Strontian, where the mineral it comes from was found.",
+    "source": "https://en.wikipedia.org/wiki/Strontium"
+  },
+  {
+    "id": "science-and-nature-024",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "On which moon did the Huygens probe land in 2005?",
+    "correct": "Titan",
+    "wrong": ["Europa", "Enceladus", "Triton"],
+    "fact": "Titan has seas and rain, but of liquid methane.",
+    "source": "https://en.wikipedia.org/wiki/Titan_(moon)"
+  },
+  {
+    "id": "science-and-nature-025",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "Who first used the word cell in biology, after looking at cork in 1665?",
+    "correct": "Robert Hooke",
+    "wrong": ["Robert Boyle", "Edmond Halley", "Isaac Newton"],
+    "fact": "The little boxes reminded him of the rooms that monks lived in.",
+    "source": "https://en.wikipedia.org/wiki/Cell_(biology)"
+  }
+]

@@ -1,0 +1,249 @@
+[
+  {
+    "id": "christmas-films-001",
+    "category": "christmas-films",
+    "difficulty": 1,
+    "question": "In the film Elf, what is the name of the man who grew up with Santa's elves?",
+    "correct": "Buddy",
+    "wrong": ["Bobby", "Charlie", "Barney"],
+    "source": "https://en.wikipedia.org/wiki/Elf_(film)"
+  },
+  {
+    "id": "christmas-films-002",
+    "category": "christmas-films",
+    "difficulty": 1,
+    "question": "What colour is the Grinch's fur in the films?",
+    "correct": "Green",
+    "wrong": ["Blue", "Purple", "Orange"],
+    "fact": "In the first book, from 1957, he was drawn in black and white.",
+    "source": "https://en.wikipedia.org/wiki/Grinch"
+  },
+  {
+    "id": "christmas-films-003",
+    "category": "christmas-films",
+    "difficulty": 1,
+    "question": "In Home Alone, what is the name of the boy who is left behind?",
+    "correct": "Kevin",
+    "wrong": ["Buzz", "Harry", "Fuller"],
+    "fact": "He is eight years old, and has to face two burglars by himself.",
+    "source": "https://en.wikipedia.org/wiki/Home_Alone"
+  },
+  {
+    "id": "christmas-films-004",
+    "category": "christmas-films",
+    "difficulty": 1,
+    "question": "In The Polar Express, how do the children travel to the North Pole?",
+    "correct": "By train",
+    "wrong": ["By sleigh", "By ship", "By plane"],
+    "fact": "Tom Hanks plays six of the parts, including the conductor.",
+    "source": "https://en.wikipedia.org/wiki/The_Polar_Express_(film)"
+  },
+  {
+    "id": "christmas-films-005",
+    "category": "christmas-films",
+    "difficulty": 1,
+    "question": "What kind of animal is Kermit, who plays Bob Cratchit in The Muppet Christmas Carol?",
+    "correct": "A frog",
+    "wrong": ["A lizard", "A turtle", "A crocodile"],
+    "fact": "Miss Piggy plays his wife, Emily Cratchit.",
+    "source": "https://en.wikipedia.org/wiki/The_Muppet_Christmas_Carol"
+  },
+  {
+    "id": "christmas-films-006",
+    "category": "christmas-films",
+    "difficulty": 2,
+    "question": "Who plays Scrooge in The Muppet Christmas Carol?",
+    "correct": "Michael Caine",
+    "wrong": ["Patrick Stewart", "Albert Finney", "Jim Carrey"],
+    "fact": "He played it straight, as if he were with the Royal Shakespeare Company.",
+    "source": "https://en.wikipedia.org/wiki/The_Muppet_Christmas_Carol"
+  },
+  {
+    "id": "christmas-films-007",
+    "category": "christmas-films",
+    "difficulty": 2,
+    "question": "In Home Alone, which city does the family fly to, leaving one son behind?",
+    "correct": "Paris",
+    "wrong": ["London", "Rome", "Madrid"],
+    "source": "https://en.wikipedia.org/wiki/Home_Alone"
+  },
+  {
+    "id": "christmas-films-008",
+    "category": "christmas-films",
+    "difficulty": 2,
+    "question": "Who plays the lead in the 2003 Christmas film Elf?",
+    "correct": "Will Ferrell",
+    "wrong": ["Jim Carrey", "Ben Stiller", "Adam Sandler"],
+    "fact": "The film was directed by Jon Favreau, who also plays the doctor.",
+    "source": "https://en.wikipedia.org/wiki/Elf_(film)"
+  },
+  {
+    "id": "christmas-films-009",
+    "category": "christmas-films",
+    "difficulty": 2,
+    "question": "In The Nightmare Before Christmas, what is the Pumpkin King called?",
+    "correct": "Jack Skellington",
+    "wrong": ["Oogie Boogie", "Doctor Finkelstein", "Edward Scissorhands"],
+    "fact": "His singing voice is Danny Elfman, who wrote the film's songs.",
+    "source": "https://en.wikipedia.org/wiki/The_Nightmare_Before_Christmas"
+  },
+  {
+    "id": "christmas-films-010",
+    "category": "christmas-films",
+    "difficulty": 2,
+    "question": "Who plays the Prime Minister in Love Actually?",
+    "correct": "Hugh Grant",
+    "wrong": ["Colin Firth", "Alan Rickman", "Liam Neeson"],
+    "source": "https://en.wikipedia.org/wiki/Love_Actually"
+  },
+  {
+    "id": "christmas-films-011",
+    "category": "christmas-films",
+    "difficulty": 3,
+    "question": "What is the name of the tower block where Die Hard takes place?",
+    "correct": "Nakatomi Plaza",
+    "wrong": ["Oscorp Tower", "Wayne Tower", "Stark Tower"],
+    "fact": "The building is real: it is Fox Plaza in Los Angeles.",
+    "source": "https://en.wikipedia.org/wiki/Die_Hard"
+  },
+  {
+    "id": "christmas-films-012",
+    "category": "christmas-films",
+    "difficulty": 3,
+    "question": "In It's a Wonderful Life, what is the name of George Bailey's guardian angel?",
+    "correct": "Clarence",
+    "wrong": ["Gabriel", "Ernie", "Harry"],
+    "fact": "He is an angel second class, who has yet to earn his wings.",
+    "source": "https://en.wikipedia.org/wiki/It%27s_a_Wonderful_Life"
+  },
+  {
+    "id": "christmas-films-013",
+    "category": "christmas-films",
+    "difficulty": 3,
+    "question": "In which city is the 2009 school play comedy Nativity! set?",
+    "correct": "Coventry",
+    "wrong": ["Birmingham", "Leicester", "Nottingham"],
+    "fact": "Martin Freeman plays the teacher, Mr Maddens.",
+    "source": "https://en.wikipedia.org/wiki/Nativity!"
+  },
+  {
+    "id": "christmas-films-014",
+    "category": "christmas-films",
+    "difficulty": 3,
+    "question": "Who is the voice of the Grinch in the 2018 cartoon film?",
+    "correct": "Benedict Cumberbatch",
+    "wrong": ["Jim Carrey", "Sacha Baron Cohen", "Daniel Radcliffe"],
+    "fact": "Pharrell Williams is the narrator.",
+    "source": "https://en.wikipedia.org/wiki/The_Grinch_(film)"
+  },
+  {
+    "id": "christmas-films-015",
+    "category": "christmas-films",
+    "difficulty": 3,
+    "question": "Which Muppet plays Charles Dickens in The Muppet Christmas Carol?",
+    "correct": "Gonzo",
+    "wrong": ["Fozzie Bear", "Scooter", "Animal"],
+    "fact": "Rizzo the Rat helps him to tell the story.",
+    "source": "https://en.wikipedia.org/wiki/The_Muppet_Christmas_Carol"
+  },
+  {
+    "id": "christmas-films-016",
+    "category": "christmas-films",
+    "difficulty": 4,
+    "question": "Who played Scrooge in the 1951 British film of A Christmas Carol?",
+    "correct": "Alastair Sim",
+    "wrong": ["Albert Finney", "Seymour Hicks", "Alec Guinness"],
+    "fact": "In Britain the film was simply called Scrooge.",
+    "source": "https://en.wikipedia.org/wiki/Scrooge_(1951_film)"
+  },
+  {
+    "id": "christmas-films-017",
+    "category": "christmas-films",
+    "difficulty": 4,
+    "question": "In which 1942 film did Bing Crosby sing White Christmas?",
+    "correct": "Holiday Inn",
+    "wrong": ["Easter Parade", "Going My Way", "Road to Morocco"],
+    "fact": "The song won the Oscar for Best Original Song.",
+    "source": "https://en.wikipedia.org/wiki/Holiday_Inn_(film)"
+  },
+  {
+    "id": "christmas-films-018",
+    "category": "christmas-films",
+    "difficulty": 4,
+    "question": "In Elf, which New York department store does the hero end up working in?",
+    "correct": "Gimbels",
+    "wrong": ["Macy's", "Bloomingdale's", "Saks"],
+    "fact": "It was a real shop, which closed in 1987, years before the film.",
+    "source": "https://en.wikipedia.org/wiki/Gimbels"
+  },
+  {
+    "id": "christmas-films-019",
+    "category": "christmas-films",
+    "difficulty": 4,
+    "question": "What is the surname of the family in National Lampoon's Christmas Vacation?",
+    "correct": "Griswold",
+    "wrong": ["McCallister", "Parker", "Calvin"],
+    "fact": "The dad, Clark, covers the house in 25,000 lights.",
+    "source": "https://en.wikipedia.org/wiki/National_Lampoon%27s_Christmas_Vacation"
+  },
+  {
+    "id": "christmas-films-020",
+    "category": "christmas-films",
+    "difficulty": 4,
+    "question": "Who directed the original Home Alone?",
+    "correct": "Chris Columbus",
+    "wrong": ["John Hughes", "Steven Spielberg", "Ron Howard"],
+    "fact": "He went on to direct the first two Harry Potter films.",
+    "source": "https://en.wikipedia.org/wiki/Chris_Columbus_(filmmaker)"
+  },
+  {
+    "id": "christmas-films-021",
+    "category": "christmas-films",
+    "difficulty": 5,
+    "question": "Who directed The Nightmare Before Christmas?",
+    "correct": "Henry Selick",
+    "wrong": ["Tim Burton", "Nick Park", "Wes Anderson"],
+    "fact": "Tim Burton came up with the story. Selick also directed Coraline.",
+    "source": "https://en.wikipedia.org/wiki/Henry_Selick"
+  },
+  {
+    "id": "christmas-films-022",
+    "category": "christmas-films",
+    "difficulty": 5,
+    "question": "The Shop Around the Corner is a 1940 Christmas romance. In which city is the shop?",
+    "correct": "Budapest",
+    "wrong": ["Vienna", "Prague", "Paris"],
+    "fact": "You've Got Mail, from 1998, is a remake of it.",
+    "source": "https://en.wikipedia.org/wiki/The_Shop_Around_the_Corner"
+  },
+  {
+    "id": "christmas-films-023",
+    "category": "christmas-films",
+    "difficulty": 5,
+    "question": "Who plays the angel in the 1947 Christmas film The Bishop's Wife?",
+    "correct": "Cary Grant",
+    "wrong": ["David Niven", "James Stewart", "Gregory Peck"],
+    "fact": "David Niven plays the bishop.",
+    "source": "https://en.wikipedia.org/wiki/The_Bishop%27s_Wife"
+  },
+  {
+    "id": "christmas-films-024",
+    "category": "christmas-films",
+    "difficulty": 5,
+    "question": "Who stars as a magazine food writer in Christmas in Connecticut, from 1945?",
+    "correct": "Barbara Stanwyck",
+    "wrong": ["Katharine Hepburn", "Bette Davis", "Rosalind Russell"],
+    "fact": "Her character's famous recipes really come from a friend who is a chef.",
+    "source": "https://en.wikipedia.org/wiki/Christmas_in_Connecticut"
+  },
+  {
+    "id": "christmas-films-025",
+    "category": "christmas-films",
+    "difficulty": 5,
+    "question": "In which year was the oldest known film of A Christmas Carol made?",
+    "correct": "1901",
+    "wrong": ["1888", "1915", "1927"],
+    "fact": "It was a British silent film called Scrooge, or, Marley's Ghost.",
+    "source": "https://en.wikipedia.org/wiki/Scrooge,_or,_Marley%27s_Ghost"
+  }
+]

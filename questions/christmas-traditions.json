@@ -1,0 +1,243 @@
+[
+  {
+    "id": "christmas-traditions-001",
+    "category": "christmas-traditions",
+    "difficulty": 1,
+    "question": "Which plant do people kiss under at Christmas?",
+    "correct": "Mistletoe",
+    "wrong": ["Holly", "Ivy", "Poinsettia"],
+    "fact": "It grows on the branches of other trees.",
+    "source": "https://en.wikipedia.org/wiki/Mistletoe"
+  },
+  {
+    "id": "christmas-traditions-002",
+    "category": "christmas-traditions",
+    "difficulty": 1,
+    "question": "What has a little door to open on each day of December until Christmas?",
+    "correct": "An Advent calendar",
+    "wrong": ["A Christmas cracker", "A snow globe", "A Christmas stocking"],
+    "source": "https://en.wikipedia.org/wiki/Advent_calendar"
+  },
+  {
+    "id": "christmas-traditions-003",
+    "category": "christmas-traditions",
+    "difficulty": 1,
+    "question": "What do children hang up on Christmas Eve for Father Christmas to fill?",
+    "correct": "A stocking",
+    "wrong": ["A mitten", "A bobble hat", "A scarf"],
+    "source": "https://en.wikipedia.org/wiki/Christmas_stocking"
+  },
+  {
+    "id": "christmas-traditions-004",
+    "category": "christmas-traditions",
+    "difficulty": 1,
+    "question": "In the Nativity story, what do the wise men follow?",
+    "correct": "A star",
+    "wrong": ["A rainbow", "A river", "A bird"],
+    "source": "https://en.wikipedia.org/wiki/Star_of_Bethlehem"
+  },
+  {
+    "id": "christmas-traditions-005",
+    "category": "christmas-traditions",
+    "difficulty": 1,
+    "question": "In Britain, what is the day after Christmas Day called?",
+    "correct": "Boxing Day",
+    "wrong": ["Pancake Day", "Bonfire Night", "New Year's Eve"],
+    "source": "https://en.wikipedia.org/wiki/Boxing_Day"
+  },
+  {
+    "id": "christmas-traditions-006",
+    "category": "christmas-traditions",
+    "difficulty": 2,
+    "question": "The wise men brought gold, frankincense and what?",
+    "correct": "Myrrh",
+    "wrong": ["Silver", "Amber", "Ivory"],
+    "fact": "It is a scented resin that comes from a small, thorny tree.",
+    "source": "https://en.wikipedia.org/wiki/Myrrh"
+  },
+  {
+    "id": "christmas-traditions-007",
+    "category": "christmas-traditions",
+    "difficulty": 2,
+    "question": "Which country gives London the Christmas tree in Trafalgar Square every year?",
+    "correct": "Norway",
+    "wrong": ["Sweden", "Finland", "Denmark"],
+    "fact": "It is a thank you for Britain's help in the Second World War.",
+    "source": "https://en.wikipedia.org/wiki/Trafalgar_Square_Christmas_tree"
+  },
+  {
+    "id": "christmas-traditions-008",
+    "category": "christmas-traditions",
+    "difficulty": 2,
+    "question": "Feliz Navidad means Merry Christmas in which language?",
+    "correct": "Spanish",
+    "wrong": ["Portuguese", "Italian", "French"],
+    "source": "https://en.wikipedia.org/wiki/Feliz_Navidad_(song)"
+  },
+  {
+    "id": "christmas-traditions-009",
+    "category": "christmas-traditions",
+    "difficulty": 2,
+    "question": "What season is it in Australia on Christmas Day?",
+    "correct": "Summer",
+    "wrong": ["Autumn", "Winter", "Spring"],
+    "source": "https://en.wikipedia.org/wiki/Christmas_in_Australia"
+  },
+  {
+    "id": "christmas-traditions-010",
+    "category": "christmas-traditions",
+    "difficulty": 2,
+    "question": "The custom of decorating a Christmas tree came to Britain from which country?",
+    "correct": "Germany",
+    "wrong": ["Norway", "Russia", "France"],
+    "fact": "A picture of Queen Victoria and Prince Albert with their tree made it a craze.",
+    "source": "https://en.wikipedia.org/wiki/Christmas_tree"
+  },
+  {
+    "id": "christmas-traditions-011",
+    "category": "christmas-traditions",
+    "difficulty": 3,
+    "question": "Who is La Befana, who brings treats to Italian children on Epiphany Eve?",
+    "correct": "A kindly witch",
+    "wrong": ["A talking donkey", "A snowman", "A wise queen"],
+    "fact": "She flies on a broomstick, and leaves coal for anyone who has been naughty.",
+    "source": "https://en.wikipedia.org/wiki/Befana"
+  },
+  {
+    "id": "christmas-traditions-012",
+    "category": "christmas-traditions",
+    "difficulty": 3,
+    "question": "Which saint do people in Sweden celebrate on 13 December, with crowns of candles?",
+    "correct": "St Lucia",
+    "wrong": ["St Bridget", "St Catherine", "St Barbara"],
+    "fact": "In English she is also called St Lucy.",
+    "source": "https://en.wikipedia.org/wiki/Saint_Lucy%27s_Day"
+  },
+  {
+    "id": "christmas-traditions-013",
+    "category": "christmas-traditions",
+    "difficulty": 3,
+    "question": "Tom Smith invented the Christmas cracker in Victorian London. What else did he make?",
+    "correct": "Sweets",
+    "wrong": ["Clocks", "Candles", "Soap"],
+    "fact": "The bang is said to have been inspired by a crackling log fire.",
+    "source": "https://www.vam.ac.uk/articles/the-christmas-cracker"
+  },
+  {
+    "id": "christmas-traditions-014",
+    "category": "christmas-traditions",
+    "difficulty": 3,
+    "question": "Which king gave the first royal Christmas broadcast, in 1932?",
+    "correct": "George V",
+    "wrong": ["George VI", "Edward VII", "Edward VIII"],
+    "fact": "He read it on the radio, from Sandringham.",
+    "source": "https://en.wikipedia.org/wiki/Royal_Christmas_Message"
+  },
+  {
+    "id": "christmas-traditions-015",
+    "category": "christmas-traditions",
+    "difficulty": 3,
+    "question": "Who tracks Father Christmas on his journey round the world every Christmas Eve?",
+    "correct": "NORAD",
+    "wrong": ["NASA", "Interpol", "UNESCO"],
+    "fact": "It has done so every year since 1955.",
+    "source": "https://en.wikipedia.org/wiki/NORAD_Tracks_Santa"
+  },
+  {
+    "id": "christmas-traditions-016",
+    "category": "christmas-traditions",
+    "difficulty": 4,
+    "question": "In the Dutch story, Sinterklaas arrives by steamboat from which country?",
+    "correct": "Spain",
+    "wrong": ["Turkey", "Finland", "Portugal"],
+    "source": "https://en.wikipedia.org/wiki/Sinterklaas"
+  },
+  {
+    "id": "christmas-traditions-017",
+    "category": "christmas-traditions",
+    "difficulty": 4,
+    "question": "How many Yule Lads visit the children of Iceland before Christmas?",
+    "correct": "Thirteen",
+    "wrong": ["Seven", "Nine", "Twenty-four"],
+    "fact": "One of them is called Spoon-Licker, and another is Sausage-Swiper.",
+    "source": "https://en.wikipedia.org/wiki/Yule_Lads"
+  },
+  {
+    "id": "christmas-traditions-018",
+    "category": "christmas-traditions",
+    "difficulty": 4,
+    "question": "Which giant straw animal is built each Advent in Gävle, in Sweden?",
+    "correct": "A goat",
+    "wrong": ["A moose", "A bear", "A horse"],
+    "fact": "The first one, in 1966, was 13 metres tall.",
+    "source": "https://en.wikipedia.org/wiki/G%C3%A4vle_goat"
+  },
+  {
+    "id": "christmas-traditions-019",
+    "category": "christmas-traditions",
+    "difficulty": 4,
+    "question": "The Mari Lwyd goes from house to house in Wales at Christmas. What animal is it?",
+    "correct": "A horse",
+    "wrong": ["A dragon", "A ram", "A hare"],
+    "fact": "The people with it sing at the door, and those inside sing back.",
+    "source": "https://en.wikipedia.org/wiki/Mari_Lwyd"
+  },
+  {
+    "id": "christmas-traditions-020",
+    "category": "christmas-traditions",
+    "difficulty": 4,
+    "question": "In Ukraine, what is it lucky to find on your Christmas tree?",
+    "correct": "A spider's web",
+    "wrong": ["A ladybird", "A fir cone", "A feather"],
+    "fact": "In the story, spiders decorate a poor family's tree overnight.",
+    "source": "https://en.wikipedia.org/wiki/Legend_of_the_Christmas_Spider"
+  },
+  {
+    "id": "christmas-traditions-021",
+    "category": "christmas-traditions",
+    "difficulty": 5,
+    "question": "Who wrote the words of the first royal Christmas broadcast, in 1932?",
+    "correct": "Rudyard Kipling",
+    "wrong": ["J. M. Barrie", "G. K. Chesterton", "A. A. Milne"],
+    "source": "https://en.wikipedia.org/wiki/Royal_Christmas_Message"
+  },
+  {
+    "id": "christmas-traditions-022",
+    "category": "christmas-traditions",
+    "difficulty": 5,
+    "question": "Who commissioned the first commercial Christmas card, in 1843?",
+    "correct": "Henry Cole",
+    "wrong": ["Rowland Hill", "Charles Dickens", "William Morris"],
+    "fact": "He later became the first director of what is now the V&A.",
+    "source": "https://www.vam.ac.uk/articles/the-first-christmas-card"
+  },
+  {
+    "id": "christmas-traditions-023",
+    "category": "christmas-traditions",
+    "difficulty": 5,
+    "question": "Finland's name for Father Christmas is Joulupukki. What does it mean, word for word?",
+    "correct": "Christmas goat",
+    "wrong": ["Winter grandfather", "Snow king", "Gift bringer"],
+    "source": "https://en.wikipedia.org/wiki/Joulupukki"
+  },
+  {
+    "id": "christmas-traditions-024",
+    "category": "christmas-traditions",
+    "difficulty": 5,
+    "question": "In Catalonia, what do children hit with sticks at Christmas until it poos out sweets?",
+    "correct": "A log",
+    "wrong": ["A pumpkin", "A straw donkey", "A snowman"],
+    "fact": "It is called the Tió de Nadal. The children keep it warm under a blanket.",
+    "source": "https://en.wikipedia.org/wiki/Ti%C3%B3_de_Nadal"
+  },
+  {
+    "id": "christmas-traditions-025",
+    "category": "christmas-traditions",
+    "difficulty": 5,
+    "question": "The Peter Pan Cup is a Christmas Day race in London's Hyde Park. What is the sport?",
+    "correct": "Swimming",
+    "wrong": ["Rowing", "Running", "Cycling"],
+    "fact": "J. M. Barrie, who wrote Peter Pan, presented the first cup.",
+    "source": "https://en.wikipedia.org/wiki/Serpentine_(lake)"
+  }
+]
