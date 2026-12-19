@@ -1,0 +1,247 @@
+[
+  {
+    "id": "history-001",
+    "category": "history",
+    "difficulty": 1,
+    "question": "What kind of shop did the Great Fire of London start in?",
+    "correct": "A bakery",
+    "wrong": ["A butcher's", "A toy shop", "A shoe shop"],
+    "fact": "It was in Pudding Lane, in 1666.",
+    "source": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
+  },
+  {
+    "id": "history-002",
+    "category": "history",
+    "difficulty": 1,
+    "question": "Who do we remember on Bonfire Night?",
+    "correct": "Guy Fawkes",
+    "wrong": ["Robin Hood", "Dick Turpin", "King Arthur"],
+    "fact": "He was found under the House of Lords, guarding 36 barrels of gunpowder.",
+    "source": "https://en.wikipedia.org/wiki/Gunpowder_Plot"
+  },
+  {
+    "id": "history-003",
+    "category": "history",
+    "difficulty": 1,
+    "question": "What did the Vikings sail across the sea in?",
+    "correct": "Longships",
+    "wrong": ["Submarines", "Steamships", "Rafts"],
+    "source": "https://en.wikipedia.org/wiki/Viking_ships"
+  },
+  {
+    "id": "history-004",
+    "category": "history",
+    "difficulty": 1,
+    "question": "What were the kings of ancient Egypt called?",
+    "correct": "Pharaohs",
+    "wrong": ["Knights", "Emperors", "Sultans"],
+    "source": "https://en.wikipedia.org/wiki/Pharaoh"
+  },
+  {
+    "id": "history-005",
+    "category": "history",
+    "difficulty": 1,
+    "question": "What was Florence Nightingale's job?",
+    "correct": "Nurse",
+    "wrong": ["Teacher", "Pilot", "Painter"],
+    "fact": "She was known as the Lady with the Lamp.",
+    "source": "https://en.wikipedia.org/wiki/Florence_Nightingale"
+  },
+  {
+    "id": "history-006",
+    "category": "history",
+    "difficulty": 2,
+    "question": "Who was the first person to walk on the Moon?",
+    "correct": "Neil Armstrong",
+    "wrong": ["Buzz Aldrin", "Yuri Gagarin", "Michael Collins"],
+    "fact": "Buzz Aldrin followed him about 20 minutes later.",
+    "source": "https://en.wikipedia.org/wiki/Apollo_11"
+  },
+  {
+    "id": "history-007",
+    "category": "history",
+    "difficulty": 2,
+    "question": "How many wives did Henry VIII have?",
+    "correct": "Six",
+    "wrong": ["Four", "Five", "Eight"],
+    "fact": "Three of them were called Catherine.",
+    "source": "https://en.wikipedia.org/wiki/Wives_of_Henry_VIII"
+  },
+  {
+    "id": "history-008",
+    "category": "history",
+    "difficulty": 2,
+    "question": "In which year was the Battle of Hastings?",
+    "correct": "1066",
+    "wrong": ["966", "1166", "1266"],
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Hastings"
+  },
+  {
+    "id": "history-009",
+    "category": "history",
+    "difficulty": 2,
+    "question": "Who built Hadrian's Wall?",
+    "correct": "The Romans",
+    "wrong": ["The Vikings", "The Normans", "The Saxons"],
+    "fact": "It was 73 miles long, from one side of the country to the other.",
+    "source": "https://en.wikipedia.org/wiki/Hadrian%27s_Wall"
+  },
+  {
+    "id": "history-010",
+    "category": "history",
+    "difficulty": 2,
+    "question": "Who was queen of the United Kingdom from 1837 to 1901?",
+    "correct": "Victoria",
+    "wrong": ["Anne", "Mary II", "Elizabeth I"],
+    "fact": "She was 18 when she became queen.",
+    "source": "https://en.wikipedia.org/wiki/Queen_Victoria"
+  },
+  {
+    "id": "history-011",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Which king put his seal on Magna Carta in 1215?",
+    "correct": "John",
+    "wrong": ["Richard I", "Henry III", "Edward I"],
+    "fact": "It happened at Runnymede, near Windsor.",
+    "source": "https://en.wikipedia.org/wiki/Magna_Carta"
+  },
+  {
+    "id": "history-012",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Who was crowned King of England on Christmas Day 1066?",
+    "correct": "William the Conqueror",
+    "wrong": ["Edward the Confessor", "Harold Godwinson", "Alfred the Great"],
+    "fact": "It was in Westminster Abbey.",
+    "source": "https://en.wikipedia.org/wiki/William_the_Conqueror"
+  },
+  {
+    "id": "history-013",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Whose tomb did Howard Carter find in Egypt in 1922?",
+    "correct": "Tutankhamun",
+    "wrong": ["Cleopatra", "Ramesses the Great", "Nefertiti"],
+    "fact": "It took him and his team about ten years to empty it.",
+    "source": "https://en.wikipedia.org/wiki/Howard_Carter"
+  },
+  {
+    "id": "history-014",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Which animals did Hannibal take over the Alps to fight the Romans?",
+    "correct": "Elephants",
+    "wrong": ["Camels", "Lions", "Bears"],
+    "source": "https://en.wikipedia.org/wiki/Hannibal"
+  },
+  {
+    "id": "history-015",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Who led the first expedition to reach the South Pole, in 1911?",
+    "correct": "Roald Amundsen",
+    "wrong": ["Robert Scott", "Ernest Shackleton", "Robert Peary"],
+    "fact": "He beat Captain Scott's team by about five weeks.",
+    "source": "https://en.wikipedia.org/wiki/Amundsen%27s_South_Pole_expedition"
+  },
+  {
+    "id": "history-016",
+    "category": "history",
+    "difficulty": 4,
+    "question": "What was the name of Captain Cook's ship on his first great voyage?",
+    "correct": "Endeavour",
+    "wrong": ["Discovery", "Resolution", "Adventure"],
+    "fact": "The other three sailed on his later voyages.",
+    "source": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "id": "history-017",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Which country was the first to give all women the vote in national elections?",
+    "correct": "New Zealand",
+    "wrong": ["Norway", "Finland", "Australia"],
+    "fact": "It was in 1893.",
+    "source": "https://en.wikipedia.org/wiki/Women%27s_suffrage_in_New_Zealand"
+  },
+  {
+    "id": "history-018",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Which town was the first capital of Roman Britain?",
+    "correct": "Colchester",
+    "wrong": ["Chester", "Lincoln", "St Albans"],
+    "source": "https://en.wikipedia.org/wiki/Colchester"
+  },
+  {
+    "id": "history-019",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Who was the first British person in space?",
+    "correct": "Helen Sharman",
+    "wrong": ["Tim Peake", "Michael Foale", "Piers Sellers"],
+    "fact": "She flew to the Mir space station in 1991, after answering a radio advert.",
+    "source": "https://en.wikipedia.org/wiki/Helen_Sharman"
+  },
+  {
+    "id": "history-020",
+    "category": "history",
+    "difficulty": 4,
+    "question": "When Britain changed its calendar in 1752, how many days were skipped?",
+    "correct": "11",
+    "wrong": ["3", "7", "30"],
+    "fact": "People went to bed on 2 September and woke up on the 14th.",
+    "source": "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750"
+  },
+  {
+    "id": "history-021",
+    "category": "history",
+    "difficulty": 5,
+    "question": "Britain's war of 1896, the shortest in history, lasted under an hour. Who was it with?",
+    "correct": "Zanzibar",
+    "wrong": ["Tonga", "Madagascar", "Brunei"],
+    "fact": "It was over in about 40 minutes.",
+    "source": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War"
+  },
+  {
+    "id": "history-022",
+    "category": "history",
+    "difficulty": 5,
+    "question": "Who designed the Crystal Palace for the Great Exhibition of 1851?",
+    "correct": "Joseph Paxton",
+    "wrong": ["Charles Barry", "Augustus Pugin", "Gilbert Scott"],
+    "fact": "He was a famous gardener.",
+    "source": "https://en.wikipedia.org/wiki/The_Crystal_Palace"
+  },
+  {
+    "id": "history-023",
+    "category": "history",
+    "difficulty": 5,
+    "question": "Which wonder of the ancient world stood at Halicarnassus?",
+    "correct": "The Mausoleum",
+    "wrong": ["The Colossus", "The Lighthouse", "The Hanging Gardens"],
+    "fact": "It was the tomb of a ruler called Mausolus.",
+    "source": "https://en.wikipedia.org/wiki/Mausoleum_at_Halicarnassus"
+  },
+  {
+    "id": "history-024",
+    "category": "history",
+    "difficulty": 5,
+    "question": "Who was crowned emperor in Rome on Christmas Day in the year 800?",
+    "correct": "Charlemagne",
+    "wrong": ["Otto the Great", "Justinian", "Constantine"],
+    "fact": "He was already king of the Franks.",
+    "source": "https://en.wikipedia.org/wiki/Charlemagne"
+  },
+  {
+    "id": "history-025",
+    "category": "history",
+    "difficulty": 5,
+    "question": "In which year was Henry VIII's ship the Mary Rose lifted from the sea?",
+    "correct": "1982",
+    "wrong": ["1962", "1972", "1992"],
+    "fact": "It sank in battle in 1545.",
+    "source": "https://en.wikipedia.org/wiki/Mary_Rose"
+  }
+]
