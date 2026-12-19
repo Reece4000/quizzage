@@ -32,7 +32,12 @@ export class TestClient<V extends View = View> {
     return client;
   }
 
-  static async team(url: string, code: string, name: string, token = `token-of-${name}-`.padEnd(24, 'x')) {
+  static async team(
+    url: string,
+    code: string,
+    name: string,
+    token = `token-of-${name.replaceAll(/\W/g, '-')}-`.padEnd(24, 'x'),
+  ) {
     const client = await TestClient.open<TeamView>(url, { t: 'hello', role: 'team', code, token });
     const first = await client.next((m) => m.t === 'who' || m.t === 'view');
     if (first.t === 'who') {

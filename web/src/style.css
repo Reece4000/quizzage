@@ -835,6 +835,11 @@ button:active:not(:disabled) {
   opacity: 0.75;
 }
 
+/* It's only for a moment after each change of screen, so it shouldn't flicker. */
+.screen footer .controls button:disabled {
+  opacity: 1;
+}
+
 .screen footer .controls:hover,
 .screen footer .controls:focus-within {
   opacity: 1;

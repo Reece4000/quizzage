@@ -115,8 +115,13 @@ export class Party {
     return new Party(display, url, display.url().slice(-4), browser, meet);
   }
 
-  async join(name: string, people = 2, viewport = PHONE): Promise<Phone> {
-    const context = await this.browser.newContext({
+  /** `on` another kind of browser, or `at` another address. */
+  async join(
+    name: string,
+    people = 2,
+    { viewport = PHONE, on = this.browser, at = this.url } = {},
+  ): Promise<Phone> {
+    const context = await on.newContext({
       viewport,
       hasTouch: true,
       isMobile: true,
@@ -124,7 +129,7 @@ export class Party {
     });
     const page = await context.newPage();
     this.#meet(page, name);
-    await page.goto(`${this.url}/${this.code}`);
+    await page.goto(`${at}/${this.code}`);
     await page.getByLabel('Your team’s name').fill(name);
     await page.getByRole('radio', { name: `${people}` }).check();
     await page.getByRole('button', { name: 'Join' }).click();
@@ -156,6 +161,11 @@ export class Party {
   row(name: string): Locator {
     return this.display.locator('aside li, .standings li, .chips li', { hasText: name });
   }
+}
+
+/** Browsers outlive a test, and pages left open would go on looking for a server that is gone. */
+export async function closePages(browser: Browser) {
+  await Promise.all(browser.contexts().map((context) => context.close()));
 }
 
 /** Nothing on the page runs off the screen, or under the foot of the display. */
