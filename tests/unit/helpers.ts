@@ -1,6 +1,6 @@
 // A small game driver for the rules tests: events go in by name, the clock is ours.
 import assert from 'node:assert/strict';
-import { createGame, step, type Step } from '../../game/engine.ts';
+import { createGame, questionAt, step, type Step } from '../../game/engine.ts';
 import { type BankQuestion, pickRounds } from '../../game/pick.ts';
 import type { Random } from '../../game/random.ts';
 import {
@@ -145,8 +145,7 @@ export class Table {
     assert.ok('round' in phase);
     let index = 'index' in phase ? phase.index : 0;
     if (phase.name === 'speed') index = phase.runs[team]?.index ?? 0;
-    const question = this.game.rounds[phase.round]?.questions[index];
-    assert.ok(question, 'there is a question');
+    const question = questionAt(this.game, phase.round, index);
     return { ...question, q: questionKey(phase.round, index) };
   }
 
@@ -170,6 +169,12 @@ export class Table {
     const { q } = this.question(team);
     const body = { type: 'joker', team, q, joker } as const;
     return this.send(target === undefined ? body : { ...body, target }).outcome;
+  }
+
+  /** Each of them has nothing more to do on this screen. */
+  ready(...teams: string[]) {
+    const { step: now } = this.game;
+    return teams.map((team) => this.send({ type: 'ready', team, step: now }).outcome);
   }
 
   hand(team: string) {

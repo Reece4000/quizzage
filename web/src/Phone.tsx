@@ -1,9 +1,10 @@
 // A team's phone: one thing to do at a time.
-import { type FormEvent, useEffect, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
 import { MAX_NAME } from '../../game/protocol.ts';
 import { JOKERS, type Joker, type JokerOutcome } from '../../game/types.ts';
 import type { Clock, OpenQuestion, TeamStage, TeamView } from '../../game/views.ts';
 import { JOKER_WORDS, ordinal, score, signed } from '../../game/words.ts';
+import { finalWait, REVEAL } from './beats.ts';
 import { useAwake, useConnection, useGame, useTimeLeft } from './game.tsx';
 import {
   Countdown,
@@ -71,14 +72,25 @@ function Now({ view }: { view: TeamView }) {
       return (
         <div className="message">
           <RoundRule where={stage.where} />
+          <Ready key={view.step} view={view}>
+            We’re ready
+          </Ready>
         </div>
       );
+    case 'countdown':
+      return clock && <CountIn clock={clock} />;
     case 'joker':
       return <PickJoker key={stage.q} stage={stage} view={view} />;
     case 'answer':
       return <AnswerQuestion key={stage.question.q} stage={stage} clock={clock} />;
     case 'reveal':
-      return <Reveal stage={stage} />;
+      return (
+        <Reveal stage={stage}>
+          <Ready key={view.step} view={view}>
+            Next
+          </Ready>
+        </Reveal>
+      );
     case 'scores':
       return (
         <Message title={`You’re ${ordinal(stage.place)}`}>
@@ -87,16 +99,73 @@ function Now({ view }: { view: TeamView }) {
             points.
           </p>
           <p>All the scores are on the big screen.</p>
+          <Ready key={view.step} view={view}>
+            Next
+          </Ready>
         </Message>
       );
     case 'speed':
       return <Speed stage={stage} clock={clock} />;
     case 'speedResults':
-      return <SpeedResults stage={stage} />;
+      return (
+        <SpeedResults stage={stage}>
+          <Ready key={view.step} view={view}>
+            Next
+          </Ready>
+        </SpeedResults>
+      );
     case 'final':
       return <Final stage={stage} view={view} />;
   }
 }
+
+/** Long enough that a double tap on one screen isn't also a tap on the next. */
+const SETTLE_MS = 500;
+
+/** For those who don't need the rest of this screen. When every team says so, the game moves on. */
+function Ready({ view, children }: { view: TeamView; children: ReactNode }) {
+  const connection = useConnection();
+  const [settled, setSettled] = useState(false);
+  const [tapped, setTapped] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(true), SETTLE_MS);
+    return () => clearTimeout(timer);
+  }, []);
+  if (!view.ready) return null;
+  const { said, others } = view.ready;
+  return said || tapped ? (
+    <p className="hint ready">
+      {others === 0 ? 'Here we go…' : `Waiting for ${others} more ${others === 1 ? 'team' : 'teams'}`}
+    </p>
+  ) : (
+    <button
+      type="button"
+      className="quiet ready"
+      disabled={!settled}
+      onClick={() => {
+        setTapped(true);
+        connection.ready(view.step);
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
+function CountIn({ clock }: { clock: Clock }) {
+  const left = Math.max(1, Math.ceil(useTimeLeft(clock.deadline, clock.stoppedAt) / 1000));
+  return (
+    <div className="count-in">
+      <p>Get ready to race</p>
+      <b key={left}>{left}</b>
+    </div>
+  );
+}
+
+/** A small buzz in the hand, on phones that can. */
+const buzz = (...pattern: number[]) => {
+  if ('vibrate' in navigator) navigator.vibrate(pattern);
+};
 
 // Joining -------------------------------------------------------------------------------------
 
@@ -200,7 +269,18 @@ function PickJoker({ stage, view }: { stage: Stage<'joker'>; view: TeamView }) {
               'It’s played.'
             )}
           </p>
-          <p>The question is next.</p>
+          <p>Nobody else knows until the answer is shown.</p>
+        </Message>
+      </>
+    );
+  }
+  if (view.ready?.said && stage.canPlay) {
+    return (
+      <>
+        {head}
+        <Message title="No joker">
+          <p>You’re keeping them for later.</p>
+          <Ready view={view}>No joker</Ready>
         </Message>
       </>
     );
@@ -268,7 +348,9 @@ function PickJoker({ stage, view }: { stage: Stage<'joker'>; view: TeamView }) {
           </button>
         ))}
       </div>
-      <p className="hint">Or keep them, and wait for the question.</p>
+      <Ready key={view.step} view={view}>
+        No joker this time
+      </Ready>
     </>
   );
 }
@@ -296,7 +378,10 @@ function Answers({
           className={`answer c${i} ${chosen === i ? 'chosen' : ''} ${gone.includes(i) ? 'gone' : ''}`}
           disabled={disabled || gone.includes(i) || chosen !== null}
           aria-pressed={chosen === i}
-          onClick={() => connection.answer(question.q, i)}
+          onClick={() => {
+            buzz(20);
+            connection.answer(question.q, i);
+          }}
         >
           <Shape choice={i} />
           <span>{choice}</span>
@@ -340,9 +425,17 @@ function AnswerQuestion({ stage, clock }: { stage: Stage<'answer'>; clock: Clock
   );
 }
 
-function Reveal({ stage }: { stage: Stage<'reveal'> }) {
+function Reveal({ stage, children }: { stage: Stage<'reveal'>; children: ReactNode }) {
   const { question, correct, choice, result, place } = stage;
   const { right, gained, stolen, stolenFrom, stolenBy, blockedBy, doubled } = result;
+  // In step with the display, so that no phone gives the answer away.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (right) buzz(40, 60, 90);
+      else if (right === false) buzz(250);
+    }, REVEAL.right * 1000);
+    return () => clearTimeout(timer);
+  }, [right]);
   const title = blockedBy
     ? 'You were blocked'
     : right === null
@@ -351,7 +444,11 @@ function Reveal({ stage }: { stage: Stage<'reveal'> }) {
         ? 'Right!'
         : 'Not this time';
   return (
-    <div className={`result ${right ? 'right' : right === false ? 'wrong' : ''}`}>
+    <div
+      className={`result ${right ? 'right' : right === false ? 'wrong' : ''}`}
+      style={{ '--at': `${REVEAL.right}s` }}
+    >
+      {right && <Sparks />}
       <h1>{title}</h1>
       <p className={`gained ${gained < 0 ? 'minus' : ''}`}>{signed(gained)}</p>
       <ul className="why">
@@ -381,15 +478,25 @@ function Reveal({ stage }: { stage: Stage<'reveal'> }) {
         </div>
       </div>
       <p>You’re {ordinal(place)}.</p>
+      {children}
     </div>
   );
 }
+
+/** Paper thrown in the air, made of nothing but styles: phones have enough to load. */
+const Sparks = () => (
+  <div className="sparks" aria-hidden="true">
+    {Array.from({ length: 18 }, (_, i) => (
+      <i key={i} style={{ '--i': i }} />
+    ))}
+  </div>
+);
 
 // Speed rounds --------------------------------------------------------------------------------
 
 function Speed({ stage, clock }: { stage: Stage<'speed'>; clock: Clock | null }) {
   const { tap } = useGame();
-  const { question, tried, waitUntil, waitSeconds, where, finished } = stage;
+  const { question, waitUntil, waitSeconds, where, finished } = stage;
   const waiting = useTimeLeft(waitUntil);
   if (!question) {
     return (
@@ -403,7 +510,7 @@ function Speed({ stage, clock }: { stage: Stage<'speed'>; clock: Clock | null })
   return (
     <>
       <div className="strip">
-        <span className="steps" aria-label={`Question ${where.question} of ${where.questions}`}>
+        <span className="steps" aria-label={`${where.question - 1} of ${where.questions} right`}>
           {Array.from({ length: where.questions }, (_, i) => (
             <i key={i} className={i + 1 < where.question ? 'done' : ''} />
           ))}
@@ -414,14 +521,14 @@ function Speed({ stage, clock }: { stage: Stage<'speed'>; clock: Clock | null })
       <Answers
         key={question.q}
         question={question}
-        gone={tried}
+        gone={[]}
         chosen={chosen}
         disabled={waiting > 0}
       />
       <output className="confirm">
         {waiting > 0 && (
           <span className="wait" style={{ '--part': waiting / (waitSeconds * 1000) }}>
-            Not that one. Try again in {Math.ceil(waiting / 1000)}
+            Not that one! Try this.
           </span>
         )}
       </output>
@@ -429,7 +536,7 @@ function Speed({ stage, clock }: { stage: Stage<'speed'>; clock: Clock | null })
   );
 }
 
-function SpeedResults({ stage }: { stage: Stage<'speedResults'> }) {
+function SpeedResults({ stage, children }: { stage: Stage<'speedResults'>; children: ReactNode }) {
   const { finished, won } = stage;
   const count = won ? JOKERS.reduce((sum, joker) => sum + won[joker], 0) : 0;
   return (
@@ -452,12 +559,26 @@ function SpeedResults({ stage }: { stage: Stage<'speedResults'> }) {
       ) : (
         <p>No new jokers this time. You keep the ones you have.</p>
       )}
+      {children}
     </Message>
   );
 }
 
 function Final({ stage, view }: { stage: Stage<'final'>; view: TeamView }) {
   const won = stage.place === 1;
+  const [told, setTold] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setTold(true), finalWait(stage.teams) * 1000);
+    return () => clearTimeout(timer);
+  }, [stage.teams]);
+  if (!told) {
+    return (
+      <Message title="And the winner is…">
+        <p className="big-emoji">🥁</p>
+        <p>Look at the big screen!</p>
+      </Message>
+    );
+  }
   return (
     <Message
       title={won ? (stage.shared ? 'You won, together!' : 'You won!') : `You came ${ordinal(stage.place)}`}

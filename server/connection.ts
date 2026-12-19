@@ -132,6 +132,11 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
         const answered = outcome as AnswerOutcome;
         return send(socket, { t: 'answered', tap, outcome: answered, seq: seq ?? game.seq });
       }
+      case 'ready':
+        if (room && seat?.role === 'team') {
+          room.apply({ type: 'ready', team: seat.team, step: m.step });
+        }
+        return undefined;
       case 'joker': {
         if (!room || seat?.role !== 'team') return undefined;
         const { t: type, ...play } = m;
