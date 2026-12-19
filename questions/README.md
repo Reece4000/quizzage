@@ -1,0 +1,63 @@
+# The questions
+
+One file for each category. Open it, change what you like, then run:
+
+```
+node scripts/make-review.mjs
+node scripts/check-questions.mjs
+```
+
+The first remakes [REVIEW.md](REVIEW.md), the page to skim. The second checks everything and names any question with a problem. Commit the question file and REVIEW.md together.
+
+Both need Node 24.2 or newer. On an older one they do nothing and say nothing, so if you see no message, check `node --version`.
+
+## Change one
+
+Find its id in `<category>.json` and edit the text between the quotes. `christmas-films-003` is in `christmas-films.json`.
+
+## Add one
+
+Copy a whole question, from `{` to `}`, paste it below another, and change every line:
+
+```json
+{
+  "id": "christmas-films-026",
+  "category": "christmas-films",
+  "difficulty": 2,
+  "question": "In Home Alone, which city does the family fly to, leaving one son behind?",
+  "correct": "Paris",
+  "wrong": ["London", "Rome", "Madrid"],
+  "fact": "One line to show with the answer. Leave this line out if you have none.",
+  "source": "https://where-you-checked-it"
+}
+```
+
+- Give it the next free number, and a comma between it and its neighbours. The last one in the file has no comma after it.
+- The order in the file doesn't matter, and the game shuffles the answers.
+- `fact` and `source` can be left out.
+- Most characters: 110 in a question, 30 in an answer, 140 in a fact.
+
+## Remove one
+
+Delete it, from `{` to `}`, and its comma. Every category needs at least 5 questions at each difficulty, so put another in its place. To do with fewer, lower `atLeastPerDifficulty` at the top of `scripts/check-questions.mjs`.
+
+## Difficulty
+
+| | |
+| --- | --- |
+| 1 | Most seven-year-olds get it |
+| 2 | Most adults get it |
+| 3 | A good pub quiz question |
+| 4 | Hard |
+| 5 | One or two teams in the room |
+
+## A good one
+
+- One answer is right beyond argument, and still will be next year.
+- The three wrong ones are tempting, the same kind of thing and about as long.
+- Nothing to upset a child, or to spoil Father Christmas.
+- In your own words, and checked: this repository is public.
+
+## A new category
+
+Add a file named in small letters with hyphens, such as `sport-and-games.json`, with 5 questions at each difficulty. The category in each question is the file name without `.json`.
