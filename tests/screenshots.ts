@@ -45,7 +45,7 @@ try {
     );
   };
   await take('empty', 'display');
-  for (const [i, name] of TEAMS.entries()) await party.join(name, 1 + (i % 3), size);
+  for (const [i, name] of TEAMS.entries()) await party.join(name, 1 + (i % 3), { viewport: size });
   const more = Array.from({ length: Math.max(0, crowd - TEAMS.length) }, (_, i) => i);
   await Promise.all(more.map((i) => party.join(`Long Named Team ${i}`, 3)));
   const [a, b, c, d, e, f] = phones;

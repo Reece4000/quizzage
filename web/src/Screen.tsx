@@ -294,14 +294,15 @@ function Controls({ view, paused }: { view: ScreenView; paused: boolean }) {
   const connection = useConnection();
   const { step, stage, teams } = view;
   const inPlay = stage.name !== 'lobby' && stage.name !== 'final';
-  const settled = useRef(0);
+  const [settled, setSettled] = useState(false);
   useEffect(() => {
-    settled.current = performance.now() + SETTLE_MS;
+    const timer = setTimeout(() => setSettled(true), SETTLE_MS);
+    return () => clearTimeout(timer);
   }, []);
 
   const next = useCallback(() => {
-    if (performance.now() >= settled.current) connection.next(step);
-  }, [connection, step]);
+    if (settled) connection.next(step);
+  }, [connection, settled, step]);
 
   useEffect(() => {
     const press = (event: KeyboardEvent) => {
@@ -309,13 +310,15 @@ function Controls({ view, paused }: { view: ScreenView; paused: boolean }) {
       if (repeat || (target instanceof HTMLElement && target.closest('button, a, dialog'))) return;
       if (key === ' ') {
         event.preventDefault();
-        if (inPlay) connection.pause(!paused);
-        else if (stage.name === 'lobby' && teams.length > 0) next();
+        if (stage.name === 'lobby') {
+          if (teams.length > 0) connection.next(step);
+          // A double press that starts the game shouldn't pause it too.
+        } else if (inPlay && (settled || stage.name !== 'intro')) connection.pause(!paused);
       } else if (key === 'ArrowRight' && inPlay) next();
     };
     addEventListener('keydown', press);
     return () => removeEventListener('keydown', press);
-  }, [connection, inPlay, next, paused, stage.name, teams.length]);
+  }, [connection, inPlay, next, paused, settled, stage.name, step, teams.length]);
 
   if (stage.name === 'lobby') return null;
   if (stage.name === 'final') {
@@ -343,6 +346,7 @@ function Controls({ view, paused }: { view: ScreenView; paused: boolean }) {
       <button
         type="button"
         title="Right arrow"
+        disabled={!settled}
         onClick={(event) => {
           next();
           event.currentTarget.blur();
