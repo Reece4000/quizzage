@@ -1,0 +1,15 @@
+.DS_Store
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+__pycache__/
+.venv/
+*.log
