@@ -1,0 +1,207 @@
+[
+  {
+    "id": "fixture-winter-001",
+    "category": "winter",
+    "difficulty": 1,
+    "question": "What falls from the sky when it is very cold?",
+    "correct": "Snow",
+    "wrong": [
+      "Sand",
+      "Leaves",
+      "Feathers"
+    ]
+  },
+  {
+    "id": "fixture-winter-002",
+    "category": "winter",
+    "difficulty": 1,
+    "question": "What do you wear on your hands in the snow?",
+    "correct": "Gloves",
+    "wrong": [
+      "Socks",
+      "Scarves",
+      "Goggles"
+    ]
+  },
+  {
+    "id": "fixture-winter-003",
+    "category": "winter",
+    "difficulty": 1,
+    "question": "Which season comes after autumn?",
+    "correct": "Winter",
+    "wrong": [
+      "Spring",
+      "Summer",
+      "Harvest"
+    ]
+  },
+  {
+    "id": "fixture-winter-004",
+    "category": "winter",
+    "difficulty": 1,
+    "question": "What is a house made of snow called?",
+    "correct": "An igloo",
+    "wrong": [
+      "A wigwam",
+      "A lighthouse",
+      "A shed"
+    ]
+  },
+  {
+    "id": "fixture-winter-005",
+    "category": "winter",
+    "difficulty": 2,
+    "question": "How many sides does a snowflake usually have?",
+    "correct": "Six",
+    "wrong": [
+      "Four",
+      "Five",
+      "Eight"
+    ]
+  },
+  {
+    "id": "fixture-winter-006",
+    "category": "winter",
+    "difficulty": 2,
+    "question": "At what temperature does water freeze?",
+    "correct": "0°C",
+    "wrong": [
+      "10°C",
+      "32°C",
+      "100°C"
+    ]
+  },
+  {
+    "id": "fixture-winter-007",
+    "category": "winter",
+    "difficulty": 2,
+    "question": "Which animal sleeps through the winter?",
+    "correct": "Hedgehog",
+    "wrong": [
+      "Rabbit",
+      "Fox",
+      "Robin"
+    ]
+  },
+  {
+    "id": "fixture-winter-008",
+    "category": "winter",
+    "difficulty": 2,
+    "question": "Where do penguins live in the wild?",
+    "correct": "The Southern Hemisphere",
+    "wrong": [
+      "The North Pole",
+      "Greenland",
+      "Siberia"
+    ]
+  },
+  {
+    "id": "fixture-winter-009",
+    "category": "winter",
+    "difficulty": 3,
+    "question": "In which month is the shortest day of the year in Britain?",
+    "correct": "December",
+    "wrong": [
+      "January",
+      "November",
+      "February"
+    ]
+  },
+  {
+    "id": "fixture-winter-010",
+    "category": "winter",
+    "difficulty": 3,
+    "question": "What is the proper name for the Northern Lights?",
+    "correct": "Aurora borealis",
+    "wrong": [
+      "Aurora australis",
+      "Solstice",
+      "Borealis major"
+    ]
+  },
+  {
+    "id": "fixture-winter-011",
+    "category": "winter",
+    "difficulty": 3,
+    "question": "How many people are in a bobsleigh at the Olympics, at most?",
+    "correct": "Four",
+    "wrong": [
+      "Two",
+      "Six",
+      "Eight"
+    ]
+  },
+  {
+    "id": "fixture-winter-012",
+    "category": "winter",
+    "difficulty": 4,
+    "question": "Which sport combines cross-country skiing and shooting?",
+    "correct": "Biathlon",
+    "wrong": [
+      "Skeleton",
+      "Luge",
+      "Nordic combined"
+    ]
+  },
+  {
+    "id": "fixture-winter-013",
+    "category": "winter",
+    "difficulty": 4,
+    "question": "What is the fear of cold or of frozen things called?",
+    "correct": "Cryophobia",
+    "wrong": [
+      "Hydrophobia",
+      "Nyctophobia",
+      "Pyrophobia"
+    ]
+  },
+  {
+    "id": "fixture-winter-014",
+    "category": "winter",
+    "difficulty": 4,
+    "question": "Where were the first Winter Olympics held, in 1924?",
+    "correct": "Chamonix",
+    "wrong": [
+      "St Moritz",
+      "Lillehammer",
+      "Innsbruck"
+    ]
+  },
+  {
+    "id": "fixture-winter-015",
+    "category": "winter",
+    "difficulty": 5,
+    "question": "What is the coldest inhabited place on Earth?",
+    "correct": "Oymyakon",
+    "wrong": [
+      "Reykjavik",
+      "Murmansk",
+      "Anchorage"
+    ]
+  },
+  {
+    "id": "fixture-winter-016",
+    "category": "winter",
+    "difficulty": 5,
+    "question": "What is the name for snow blown into ridges by the wind?",
+    "correct": "Sastrugi",
+    "wrong": [
+      "Firn",
+      "Graupel",
+      "Moraine"
+    ]
+  },
+  {
+    "id": "fixture-winter-017",
+    "category": "winter",
+    "difficulty": 5,
+    "question": "Which Dutch skating race runs about 200 km past eleven cities?",
+    "correct": "Elfstedentocht",
+    "wrong": [
+      "Vasaloppet",
+      "Marcialonga",
+      "Birkebeiner"
+    ],
+    "fact": "It needs thick ice all the way, so it has not been held since 1997."
+  }
+]

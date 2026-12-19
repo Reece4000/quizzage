@@ -1,0 +1,146 @@
+[
+  {
+    "id": "fixture-everything-else-001",
+    "category": "everything-else",
+    "difficulty": 1,
+    "question": "How many legs does a spider have?",
+    "correct": "Eight",
+    "wrong": [
+      "Six",
+      "Four",
+      "Ten"
+    ]
+  },
+  {
+    "id": "fixture-everything-else-002",
+    "category": "everything-else",
+    "difficulty": 1,
+    "question": "What colour do you get if you mix blue and yellow?",
+    "correct": "Green",
+    "wrong": [
+      "Purple",
+      "Orange",
+      "Brown"
+    ]
+  },
+  {
+    "id": "fixture-everything-else-003",
+    "category": "everything-else",
+    "difficulty": 1,
+    "question": "What is a baby dog called?",
+    "correct": "A puppy",
+    "wrong": [
+      "A kitten",
+      "A cub",
+      "A foal"
+    ]
+  },
+  {
+    "id": "fixture-everything-else-004",
+    "category": "everything-else",
+    "difficulty": 2,
+    "question": "How many minutes are there in an hour and a half?",
+    "correct": "90",
+    "wrong": [
+      "60",
+      "120",
+      "150"
+    ]
+  },
+  {
+    "id": "fixture-everything-else-005",
+    "category": "everything-else",
+    "difficulty": 2,
+    "question": "What is the capital of France?",
+    "correct": "Paris",
+    "wrong": [
+      "Lyon",
+      "Madrid",
+      "Rome"
+    ]
+  },
+  {
+    "id": "fixture-everything-else-006",
+    "category": "everything-else",
+    "difficulty": 2,
+    "question": "Which planet do we live on?",
+    "correct": "Earth",
+    "wrong": [
+      "Mars",
+      "Venus",
+      "Saturn"
+    ]
+  },
+  {
+    "id": "fixture-everything-else-007",
+    "category": "everything-else",
+    "difficulty": 3,
+    "question": "Which is the largest ocean in the world?",
+    "correct": "Pacific",
+    "wrong": [
+      "Atlantic",
+      "Indian",
+      "Arctic"
+    ]
+  },
+  {
+    "id": "fixture-everything-else-008",
+    "category": "everything-else",
+    "difficulty": 3,
+    "question": "How many players does a rugby union team have on the pitch?",
+    "correct": "15",
+    "wrong": [
+      "11",
+      "13",
+      "9"
+    ]
+  },
+  {
+    "id": "fixture-everything-else-009",
+    "category": "everything-else",
+    "difficulty": 4,
+    "question": "What is the chemical symbol for tin?",
+    "correct": "Sn",
+    "wrong": [
+      "Ti",
+      "Tn",
+      "Si"
+    ]
+  },
+  {
+    "id": "fixture-everything-else-010",
+    "category": "everything-else",
+    "difficulty": 4,
+    "question": "Which composer wrote The Nutcracker?",
+    "correct": "Tchaikovsky",
+    "wrong": [
+      "Mozart",
+      "Chopin",
+      "Vivaldi"
+    ]
+  },
+  {
+    "id": "fixture-everything-else-011",
+    "category": "everything-else",
+    "difficulty": 5,
+    "question": "What is the smallest prime number bigger than 100?",
+    "correct": "101",
+    "wrong": [
+      "103",
+      "107",
+      "109"
+    ]
+  },
+  {
+    "id": "fixture-everything-else-012",
+    "category": "everything-else",
+    "difficulty": 5,
+    "question": "Which is the longest bone in the human body?",
+    "correct": "Femur",
+    "wrong": [
+      "Tibia",
+      "Humerus",
+      "Fibula"
+    ]
+  }
+]
