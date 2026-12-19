@@ -13,3 +13,10 @@ build/
 __pycache__/
 .venv/
 *.log
+
+# Games played on this computer (the event logs hold players' names)
+data/
+
+# Test output
+test-results/
+playwright-report/

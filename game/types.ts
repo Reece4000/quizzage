@@ -1,0 +1,189 @@
+// The shapes the rules work on. Nothing in game/ does any I/O: no clock, no randomness of its
+// own, no files. The server stamps events with a time and a number, and the rules do the rest.
+import type { RoundKind, Settings } from './settings.ts';
+
+export const JOKERS = ['fifty', 'double', 'thief', 'block'] as const;
+export type Joker = (typeof JOKERS)[number];
+/** How many of each joker. */
+export type Hand = Record<Joker, number>;
+
+/** One question as a game uses it: answers already shuffled. Never sent to anyone as it is. */
+export interface Question {
+  id: string;
+  category: string;
+  difficulty: number;
+  text: string;
+  choices: string[];
+  /** Which of `choices` is right. */
+  correct: number;
+  /** The two wrong answers a 50/50 takes away. */
+  removes: number[];
+  fact?: string;
+}
+
+export interface Round {
+  kind: RoundKind;
+  questions: Question[];
+}
+
+/** A team is one phone, shared by 1 to 3 people. */
+export interface Team {
+  id: string;
+  name: string;
+  emoji: string;
+  people: number;
+  /** A hash of the secret the team's phone holds. Stays on the server. */
+  tokenHash: string;
+  /** Can go below zero. */
+  score: number;
+  /** What its score was when the round began. */
+  roundStart: number;
+  jokers: Hand;
+}
+
+export interface Play {
+  team: string;
+  joker: Joker;
+  target?: string;
+}
+
+export interface Answer {
+  team: string;
+  choice: number;
+  /** The event's number. Points hang on who was first, and this is what settles it. */
+  seq: number;
+  /** How long after the question opened, in milliseconds. */
+  ms: number;
+}
+
+/** What one question did for one team. */
+export interface TeamResult {
+  /** null when the team gave no answer. */
+  right: boolean | null;
+  /** Among the right answers, from 1 for the quickest. null when not right. */
+  place: number | null;
+  /** What the team's own answer was worth, with an x2 counted in. Less than 0 is points off. */
+  earned: number;
+  /** What its thief brought in, which can be points off too. */
+  stolen: number;
+  stolenBy: string | null;
+  blockedBy: string | null;
+  /** What was added to the team's score. */
+  gained: number;
+}
+
+/** How far a team has got in a speed round. */
+export interface Run {
+  index: number;
+  /** Wrong answers already tried on the question the team is on. */
+  tried: number[];
+  /** No answer counts before this time. */
+  waitUntil: number;
+  /** Set when the team has answered them all. */
+  ms: number | null;
+}
+
+/** When a phase began, and when the game moves on from it by itself. */
+export interface Timed {
+  startedAt: number;
+  deadline: number;
+}
+
+interface OnRound {
+  round: number;
+}
+
+interface OnQuestion extends OnRound {
+  index: number;
+  plays: Play[];
+}
+
+export type TimedPhase =
+  | ({ name: 'intro' } & OnRound & Timed)
+  | ({ name: 'joker' } & OnQuestion & Timed)
+  | ({ name: 'answer'; answers: Answer[] } & OnQuestion & Timed)
+  | ({ name: 'reveal'; answers: Answer[]; results: Record<string, TeamResult> } & OnQuestion & Timed)
+  | ({ name: 'scores' } & OnRound & Timed)
+  | ({ name: 'speed'; runs: Record<string, Run>; finished: string[] } & OnRound & Timed)
+  | ({
+      name: 'speedResults';
+      runs: Record<string, Run>;
+      finished: string[];
+      /** The jokers each finishing team won. */
+      won: Record<string, Hand>;
+    } & OnRound &
+      Timed);
+
+export type Phase = { name: 'lobby' } | TimedPhase | { name: 'final' };
+
+export interface Game {
+  code: string;
+  createdAt: number;
+  settings: Settings;
+  rounds: Round[];
+  teams: Team[];
+  phase: Phase;
+  /** Goes up by one at each change of phase, so a message meant for an earlier one can be told. */
+  step: number;
+  /** When the game was paused, if it is. Nothing counts until it goes on. */
+  pausedAt: number | null;
+  /** What became of each tap on this question, so the same tap sent again changes nothing. */
+  taps: Record<string, { outcome: AnswerOutcome; seq: number }>;
+  /** Number and time of the last event. */
+  seq: number;
+  at: number;
+}
+
+export interface Stamp {
+  /** 1, 2, 3 ... in the order the server took them. */
+  seq: number;
+  /** The server's clock when it arrived, in milliseconds. */
+  at: number;
+}
+
+export interface CreatedEvent extends Stamp {
+  type: 'created';
+  code: string;
+  settings: Settings;
+  rounds: Round[];
+}
+
+export type EventBody =
+  | { type: 'joined'; team: string; name: string; people: number; tokenHash: string }
+  | { type: 'next'; step: number }
+  | { type: 'timeup'; step: number }
+  | { type: 'joker'; team: string; q: string; joker: Joker; target?: string }
+  | { type: 'answer'; team: string; q: string; choice: number; tap: string }
+  | { type: 'removed'; team: string }
+  | { type: 'paused' }
+  | { type: 'unpaused' }
+  /** The server came back after a restart. */
+  | { type: 'restarted' };
+
+export type GameEvent = EventBody & Stamp;
+
+export type AnswerOutcome =
+  | 'locked' // the team's answer
+  | 'already' // the team had already answered
+  | 'late' // after the deadline, or the question is over
+  | 'paused' // nothing counts now; tap again when the game goes on
+  | 'blocked' // the team can't answer this one
+  | 'removed' // a 50/50 took that answer away
+  | 'right' // speed round: on to the next
+  | 'wrong' // speed round: wait, then try again
+  | 'tried' // speed round: that one was already wrong
+  | 'wait'; // speed round: still waiting after a wrong answer
+
+export type JokerOutcome =
+  | 'played'
+  | 'paused'
+  | 'too-late' // jokers aren't being picked for that question
+  | 'already' // the team has already played one on this question
+  | 'spent'
+  | 'taken' // another team got to that target first
+  | 'no-target';
+
+export type Outcome = AnswerOutcome | JokerOutcome | 'ok' | 'full' | 'ignored' | 'no-teams';
+
+/** Which question, by round and place in the round, both from 0. */
+export const questionKey = (round: number, index: number) => `${round}.${index}`;

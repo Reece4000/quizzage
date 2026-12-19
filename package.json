@@ -1,0 +1,40 @@
+{
+  "name": "quizzage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Christmas quiz game for a room of family or colleagues.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "start": "vite build --logLevel warn && node --env-file-if-exists=.env server/main.ts",
+    "dev": "QUIZZAGE_DEV=1 node --env-file-if-exists=.env --watch-path=server --watch-path=game server/main.ts",
+    "build": "vite build",
+    "report": "node --env-file-if-exists=.env server/report.ts",
+    "typecheck": "tsc",
+    "lint": "oxlint --deny-warnings",
+    "test": "node --test --test-timeout=60000 \"tests/unit/*.test.ts\"",
+    "test:e2e": "vite build --logLevel warn && playwright test",
+    "test:load": "node tests/load/load.ts",
+    "screenshots": "vite build --logLevel warn && node tests/screenshots.ts",
+    "check": "npm run typecheck && npm run lint && npm test && npm run test:e2e"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "uqr": "^0.1.3",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}
