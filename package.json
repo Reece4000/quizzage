@@ -17,6 +17,7 @@
     "test": "node --test --test-timeout=60000 \"tests/unit/*.test.ts\"",
     "test:e2e": "vite build --logLevel warn && playwright test",
     "test:load": "node tests/load/load.ts",
+    "screenshots": "vite build --logLevel warn && node tests/screenshots.ts",
     "check": "npm run typecheck && npm run lint && npm test && npm run test:e2e"
   },
   "dependencies": {
