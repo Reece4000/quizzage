@@ -1,0 +1,165 @@
+// One game being played: the true state, its log, its clock, and everyone connected to it.
+import { performance } from 'node:perf_hooks';
+import type { WebSocket } from 'ws';
+import { createGame, type Step, step } from '../game/engine.ts';
+import type { ServerMessage, View } from '../game/protocol.ts';
+import type { CreatedEvent, EventBody, Game, GameEvent } from '../game/types.ts';
+import { hostView, screenView, teamView } from '../game/views.ts';
+import { GameLog, type LogLine, readLog, rebuild } from './log.ts';
+
+/** The server's clock: the time of day, but it never jumps or runs backwards. */
+export const clock = () => Math.floor(performance.timeOrigin + performance.now());
+
+export type Seat = { role: 'host' } | { role: 'screen' } | { role: 'team'; team: string };
+
+interface Client {
+  socket: WebSocket;
+  seat: Seat;
+  /** The last view it was sent, so it only hears about what changes for it. */
+  sent: string;
+}
+
+/** Views go out at most this often, so a burst of taps is answered first and shown together. */
+const FLUSH_MS = 15;
+/** A phone on bad Wi-Fi with this much still waiting to go out gets the next view instead. */
+const MAX_WAITING_BYTES = 64 * 1024;
+
+export class Room {
+  #game: Game;
+  readonly #log: GameLog;
+  readonly #clients = new Set<Client>();
+  readonly #joinUrl: (code: string) => string;
+  #clock: NodeJS.Timeout | undefined;
+  #flush: NodeJS.Timeout | undefined;
+
+  private constructor(game: Game, log: GameLog, joinUrl: (code: string) => string) {
+    this.#game = game;
+    this.#log = log;
+    this.#joinUrl = joinUrl;
+  }
+
+  static create(path: string, event: CreatedEvent, joinUrl: (code: string) => string): Room {
+    const log = GameLog.create(path);
+    log.append({ ...event, outcome: 'ok' });
+    log.sync();
+    return new Room(createGame(event), log, joinUrl);
+  }
+
+  /** Rebuilds a game after a restart. Its countdown carries on from the last thing in the log. */
+  static restore(path: string, joinUrl: (code: string) => string): Room {
+    const { lines, length } = readLog(path);
+    const room = new Room(rebuild(lines), GameLog.open(path, length), joinUrl);
+    room.apply({ type: 'resumed' });
+    return room;
+  }
+
+  get game(): Game {
+    return this.#game;
+  }
+
+  /**
+   * Everything that happens to a game comes through here, one at a time: stamped with the time and
+   * the next number, put through the rules, written to the log, and only then made true.
+   */
+  apply(body: EventBody): Step {
+    const before = this.#game;
+    const event = {
+      ...body,
+      seq: before.seq + 1,
+      at: Math.max(clock(), before.at),
+    } as GameEvent;
+    const result = step(before, event);
+    if (result.record) {
+      this.#log.append({ ...event, outcome: result.outcome } as LogLine);
+      this.#game = result.game;
+      if (result.game.step !== before.step || body.type === 'resumed') {
+        this.#setClock();
+        this.#log.sync();
+      }
+      this.#flushSoon();
+    }
+    return result;
+  }
+
+  #setClock(): void {
+    clearTimeout(this.#clock);
+    const { phase, step: at } = this.#game;
+    if (!('deadline' in phase)) return;
+    const left = phase.deadline - clock();
+    this.#clock = setTimeout(() => {
+      // Timers can be a shade early. Then look again.
+      if (clock() < phase.deadline) return this.#setClock();
+      try {
+        this.apply({ type: 'timeup', step: at });
+      } catch (error) {
+        // Such as a full disk. The game stays where it is, and tries again.
+        console.error(error);
+        this.#clock = setTimeout(() => this.#setClock(), 1000);
+      }
+      return undefined;
+    }, Math.max(left, 1));
+  }
+
+  // Who is here --------------------------------------------------------------------------------
+
+  add(socket: WebSocket, seat: Seat): () => void {
+    const client: Client = { socket, seat, sent: '' };
+    this.#clients.add(client);
+    this.#sendTo([client]);
+    this.#flushSoon();
+    return () => {
+      this.#clients.delete(client);
+      this.#flushSoon();
+    };
+  }
+
+  #view(seat: Seat): View {
+    switch (seat.role) {
+      case 'team':
+        return teamView(this.#game, seat.team);
+      case 'screen':
+        return screenView(this.#game, this.#joinUrl(this.#game.code));
+      case 'host': {
+        const here = new Set<string>();
+        for (const { seat: other } of this.#clients) if (other.role === 'team') here.add(other.team);
+        return hostView(this.#game, this.#joinUrl(this.#game.code), here);
+      }
+    }
+  }
+
+  #flushSoon(): void {
+    this.#flush ??= setTimeout(() => {
+      this.#flush = undefined;
+      this.#sendTo(this.#clients);
+    }, FLUSH_MS);
+  }
+
+  /** Makes every message first and sends them after, so a question reaches all phones together. */
+  #sendTo(clients: Iterable<Client>): void {
+    const out: [Client, string][] = [];
+    for (const client of clients) {
+      if (client.socket.readyState !== client.socket.OPEN) continue;
+      if (client.socket.bufferedAmount > MAX_WAITING_BYTES) {
+        this.#flushSoon();
+        continue;
+      }
+      const view = JSON.stringify(this.#view(client.seat));
+      if (view !== client.sent) out.push([client, view]);
+    }
+    const { seq } = this.#game;
+    for (const [client, view] of out) {
+      client.sent = view;
+      client.socket.send(`{"t":"view","now":${clock()},"seq":${seq},"view":${view}}`);
+    }
+  }
+
+  close(): void {
+    clearTimeout(this.#clock);
+    clearTimeout(this.#flush);
+    this.#log.close();
+  }
+}
+
+export const send = (socket: WebSocket, message: ServerMessage) => {
+  if (socket.readyState === socket.OPEN) socket.send(JSON.stringify(message));
+};
