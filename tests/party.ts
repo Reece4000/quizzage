@@ -1,14 +1,13 @@
-// A room full of real browsers: a quiz master, a big screen and some phones.
+// A room full of real browsers: the shared display, which runs the game, and some phones.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Browser, BrowserContext, Locator, Page } from '@playwright/test';
 import type { BankQuestion } from '../game/pick.ts';
-import { KEY } from './launch.ts';
+import { KEY, QUESTIONS } from './launch.ts';
 
-const dir = join(import.meta.dirname, 'fixtures/questions');
-export const BANK = readdirSync(dir).flatMap(
-  (file) => JSON.parse(readFileSync(join(dir, file), 'utf8')) as BankQuestion[],
-);
+const BANK = readdirSync(QUESTIONS)
+  .filter((file) => file.endsWith('.json'))
+  .flatMap((file) => JSON.parse(readFileSync(join(QUESTIONS, file), 'utf8')) as BankQuestion[]);
 
 /** What a person who knows everything would answer. */
 export function rightAnswer(question: string): string {
@@ -19,7 +18,6 @@ export function rightAnswer(question: string): string {
 
 export const PHONE = { width: 390, height: 844 };
 export const TV = { width: 1920, height: 1080 };
-export const LAPTOP = { width: 1280, height: 800 };
 
 export class Phone {
   readonly name: string;
@@ -81,56 +79,47 @@ export class Phone {
 export class Party {
   readonly browser: Browser;
   readonly url: string;
-  readonly host: Page;
-  readonly screen: Page;
+  readonly display: Page;
   readonly code: string;
   readonly phones: Phone[] = [];
   /** Called with each new page before it opens. */
   readonly #meet: (page: Page, who: string) => void;
 
   private constructor(
-    browser: Browser,
+    display: Page,
     url: string,
-    host: Page,
-    screen: Page,
     code: string,
+    browser: Browser,
     meet: (page: Page, who: string) => void,
   ) {
-    this.browser = browser;
+    this.display = display;
     this.url = url;
-    this.host = host;
-    this.screen = screen;
     this.code = code;
+    this.browser = browser;
     this.#meet = meet;
   }
 
+  /** Opens the display with the link the server prints, and starts a new game on it. */
   static async start(
     browser: Browser,
     url: string,
-    { tv = TV, hostSize = LAPTOP, meet = (_page: Page, _who: string) => {} } = {},
+    { tv = TV, meet = (_page: Page, _who: string) => {} } = {},
   ): Promise<Party> {
-    const open = async (who: string, viewport: { width: number; height: number }) => {
-      const context = await browser.newContext({ viewport });
-      const page = await context.newPage();
-      meet(page, who);
-      return page;
-    };
-    const host = await open('host', hostSize);
-    await host.goto(`${url}/host#key=${KEY}`);
-    await host.getByRole('button', { name: 'New game' }).click();
-    await host.waitForURL(/\/host\/[A-Z]{4}$/);
-    const code = host.url().slice(-4);
-    const screen = await open('screen', tv);
-    await screen.goto(`${url}/screen/${code}`);
-    await screen.getByRole('heading', { name: 'Scan to play' }).waitFor();
-    return new Party(browser, url, host, screen, code, meet);
+    const context = await browser.newContext({ viewport: tv });
+    const display = await context.newPage();
+    meet(display, 'display');
+    await display.goto(`${url}/screen#key=${KEY}`);
+    await display.getByRole('button', { name: 'New game' }).click();
+    await display.waitForURL(/\/screen\/[A-Z]{4}$/);
+    await display.getByRole('heading', { name: 'Scan to play' }).waitFor();
+    return new Party(display, url, display.url().slice(-4), browser, meet);
   }
 
   async join(name: string, people = 2, viewport = PHONE): Promise<Phone> {
     const context = await this.browser.newContext({
       viewport,
       hasTouch: true,
-      isMobile: this.browser.browserType().name() !== 'firefox',
+      isMobile: true,
       deviceScaleFactor: 2,
     });
     const page = await context.newPage();
@@ -145,16 +134,37 @@ export class Party {
     return phone;
   }
 
-  /** The quiz master presses the button, which must say this. */
-  async next(label: string) {
-    const button = this.host.locator('.next', { hasText: label });
-    await button.click();
-    // Two screens in a row never have the same button, so this is the next one.
-    await button.waitFor({ state: 'detached' });
+  /** Waits for the display to get to this part of the game. */
+  async on(stage: string, timeout = 30_000) {
+    await this.display.locator(`main.on-${stage}`).waitFor({ timeout });
   }
 
-  /** Waits for the big screen to get to this part of the game. */
-  async on(stage: string) {
-    await this.screen.locator(`main.on-${stage}`).waitFor({ timeout: 30_000 });
+  /** Moves on with the right arrow, once the display takes it, to this part of the game. */
+  async next(stage: string) {
+    const there = this.display.locator(`main.on-${stage}`);
+    for (;;) {
+      await this.display.keyboard.press('ArrowRight');
+      try {
+        return await there.waitFor({ timeout: 250 });
+      } catch {
+        // Too soon after the last one: a double press is ignored.
+      }
+    }
+  }
+
+  /** A team's row on the scoreboard. */
+  row(name: string): Locator {
+    return this.display.locator('aside li, .standings li, .chips li', { hasText: name });
   }
 }
+
+/** Nothing on the page runs off the screen, or under the foot of the display. */
+export const fits = (page: Page): Promise<boolean> =>
+  page.evaluate(() => {
+    const { scrollWidth, scrollHeight } = document.documentElement;
+    if (scrollWidth > innerWidth || scrollHeight > innerHeight + 1) return false;
+    const foot = document.querySelector('.screen footer')?.getBoundingClientRect().top;
+    if (foot === undefined) return true;
+    const inside = document.querySelectorAll('.stage *, aside li');
+    return [...inside].every((item) => item.getBoundingClientRect().bottom <= foot + 1);
+  });

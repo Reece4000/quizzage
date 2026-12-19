@@ -53,7 +53,7 @@ const scoringTable = (
 export const JOKER_WORDS: Record<Joker, { name: string; icon: string; does: string }> = {
   fifty: { name: '50/50', icon: '½', does: 'Takes away 2 wrong answers' },
   double: { name: 'Double', icon: '×2', does: 'Doubles what you get, plus or minus' },
-  thief: { name: 'Thief', icon: '🦹', does: 'Take what another team gets, plus or minus' },
+  thief: { name: 'Thief', icon: '🦹', does: 'Take what a team gets, plus or minus' },
   block: { name: 'Block', icon: '✋', does: 'Stop another team answering' },
 };
 

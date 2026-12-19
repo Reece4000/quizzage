@@ -9,9 +9,12 @@ const TEAMS = ['a', 'b', 'c'];
 
 const everything = (game: Game) => ({
   ...Object.fromEntries(TEAMS.map((team) => [team, teamView(game, team)])),
-  screen: screenView(game, 'http://quiz/TEST'),
+  screen: screenView(game, 'http://quiz/TEST', new Set(TEAMS), true),
+  watcher: screenView(game, 'http://quiz/TEST', new Set(), false),
   host: hostView(game, 'http://quiz/TEST', new Set(TEAMS)),
 });
+
+const display = (table: Table) => screenView(table.game, '', new Set(TEAMS), true);
 
 /** The same game, but with another answer being the right one. */
 const withOtherAnswer = (game: Game): Game => ({
@@ -76,7 +79,7 @@ test('no question is sent before its time: not one of the 22, to anyone, in any 
           );
           assert.equal(r, phase.round, `${who} was sent a question of another round`);
           if (phase.name === 'speed') {
-            assert.ok(TEAMS.includes(who), `${who} was sent a speed question`);
+            assert.ok(TEAMS.includes(who), `the ${who} was sent a speed question`);
             assert.equal(i, phase.runs[who]?.index);
           } else assert.equal(i, phase.index, `${who} was sent another question`);
         }
@@ -101,17 +104,16 @@ test('while a question is open, the room sees who has answered, but not who was 
   const sent = (first: 'right' | 'wrong') => {
     const table = new Table().join(...TEAMS).to('answer');
     table[first]('a');
-    const { stage } = screenView(table.game, '');
-    assert.ok(stage.name === 'answer');
+    const shown = screenView(table.game, '', new Set(), true);
     assert.deepEqual(
-      stage.teams.map((team) => [team.id, team.answered]),
+      shown.teams.map((team) => [team.id, team.status, team.score]),
       [
-        ['a', true],
-        ['b', false],
-        ['c', false],
+        ['a', 'answered', 0],
+        ['b', null, 0],
+        ['c', null, 0],
       ],
     );
-    return [stage, hostView(table.game, '', new Set()), teamView(table.game, 'b')];
+    return [shown, hostView(table.game, '', new Set()), teamView(table.game, 'b')];
   };
   assert.deepEqual(sent('right'), sent('wrong'));
 });
@@ -131,7 +133,7 @@ test('a 50/50 shows on the phone that played it, and nowhere else', () => {
   };
   assert.deepEqual(removed('a'), table.question('a').removes);
   assert.deepEqual(removed('b'), []);
-  assert.ok(!JSON.stringify(screenView(table.game, '')).includes('removed'));
+  assert.ok(!JSON.stringify(display(table)).includes('removed'));
 });
 
 test('while jokers are picked, a taken target is greyed out, and the target isn’t told', () => {
@@ -150,9 +152,9 @@ test('while jokers are picked, a taken target is greyed out, and the target isn�
     ['a', false],
     ['b', false],
   ]);
-  assert.ok(!JSON.stringify(screenView(table.game, '')).includes('thief'));
+  assert.ok(!JSON.stringify(display(table)).includes('thief'));
   table.to('answer');
-  const { stage } = screenView(table.game, '');
+  const { stage } = display(table);
   assert.ok(stage.name === 'answer');
   assert.deepEqual(
     stage.plays.map((play) => [play.team.id, play.joker, play.target?.id]),
@@ -180,4 +182,16 @@ test('the reveal tells each team what happened to it', () => {
   assert.equal(result('b').stolen, 20);
   assert.equal(result('b').gained, 20);
   assert.equal(result('c').place, 2);
+});
+
+test('the display always knows every team’s score, and whether its phone is connected', () => {
+  walk(({ game }) => {
+    const { teams } = screenView(game, '', new Set(['a', 'c']), false);
+    assert.deepEqual(
+      teams.map((team) => [team.id, team.here, team.score]).toSorted(),
+      game.teams.map((team) => [team.id, team.id !== 'b', team.score]),
+    );
+    const scores = teams.map((team) => team.score);
+    assert.deepEqual(scores, scores.toSorted((a, b) => b - a));
+  });
 });

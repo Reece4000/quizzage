@@ -1,8 +1,8 @@
 // A team's phone: one thing to do at a time.
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import { MAX_NAME } from '../../game/protocol.ts';
 import { JOKERS, type Joker, type JokerOutcome } from '../../game/types.ts';
-import type { OpenQuestion, TeamStage, TeamView } from '../../game/views.ts';
+import type { Clock, OpenQuestion, TeamStage, TeamView } from '../../game/views.ts';
 import { JOKER_WORDS, ordinal, score, signed } from '../../game/words.ts';
 import { useAwake, useConnection, useGame, useTimeLeft } from './game.tsx';
 import {
@@ -11,6 +11,7 @@ import {
   LETTERS,
   Message,
   OfflineNote,
+  QuestionText,
   RoundRule,
   Shape,
   TeamName,
@@ -21,6 +22,11 @@ type Stage<N extends TeamStage['name']> = Extract<TeamStage, { name: N }>;
 export function Phone() {
   const { view, who } = useGame();
   useAwake();
+  // A long list of teams may have been scrolled. The next screen starts at the top.
+  const screen = view?.role === 'team' ? view.stage.name : '';
+  useEffect(() => {
+    if (screen) scrollTo(0, 0);
+  }, [screen]);
   if (who) return <Join maxTeamSize={who.maxTeamSize} />;
   if (view?.role !== 'team') {
     return (
@@ -40,13 +46,19 @@ export function Phone() {
           </span>
         )}
       </header>
-      <Now view={view} />
+      {view.clock && view.clock.stoppedAt !== null ? (
+        <Message title="Paused">
+          <p>The quiz goes on in a moment.</p>
+        </Message>
+      ) : (
+        <Now view={view} />
+      )}
     </main>
   );
 }
 
 function Now({ view }: { view: TeamView }) {
-  const { stage } = view;
+  const { stage, clock } = view;
   switch (stage.name) {
     case 'lobby':
       return (
@@ -64,7 +76,7 @@ function Now({ view }: { view: TeamView }) {
     case 'joker':
       return <PickJoker key={stage.q} stage={stage} view={view} />;
     case 'answer':
-      return <AnswerQuestion key={stage.question.q} stage={stage} />;
+      return <AnswerQuestion key={stage.question.q} stage={stage} clock={clock} />;
     case 'reveal':
       return <Reveal stage={stage} />;
     case 'scores':
@@ -78,7 +90,7 @@ function Now({ view }: { view: TeamView }) {
         </Message>
       );
     case 'speed':
-      return <Speed stage={stage} />;
+      return <Speed stage={stage} clock={clock} />;
     case 'speedResults':
       return <SpeedResults stage={stage} />;
     case 'final':
@@ -168,7 +180,7 @@ function PickJoker({ stage, view }: { stage: Stage<'joker'>; view: TeamView }) {
       <span>
         Question {where.question} of {where.questions}
       </span>
-      <Countdown deadline={stage.deadline} seconds={stage.seconds} />
+      {view.clock && <Countdown clock={view.clock} />}
     </div>
   );
 
@@ -294,10 +306,10 @@ function Answers({
   );
 }
 
-function AnswerQuestion({ stage }: { stage: Stage<'answer'> }) {
+function AnswerQuestion({ stage, clock }: { stage: Stage<'answer'>; clock: Clock | null }) {
   const { tap } = useGame();
-  const { question, where, removed, blockedBy, locked, deadline } = stage;
-  const over = useTimeLeft(deadline) === 0;
+  const { question, where, removed, blockedBy, locked } = stage;
+  const over = useTimeLeft(clock?.deadline ?? 0) === 0;
   const chosen = locked ?? (tap?.q === question.q ? tap.choice : null);
   const confirmed = locked !== null || tap?.seq !== undefined;
   return (
@@ -306,9 +318,9 @@ function AnswerQuestion({ stage }: { stage: Stage<'answer'> }) {
         <span>
           Question {where.question} of {where.questions}
         </span>
-        <Countdown deadline={deadline} seconds={stage.seconds} />
+        {clock && <Countdown clock={clock} />}
       </div>
-      <h1 className="question">{question.text}</h1>
+      <QuestionText text={question.text} />
       {blockedBy ? (
         <Message title="Blocked!">
           <JokerIcon joker="block" />
@@ -375,9 +387,9 @@ function Reveal({ stage }: { stage: Stage<'reveal'> }) {
 
 // Speed rounds --------------------------------------------------------------------------------
 
-function Speed({ stage }: { stage: Stage<'speed'> }) {
+function Speed({ stage, clock }: { stage: Stage<'speed'>; clock: Clock | null }) {
   const { tap } = useGame();
-  const { question, tried, waitUntil, waitSeconds, where, finished, deadline, seconds } = stage;
+  const { question, tried, waitUntil, waitSeconds, where, finished } = stage;
   const waiting = useTimeLeft(waitUntil);
   if (!question) {
     return (
@@ -396,9 +408,9 @@ function Speed({ stage }: { stage: Stage<'speed'> }) {
             <i key={i} className={i + 1 < where.question ? 'done' : ''} />
           ))}
         </span>
-        <Countdown deadline={deadline} seconds={seconds} />
+        {clock && <Countdown clock={clock} />}
       </div>
-      <h1 className="question">{question.text}</h1>
+      <QuestionText text={question.text} />
       <Answers
         key={question.q}
         question={question}

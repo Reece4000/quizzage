@@ -46,7 +46,13 @@ function happened(event: LogLine, before: Game, game: Game): string | undefined 
         (counts ? '' : ` (doesn't count: ${event.outcome})`)
       );
     }
-    case 'resumed':
+    case 'removed':
+      return `${nameOf(before, event.team)} is taken out`;
+    case 'paused':
+      return 'paused';
+    case 'unpaused':
+      return 'carries on';
+    case 'restarted':
       return 'the server restarted';
     default:
       return undefined;

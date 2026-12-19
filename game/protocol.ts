@@ -8,11 +8,15 @@ export type ClientMessage =
   /** Always first on a connection. A phone makes up its own secret, so that joining twice by
    * accident, on a bad connection, is still one team. */
   | { t: 'hello'; role: 'team'; code: string; token: string }
-  | { t: 'hello'; role: 'screen'; code: string }
+  /** The shared display. With the key it runs the game, without it it watches. */
+  | { t: 'hello'; role: 'screen'; key?: string; code?: string }
   | { t: 'hello'; role: 'host'; key: string; code?: string }
   | { t: 'join'; name: string; people: number }
-  | { t: 'create' }
+  /** These four are for whoever holds the key. */
   | { t: 'next'; step: number }
+  | { t: 'pause'; on: boolean }
+  | { t: 'remove'; team: string }
+  | { t: 'create' }
   | { t: 'joker'; q: string; joker: Joker; target?: string }
   | { t: 'answer'; q: string; choice: number; tap: string }
   | { t: 'ping'; c: number };
@@ -23,6 +27,8 @@ export interface OpenGame {
   started: boolean;
 }
 
+export type Refusal = 'no-game' | 'wrong-key' | 'too-many-tries' | 'removed';
+
 export type ServerMessage =
   | { t: 'view'; now: number; seq: number; view: View }
   /** The game is there, and wants to know who you are. */
@@ -31,8 +37,8 @@ export type ServerMessage =
   | { t: 'created'; code: string }
   | { t: 'answered'; tap: string; outcome: AnswerOutcome; seq: number }
   | { t: 'joker'; q: string; outcome: JokerOutcome; seq: number }
-  /** This connection can't go on: no such game, or the wrong key. */
-  | { t: 'refused'; why: 'no-game' | 'wrong-key' | 'too-many-tries' }
+  /** This connection can't go on. */
+  | { t: 'refused'; why: Refusal }
   /** Something to tell the person, in plain words. */
   | { t: 'problem'; text: string }
   | { t: 'pong'; c: number; now: number };

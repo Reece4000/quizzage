@@ -1,9 +1,10 @@
-// What each screen is told. Everything a phone, the big screen or the quiz master's page receives
-// about a game is built here, so this is the one place a secret could get out:
-// - no question while jokers are being picked, not even to the quiz master;
-// - no right answer before the reveal, not even to the quiz master, who may be playing too.
-import { hasFifty, blockOn, canPlay, isTaken } from './jokers.ts';
-import { questionAt } from './engine.ts';
+// What each screen is told. Everything a phone, the shared display or the remote receives about a
+// game is built here, so this is the one place a secret could get out:
+// - no question while jokers are being picked, to anyone;
+// - no right answer before the reveal, not even to the display that runs the game, as whoever
+//   started it there may be playing too.
+import { blockOn, canPlay, hasFifty, hasPlayed, isTaken } from './jokers.ts';
+import { questionAt, secondsFor } from './engine.ts';
 import { standings } from './scoring.ts';
 import type { RoundPlan } from './settings.ts';
 import {
@@ -23,9 +24,28 @@ export interface TeamLabel {
   emoji: string;
 }
 
-export interface Place extends TeamLabel {
+/** The clock of the phase the game is in. The game moves on by itself when it runs out. */
+export interface Clock {
+  deadline: number;
+  /** How long it is in all. */
+  seconds: number;
+  /** When the game was paused, if it is. The clock stands still at that moment. */
+  stoppedAt: number | null;
+}
+
+/** A team as the room sees it, always up to date: on the scoreboard from the lobby to the end. */
+export interface LiveTeam extends TeamLabel {
+  people: number;
+  /** Whether its phone is connected now. */
+  here: boolean;
   place: number;
   score: number;
+  /** What it has just got: for a question at the reveal, or for the whole round after it. */
+  gained: number | null;
+  /** What it has done in this phase. Never whether it was right. */
+  status: 'played' | 'answered' | 'blocked' | 'finished' | null;
+  /** In a speed round: questions answered, of how many. */
+  done: number;
 }
 
 /** Where the game is: "Round 2, question 4 of 10". Counts from 1. */
@@ -75,8 +95,6 @@ export type TeamStage =
       name: 'joker';
       where: Where;
       q: string;
-      deadline: number;
-      seconds: number;
       played: { joker: Joker; target: TeamLabel | null } | null;
       canPlay: boolean;
       targets: Record<'thief' | 'block', Target[]>;
@@ -85,8 +103,6 @@ export type TeamStage =
       name: 'answer';
       where: Where;
       question: OpenQuestion;
-      deadline: number;
-      seconds: number;
       removed: number[];
       joker: Joker | null;
       blockedBy: TeamLabel | null;
@@ -115,8 +131,6 @@ export type TeamStage =
       tried: number[];
       waitUntil: number;
       waitSeconds: number;
-      deadline: number;
-      seconds: number;
       /** From 1, once the team has finished. */
       finished: number | null;
     }
@@ -128,29 +142,16 @@ export interface TeamView {
   role: 'team';
   code: string;
   team: TeamLabel & { score: number; jokers: Hand };
+  clock: Clock | null;
   stage: TeamStage;
 }
 
-/** What the whole room may see: the big screen shows it, and the quiz master's page sums it up. */
+/** What the whole room may see. Everything about the teams is in LiveTeam, beside it. */
 export type RoomStage =
-  | { name: 'lobby'; teams: (TeamLabel & { people: number })[] }
-  | { name: 'intro'; where: Where; waitSeconds: number }
-  | {
-      name: 'joker';
-      where: Where;
-      deadline: number;
-      seconds: number;
-      teams: (TeamLabel & { ready: boolean })[];
-    }
-  | {
-      name: 'answer';
-      where: Where;
-      question: OpenQuestion;
-      deadline: number;
-      seconds: number;
-      plays: ShownPlay[];
-      teams: (TeamLabel & { answered: boolean; blocked: boolean })[];
-    }
+  | { name: 'lobby' }
+  | { name: 'intro'; where: Where }
+  | { name: 'joker'; where: Where }
+  | { name: 'answer'; where: Where; question: OpenQuestion; plays: ShownPlay[] }
   | {
       name: 'reveal';
       where: Where;
@@ -160,38 +161,37 @@ export type RoomStage =
       plays: ShownPlay[];
       /** In the order they came in. */
       answers: ShownAnswer[];
-      standings: (Place & { gained: number })[];
     }
-  | { name: 'scores'; where: Where; standings: Place[] }
-  | {
-      name: 'speed';
-      where: Where;
-      deadline: number;
-      seconds: number;
-      teams: (TeamLabel & { done: number; finished: number | null })[];
-    }
+  | { name: 'scores'; where: Where }
+  | { name: 'speed'; where: Where }
   | {
       name: 'speedResults';
       where: Where;
+      /** In the order they finished. */
       finished: (TeamLabel & { won: Hand; ms: number })[];
     }
-  | { name: 'final'; standings: Place[] };
+  | { name: 'final' };
 
-export interface ScreenView {
-  role: 'screen';
-  code: string;
-  joinUrl: string;
-  stage: RoomStage;
-}
-
-export interface HostView {
-  role: 'host';
+interface RoomView {
   code: string;
   joinUrl: string;
   /** Sent back with "next", so a double tap can't skip a screen. */
   step: number;
+  clock: Clock | null;
   stage: RoomStage;
-  teams: (TeamLabel & { people: number; here: boolean })[];
+  /** Best first. In the lobby, in the order they came. */
+  teams: LiveTeam[];
+}
+
+/** The shared display. It runs the game if it holds the key, and otherwise only watches. */
+export interface ScreenView extends RoomView {
+  role: 'screen';
+  runs: boolean;
+}
+
+/** The optional remote control. */
+export interface HostView extends RoomView {
+  role: 'host';
 }
 
 const label = ({ id, name, emoji }: Team): TeamLabel => ({ id, name, emoji });
@@ -219,12 +219,6 @@ function openQuestion(game: Game, round: number, index: number): OpenQuestion {
   return { q: questionKey(round, index), text, category, choices };
 }
 
-const places = (game: Game): Place[] =>
-  standings(game.teams).flatMap(({ team, place, score }) => {
-    const found = labelOf(game, team);
-    return found ? [{ ...found, place, score }] : [];
-  });
-
 const placeOf = (game: Game, team: Team) =>
   standings(game.teams).find((s) => s.team === team.id)?.place ?? game.teams.length;
 
@@ -239,6 +233,15 @@ const shownPlays = (game: Game, plays: Play[]): ShownPlay[] =>
     return team ? [{ team, joker: play.joker, target: labelOf(game, play.target) }] : [];
   });
 
+const clockOf = ({ phase, settings, pausedAt }: Game): Clock | null =>
+  'deadline' in phase
+    ? {
+        deadline: phase.deadline,
+        seconds: secondsFor(phase.name, settings),
+        stoppedAt: pausedAt,
+      }
+    : null;
+
 export function teamView(game: Game, id: string): TeamView {
   const team = game.teams.find((t) => t.id === id);
   if (!team) throw new Error(`Game ${game.code} has no team ${id}`);
@@ -246,6 +249,7 @@ export function teamView(game: Game, id: string): TeamView {
     role: 'team',
     code: game.code,
     team: { ...label(team), score: team.score, jokers: team.jokers },
+    clock: clockOf(game),
     stage: teamStage(game, game.phase, team),
   };
 }
@@ -258,7 +262,7 @@ function teamStage(game: Game, phase: Phase, team: Team): TeamStage {
     case 'intro':
       return { name: 'intro', where: whereIs(game, phase.round) };
     case 'joker': {
-      const { round, index, plays, deadline } = phase;
+      const { round, index, plays } = phase;
       const played = plays.find((play) => play.team === team.id);
       const others = game.teams.filter((other) => other.id !== team.id);
       const targets = (joker: 'thief' | 'block') =>
@@ -267,8 +271,6 @@ function teamStage(game: Game, phase: Phase, team: Team): TeamStage {
         name: 'joker',
         where: whereIs(game, round, index),
         q: questionKey(round, index),
-        deadline,
-        seconds: settings.jokerSeconds,
         played: played
           ? { joker: played.joker, target: labelOf(game, played.target) }
           : null,
@@ -277,13 +279,11 @@ function teamStage(game: Game, phase: Phase, team: Team): TeamStage {
       };
     }
     case 'answer': {
-      const { round, index, plays, answers, deadline } = phase;
+      const { round, index, plays, answers } = phase;
       return {
         name: 'answer',
         where: whereIs(game, round, index),
         question: openQuestion(game, round, index),
-        deadline,
-        seconds: settings.answerSeconds,
         removed: hasFifty(plays, team.id) ? questionAt(game, round, index).removes : [],
         joker: plays.find((play) => play.team === team.id)?.joker ?? null,
         blockedBy: labelOf(game, blockOn(plays, team.id)?.team),
@@ -322,7 +322,7 @@ function teamStage(game: Game, phase: Phase, team: Team): TeamStage {
         teams: game.teams.length,
       };
     case 'speed': {
-      const { round, runs, finished, deadline } = phase;
+      const { round, runs, finished } = phase;
       const run = runs[team.id];
       const playing = run !== undefined && run.ms === null;
       return {
@@ -332,8 +332,6 @@ function teamStage(game: Game, phase: Phase, team: Team): TeamStage {
         tried: run?.tried ?? [],
         waitUntil: run?.waitUntil ?? 0,
         waitSeconds: settings.speedWaitSeconds,
-        deadline,
-        seconds: settings.speedLimitSeconds,
         finished: finishedAt(finished, team.id),
       };
     }
@@ -357,44 +355,23 @@ function teamStage(game: Game, phase: Phase, team: Team): TeamStage {
 }
 
 function roomStage(game: Game): RoomStage {
-  const { phase, settings } = game;
+  const { phase } = game;
   switch (phase.name) {
     case 'lobby':
-      return {
-        name: 'lobby',
-        teams: game.teams.map((team) => ({ ...label(team), people: team.people })),
-      };
+    case 'final':
+      return { name: phase.name };
     case 'intro':
-      return {
-        name: 'intro',
-        where: whereIs(game, phase.round),
-        waitSeconds: settings.speedWaitSeconds,
-      };
+    case 'scores':
+    case 'speed':
+      return { name: phase.name, where: whereIs(game, phase.round) };
     case 'joker':
-      // Who is ready, not what they chose: the thief's target shouldn't see it coming.
-      return {
-        name: 'joker',
-        where: whereIs(game, phase.round, phase.index),
-        deadline: phase.deadline,
-        seconds: settings.jokerSeconds,
-        teams: game.teams.map((team) => ({
-          ...label(team),
-          ready: !canPlay(game.teams, phase.plays, team),
-        })),
-      };
+      return { name: 'joker', where: whereIs(game, phase.round, phase.index) };
     case 'answer':
       return {
         name: 'answer',
         where: whereIs(game, phase.round, phase.index),
         question: openQuestion(game, phase.round, phase.index),
-        deadline: phase.deadline,
-        seconds: settings.answerSeconds,
         plays: shownPlays(game, phase.plays),
-        teams: game.teams.map((team) => ({
-          ...label(team),
-          answered: phase.answers.some((answer) => answer.team === team.id),
-          blocked: blockOn(phase.plays, team.id) !== undefined,
-        })),
       };
     case 'reveal': {
       const { round, index, plays, answers, results } = phase;
@@ -413,26 +390,8 @@ function roomStage(game: Game): RoomStage {
           const earned = results[id]?.earned ?? 0;
           return team ? [{ team, choice, ms, right: choice === correct, earned }] : [];
         }),
-        standings: places(game).map((team) => ({
-          ...team,
-          gained: results[team.id]?.gained ?? 0,
-        })),
       };
     }
-    case 'scores':
-      return { name: 'scores', where: whereIs(game, phase.round), standings: places(game) };
-    case 'speed':
-      return {
-        name: 'speed',
-        where: whereIs(game, phase.round),
-        deadline: phase.deadline,
-        seconds: settings.speedLimitSeconds,
-        teams: game.teams.map((team) => ({
-          ...label(team),
-          done: phase.runs[team.id]?.index ?? 0,
-          finished: finishedAt(phase.finished, team.id),
-        })),
-      };
     case 'speedResults':
       return {
         name: 'speedResults',
@@ -444,28 +403,67 @@ function roomStage(game: Game): RoomStage {
           return team && won ? [{ ...team, won, ms }] : [];
         }),
       };
-    case 'final':
-      return { name: 'final', standings: places(game) };
   }
 }
 
-export const screenView = (game: Game, joinUrl: string): ScreenView => ({
-  role: 'screen',
-  code: game.code,
-  joinUrl,
-  stage: roomStage(game),
-});
+function statusOf({ phase }: Game, team: string): LiveTeam['status'] {
+  switch (phase.name) {
+    case 'joker':
+      // That it played, not what: the thief's target shouldn't see it coming.
+      return hasPlayed(phase.plays, team) ? 'played' : null;
+    case 'answer':
+      if (blockOn(phase.plays, team)) return 'blocked';
+      return phase.answers.some((answer) => answer.team === team) ? 'answered' : null;
+    case 'speed':
+      return phase.finished.includes(team) ? 'finished' : null;
+    default:
+      return null;
+  }
+}
+
+function gainedBy({ phase }: Game, team: Team): number | null {
+  if (phase.name === 'reveal') return phase.results[team.id]?.gained ?? 0;
+  if (phase.name === 'scores' || phase.name === 'final') return team.score - team.roundStart;
+  return null;
+}
+
+const liveTeams = (game: Game, here: ReadonlySet<string>): LiveTeam[] =>
+  standings(game.teams).flatMap(({ team: id, place, score }) => {
+    const team = game.teams.find((t) => t.id === id);
+    if (!team) return [];
+    return [
+      {
+        ...label(team),
+        people: team.people,
+        here: here.has(id),
+        place,
+        score,
+        gained: gainedBy(game, team),
+        status: statusOf(game, id),
+        done: game.phase.name === 'speed' ? (game.phase.runs[id]?.index ?? 0) : 0,
+      },
+    ];
+  });
 
 /** `here` holds the ids of the teams whose phones are connected now. */
-export const hostView = (game: Game, joinUrl: string, here: ReadonlySet<string>): HostView => ({
-  role: 'host',
+const roomView = (game: Game, joinUrl: string, here: ReadonlySet<string>): RoomView => ({
   code: game.code,
   joinUrl,
   step: game.step,
+  clock: clockOf(game),
   stage: roomStage(game),
-  teams: game.teams.map((team) => ({
-    ...label(team),
-    people: team.people,
-    here: here.has(team.id),
-  })),
+  teams: liveTeams(game, here),
 });
+
+export const screenView = (
+  game: Game,
+  joinUrl: string,
+  here: ReadonlySet<string>,
+  runs: boolean,
+): ScreenView => ({ role: 'screen', runs, ...roomView(game, joinUrl, here) });
+
+export const hostView = (
+  game: Game,
+  joinUrl: string,
+  here: ReadonlySet<string>,
+): HostView => ({ role: 'host', ...roomView(game, joinUrl, here) });

@@ -10,7 +10,11 @@ import { GameLog, type LogLine, readLog, rebuild } from './log.ts';
 /** The server's clock: the time of day, but it never jumps or runs backwards. */
 export const clock = () => Math.floor(performance.timeOrigin + performance.now());
 
-export type Seat = { role: 'host' } | { role: 'screen' } | { role: 'team'; team: string };
+export type Seat =
+  | { role: 'host' }
+  /** The shared display, which runs the game if it holds the key. */
+  | { role: 'screen'; runs: boolean }
+  | { role: 'team'; team: string };
 
 interface Client {
   socket: WebSocket;
@@ -49,7 +53,7 @@ export class Room {
   static restore(path: string, joinUrl: (code: string) => string): Room {
     const { lines, length } = readLog(path);
     const room = new Room(rebuild(lines), GameLog.open(path, length), joinUrl);
-    room.apply({ type: 'resumed' });
+    room.apply({ type: 'restarted' });
     return room;
   }
 
@@ -72,10 +76,11 @@ export class Room {
     if (result.record) {
       this.#log.append({ ...event, outcome: result.outcome } as LogLine);
       this.#game = result.game;
-      if (result.game.step !== before.step || body.type === 'resumed') {
-        this.#setClock();
-        this.#log.sync();
-      }
+      const { phase, pausedAt, step: at } = result.game;
+      // The clock changed: another phase, a pause, or a restart.
+      if (phase !== before.phase || pausedAt !== before.pausedAt) this.#setClock();
+      if (at !== before.step) this.#log.sync();
+      if (body.type === 'removed') this.#showOut(body.team);
       this.#flushSoon();
     }
     return result;
@@ -83,8 +88,8 @@ export class Room {
 
   #setClock(): void {
     clearTimeout(this.#clock);
-    const { phase, step: at } = this.#game;
-    if (!('deadline' in phase)) return;
+    const { phase, pausedAt, step: at } = this.#game;
+    if (!('deadline' in phase) || pausedAt !== null) return;
     const left = phase.deadline - clock();
     this.#clock = setTimeout(() => {
       // Timers can be a shade early. Then look again.
@@ -113,17 +118,25 @@ export class Room {
     };
   }
 
-  #view(seat: Seat): View {
+  /** Tells the phone of a team that was taken out, and hangs up. */
+  #showOut(team: string): void {
+    for (const client of this.#clients) {
+      if (client.seat.role !== 'team' || client.seat.team !== team) continue;
+      this.#clients.delete(client);
+      send(client.socket, { t: 'refused', why: 'removed' });
+      client.socket.close(4000, 'removed');
+    }
+  }
+
+  #view(seat: Seat, here: ReadonlySet<string>): View {
+    const url = this.#joinUrl(this.#game.code);
     switch (seat.role) {
       case 'team':
         return teamView(this.#game, seat.team);
       case 'screen':
-        return screenView(this.#game, this.#joinUrl(this.#game.code));
-      case 'host': {
-        const here = new Set<string>();
-        for (const { seat: other } of this.#clients) if (other.role === 'team') here.add(other.team);
-        return hostView(this.#game, this.#joinUrl(this.#game.code), here);
-      }
+        return screenView(this.#game, url, here, seat.runs);
+      case 'host':
+        return hostView(this.#game, url, here);
     }
   }
 
@@ -137,13 +150,15 @@ export class Room {
   /** Makes every message first and sends them after, so a question reaches all phones together. */
   #sendTo(clients: Iterable<Client>): void {
     const out: [Client, string][] = [];
+    const here = new Set<string>();
+    for (const { seat } of this.#clients) if (seat.role === 'team') here.add(seat.team);
     for (const client of clients) {
       if (client.socket.readyState !== client.socket.OPEN) continue;
       if (client.socket.bufferedAmount > MAX_WAITING_BYTES) {
         this.#flushSoon();
         continue;
       }
-      const view = JSON.stringify(this.#view(client.seat));
+      const view = JSON.stringify(this.#view(client.seat, here));
       if (view !== client.sent) out.push([client, view]);
     }
     const { seq } = this.#game;

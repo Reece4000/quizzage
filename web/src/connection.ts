@@ -1,6 +1,6 @@
 // The line to the server. It holds the last view the server sent, keeps a clock in step with the
 // server's, and comes back by itself after a lock screen, a reload or a gap in the Wi-Fi.
-import type { ClientMessage, OpenGame, ServerMessage, View } from '../../game/protocol.ts';
+import type { ClientMessage, OpenGame, Refusal, ServerMessage, View } from '../../game/protocol.ts';
 import type { Joker, JokerOutcome } from '../../game/types.ts';
 
 /** An answer that was tapped here. It shows at once, and is confirmed when the server has it. */
@@ -26,7 +26,7 @@ export interface Snapshot {
   who: { maxTeamSize: number } | null;
   /** The quiz master's list of games to carry on with. */
   games: OpenGame[] | null;
-  refused: 'no-game' | 'wrong-key' | 'too-many-tries' | null;
+  refused: Refusal | null;
   problem: string | null;
   tap: Tap | null;
   joker: PlayedJoker | null;
@@ -64,6 +64,7 @@ export class Connection {
   #state = NOTHING;
   readonly #listeners = new Set<() => void>();
   readonly #hello: () => ClientMessage;
+  readonly #sleeps: boolean;
   #socket: WebSocket | undefined;
   #tries = 0;
   #retry: ReturnType<typeof setTimeout> | undefined;
@@ -76,8 +77,13 @@ export class Connection {
   /** Sent once the line is up: a name that was typed while it was down. */
   #joining: ClientMessage | undefined;
 
-  constructor(hello: () => ClientMessage) {
+  /**
+   * `sleeps`: hang up while the page is out of sight. A locked phone goes quiet without a word, so
+   * this is how the display knows at once that it has gone.
+   */
+  constructor(hello: () => ClientMessage, sleeps: boolean) {
     this.#hello = hello;
+    this.#sleeps = sleeps;
   }
 
   // For React's useSyncExternalStore.
@@ -101,6 +107,10 @@ export class Connection {
     this.#stopped = false;
     const wake = () => {
       if (document.visibilityState === 'visible') this.#wake();
+      else if (this.#sleeps) {
+        this.#drop();
+        this.#set({ online: false });
+      }
     };
     document.addEventListener('visibilitychange', wake);
     addEventListener('pageshow', wake);
@@ -231,7 +241,8 @@ export class Connection {
         this.#set({ online: true, games: message.games });
         break;
       case 'created':
-        history.replaceState(null, '', `/host/${message.code}`);
+        // On the display or on the remote, whichever this is.
+        history.replaceState(null, '', `/${location.pathname.split('/')[1]}/${message.code}`);
         break;
       case 'refused':
         this.#set({ refused: message.why, view: null });
@@ -293,5 +304,13 @@ export class Connection {
 
   next(step: number): void {
     this.#send({ t: 'next', step });
+  }
+
+  pause(on: boolean): void {
+    this.#send({ t: 'pause', on });
+  }
+
+  remove(team: string): void {
+    this.#send({ t: 'remove', team });
   }
 }

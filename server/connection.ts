@@ -2,7 +2,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import type { WebSocket } from 'ws';
 import { NotEnoughQuestions } from '../game/pick.ts';
-import type { ClientMessage } from '../game/protocol.ts';
+import type { ClientMessage, Refusal } from '../game/protocol.ts';
 import type { AnswerOutcome, JokerOutcome } from '../game/types.ts';
 import { parseMessage } from './messages.ts';
 import { clock, type Room, type Seat, send } from './room.ts';
@@ -39,12 +39,14 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
   let seat: Seat | undefined;
   /** The hash of the secret of a phone that has said hello and has still to join. */
   let waiting: string | undefined;
+  /** Where someone with the key sits down in a game they start. */
+  let asks: Seat = { role: 'host' };
   let leave = () => {};
-  let isHost = false;
+  let hasKey = false;
   let second = 0;
   let count = 0;
 
-  const refuse = (why: 'no-game' | 'wrong-key' | 'too-many-tries') => {
+  const refuse = (why: Refusal) => {
     send(socket, { t: 'refused', why });
     socket.close(4000, why);
   };
@@ -58,15 +60,17 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
 
   const hello = (m: Extract<ClientMessage, { t: 'hello' }>) => {
     if (room || waiting !== undefined) return;
-    if (m.role === 'host') {
+    if (m.role !== 'team' && m.key !== undefined) {
       const verdict = keys.try(m.key, address);
       if (verdict !== 'ok') return refuse(verdict);
-      isHost = true;
+      hasKey = true;
+      if (m.role === 'screen') asks = { role: 'screen', runs: true };
       if (m.code === undefined) return send(socket, { t: 'home', games: rooms.open() });
     }
     const found = rooms.get(m.code ?? '');
     if (!found) return refuse('no-game');
-    if (m.role !== 'team') return enter(found, { role: m.role });
+    if (m.role === 'host') return enter(found, { role: 'host' });
+    if (m.role === 'screen') return enter(found, { role: 'screen', runs: hasKey });
     const tokenHash = hashOf(m.token);
     const team = found.game.teams.find((t) => t.tokenHash === tokenHash);
     if (team) return enter(found, { role: 'team', team: team.id });
@@ -77,7 +81,8 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
 
   const join = (m: Extract<ClientMessage, { t: 'join' }>) => {
     if (!room || waiting === undefined) return;
-    const id = `t${room.game.teams.length + 1}`;
+    // From the number of the event, so that it's never one that a team taken out had.
+    const id = `t${room.game.seq + 1}`;
     const tokenHash = waiting;
     const { name, people } = m;
     const { outcome } = room.apply({ type: 'joined', team: id, name, people, tokenHash });
@@ -88,12 +93,12 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
     if (team) enter(room, { role: 'team', team: team.id });
   };
 
-  const create = () => {
+  const create = (as: Seat) => {
     try {
       const code = rooms.create();
       const made = rooms.get(code);
       send(socket, { t: 'created', code });
-      if (made) enter(made, { role: 'host' });
+      if (made) enter(made, as);
     } catch (error) {
       if (!(error instanceof NotEnoughQuestions)) throw error;
       send(socket, { t: 'problem', text: `${error.message}. Add some to the questions folder.` });
@@ -109,9 +114,15 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
       case 'join':
         return join(m);
       case 'create':
-        return isHost ? create() : undefined;
+        return hasKey ? create(asks) : undefined;
       case 'next':
-        if (isHost && room) room.apply({ type: 'next', step: m.step });
+        if (hasKey && room) room.apply({ type: 'next', step: m.step });
+        return undefined;
+      case 'pause':
+        if (hasKey && room) room.apply({ type: m.on ? 'paused' : 'unpaused' });
+        return undefined;
+      case 'remove':
+        if (hasKey && room) room.apply({ type: 'removed', team: m.team });
         return undefined;
       case 'answer': {
         if (!room || seat?.role !== 'team') return undefined;

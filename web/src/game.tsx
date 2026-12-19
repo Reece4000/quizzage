@@ -14,8 +14,16 @@ import type { ClientMessage } from '../../game/protocol.ts';
 const Line = createContext<Connection | null>(null);
 
 /** Opens a line to the server for as long as this is on the page. */
-export function Connected({ hello, children }: { hello: () => ClientMessage; children: ReactNode }) {
-  const [connection] = useState(() => new Connection(hello));
+export function Connected({
+  hello,
+  sleeps = false,
+  children,
+}: {
+  hello: () => ClientMessage;
+  sleeps?: boolean;
+  children: ReactNode;
+}) {
+  const [connection] = useState(() => new Connection(hello, sleeps));
   useEffect(() => connection.start(), [connection]);
   return <Line value={connection}>{children}</Line>;
 }
@@ -31,8 +39,11 @@ export function useGame(): Snapshot {
   return useSyncExternalStore(connection.subscribe, connection.snapshot);
 }
 
-/** Milliseconds until a moment on the server's clock, and 0 after it. */
-export function useTimeLeft(until: number): number {
+/**
+ * Milliseconds until a moment on the server's clock, and 0 after it. While the game is paused, the
+ * clock stands still at `stoppedAt`.
+ */
+export function useTimeLeft(until: number, stoppedAt: number | null = null): number {
   const connection = useConnection();
   const [, tick] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
@@ -43,7 +54,7 @@ export function useTimeLeft(until: number): number {
     }, 100);
     return () => clearInterval(timer);
   }, [connection, until]);
-  return Math.max(0, until - connection.now());
+  return Math.max(0, until - (stoppedAt ?? connection.now()));
 }
 
 /** Keeps the screen from going to sleep, in browsers and on addresses that allow it. */
