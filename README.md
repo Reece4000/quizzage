@@ -15,6 +15,8 @@ npm start
 
 It prints a link. Open it on the laptop or TV that everyone can see, and press **New game**. Keep the link to yourself: whoever has it can run the game.
 
+Turn the volume up: the display has music and sound effects, and phones stay quiet. The **M** key turns the sound off and on. If the sound button says "Click for sound", the browser is waiting for a click or a key. To set the volume before a game, open `/sounds` at the same address and try them all.
+
 If phones can't open the QR code:
 
 - Your computer may have more than one network address. `npm start` lists the others. Set the right one, such as `QUIZZAGE_URL=http://192.168.1.20:2512 npm start`.
@@ -25,7 +27,8 @@ If phones can't open the QR code:
 
 1. Teams scan the code, type a name and say how many they are.
 2. Press the **space bar** to start. The game then runs itself, and the space bar pauses it. The **right arrow** moves on sooner.
-3. There are three rounds of 10 questions, with a speed round of 5 between them. Questions get harder through a round.
+3. There are three rounds of 10 questions, with a speed round between them. Questions get harder through a round.
+4. Nobody has to wait for a clock. A question ends when the last team answers, and the other screens have a button on the phones, such as **Next** or **No joker this time**. Once every team has pressed it, the game moves on.
 
 The order in which answers arrive decides the points:
 
@@ -44,7 +47,9 @@ Before each question a team can play one **joker**, without knowing what the que
 - **Thief** takes what another team gets, plus or minus.
 - **Block** stops another team answering.
 
-In a **speed round** each team races through at its own pace. A wrong answer costs three seconds. The five quickest teams win 5, 4, 3, 2 and 1 more jokers.
+Jokers are secret. The display shows only that a team is ready, and who played what comes out with the answer. The one exception is a blocked team, whose own phone has to say so.
+
+In a **speed round** each team races to get 5 right, at its own pace. A wrong answer brings a different question, which can be answered a second later. The five quickest teams win 5, 4, 3, 2 and 1 more jokers.
 
 A phone that locks, reloads or loses the Wi-Fi comes back as the same team. To take a team out, point at its name on the display and press ×.
 
@@ -70,4 +75,4 @@ The browser tests need `npx playwright install chromium webkit` once.
 
 - `game/` holds the rules, with no I/O: a game and an event go in, a game comes out. `views.ts` decides what each screen is told, so it's where secrets are kept.
 - `server/` holds the one true state. It stamps each event with a number and the time, writes it to `data/games/CODE.jsonl`, and only then tells anyone.
-- `web/` is the phone, the display and the remote. `web/src/moments.ts` is the one place on the display that hears each moment of a game, for sounds and movement.
+- `web/` is the phone, the display and the remote. `web/src/moments.ts` is the one place on the display that hears each moment of a game, for sounds and movement. The sounds are made in `web/src/sound/`, with no files to load, and `web/src/beats.ts` keeps them in step with the pictures.

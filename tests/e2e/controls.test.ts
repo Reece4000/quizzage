@@ -69,14 +69,16 @@ test('without the key a display only watches', async ({ browser }) => {
   await guest.keyboard.press('Enter');
   await expect(guest.getByRole('heading', { name: 'Scan to play' })).toBeVisible();
   await expect(guest.getByText('Aces')).toBeVisible();
-  await expect(guest.getByRole('button')).toHaveCount(0);
+  // The one button is for the sound, which is off: the other display has the band.
+  const buttons = guest.getByRole('button');
+  await expect(buttons).toHaveText(['🔇 Sound off']);
   await guest.keyboard.press('Space');
   await guest.keyboard.press('ArrowRight');
 
   await party.display.keyboard.press('Space');
   await party.on('intro');
   await guest.locator('main.on-intro').waitFor();
-  await expect(guest.getByRole('button')).toHaveCount(0);
+  await expect(buttons).toHaveCount(1);
 
   // A phone gets nowhere near the controls by changing its address.
   await a.page.goto(`${server.url}/screen`);
@@ -85,6 +87,18 @@ test('without the key a display only watches', async ({ browser }) => {
   await a.page.getByRole('button', { name: 'Go' }).click();
   await expect(a.page.getByText('That isn’t the key.').first()).toBeVisible();
   await expect(a.page.getByRole('button', { name: 'New game' })).toHaveCount(0);
+});
+
+test('the sound can be turned off, and stays off', async ({ browser }) => {
+  const { display } = await Party.start(browser, server.url);
+  const button = display.locator('button.sound');
+  await expect(button).toHaveText('🔊 Sound');
+  await display.keyboard.press('m');
+  await expect(button).toHaveText('🔇 Sound off');
+  await display.reload();
+  await expect(button).toHaveText('🔇 Sound off');
+  await button.click();
+  await expect(button).toHaveText('🔊 Sound');
 });
 
 test('a remote on a phone moves the game on', async ({ browser }) => {

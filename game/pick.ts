@@ -62,10 +62,18 @@ export function pickRounds(bank: BankQuestion[], settings: Settings, random: Ran
       ? draw(settings.questionsPerSpeedRound, speedDifficulties, speedDifficulties)
       : null,
   );
-  return settings.rounds.map(({ kind }, i) => ({
+  const rounds = settings.rounds.map(({ kind }, i) => ({
     kind,
     questions: speed[i] ?? draw(settings.questionsPerRound, settings.roundDifficulties),
   }));
+  // What is left over then goes to the speed rounds, a share each.
+  const easy = [...left].filter((q) => speedDifficulties.includes(q.difficulty));
+  const share = Math.floor(easy.length / Math.max(1, speed.filter(Boolean).length));
+  return rounds.map(({ kind, questions }) => {
+    if (kind !== 'speed') return { kind, questions };
+    const spare = easy.splice(0, Math.min(share, settings.speedSpareQuestions));
+    return { kind, questions: [...questions, ...spare.map((question) => deal(question, random))] };
+  });
 }
 
 /** Shuffles the four answers, and settles which two a 50/50 would take away. */

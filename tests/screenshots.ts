@@ -25,6 +25,7 @@ const server = await launch({
   revealSeconds: 60,
   scoresSeconds: 60,
   speedResultsSeconds: 60,
+  speedWaitSeconds: 5,
 });
 const browser = await chromium.launch();
 try {
@@ -95,7 +96,9 @@ try {
 
   await party.next('intro');
   await take('speed-rule', 'display', 0);
-  await party.next('speed');
+  await party.next('countdown');
+  await take('count-in', 'display', 0);
+  await party.on('speed');
   for (const [i, phone] of [a, b, c].entries()) for (let q = 0; q <= i; q++) await phone.race();
   await (await d.button(false)).click();
   await d.page.locator('.wait').waitFor();
@@ -121,13 +124,16 @@ try {
   await display.getByRole('button', { name: 'Take out' }).last().click();
   await c.page.getByText('taken out').waitFor();
   await take('removed', 2);
-  for (const stage of ['joker', 'answer', 'reveal', 'scores', 'intro', 'speed', 'speedResults', 'intro']) {
+  for (const stage of ['joker', 'answer', 'reveal', 'scores', 'intro', 'countdown', 'speed', 'speedResults', 'intro']) {
     await party.next(stage);
   }
   await take('last-rule', 'display', 0);
   for (const stage of ['joker', 'answer', 'reveal', 'joker', 'answer', 'reveal', 'final']) {
     await party.next(stage);
   }
+  await take('and-now', 'display', 0);
+  await display.locator('.finale.over').waitFor();
+  await b.page.getByRole('heading', { name: 'And the winner' }).waitFor({ state: 'hidden' });
   await take('final', 'display', 0, 1);
 } finally {
   await browser.close();
