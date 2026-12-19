@@ -1,0 +1,160 @@
+// Checks the question bank. Exits 1 and names the question if anything is wrong.
+//
+//   node scripts/check-questions.mjs            checks questions/
+//   node scripts/check-questions.mjs <folder>   checks another folder
+
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { renderReview } from './make-review.mjs';
+
+// Change these here and nowhere else.
+export const RULES = {
+  atLeastPerDifficulty: 5, // in each category, at each difficulty
+  maxQuestion: 110, // characters, so it reads on a TV in a few seconds
+  maxAnswer: 30,
+  maxFact: 140,
+};
+
+const DIFFICULTIES = [1, 2, 3, 4, 5];
+const REQUIRED = ['id', 'category', 'difficulty', 'question', 'correct', 'wrong'];
+const OPTIONAL = ['fact', 'source'];
+
+// "The Beatles?" and "the beatles" count as the same.
+const sameAs = (text) => {
+  const plain = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  return plain || text.trim();
+};
+
+/**
+ * @param {Record<string, string>} files  file name to its text, such as { 'places.json': '[...]' }
+ * @returns {{ problems: string[], bank: Record<string, object[]> }}
+ */
+export function checkQuestions(files, rules = RULES) {
+  const problems = [];
+  const bank = {};
+  const idSeen = new Map();
+  const questionSeen = new Map();
+
+  if (Object.keys(files).length === 0) problems.push('There are no question files.');
+
+  for (const [file, text] of Object.entries(files)) {
+    const category = file.replace(/\.json$/, '');
+    let list;
+    try {
+      list = JSON.parse(text);
+    } catch (error) {
+      problems.push(`${file}: this is not valid JSON, often a missing or extra comma. ${error.message}`);
+      continue;
+    }
+    if (!Array.isArray(list)) {
+      problems.push(`${file}: the file must be one list, starting with [ and ending with ].`);
+      continue;
+    }
+    bank[category] = list;
+
+    list.forEach((q, index) => {
+      const place = `${file}, number ${index + 1} in the file`;
+      if (q === null || typeof q !== 'object' || Array.isArray(q)) {
+        problems.push(`${place}: this is not a question.`);
+        return;
+      }
+      const name = typeof q.id === 'string' && q.id ? q.id : place;
+      const problem = (what) => problems.push(`${name}: ${what}`);
+
+      const textIsFine = (value, label, max) => {
+        if (typeof value !== 'string' || value.trim() === '') {
+          problem(`${label} is missing or empty.`);
+          return false;
+        }
+        if (value !== value.trim()) problem(`${label} starts or ends with a space.`);
+        const length = [...value].length;
+        if (length > max) problem(`${label} is ${length} characters; the most is ${max}. "${value}"`);
+        return true;
+      };
+
+      for (const key of Object.keys(q)) {
+        if (![...REQUIRED, ...OPTIONAL].includes(key)) problem(`"${key}" is not a field a question can have.`);
+      }
+
+      if (typeof q.id !== 'string' || !new RegExp(`^${category}-\\d{3}$`).test(q.id)) {
+        problem(`the id must be ${category}- and three digits, such as ${category}-001.`);
+      } else if (idSeen.has(q.id)) {
+        problem(`this id is used twice (${idSeen.get(q.id)}, and ${place}).`);
+      } else {
+        idSeen.set(q.id, place);
+      }
+
+      if (q.category !== category) problem(`the category must be "${category}", the same as the file name.`);
+      if (!DIFFICULTIES.includes(q.difficulty)) problem('the difficulty must be 1, 2, 3, 4 or 5, without quotes.');
+
+      if (textIsFine(q.question, 'the question', rules.maxQuestion)) {
+        const key = sameAs(q.question);
+        if (questionSeen.has(key)) problem(`this repeats the question in ${questionSeen.get(key)}. "${q.question}"`);
+        else questionSeen.set(key, name);
+      }
+
+      const answers = [];
+      if (textIsFine(q.correct, 'the correct answer', rules.maxAnswer)) answers.push(q.correct);
+      if (!Array.isArray(q.wrong) || q.wrong.length !== 3) {
+        problem(`there must be exactly 3 wrong answers${Array.isArray(q.wrong) ? `, not ${q.wrong.length}` : ''}.`);
+      }
+      if (Array.isArray(q.wrong)) {
+        q.wrong.forEach((answer, i) => {
+          if (textIsFine(answer, `wrong answer ${i + 1}`, rules.maxAnswer)) answers.push(answer);
+        });
+      }
+      const answerSeen = new Set();
+      for (const answer of answers) {
+        if (answerSeen.has(sameAs(answer))) problem(`"${answer}" is there twice; the four answers must be different.`);
+        answerSeen.add(sameAs(answer));
+      }
+
+      if ('fact' in q) textIsFine(q.fact, 'the fact', rules.maxFact);
+      if ('source' in q && !(typeof q.source === 'string' && /^https?:\/\/\S+$/.test(q.source) && URL.canParse(q.source))) {
+        problem('the source must be a web address, starting with https://.');
+      }
+    });
+
+    for (const difficulty of DIFFICULTIES) {
+      const count = list.filter((q) => q?.difficulty === difficulty).length;
+      if (count < rules.atLeastPerDifficulty) {
+        problems.push(`${file}: ${count} at difficulty ${difficulty}; it needs at least ${rules.atLeastPerDifficulty}.`);
+      }
+    }
+  }
+  return { problems, bank };
+}
+
+/** Reads a folder and checks everything in it, the review page too. */
+export function checkFolder(folder) {
+  const names = readdirSync(folder).filter((name) => name.endsWith('.json')).sort();
+  const files = Object.fromEntries(names.map((name) => [name, readFileSync(join(folder, name), 'utf8')]));
+  const { problems, bank } = checkQuestions(files);
+
+  // A broken file can't be turned into a page, so only compare when the questions are right.
+  if (problems.length === 0) {
+    const page = join(folder, 'REVIEW.md');
+    const now = existsSync(page) ? readFileSync(page, 'utf8').replaceAll('\r\n', '\n') : null;
+    if (now !== renderReview(bank)) {
+      problems.push(`REVIEW.md is ${now === null ? 'missing' : 'out of date'}. Run: node scripts/make-review.mjs`);
+    }
+  }
+  return { problems, bank };
+}
+
+if (import.meta.main) {
+  const folder = process.argv[2] ?? join(import.meta.dirname, '..', 'questions');
+  const { problems, bank } = checkFolder(folder);
+  const total = Object.values(bank).flat().length;
+  if (problems.length > 0) {
+    console.error(problems.join('\n'));
+    console.error(`\n${problems.length} ${problems.length === 1 ? 'problem' : 'problems'} in ${relative('.', folder) || '.'}`);
+    process.exitCode = 1;
+  } else {
+    for (const [category, list] of Object.entries(bank)) {
+      const spread = DIFFICULTIES.map((d) => list.filter((q) => q.difficulty === d).length).join(' ');
+      console.log(`${category.padEnd(22)} ${String(list.length).padStart(3)}   by difficulty: ${spread}`);
+    }
+    console.log(`All ${total} questions are fine, and REVIEW.md is up to date.`);
+  }
+}
