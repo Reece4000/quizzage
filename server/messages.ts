@@ -30,6 +30,8 @@ export function parseMessage(data: string): ClientMessage | undefined {
     }
     case 'next':
       return isWhole(m.step) ? { t: 'next', step: m.step } : undefined;
+    case 'ready':
+      return isWhole(m.step) ? { t: 'ready', step: m.step } : undefined;
     case 'pause':
       return typeof m.on === 'boolean' ? { t: 'pause', on: m.on } : undefined;
     case 'remove':

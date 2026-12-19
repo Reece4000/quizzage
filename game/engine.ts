@@ -11,6 +11,7 @@ import {
   needsTarget,
 } from './jokers.ts';
 import { scoreQuestion } from './scoring.ts';
+import { DEFAULT_SETTINGS } from './settings.ts';
 import { newTeam } from './teams.ts';
 import {
   type Answer,
@@ -44,7 +45,8 @@ export function createGame(event: CreatedEvent): Game {
   return {
     code: event.code,
     createdAt: event.at,
-    settings: event.settings,
+    // A log from before a setting was added has no value for it.
+    settings: { ...DEFAULT_SETTINGS, ...event.settings },
     rounds: event.rounds,
     teams: [],
     phase: { name: 'lobby' },
@@ -68,6 +70,8 @@ export function step(game: Game, event: GameEvent): Step {
       return jokerPlayed(game, event);
     case 'answer':
       return answered(game, event);
+    case 'ready':
+      return ready(game, event);
     case 'removed':
       return removed(game, event);
     case 'paused':
@@ -94,6 +98,8 @@ export function secondsFor(name: TimedPhase['name'], settings: Game['settings'])
   switch (name) {
     case 'intro':
       return settings.introSeconds;
+    case 'countdown':
+      return settings.countdownSeconds;
     case 'joker':
       return settings.jokerSeconds;
     case 'answer':
@@ -124,7 +130,8 @@ const enter = (game: Game, phase: Phase): Game => ({
 });
 
 export function questionAt(game: Game, round: number, index: number): Question {
-  const question = game.rounds[round]?.questions[index];
+  const { kind, questions = [] } = game.rounds[round] ?? {};
+  const question = questions[kind === 'speed' ? index % questions.length : index];
   if (!question) throw new Error(`Game ${game.code} has no question ${questionKey(round, index)}`);
   return question;
 }
@@ -180,8 +187,10 @@ function next(game: Game, at: number): Game {
       return startRound(game, 0, at);
     case 'intro':
       return game.rounds[phase.round]?.kind === 'speed'
-        ? startSpeedRound(game, phase.round, at)
+        ? enter(game, timed(game, { name: 'countdown', round: phase.round }, at))
         : startQuestion(game, phase.round, 0, at);
+    case 'countdown':
+      return startSpeedRound(game, phase.round, at);
     case 'joker':
       return openAnswers(game, phase, at);
     case 'answer':
@@ -192,7 +201,7 @@ function next(game: Game, at: number): Game {
       if (!last) return startQuestion(game, round, index + 1, at);
       return isLastRound(game, round)
         ? enter(game, { name: 'final' })
-        : enter(game, timed(game, { name: 'scores', round }, at));
+        : enter(game, timed(game, { name: 'scores', round, ready: [] }, at));
     }
     case 'speed':
       return endSpeedRound(game, phase, at);
@@ -206,7 +215,49 @@ function next(game: Game, at: number): Game {
 
 function startRound(game: Game, round: number, at: number): Game {
   const teams = game.teams.map((team) => ({ ...team, roundStart: team.score }));
-  return enter({ ...game, teams }, timed(game, { name: 'intro', round }, at));
+  return enter({ ...game, teams }, timed(game, { name: 'intro', round, ready: [] }, at));
+}
+
+/** The teams that can still do something in this phase. null when it isn't up to them. */
+export function waitedFor(game: Game): string[] | null {
+  const { phase, teams } = game;
+  const still = (test: (id: string) => boolean) => teams.map(({ id }) => id).filter(test);
+  switch (phase.name) {
+    case 'joker':
+      return teams
+        .filter((team) => !phase.ready.includes(team.id) && canPlay(teams, phase.plays, team))
+        .map(({ id }) => id);
+    case 'answer':
+      return still(
+        (id) => !blockOn(phase.plays, id) && !phase.answers.some((answer) => answer.team === id),
+      );
+    case 'speed':
+      return still((id) => !phase.finished.includes(id));
+    case 'intro':
+    case 'reveal':
+    case 'scores':
+    case 'speedResults':
+      return still((id) => !phase.ready.includes(id));
+    default:
+      return null;
+  }
+}
+
+/** With no teams at all there is nobody to be done, and the clock runs. */
+const allDone = (game: Game) => game.teams.length > 0 && waitedFor(game)?.length === 0;
+
+/** Nobody sits waiting for a clock: when the last team is done, the game moves on. */
+const onceDone = (game: Game, at: number): Game =>
+  game.settings.endEarly && game.pausedAt === null && allDone(game) ? next(game, at) : game;
+
+function ready(game: Game, event: Of<'ready'>): Step {
+  const { phase } = game;
+  if (event.step !== game.step || game.pausedAt !== null || !('ready' in phase)) {
+    return same(game, 'ignored');
+  }
+  if (!teamById(game, event.team) || phase.ready.includes(event.team)) return same(game, 'ignored');
+  const after = { ...game, phase: { ...phase, ready: [...phase.ready, event.team] } };
+  return changed(onceDone(after, event.at), event);
 }
 
 const isLastRound = (game: Game, round: number) => round + 1 >= game.rounds.length;
@@ -219,14 +270,11 @@ type SpeedPhase = Extract<Phase, { name: 'speed' }>;
 
 function startQuestion(before: Game, round: number, index: number, at: number): Game {
   const game = { ...before, taps: {} };
-  const phase: JokerPhase = timed(game, { name: 'joker', round, index, plays: [] }, at);
+  const phase: JokerPhase = timed(game, { name: 'joker', round, index, plays: [], ready: [] }, at);
   // No countdown for nothing: once every joker is spent, go straight to the question.
-  return jokersDone(game, phase) ? openAnswers(game, phase, at) : enter(game, phase);
+  const open = enter(game, phase);
+  return allDone(open) ? openAnswers(game, phase, at) : open;
 }
-
-/** Nobody is left who could still play one. */
-const jokersDone = (game: Game, phase: JokerPhase) =>
-  game.teams.length > 0 && !game.teams.some((team) => canPlay(game.teams, phase.plays, team));
 
 function jokerPlayed(game: Game, event: Of<'joker'>): Step {
   const { phase } = game;
@@ -268,25 +316,15 @@ function jokerPlayed(game: Game, event: Of<'joker'>): Step {
         : t,
     ),
   };
-  const done = game.settings.endEarly && jokersDone(after, played);
-  return changed(done ? openAnswers(after, played, event.at) : after, event, 'played');
+  return changed(onceDone(after, event.at), event, 'played');
 }
 
 function openAnswers(game: Game, { round, index, plays }: JokerPhase, at: number): Game {
   const phase: AnswerPhase = timed(game, { name: 'answer', round, index, plays, answers: [] }, at);
   const open = enter(game, phase);
   // Every team blocked: there is nobody to wait for.
-  return allAnswered(game, phase) ? reveal(open, phase, at) : open;
+  return allDone(open) ? reveal(open, phase, at) : open;
 }
-
-/** Every team that can answer has. */
-const allAnswered = (game: Game, phase: AnswerPhase) =>
-  game.teams.length > 0 &&
-  game.teams.every(
-    (team) =>
-      blockOn(phase.plays, team.id) !== undefined ||
-      phase.answers.some((answer) => answer.team === team.id),
-  );
 
 function answered(game: Game, event: Of<'answer'>): Step {
   const team = teamById(game, event.team);
@@ -325,9 +363,7 @@ function answered(game: Game, event: Of<'answer'>): Step {
     ms: event.at - phase.startedAt,
   };
   const taken: AnswerPhase = { ...phase, answers: [...phase.answers, answer] };
-  const after = { ...game, phase: taken };
-  const done = game.settings.endEarly && allAnswered(after, taken);
-  return noted('locked', done ? reveal(after, taken, event.at) : after);
+  return noted('locked', onceDone({ ...game, phase: taken }, event.at));
 }
 
 /** Whether a question is the one this team is on, one that is over, or one it hasn't been sent. */
@@ -335,11 +371,14 @@ function compareToNow(game: Game, team: string, q: string): 'now' | 'past' | 'ne
   const match = /^(\d{1,3})\.(\d{1,3})$/.exec(q);
   if (!match) return 'never';
   const [round, index] = [Number(match[1]), Number(match[2])];
-  if (!game.rounds[round]?.questions[index]) return 'never';
+  const asked = game.rounds[round];
+  if (!asked || (asked.kind === 'round' && !asked.questions[index])) return 'never';
   const { phase } = game;
   if (phase.name === 'lobby') return 'never';
   if (phase.name === 'final') return 'past';
-  if (phase.name === 'intro') return round < phase.round ? 'past' : 'never';
+  if (phase.name === 'intro' || phase.name === 'countdown') {
+    return round < phase.round ? 'past' : 'never';
+  }
   if (round !== phase.round) return round < phase.round ? 'past' : 'never';
   if (phase.name === 'scores' || phase.name === 'speedResults') return 'past';
   const current = phase.name === 'speed' ? (phase.runs[team]?.index ?? 0) : phase.index;
@@ -359,13 +398,13 @@ function reveal(game: Game, phase: AnswerPhase, at: number): Game {
     ...team,
     score: team.score + (results[team.id]?.gained ?? 0),
   }));
-  const shown = { name: 'reveal', round, index, plays, answers, results } as const;
-  return enter({ ...game, teams }, timed(game, shown, at));
+  const shown = { round, index, plays, answers, results, ready: [] };
+  return enter({ ...game, teams }, timed(game, { name: 'reveal', ...shown }, at));
 }
 
 // A speed round -------------------------------------------------------------------------------
 
-const newRun = (): Run => ({ index: 0, tried: [], waitUntil: 0, ms: null });
+const newRun = (): Run => ({ index: 0, right: 0, waitUntil: 0, ms: null });
 
 function startSpeedRound(game: Game, round: number, at: number): Game {
   const runs = Object.fromEntries(game.teams.map((team) => [team.id, newRun()]));
@@ -382,35 +421,23 @@ function speedAnswer(
 ): Step {
   const run = phase.runs[team];
   if (!run || run.ms !== null || event.at >= phase.deadline) return noted('late');
-  if (run.tried.includes(event.choice)) return noted('tried');
   if (event.at < run.waitUntil) return noted('wait');
 
-  const { correct } = questionAt(game, phase.round, run.index);
-  const total = game.rounds[phase.round]?.questions.length ?? 0;
-  if (event.choice !== correct) {
-    const wrong: Run = {
-      ...run,
-      tried: [...run.tried, event.choice],
-      waitUntil: event.at + game.settings.speedWaitSeconds * 1000,
-    };
-    return noted('wrong', { ...game, phase: withRun(phase, team, wrong) });
-  }
+  // Right or wrong, the next question comes at once. It takes enough right ones to finish.
   const index = run.index + 1;
-  const ms = index >= total ? event.at - phase.startedAt : null;
-  const moved = withRun(phase, team, { index, tried: [], waitUntil: 0, ms });
+  if (event.choice !== questionAt(game, phase.round, run.index).correct) {
+    const waitUntil = event.at + game.settings.speedWaitSeconds * 1000;
+    return noted('wrong', { ...game, phase: withRun(phase, team, { ...run, index, waitUntil }) });
+  }
+  const right = run.right + 1;
+  const ms = right >= game.settings.questionsPerSpeedRound ? event.at - phase.startedAt : null;
+  const moved = withRun(phase, team, { index, right, waitUntil: 0, ms });
   if (ms === null) return noted('right', { ...game, phase: moved });
 
   // Events come one at a time, so even in the same millisecond one team is first.
   const after: SpeedPhase = { ...moved, finished: [...phase.finished, team] };
-  const done = allFinished(game, after) && game.settings.endEarly;
-  return noted(
-    'right',
-    done ? endSpeedRound(game, after, event.at) : { ...game, phase: after },
-  );
+  return noted('right', onceDone({ ...game, phase: after }, event.at));
 }
-
-const allFinished = (game: Game, phase: SpeedPhase) =>
-  game.teams.length > 0 && game.teams.every((team) => phase.finished.includes(team.id));
 
 const withRun = (phase: SpeedPhase, team: string, run: Run): SpeedPhase => ({
   ...phase,
@@ -431,8 +458,8 @@ function endSpeedRound(game: Game, { round, runs, finished }: SpeedPhase, at: nu
     const extra = won[team.id];
     return extra ? { ...team, jokers: addHands(team.jokers, extra) } : team;
   });
-  const shown = { name: 'speedResults', round, runs, finished, won } as const;
-  return enter({ ...game, teams }, timed(game, shown, at));
+  const shown = { round, runs, finished, won, ready: [] };
+  return enter({ ...game, teams }, timed(game, { name: 'speedResults', ...shown }, at));
 }
 
 // Taking a team out -----------------------------------------------------------------------------
@@ -446,7 +473,7 @@ function removed(game: Game, event: Of<'removed'>): Step {
     teams: game.teams.filter((team) => team.id !== id),
     phase: phaseWithout(game.phase, id),
   };
-  return changed(withoutWaiting(without, at), event);
+  return changed(onceDone(without, at), event);
 }
 
 const omit = <T>(record: Record<string, T>, key: string): Record<string, T> =>
@@ -455,9 +482,13 @@ const omit = <T>(record: Record<string, T>, key: string): Record<string, T> =>
 function phaseWithout(phase: Phase, id: string): Phase {
   const other = (entry: { team: string; target?: string }) =>
     entry.team !== id && entry.target !== id;
+  const still = 'ready' in phase ? phase.ready.filter((team) => team !== id) : [];
   switch (phase.name) {
+    case 'intro':
+    case 'scores':
+      return { ...phase, ready: still };
     case 'joker':
-      return { ...phase, plays: phase.plays.filter(other) };
+      return { ...phase, plays: phase.plays.filter(other), ready: still };
     case 'answer':
       return {
         ...phase,
@@ -470,6 +501,7 @@ function phaseWithout(phase: Phase, id: string): Phase {
         plays: phase.plays.filter(other),
         answers: phase.answers.filter(other),
         results: omit(phase.results, id),
+        ready: still,
       };
     case 'speed':
       return {
@@ -483,20 +515,11 @@ function phaseWithout(phase: Phase, id: string): Phase {
         runs: omit(phase.runs, id),
         finished: phase.finished.filter((team) => team !== id),
         won: omit(phase.won, id),
+        ready: still,
       };
     default:
       return phase;
   }
-}
-
-/** Moves on if the team that left was the last one being waited for. */
-function withoutWaiting(game: Game, at: number): Game {
-  const { phase } = game;
-  if (!game.settings.endEarly || game.pausedAt !== null) return game;
-  if (phase.name === 'joker' && jokersDone(game, phase)) return openAnswers(game, phase, at);
-  if (phase.name === 'answer' && allAnswered(game, phase)) return reveal(game, phase, at);
-  if (phase.name === 'speed' && allFinished(game, phase)) return endSpeedRound(game, phase, at);
-  return game;
 }
 
 // Stopping the clock --------------------------------------------------------------------------
@@ -509,7 +532,7 @@ function paused(game: Game, event: Of<'paused'>): Step {
 function unpaused(game: Game, event: Of<'unpaused'>): Step {
   if (game.pausedAt === null) return same(game, 'ignored');
   const phase = later(game.phase, event.at - game.pausedAt);
-  return changed(withoutWaiting({ ...game, phase, pausedAt: null }, event.at), event);
+  return changed(onceDone({ ...game, phase, pausedAt: null }, event.at), event);
 }
 
 /** The clock carries on from the last thing in the log, so nobody loses the time it was down. */

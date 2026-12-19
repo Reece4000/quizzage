@@ -360,6 +360,19 @@ button:active:not(:disabled) {
   font-size: 1.2rem;
 }
 
+.count-in {
+  margin: auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.count-in b {
+  font-size: 11rem;
+  line-height: 1;
+  color: var(--gold);
+}
+
 /* Phone ------------------------------------------------------------------------------------- */
 
 .phone,
@@ -967,10 +980,6 @@ dialog .danger {
   color: var(--berry);
 }
 
-.scoreboard .blocked .who {
-  opacity: 0.6;
-}
-
 .scoreboard li > b {
   min-width: 1.8em;
   text-align: right;
@@ -1042,6 +1051,15 @@ dialog .danger {
 
 .arrivals .main {
   min-width: 18rem;
+}
+
+/* A full room needs the space for its names. */
+.arrivals:has(.dense, .packed) {
+  gap: 0.5rem;
+}
+
+.arrivals:has(.packed) h1 + .lead {
+  display: none;
 }
 
 .scan {
@@ -1148,13 +1166,6 @@ dialog .danger {
 
 .screen .question {
   font-size: 3rem;
-}
-
-.screen.on-answer .question {
-  flex: 1;
-  display: grid;
-  align-content: center;
-  text-align: center;
 }
 
 .screen .answers {
@@ -1435,17 +1446,6 @@ dialog .danger {
   font-size: 0.75em;
 }
 
-/* Below the winner there is less room. */
-.on-final .standings.dense {
-  font-size: 0.85rem;
-  gap: 0.3rem 1.2rem;
-}
-
-.on-final .standings.packed {
-  font-size: 0.56rem;
-  gap: 0.2rem 0.8rem;
-}
-
 /* Speed rounds */
 
 .race {
@@ -1508,15 +1508,6 @@ dialog .danger {
 
 /* The end */
 
-.screen.on-final .stage {
-  align-items: center;
-  text-align: center;
-}
-
-.on-final .standings {
-  width: 100%;
-}
-
 .winner {
   display: flex;
   flex-wrap: wrap;
@@ -1536,25 +1527,135 @@ dialog .danger {
   font-size: 1.2rem;
 }
 
-/* A little life, for those who want it ------------------------------------------------------ */
+/* A phone's share of the show ----------------------------------------------------------------- */
+
+.phone .ready {
+  width: 100%;
+  min-height: 3.2rem;
+  display: grid;
+  place-content: center;
+  font-weight: 700;
+}
+
+.phone button.ready:disabled {
+  opacity: 1;
+}
+
+.phone .result {
+  position: relative;
+  width: 100%;
+}
+
+.sparks {
+  position: absolute;
+  left: 50%;
+  top: 5rem;
+  pointer-events: none;
+}
+
+.sparks i {
+  position: absolute;
+  width: 0.7rem;
+  height: 0.45rem;
+  opacity: 0;
+  background: var(--gold);
+}
+.sparks i:nth-child(3n) {
+  background: var(--berry);
+}
+.sparks i:nth-child(3n + 1) {
+  background: var(--cream);
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .race .runner {
-    transition: left 0.5s cubic-bezier(0.3, 1.4, 0.6, 1);
-  }
-
-  .gained,
-  .big-emoji,
-  .winner,
-  .screen .answers .correct,
-  .message > .joker-icon {
-    animation: arrive 0.4s cubic-bezier(0.3, 1.5, 0.6, 1);
+  .phone .gained,
+  .phone .big-emoji,
+  .phone .message > .joker-icon,
+  .phone .won li {
+    animation: arrive 0.4s cubic-bezier(0.3, 1.5, 0.6, 1) backwards;
   }
 
   @keyframes arrive {
     from {
       transform: scale(0.6);
       opacity: 0;
+    }
+  }
+
+  /* Answers can be tapped from the first moment: they move, but they are there. */
+  .phone .answers .answer {
+    animation: land 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  .phone .answers .chosen {
+    animation: press 0.35s cubic-bezier(0.2, 1.8, 0.4, 1);
+  }
+  .phone .jokers button {
+    animation: land 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  .phone .count-in b {
+    animation: land 0.4s cubic-bezier(0.2, 1.8, 0.4, 1);
+  }
+  .wait {
+    animation: shake 0.4s;
+  }
+
+  @keyframes land {
+    from {
+      transform: scale(0.9);
+    }
+  }
+  @keyframes press {
+    40% {
+      transform: scale(0.94);
+    }
+  }
+  @keyframes shake {
+    20%,
+    60% {
+      transform: translateX(-0.5rem);
+    }
+    40%,
+    80% {
+      transform: translateX(0.5rem);
+    }
+  }
+
+  /* How a team did shows when the display lights up the answer, and not before. */
+  .phone .result > * {
+    animation: appear 0.3s var(--at) both;
+  }
+  .phone .result .gained {
+    animation: arrive 0.5s var(--at) cubic-bezier(0.3, 1.5, 0.6, 1) both;
+  }
+  .phone .result.wrong h1 {
+    animation:
+      appear 0.1s var(--at) both,
+      shake 0.4s var(--at);
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  .sparks i {
+    --angle: calc(var(--i) * 20deg);
+    animation: thrown 1.1s var(--at) cubic-bezier(0.1, 0.8, 0.4, 1) both;
+  }
+
+  @keyframes thrown {
+    0% {
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+      transform: rotate(var(--angle)) translateX(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(5rem) rotate(var(--angle)) translateX(9rem) rotate(400deg);
     }
   }
 }

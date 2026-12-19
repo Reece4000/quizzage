@@ -10,7 +10,7 @@ const points = (n: number) => `${Math.abs(n)} ${Math.abs(n) === 1 ? 'point' : 'p
 /** The rule of a round, in one sentence. */
 export function ruleOf(plan: RoundPlan, questions: number): string {
   if (plan.kind === 'speed') {
-    return `Answer all ${questions} questions as fast as you can: the quicker you finish, the more jokers you win.`;
+    return `Get ${questions} right as fast as you can: the quicker you finish, the more jokers you win.`;
   }
   const { right, rightAfter, wrong } = plan.scoring;
   const paid = right.filter((each) => each > 0).length;

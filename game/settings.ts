@@ -26,6 +26,7 @@ export interface Settings {
   /** The rounds of a game, in order, each with its own scoring. */
   rounds: RoundPlan[];
   questionsPerRound: number;
+  /** How many a team has to get right to finish a speed round. */
   questionsPerSpeedRound: number;
   /** A round climbs through these, the same number of questions at each. */
   roundDifficulties: number[];
@@ -35,7 +36,9 @@ export interface Settings {
   doubleBy: number;
   /** How many of each joker a team starts with. */
   startingJokers: Record<Joker, number>;
-  /** The wait after a wrong answer in a speed round. */
+  /** More questions for a speed round, for teams that get some wrong. As many as there are. */
+  speedSpareQuestions: number;
+  /** After a wrong answer the next question shows at once, but can't be answered this soon. */
   speedWaitSeconds: number;
   /** A speed round stops here even if some teams haven't finished. They win nothing. */
   speedLimitSeconds: number;
@@ -46,13 +49,15 @@ export interface Settings {
   answerSeconds: number;
   /** The game moves on by itself. How long it stays on the rule of a round ... */
   introSeconds: number;
+  /** ... on the 3, 2, 1 before a speed round ... */
+  countdownSeconds: number;
   /** ... on the right answer ... */
   revealSeconds: number;
   /** ... on the scores after a round ... */
   scoresSeconds: number;
   /** ... and on the jokers won in a speed round. */
   speedResultsSeconds: number;
-  /** Stop waiting once every team that can act has. */
+  /** Move on at once when nobody is being waited for: every team has answered, or is ready. */
   endEarly: boolean;
 }
 
@@ -76,16 +81,18 @@ export const DEFAULT_SETTINGS: Settings = {
   speedDifficulties: [1, 2],
   doubleBy: 2,
   startingJokers: { fifty: 2, double: 2, thief: 2, block: 2 },
-  speedWaitSeconds: 3,
+  speedSpareQuestions: 15,
+  speedWaitSeconds: 1,
   speedLimitSeconds: 120,
   maxTeamSize: 3,
   maxTeams: 60,
   jokerSeconds: 10,
   answerSeconds: 20,
-  introSeconds: 12,
-  revealSeconds: 10,
-  scoresSeconds: 12,
-  speedResultsSeconds: 12,
+  introSeconds: 8,
+  countdownSeconds: 3,
+  revealSeconds: 6,
+  scoresSeconds: 8,
+  speedResultsSeconds: 8,
   endEarly: true,
 };
 
@@ -135,6 +142,7 @@ const CHECKS: Record<keyof Settings, Check> = {
     thief: isHowMany,
     block: isHowMany,
   }),
+  speedSpareQuestions: isHowMany,
   speedWaitSeconds: isPositive,
   speedLimitSeconds: isCount,
   maxTeamSize: isCount,
@@ -142,6 +150,7 @@ const CHECKS: Record<keyof Settings, Check> = {
   jokerSeconds: isPositive,
   answerSeconds: isCount,
   introSeconds: isCount,
+  countdownSeconds: isCount,
   revealSeconds: isCount,
   scoresSeconds: isCount,
   speedResultsSeconds: isCount,
