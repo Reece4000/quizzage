@@ -30,6 +30,10 @@ export function parseMessage(data: string): ClientMessage | undefined {
     }
     case 'next':
       return isWhole(m.step) ? { t: 'next', step: m.step } : undefined;
+    case 'pause':
+      return typeof m.on === 'boolean' ? { t: 'pause', on: m.on } : undefined;
+    case 'remove':
+      return isText(m.team, 10) ? { t: 'remove', team: m.team } : undefined;
     case 'create':
       return { t: 'create' };
     case 'join': {
@@ -45,12 +49,15 @@ export function parseMessage(data: string): ClientMessage | undefined {
 
 function parseHello(m: Record<string, unknown>): ClientMessage | undefined {
   const code = typeof m.code === 'string' && CODE.test(m.code) ? m.code : undefined;
+  const key = isText(m.key, 200) ? m.key : undefined;
   if (m.role === 'host') {
-    if (!isText(m.key, 200)) return undefined;
-    return { t: 'hello', role: 'host', key: m.key, ...(code && { code }) };
+    return key ? { t: 'hello', role: 'host', key, ...(code && { code }) } : undefined;
+  }
+  if (m.role === 'screen') {
+    if (!key && !code) return undefined;
+    return { t: 'hello', role: 'screen', ...(key && { key }), ...(code && { code }) };
   }
   if (!code) return undefined;
-  if (m.role === 'screen') return { t: 'hello', role: 'screen', code };
   if (m.role === 'team' && typeof m.token === 'string' && /^[\w-]{20,64}$/.test(m.token)) {
     return { t: 'hello', role: 'team', code, token: m.token };
   }

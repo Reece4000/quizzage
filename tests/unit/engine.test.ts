@@ -380,21 +380,25 @@ function randomGame(seed: number) {
   table.join(...teams);
   for (let i = 0; table.game.phase.name !== 'final'; i++) {
     assert.ok(i < 20_000);
+    if (table.game.teams.length === 0) table.join((teams[teams.length] = `new ${i}`));
     table.wait(pick(400));
     const team = teams[pick(teams.length)] ?? '';
     const other = teams[pick(teams.length)] ?? '';
     const { phase } = table.game;
     if (pick(60) === 0) table.join((teams[teams.length] = `late ${i}`));
-    if (pick(80) === 0) table.wait(pick(20_000)).send({ type: 'resumed' });
+    if (pick(80) === 0) table.wait(pick(20_000)).send({ type: 'restarted' });
     if (phase.name === 'joker') {
       if (pick(2)) table.joker(team, pick(2) ? 'fifty' : 'double');
       else table.joker(team, pick(2) ? 'thief' : 'block', other);
     } else if (phase.name === 'answer' || (phase.name === 'speed' && !phase.runs[team]?.ms)) {
       table.tap(team, pick(4), { tap: `tap${pick(500)}` });
     }
-    if ('deadline' in table.game.phase) {
-      if (table.at >= table.game.phase.deadline) table.timeUp();
-    } else if (pick(3) === 0) table.next();
+    if (pick(40) === 0) table.send({ type: 'paused' });
+    if (pick(5) === 0) table.send({ type: 'unpaused' });
+    if (pick(400) === 0) table.send({ type: 'removed', team });
+    const { phase: now, pausedAt } = table.game;
+    if (pausedAt === null && 'deadline' in now && table.at >= now.deadline) table.timeUp();
+    else if (pick(50) === 0 || !('deadline' in now)) table.next();
   }
   return table;
 }
@@ -418,18 +422,144 @@ test('a game can be rebuilt from its log, at any point', () => {
   }
 });
 
+// Running by itself ---------------------------------------------------------------------------
+
+test('once started, a game gets to the end with nobody pressing anything', () => {
+  const table = two();
+  assert.ok(!('deadline' in table.game.phase), 'the lobby waits to be started');
+  table.next();
+  const stays = new Map<string, number>();
+  while (table.game.phase.name !== 'final') {
+    const { name } = table.game.phase;
+    const { at } = table;
+    table.timeUp();
+    stays.set(name, (table.at - at) / 1000);
+  }
+  assert.deepEqual(Object.fromEntries(stays), {
+    intro: 12,
+    joker: 10,
+    answer: 20,
+    reveal: 10,
+    scores: 12,
+    speed: 120,
+    speedResults: 12,
+  });
+});
+
+test('a pause stops the clock, and nothing counts until the game goes on', () => {
+  const table = new Table().join('a', 'b', 'c').to('joker');
+  table.wait(4000).send({ type: 'paused' });
+  assert.equal(table.send({ type: 'paused' }).outcome, 'ignored', 'twice is once');
+  assert.equal(table.joker('a', 'double'), 'paused');
+  table.wait(60_000);
+  assert.equal(table.send({ type: 'timeup', step: table.game.step }).outcome, 'ignored');
+  table.send({ type: 'unpaused' });
+  assert.equal(table.joker('a', 'double'), 'played');
+  table.wait(5999);
+  assert.equal(table.joker('b', 'double'), 'played', '10 seconds in all, the pause left out');
+  assert.equal(table.wait(1).send({ type: 'timeup', step: table.game.step }).outcome, 'ok');
+
+  table.wait(2000).send({ type: 'paused' });
+  assert.equal(table.right('a'), 'paused');
+  table.wait(5000).send({ type: 'unpaused' });
+  table.right('b');
+  table.wrong('c');
+  assert.equal(table.right('a'), 'locked', 'and the same team can answer after it');
+  assert.deepEqual(
+    table.phase('reveal').answers.map(({ team, ms }) => [team, ms]),
+    [
+      ['b', 2000],
+      ['c', 2000],
+      ['a', 2000],
+    ],
+  );
+});
+
+test('a pause also holds the wait after a wrong answer in a speed round', () => {
+  const table = race('a', 'b');
+  table.wrong('a');
+  table.wait(1000).send({ type: 'paused' });
+  table.wait(10_000).send({ type: 'unpaused' });
+  assert.equal(table.wait(1999).right('a'), 'wait');
+  assert.equal(table.wait(1).right('a'), 'right');
+});
+
+test('moving on by hand ends a pause, and the lobby has no clock to stop', () => {
+  const table = two();
+  assert.equal(table.send({ type: 'paused' }).outcome, 'ignored');
+  table.to('reveal').send({ type: 'paused' });
+  table.next();
+  assert.equal(table.game.pausedAt, null);
+  assert.equal(table.joker('a', 'double'), 'played');
+});
+
+test('a restart during a pause leaves it paused', () => {
+  const table = two().to('answer');
+  table.wait(5000).send({ type: 'paused' });
+  table.wait(60_000).send({ type: 'restarted' });
+  assert.equal(table.right('a'), 'paused');
+  table.wait(1000).send({ type: 'unpaused' });
+  assert.equal(table.wait(14_999).right('a'), 'locked');
+  assert.equal(table.right('b'), 'locked');
+});
+
+// Taking a team out ---------------------------------------------------------------------------
+
+test('a team taken out is gone from the scores, and the rest are not kept waiting', () => {
+  const table = new Table().join('a', 'b', 'c').to('joker');
+  table.joker('c', 'block', 'a');
+  table.joker('b', 'thief', 'c');
+  table.to('answer');
+  assert.equal(table.right('a'), 'blocked');
+  table.right('b');
+  table.phase('answer');
+  table.send({ type: 'removed', team: 'c' });
+  table.phase('answer');
+  assert.equal(table.right('a'), 'locked', 'its block goes with it');
+  assert.deepEqual(table.gains(), [10, 10]);
+  assert.equal(table.send({ type: 'removed', team: 'c' }).outcome, 'ignored');
+  assert.equal(table.tap('c', 0, { q: '0.0' }), 'ignored');
+
+  const waiting = new Table().join('a', 'b').to('answer');
+  waiting.right('a');
+  waiting.send({ type: 'removed', team: 'b' });
+  waiting.phase('reveal');
+});
+
+test('a team can be taken out of a speed round, and of its results', () => {
+  const table = race('a', 'b', 'c');
+  finish(table, 'a');
+  finish(table, 'b');
+  table.send({ type: 'removed', team: 'c' });
+  assert.deepEqual(table.phase('speedResults').finished, ['a', 'b']);
+  table.send({ type: 'removed', team: 'a' });
+  assert.deepEqual(table.phase('speedResults').finished, ['b']);
+});
+
+test('with every team gone the game still runs on its clock', () => {
+  const table = two().to('joker');
+  table.send({ type: 'removed', team: 'a' });
+  table.send({ type: 'removed', team: 'b' });
+  table.timeUp();
+  table.phase('answer');
+  table.timeUp();
+  table.phase('reveal');
+});
+
+// After a restart -----------------------------------------------------------------------------
+
 test('after a restart the countdown carries on where it stopped', () => {
   const table = two().to('answer');
   table.wait(5000).right('a');
   const { deadline } = table.phase('answer');
-  table.wait(60_000).send({ type: 'resumed' });
+  table.wait(60_000).send({ type: 'restarted' });
   assert.equal(table.phase('answer').deadline, deadline + 60_000);
   assert.equal(table.wait(14_999).right('b'), 'locked');
   assert.equal(table.phase('reveal').answers[1]?.ms, 19_999);
 
   const speed = race('a', 'b');
   speed.wrong('a');
-  speed.wait(60_000).send({ type: 'resumed' });
+  speed.wait(60_000).send({ type: 'restarted' });
   assert.equal(speed.wait(2999).right('a'), 'wait');
   assert.equal(speed.wait(1).right('a'), 'right');
 });

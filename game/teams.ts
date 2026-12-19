@@ -2,9 +2,9 @@
 import type { Settings } from './settings.ts';
 import type { Team } from './types.ts';
 
-/** One each, so a team can find itself on the big screen. They come round again after the last. */
+/** One each, so a team can find itself on the big screen. They come round again when all are taken. */
 const EMOJI = (
-  '🦌 ⛄ 🎄 ⭐ 🐧 🎁 🔔 🍪 🧦 🕯️ 🦉 🧤 🍭 🛷 🥧 🐻 🎉 ☕ 🌟 🦊 🧣 🍊 🌰 🐦 🎅 🧝 🦃 🍮 ❄️ 🎻'
+  '🦌 ⛄ 🎄 ⭐ 🐧 🎁 🔔 🍪 🧦 🕯️ 🦉 🧤 🍭 🛷 🥧 🐻 🎉 ☕ 🎈 🦊 🧣 🍊 🌰 🐦 🎅 🧝 🦃 🍮 ❄️ 🎻'
 ).split(' ');
 
 /** Two teams called Tinsel become "Tinsel" and "Tinsel 2". */
@@ -24,8 +24,12 @@ export function newTeam(
   return {
     ...joining,
     name: freeName(teams, joining.name),
-    emoji: EMOJI[teams.length % EMOJI.length] ?? '🎄',
+    emoji:
+      EMOJI.find((emoji) => !teams.some((team) => team.emoji === emoji)) ??
+      EMOJI[teams.length % EMOJI.length] ??
+      '🎄',
     score: 0,
+    roundStart: 0,
     jokers: { ...settings.startingJokers },
   };
 }

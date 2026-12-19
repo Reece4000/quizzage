@@ -7,6 +7,7 @@ import { after, test, type TestContext } from 'node:test';
 import type { ClientMessage } from '../../game/protocol.ts';
 import { settingsWith } from '../../game/settings.ts';
 import type { CreatedEvent } from '../../game/types.ts';
+import type { ScreenView } from '../../game/views.ts';
 import { type Config, networkAddresses, readConfig } from '../../server/config.ts';
 import { readLog, rebuild } from '../../server/log.ts';
 import { cleanName, parseMessage } from '../../server/messages.ts';
@@ -82,8 +83,8 @@ test('two teams play a question, and the log says who answered what, in what ord
   assert.deepEqual(
     answers.map(({ team, choice, seq, outcome }) => [team, choice, seq, outcome]),
     [
-      ['t2', wrong, second.seq, 'locked'],
-      ['t1', correct, first.seq, 'locked'],
+      [b.view?.team.id, wrong, second.seq, 'locked'],
+      [a.view?.team.id, correct, first.seq, 'locked'],
     ],
   );
   const story = report(lines as [CreatedEvent, ...typeof lines]);
@@ -125,8 +126,7 @@ test('after a restart the game is where it was, and goes on', async (t) => {
   const { url } = await running(t, using);
   const again = await TestClient.team(url, code, 'Tinsel');
   const other = await TestClient.team(url, code, 'Baubles');
-  const deadline = (view: typeof before | undefined) =>
-    view?.stage.name === 'answer' ? view.stage.deadline : 0;
+  const deadline = (view: typeof before | undefined) => view?.clock?.deadline ?? 0;
   assert.ok(deadline(again.view) > deadline(before), 'the time it was down is given back');
   const still = (view: object | undefined) =>
     JSON.stringify(view).replaceAll(/"deadline":\d+/g, '"deadline"');
@@ -175,14 +175,62 @@ test('creating and running a game needs the key', async (t) => {
   const step = host.view?.step ?? -1;
   for (const client of [team, screen]) {
     client.send({ t: 'next', step });
+    client.send({ t: 'pause', on: true });
+    client.send({ t: 'remove', team: team.view?.team.id ?? '' });
     client.send({ t: 'create' });
     client.send({ t: 'hello', role: 'host', key: KEY, code });
     client.send({ t: 'ping', c: 1 });
     await client.next((m) => m.t === 'pong');
   }
-  assert.equal(host.view?.stage.name, 'lobby');
+  const now = await TestClient.host(url, KEY, code);
+  assert.equal(now.view?.stage.name, 'lobby');
+  assert.equal(now.view?.teams.length, 1);
+  assert.equal(screen.view?.runs, false);
   assert.ok(!team.received.join().includes('"host"'));
   for (const text of [...team.received, ...screen.received]) assert.ok(!text.includes(KEY));
+});
+
+test('the shared display runs a game by itself: start, pause, take a team out', async (t) => {
+  const { url } = await running(
+    t,
+    config({ introSeconds: 1, jokerSeconds: 1, answerSeconds: 1, revealSeconds: 1 }),
+  );
+  const hello = { t: 'hello', role: 'screen', key: KEY } as const;
+  const display = await TestClient.open<ScreenView>(url, hello);
+  await display.next((m) => m.t === 'home');
+  display.send({ t: 'create' });
+  const { code, runs, step } = await display.until(() => true);
+  assert.equal(runs, true);
+  const a = await TestClient.team(url, code, 'Tinsel');
+  const b = await TestClient.team(url, code, 'Baubles');
+  await display.until((view) => view.teams.length === 2 && view.teams.every((team) => team.here));
+
+  display.send({ t: 'next', step });
+  // From here on nobody presses anything.
+  for (const stage of ['intro', 'joker', 'answer', 'reveal', 'joker'] as const) {
+    await display.stage(stage);
+  }
+  display.send({ t: 'pause', on: true });
+  await a.until((view) => view.clock?.stoppedAt !== null);
+  assert.ok(Date.now() < (display.view?.clock?.deadline ?? 0) + 1000);
+
+  await b.close();
+  const { teams } = await display.until((view) => view.teams.some((team) => !team.here));
+  const gone = teams.find((team) => !team.here);
+  assert.equal(gone?.name, 'Baubles');
+  display.send({ t: 'remove', team: gone?.id ?? '' });
+  await display.until((view) => view.teams.length === 1);
+
+  const closed = new Promise((done) => a.socket.once('close', done));
+  display.send({ t: 'remove', team: a.view?.team.id ?? '' });
+  assert.deepEqual(await a.next((m) => m.t === 'refused'), { t: 'refused', why: 'removed' });
+  assert.equal(await closed, 4000);
+  // The same phone can join again, as a new team.
+  const again = await TestClient.team(url, code, 'Tinsel');
+  assert.notEqual(again.view?.team.id, a.view?.team.id);
+
+  display.send({ t: 'pause', on: false });
+  await display.until((view) => view.clock?.stoppedAt === null);
 });
 
 test('guessing the key is cut short', async (t) => {
@@ -205,14 +253,15 @@ test('joining twice on a bad connection is one team', async (t) => {
     TestClient.team(url, code, 'Tinsel', token),
     TestClient.team(url, code, 'Tinsel', token),
   ]);
-  assert.deepEqual(twice.map((client) => client.view?.team.id), ['t1', 't1']);
+  const [one, two] = twice.map((client) => client.view?.team.id);
+  assert.equal(one, two);
   await host.until((view) => view.teams.length > 0);
   assert.equal(host.view?.teams.length, 1);
 });
 
 test('the clock ends a question by itself', async (t) => {
   const { a, question, correct } = await atFirstQuestion(t, config({ answerSeconds: 1 }));
-  const { deadline } = await a.stage('answer');
+  const deadline = a.view?.clock?.deadline ?? Infinity;
   await a.stage('reveal');
   const reply = await a.answer(question.q, correct);
   assert.equal(reply.outcome, 'late');
@@ -317,6 +366,10 @@ test('only messages in the right shape get through', () => {
     { t: 'joker', q: '0.1', joker: 'thief', target: 't2' },
     { t: 'answer', q: '0.1', choice: 3, tap: 'x' },
     { t: 'next', step: 4 },
+    { t: 'pause', on: false },
+    { t: 'remove', team: 't2' },
+    { t: 'hello', role: 'screen', code: 'BCDF' },
+    { t: 'hello', role: 'screen', key: 'k' },
   ];
   for (const message of good) assert.deepEqual(parse(message), message);
   for (const message of [
@@ -329,6 +382,8 @@ test('only messages in the right shape get through', () => {
     { t: 'answer', q: '0.1', choice: '3', tap: 'x' },
     { t: 'answer', q: '0.1', choice: 3 },
     { t: 'next' },
+    { t: 'pause', on: 1 },
+    { t: 'remove' },
   ]) {
     assert.equal(parse(message), undefined, JSON.stringify(message));
   }

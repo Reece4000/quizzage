@@ -13,10 +13,10 @@ try {
   console.log(`
   quizzage is running.
 
-  Quiz master, on this computer:  http://localhost:${port}/host${key}
-  Quiz master, on a phone:        ${url}/host${key}
+  Open this on the screen everyone can see:  http://localhost:${port}/screen${key}
 
-  ${config.hostKey ? 'It asks for your key (QUIZZAGE_HOST_KEY).' : 'Keep that link to yourself: it runs the game.'}
+  ${config.hostKey ? 'It asks for your key (QUIZZAGE_HOST_KEY).' : 'Keep the link to yourself: whoever has it runs the game.'}
+  A remote control for a phone, if you want one: ${url}/host${key}
   Phones must be on the same Wi-Fi as this computer.
   ${questions.length} questions, from ${config.questionsDir}
 `);

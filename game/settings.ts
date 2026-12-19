@@ -44,6 +44,14 @@ export interface Settings {
   maxTeams: number;
   jokerSeconds: number;
   answerSeconds: number;
+  /** The game moves on by itself. How long it stays on the rule of a round ... */
+  introSeconds: number;
+  /** ... on the right answer ... */
+  revealSeconds: number;
+  /** ... on the scores after a round ... */
+  scoresSeconds: number;
+  /** ... and on the jokers won in a speed round. */
+  speedResultsSeconds: number;
   /** Stop waiting once every team that can act has. */
   endEarly: boolean;
 }
@@ -74,6 +82,10 @@ export const DEFAULT_SETTINGS: Settings = {
   maxTeams: 60,
   jokerSeconds: 10,
   answerSeconds: 20,
+  introSeconds: 12,
+  revealSeconds: 10,
+  scoresSeconds: 12,
+  speedResultsSeconds: 12,
   endEarly: true,
 };
 
@@ -129,6 +141,10 @@ const CHECKS: Record<keyof Settings, Check> = {
   maxTeams: isCount,
   jokerSeconds: isPositive,
   answerSeconds: isCount,
+  introSeconds: isCount,
+  revealSeconds: isCount,
+  scoresSeconds: isCount,
+  speedResultsSeconds: isCount,
   endEarly: (value) => typeof value === 'boolean',
 };
 

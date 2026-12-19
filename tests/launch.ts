@@ -11,6 +11,9 @@ const root = resolve(import.meta.dirname, '..');
 
 export const KEY = 'key-for-tests';
 
+/** Questions of our own, so that a change to the real ones can't break a test. */
+export const QUESTIONS = resolve(process.env.QUESTIONS ?? join(root, 'tests/fixtures/questions'));
+
 async function freePort(): Promise<number> {
   const server = createServer().listen(0);
   await once(server, 'listening');
@@ -47,7 +50,7 @@ export async function launch(settings: object = {}): Promise<Launched> {
         QUIZZAGE_HOST_KEY: KEY,
         QUIZZAGE_URL: url,
         QUIZZAGE_DATA: data,
-        QUIZZAGE_QUESTIONS: join(root, 'tests/fixtures/questions'),
+        QUIZZAGE_QUESTIONS: QUESTIONS,
         QUIZZAGE_SETTINGS: JSON.stringify(settings),
       },
     });

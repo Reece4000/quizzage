@@ -1,70 +1,16 @@
-// The quiz master's page: what is happening, and one button that moves the game on.
-import { type FormEvent, useEffect, useState } from 'react';
-import type { HostView, RoomStage } from '../../game/views.ts';
+// An optional remote for a phone: what is happening on the shared display, and one button that moves
+// the game on sooner than it would by itself.
+import { useEffect, useState } from 'react';
+import type { Clock, HostView, LiveTeam, RoomStage } from '../../game/views.ts';
 import { ruleOf, score } from '../../game/words.ts';
 import { useAwake, useConnection, useGame } from './game.tsx';
-import { Countdown, LETTERS, Message, OfflineNote, roundTitle, TeamName } from './parts.tsx';
+import { Home } from './Home.tsx';
+import { Countdown, LETTERS, OfflineNote, roundTitle, TeamName } from './parts.tsx';
 
 export function Host() {
-  const { view, games, problem } = useGame();
-  const connection = useConnection();
+  const { view } = useGame();
   useAwake();
-  if (view?.role === 'host') return <Running view={view} />;
-  return (
-    <main className="host">
-      <OfflineNote />
-      {games ? (
-        <div className="message">
-          <h1>Quizzage</h1>
-          <button type="button" className="main" onClick={() => connection.create()}>
-            New game
-          </button>
-          {problem && <p role="alert">{problem}</p>}
-          {games.length > 0 && (
-            <>
-              <h2>Or carry on with</h2>
-              {games.map(({ code, teams, started }) => (
-                <a className="button" key={code} href={`/host/${code}`}>
-                  <b>{code}</b> {teams} {teams === 1 ? 'team' : 'teams'}
-                  {started ? ', started' : ''}
-                </a>
-              ))}
-            </>
-          )}
-        </div>
-      ) : (
-        <Message title="Finding the quiz…" />
-      )}
-    </main>
-  );
-}
-
-export function AskForKey({ wrong, onKey }: { wrong: boolean; onKey: (key: string) => void }) {
-  const [key, setKey] = useState('');
-  const go = (event: FormEvent) => {
-    event.preventDefault();
-    if (key.trim()) onKey(key.trim());
-  };
-  return (
-    <main className="host">
-      <form className="join" onSubmit={go}>
-        <h1>Quiz master</h1>
-        <label>
-          Your key
-          <input
-            value={key}
-            onChange={(event) => setKey(event.target.value)}
-            type="password"
-            autoComplete="current-password"
-          />
-        </label>
-        {wrong && <p role="alert">That isn’t the key. It’s where you started quizzage.</p>}
-        <button type="submit" className="main" disabled={!key.trim()}>
-          Go
-        </button>
-      </form>
-    </main>
-  );
+  return view?.role === 'host' ? <Running view={view} /> : <Home at="host" />;
 }
 
 const teamsAre = (count: number) => `${count} ${count === 1 ? 'team' : 'teams'}`;
@@ -81,18 +27,18 @@ function Running({ view }: { view: HostView }) {
           Game <b className="code">{code}</b>
         </span>
         <a href={`/screen/${code}`} target="_blank" rel="noreferrer">
-          Open the big screen
+          Open the display
         </a>
       </header>
       <section className="now">
-        <Now stage={stage} joinUrl={view.joinUrl} />
+        <Now view={view} />
       </section>
       {problem && <p role="alert">{problem}</p>}
-      <Next key={step} step={step} stage={stage} />
+      <Next key={step} step={step} stage={stage} empty={teams.length === 0} />
       <section className="teams">
         <h2>{teamsAre(teams.length)}</h2>
         {away.length > 0 && (
-          <p className="away">
+          <p className="asleep">
             Phone asleep or away: {away.map((team) => team.name).join(', ')}. They can come back at
             any time.
           </p>
@@ -109,14 +55,15 @@ function Running({ view }: { view: HostView }) {
   );
 }
 
-function Now({ stage, joinUrl }: { stage: RoomStage; joinUrl: string }) {
+function Now({ view }: { view: HostView }) {
+  const { stage, joinUrl, teams, clock } = view;
   switch (stage.name) {
     case 'lobby':
       return (
         <>
-          <h1>{stage.teams.length === 0 ? 'Waiting for teams' : `${teamsAre(stage.teams.length)} in`}</h1>
+          <h1>{teams.length === 0 ? 'Waiting for teams' : `${teamsAre(teams.length)} in`}</h1>
           <p>
-            Show the big screen, so people can scan its QR code. Or tell them to go to{' '}
+            Open the display on the TV, so people can scan its QR code. Or tell them to go to{' '}
             <b>{joinUrl}</b>
           </p>
         </>
@@ -132,14 +79,14 @@ function Now({ stage, joinUrl }: { stage: RoomStage; joinUrl: string }) {
     case 'joker':
       return (
         <>
-          <Where stage={stage} />
+          <Where stage={stage} clock={clock} />
           <h1>Teams are picking jokers</h1>
         </>
       );
     case 'answer':
       return (
         <>
-          <Where stage={stage} />
+          <Where stage={stage} clock={clock} />
           <h1>{stage.question.text}</h1>
           <ul className="choices">
             {stage.question.choices.map((choice, i) => (
@@ -150,8 +97,8 @@ function Now({ stage, joinUrl }: { stage: RoomStage; joinUrl: string }) {
           </ul>
           <p>
             <b>
-              {stage.teams.filter((team) => team.answered).length} of{' '}
-              {stage.teams.filter((team) => !team.blocked).length}
+              {teams.filter((team) => team.status === 'answered').length} of{' '}
+              {teams.filter((team) => team.status !== 'blocked').length}
             </b>{' '}
             have answered
           </p>
@@ -168,7 +115,7 @@ function Now({ stage, joinUrl }: { stage: RoomStage; joinUrl: string }) {
           </h1>
           {stage.fact && <p>{stage.fact}</p>}
           <p>
-            {stage.answers.filter((answer) => answer.right).length} of {teamsAre(stage.standings.length)}{' '}
+            {stage.answers.filter((answer) => answer.right).length} of {teamsAre(teams.length)}{' '}
             got it right
           </p>
         </>
@@ -177,7 +124,7 @@ function Now({ stage, joinUrl }: { stage: RoomStage; joinUrl: string }) {
       return (
         <>
           <p className="kicker">Scores after {roundTitle(stage.where).toLowerCase()}</p>
-          <Leaders standings={stage.standings} />
+          <Leaders teams={teams} />
         </>
       );
     case 'speed':
@@ -185,10 +132,10 @@ function Now({ stage, joinUrl }: { stage: RoomStage; joinUrl: string }) {
         <>
           <div className="strip">
             <p className="kicker">{roundTitle(stage.where)}</p>
-            <Countdown deadline={stage.deadline} seconds={stage.seconds} />
+            {clock && <Countdown clock={clock} />}
           </div>
           <h1>
-            {stage.teams.filter((team) => team.finished).length} of {teamsAre(stage.teams.length)}{' '}
+            {teams.filter((team) => team.status === 'finished').length} of {teamsAre(teams.length)}{' '}
             finished
           </h1>
         </>
@@ -204,24 +151,30 @@ function Now({ stage, joinUrl }: { stage: RoomStage; joinUrl: string }) {
       return (
         <>
           <p className="kicker">That’s the quiz</p>
-          <Leaders standings={stage.standings} />
+          <Leaders teams={teams} />
         </>
       );
   }
 }
 
-const Where = ({ stage }: { stage: Extract<RoomStage, { name: 'joker' | 'answer' }> }) => (
+const Where = ({
+  stage,
+  clock,
+}: {
+  stage: Extract<RoomStage, { name: 'joker' | 'answer' }>;
+  clock: Clock | null;
+}) => (
   <div className="strip">
     <p className="kicker">
       {roundTitle(stage.where)} · Question {stage.where.question} of {stage.where.questions}
     </p>
-    <Countdown deadline={stage.deadline} seconds={stage.seconds} />
+    {clock && <Countdown clock={clock} />}
   </div>
 );
 
-const Leaders = ({ standings }: { standings: Extract<RoomStage, { name: 'final' }>['standings'] }) => (
+const Leaders = ({ teams }: { teams: LiveTeam[] }) => (
   <ol className="podium">
-    {standings.slice(0, 3).map((team) => (
+    {teams.slice(0, 3).map((team) => (
       <li key={team.id}>
         {team.place}. <TeamName team={team} /> {score(team.score)}
       </li>
@@ -257,7 +210,7 @@ function nextUp(stage: RoomStage): [string, boolean] | null {
 /** Long enough that a double tap on one screen isn't also a tap on the next. */
 const SETTLE_MS = 700;
 
-function Next({ step, stage }: { step: number; stage: RoomStage }) {
+function Next({ step, stage, empty }: { step: number; stage: RoomStage; empty: boolean }) {
   const connection = useConnection();
   const { online } = useGame();
   const [ready, setReady] = useState(false);
@@ -274,12 +227,11 @@ function Next({ step, stage }: { step: number; stage: RoomStage }) {
     );
   }
   const [label, ticking] = next;
-  const empty = stage.name === 'lobby' && stage.teams.length === 0;
   return (
     <button
       type="button"
       className={ticking ? 'quiet next' : 'main next'}
-      disabled={!ready || !online || empty}
+      disabled={!ready || !online || (stage.name === 'lobby' && empty)}
       onClick={() => connection.next(step)}
     >
       {label}

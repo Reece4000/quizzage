@@ -1,7 +1,7 @@
 // Pieces that more than one screen uses.
 import type { ReactNode } from 'react';
 import type { Joker } from '../../game/types.ts';
-import type { TeamLabel, Where } from '../../game/views.ts';
+import type { Clock, TeamLabel, Where } from '../../game/views.ts';
 import { JOKER_WORDS, payTable, ruleOf, signed } from '../../game/words.ts';
 import { useGame, useTimeLeft } from './game.tsx';
 
@@ -11,11 +11,11 @@ export const LETTERS = ['A', 'B', 'C', 'D'];
 const SHAPES = [
   <circle key="bauble" cx="50" cy="50" r="44" />,
   <rect key="present" x="8" y="8" width="84" height="84" rx="8" />,
-  <path key="star" d="M50 2 64 35l35 3-27 23 9 35-31-19-31 19 9-35L1 38l35-3z" />,
+  <path key="star" d="M50 1 66 28l32 7-22 24 4 33-30-13-30 13 4-33L2 35l32-7z" />,
   <path key="tree" d="M50 3 97 92H3z" />,
 ];
 /** Where the letter sits, as a triangle is widest lower down. */
-const LETTER_Y = [68, 68, 70, 80];
+const LETTER_Y = [66, 66, 67, 82];
 
 export function Shape({ choice }: { choice: number }) {
   return (
@@ -28,13 +28,13 @@ export function Shape({ choice }: { choice: number }) {
   );
 }
 
-export function Countdown({ deadline, seconds }: { deadline: number; seconds: number }) {
-  const left = useTimeLeft(deadline);
+export function Countdown({ clock: { deadline, seconds, stoppedAt } }: { clock: Clock }) {
+  const left = useTimeLeft(deadline, stoppedAt);
   const whole = Math.ceil(left / 1000);
   const part = Math.min(1, left / (seconds * 1000));
   return (
     <div
-      className={`countdown ${whole <= 5 ? 'hurry' : ''}`}
+      className={`countdown ${whole <= 5 ? 'hurry' : ''} ${whole > 99 ? 'long' : ''}`}
       style={{ '--part': part }}
       role="timer"
       aria-label={`${whole} seconds left`}
@@ -48,6 +48,11 @@ export const TeamName = ({ team }: { team: TeamLabel }) => (
   <span className="team-name">
     <span aria-hidden="true">{team.emoji}</span> <b>{team.name}</b>
   </span>
+);
+
+/** The longest questions are set smaller, so that they and their answers always fit. */
+export const QuestionText = ({ text }: { text: string }) => (
+  <h1 className={`question ${text.length > 70 ? 'long' : ''}`}>{text}</h1>
 );
 
 export const JokerIcon = ({ joker }: { joker: Joker }) => (

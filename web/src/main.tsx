@@ -1,16 +1,16 @@
-import { type FormEvent, lazy, StrictMode, Suspense, useState } from 'react';
+import { type FormEvent, lazy, type ReactNode, StrictMode, Suspense, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { CODE, type ClientMessage } from '../../game/protocol.ts';
+import { type ClientMessage, CODE, type Refusal } from '../../game/protocol.ts';
 import { randomId } from './connection.ts';
 import { Connected, useGame } from './game.tsx';
 import { Phone } from './Phone.tsx';
 import { forget, recall, remember } from './storage.ts';
 import './style.css';
 
-// Phones don't need these two, and phones are the ones on slow Wi-Fi.
+// Phones don't need these, and phones are the ones on slow Wi-Fi.
 const Screen = lazy(async () => ({ default: (await import('./Screen.tsx')).Screen }));
 const Host = lazy(async () => ({ default: (await import('./Host.tsx')).Host }));
-const AskForKey = lazy(async () => ({ default: (await import('./Host.tsx')).AskForKey }));
+const AskForKey = lazy(async () => ({ default: (await import('./Home.tsx')).AskForKey }));
 
 /** The secret this phone is known by in this game. It is what makes it the same team tomorrow. */
 function phoneToken(code: string): string {
@@ -31,37 +31,49 @@ function keyFromLink(): string | null {
   return key;
 }
 
+const codeInAddress = () => {
+  const code = location.pathname.split('/')[2]?.toUpperCase() ?? '';
+  return CODE.test(code) ? code : undefined;
+};
+
 function App() {
-  const [, first = '', second = ''] = location.pathname.split('/');
-  if (first === 'host') return <HostPage code={second.toUpperCase()} />;
-  if (first === 'screen') {
-    const code = second.toUpperCase();
-    if (!CODE.test(code)) return <AskForCode to="/screen/" title="Big screen" />;
-    return (
-      <Connected hello={() => ({ t: 'hello', role: 'screen', code })}>
-        <NoSuchGame to="/screen/" title="Big screen">
-          <Screen />
-        </NoSuchGame>
-      </Connected>
-    );
-  }
+  const first = location.pathname.split('/')[1] ?? '';
+  if (first === 'screen' || first === 'host') return <WithKey role={first} />;
+  if (first === 'watch') return <AskForCode to="/screen/" title="Watch a game" />;
   const code = first.toUpperCase();
   if (!CODE.test(code)) return <AskForCode to="/" title="Join the quiz" wrong={first !== ''} />;
+  const hello = (): ClientMessage => ({ t: 'hello', role: 'team', code, token: phoneToken(code) });
   return (
-    <Connected hello={() => ({ t: 'hello', role: 'team', code, token: phoneToken(code) })}>
-      <NoSuchGame to="/" title="Join the quiz">
+    <Connected hello={hello} sleeps>
+      <Unless
+        refused={(why) =>
+          why === 'removed' ? (
+            <Notice title="Your team was taken out of the game.">
+              <button type="button" className="main" onClick={() => location.reload()}>
+                Join again
+              </button>
+            </Notice>
+          ) : (
+            <AskForCode to="/" title="Join the quiz" wrong />
+          )
+        }
+      >
         <Phone />
-      </NoSuchGame>
+      </Unless>
     </Connected>
   );
 }
 
-function HostPage({ code }: { code: string }) {
+/** The shared display and the remote: both run the game, so both hold the key. */
+function WithKey({ role }: { role: 'screen' | 'host' }) {
   const [key, setKey] = useState(keyFromLink);
   const [wrong, setWrong] = useState(false);
-  if (!key) {
+  // Anyone may watch a game on a display. Starting one, or running it, takes the key.
+  const mayWatch = role === 'screen' && codeInAddress() !== undefined;
+  if (!key && !mayWatch) {
     return (
       <AskForKey
+        title={role === 'screen' ? 'Quizzage' : 'Remote control'}
         wrong={wrong}
         onKey={(typed) => {
           remember('key', typed);
@@ -72,54 +84,66 @@ function HostPage({ code }: { code: string }) {
   }
   const hello = (): ClientMessage => {
     // Read each time: a new game puts its code in the address.
-    const now = location.pathname.split('/')[2]?.toUpperCase() ?? code;
-    return { t: 'hello', role: 'host', key, ...(CODE.test(now) && { code: now }) };
+    const code = codeInAddress();
+    return role === 'host'
+      ? { t: 'hello', role, key: key ?? '', ...(code && { code }) }
+      : { t: 'hello', role, ...(key && { key }), ...(code && { code }) };
+  };
+  const tryAgain = () => {
+    forget('key');
+    setWrong(true);
+    setKey(null);
   };
   return (
     <Connected key={key} hello={hello}>
-      <Refused
-        onWrongKey={() => {
-          forget('key');
-          setWrong(true);
-          setKey(null);
-        }}
+      <Unless
+        refused={(why) =>
+          why === 'no-game' ? (
+            <Notice title="That game isn’t here any more.">
+              <a className="button main" href={`/${role}`}>
+                Start another
+              </a>
+            </Notice>
+          ) : (
+            <Notice
+              title={
+                why === 'wrong-key'
+                  ? 'That isn’t the key.'
+                  : 'Too many tries. Wait a minute, then try again.'
+              }
+            >
+              <button type="button" className="main" onClick={tryAgain}>
+                {mayWatch ? 'Just watch' : 'Try again'}
+              </button>
+            </Notice>
+          )
+        }
       >
-        <Host />
-      </Refused>
+        {role === 'screen' ? <Screen /> : <Host />}
+      </Unless>
     </Connected>
   );
 }
 
-function Refused({ onWrongKey, children }: { onWrongKey: () => void; children: React.ReactNode }) {
-  const { refused } = useGame();
-  if (!refused) return children;
-  const text = {
-    'no-game': 'That game isn’t here any more.',
-    'wrong-key': 'That isn’t the key.',
-    'too-many-tries': 'Too many tries. Wait a minute, then try again.',
-  }[refused];
-  return (
-    <main className="host">
-      <div className="message">
-        <h1>{text}</h1>
-        {refused === 'no-game' ? (
-          <a className="button main" href="/host">
-            Start another
-          </a>
-        ) : (
-          <button type="button" className="main" onClick={onWrongKey}>
-            Try again
-          </button>
-        )}
-      </div>
-    </main>
-  );
+function Unless({
+  refused,
+  children,
+}: {
+  refused: (why: Refusal) => ReactNode;
+  children: ReactNode;
+}) {
+  const { refused: why } = useGame();
+  return why ? refused(why) : children;
 }
 
-function NoSuchGame(props: { to: string; title: string; children: React.ReactNode }) {
-  const { refused } = useGame();
-  return refused ? <AskForCode to={props.to} title={props.title} wrong /> : props.children;
-}
+const Notice = ({ title, children }: { title: string; children: ReactNode }) => (
+  <main className="host">
+    <div className="message">
+      <h1>{title}</h1>
+      {children}
+    </div>
+  </main>
+);
 
 function AskForCode({ to, title, wrong = false }: { to: string; title: string; wrong?: boolean }) {
   const [code, setCode] = useState('');

@@ -42,6 +42,7 @@ export class TestClient<V extends View = View> {
     return client;
   }
 
+  /** A display that only watches. */
   static async screen(url: string, code: string) {
     const client = await TestClient.open<ScreenView>(url, { t: 'hello', role: 'screen', code });
     await client.until(() => true);

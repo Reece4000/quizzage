@@ -29,8 +29,8 @@ function keptKey(dataDir: string): string {
   return key;
 }
 
-/** A socket that has been silent this long is gone, however open it looks. */
-const CHECK_EVERY_MS = 15_000;
+/** A phone that has been silent for a whole one of these is gone, however open its line looks. */
+const CHECK_EVERY_MS = 3000;
 
 export async function startServer(config: Config): Promise<Running> {
   const http = createServer();

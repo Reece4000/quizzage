@@ -36,6 +36,8 @@ export interface Team {
   tokenHash: string;
   /** Can go below zero. */
   score: number;
+  /** What its score was when the round began. */
+  roundStart: number;
   jokers: Hand;
 }
 
@@ -81,35 +83,38 @@ export interface Run {
   ms: number | null;
 }
 
-interface Timed {
+/** When a phase began, and when the game moves on from it by itself. */
+export interface Timed {
   startedAt: number;
   deadline: number;
 }
 
-export type Phase =
-  | { name: 'lobby' }
-  | { name: 'intro'; round: number }
-  | ({ name: 'joker'; round: number; index: number; plays: Play[] } & Timed)
-  | ({ name: 'answer'; round: number; index: number; plays: Play[]; answers: Answer[] } & Timed)
-  | {
-      name: 'reveal';
-      round: number;
-      index: number;
-      plays: Play[];
-      answers: Answer[];
-      results: Record<string, TeamResult>;
-    }
-  | { name: 'scores'; round: number }
-  | ({ name: 'speed'; round: number; runs: Record<string, Run>; finished: string[] } & Timed)
-  | {
+interface OnRound {
+  round: number;
+}
+
+interface OnQuestion extends OnRound {
+  index: number;
+  plays: Play[];
+}
+
+export type TimedPhase =
+  | ({ name: 'intro' } & OnRound & Timed)
+  | ({ name: 'joker' } & OnQuestion & Timed)
+  | ({ name: 'answer'; answers: Answer[] } & OnQuestion & Timed)
+  | ({ name: 'reveal'; answers: Answer[]; results: Record<string, TeamResult> } & OnQuestion & Timed)
+  | ({ name: 'scores' } & OnRound & Timed)
+  | ({ name: 'speed'; runs: Record<string, Run>; finished: string[] } & OnRound & Timed)
+  | ({
       name: 'speedResults';
-      round: number;
       runs: Record<string, Run>;
       finished: string[];
       /** The jokers each finishing team won. */
       won: Record<string, Hand>;
-    }
-  | { name: 'final' };
+    } & OnRound &
+      Timed);
+
+export type Phase = { name: 'lobby' } | TimedPhase | { name: 'final' };
 
 export interface Game {
   code: string;
@@ -120,6 +125,8 @@ export interface Game {
   phase: Phase;
   /** Goes up by one at each change of phase, so a message meant for an earlier one can be told. */
   step: number;
+  /** When the game was paused, if it is. Nothing counts until it goes on. */
+  pausedAt: number | null;
   /** What became of each tap on this question, so the same tap sent again changes nothing. */
   taps: Record<string, { outcome: AnswerOutcome; seq: number }>;
   /** Number and time of the last event. */
@@ -147,7 +154,11 @@ export type EventBody =
   | { type: 'timeup'; step: number }
   | { type: 'joker'; team: string; q: string; joker: Joker; target?: string }
   | { type: 'answer'; team: string; q: string; choice: number; tap: string }
-  | { type: 'resumed' };
+  | { type: 'removed'; team: string }
+  | { type: 'paused' }
+  | { type: 'unpaused' }
+  /** The server came back after a restart. */
+  | { type: 'restarted' };
 
 export type GameEvent = EventBody & Stamp;
 
@@ -155,6 +166,7 @@ export type AnswerOutcome =
   | 'locked' // the team's answer
   | 'already' // the team had already answered
   | 'late' // after the deadline, or the question is over
+  | 'paused' // nothing counts now; tap again when the game goes on
   | 'blocked' // the team can't answer this one
   | 'removed' // a 50/50 took that answer away
   | 'right' // speed round: on to the next
@@ -164,6 +176,7 @@ export type AnswerOutcome =
 
 export type JokerOutcome =
   | 'played'
+  | 'paused'
   | 'too-late' // jokers aren't being picked for that question
   | 'already' // the team has already played one on this question
   | 'spent'
