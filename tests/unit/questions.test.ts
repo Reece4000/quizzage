@@ -4,15 +4,15 @@ import { climb, NotEnoughQuestions, pickRounds, problemWith } from '../../game/p
 import { DEFAULT_SETTINGS, settingsWith } from '../../game/settings.ts';
 import { bank, seeded } from './helpers.ts';
 
-test('round, speed round, round, speed round, round; 10 questions and 5', () => {
+test('round, speed round, round, speed round, round; 10 questions, and 5 with 15 to spare', () => {
   const rounds = pickRounds(bank(), DEFAULT_SETTINGS, seeded(1));
   assert.deepEqual(
     rounds.map((round) => [round.kind, round.questions.length]),
     [
       ['round', 10],
-      ['speed', 5],
+      ['speed', 20],
       ['round', 10],
-      ['speed', 5],
+      ['speed', 20],
       ['round', 10],
     ],
   );
@@ -22,13 +22,16 @@ test('over many games: no repeats, each round rises, speed rounds are easy', () 
   for (let seed = 0; seed < 50; seed++) {
     const rounds = pickRounds(bank(12), DEFAULT_SETTINGS, seeded(seed));
     const ids = rounds.flatMap((round) => round.questions.map((q) => q.id));
-    assert.equal(new Set(ids).size, 40);
+    assert.equal(new Set(ids).size, ids.length);
     for (const round of rounds) {
       const levels = round.questions.map((q) => q.difficulty);
-      assert.deepEqual(
-        levels,
-        round.kind === 'speed' ? [1, 1, 1, 2, 2] : [1, 1, 2, 2, 3, 3, 4, 4, 5, 5],
-      );
+      if (round.kind === 'round') assert.deepEqual(levels, [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
+      else {
+        assert.deepEqual(levels.slice(0, 5), [1, 1, 1, 2, 2]);
+        // 24 easy ones in this bank, less 12 for the rounds and 10 for these, is 1 spare each.
+        assert.equal(levels.length, 6);
+        assert.ok(levels.every((level) => level <= 2));
+      }
     }
   }
 });

@@ -47,24 +47,26 @@ test('a question, moment by moment', () => {
   table.next();
   assert.deepEqual(display.hear(), ['round-opened']);
   table.next();
-  assert.deepEqual(display.hear(), []);
+  assert.deepEqual(display.hear(), ['jokers-opened']);
   table.joker('a', 'thief', 'b');
-  assert.deepEqual(display.hear(), ['joker-played a']);
+  assert.deepEqual(display.hear(), ['team-ready a'], 'and nothing about a joker');
   table.send({ type: 'paused' });
   assert.deepEqual(display.hear(), ['paused']);
   table.send({ type: 'unpaused' });
   assert.deepEqual(display.hear(), ['unpaused']);
   table.next();
-  const [opened] = display.look();
-  assert.ok(opened?.name === 'question-opened');
-  assert.deepEqual(
-    opened.plays.map((play) => [play.team.id, play.joker, play.target?.id]),
-    [['a', 'thief', 'b']],
-  );
+  assert.deepEqual(display.look(), [{ name: 'question-opened' }]);
   table.wrong('a');
   assert.deepEqual(display.hear(), ['team-answered a']);
   table.right('b');
-  assert.deepEqual(display.hear(), ['reveal', 'scores-moved a']);
+  const [reveal, moved] = display.look();
+  assert.ok(reveal?.name === 'reveal' && moved?.name === 'scores-moved');
+  assert.equal(reveal.right, 1);
+  assert.deepEqual(
+    reveal.plays.map((play) => [play.team.id, play.joker, play.target?.id, play.stolen]),
+    [['a', 'thief', 'b', 10]],
+    'only now is the thief unmasked',
+  );
 });
 
 test('who won a round, a speed round and the game', () => {
@@ -78,7 +80,7 @@ test('who won a round, a speed round and the game', () => {
   assert.deepEqual(display.hear(), ['round-won b']);
 
   table.to('speed');
-  assert.deepEqual(display.hear(), ['question-opened']);
+  assert.deepEqual(display.hear(), ['race-started']);
   table.right('a');
   assert.deepEqual(display.hear(), ['team-answered a']);
   for (let i = 0; i < 4; i++) table.right('a');

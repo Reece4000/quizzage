@@ -14,7 +14,7 @@ test.beforeAll(async () => {
   server = await launch({
     introSeconds: 2,
     jokerSeconds: 3,
-    revealSeconds: 2,
+    revealSeconds: 3,
     scoresSeconds: 2,
     speedResultsSeconds: 2,
     speedWaitSeconds: 1,
@@ -37,7 +37,7 @@ interface Heard {
 }
 
 test('a whole game, run by the display', async ({ browser }) => {
-  test.setTimeout(400_000);
+  test.setTimeout(700_000);
   const heard: Heard[] = [];
   const problems: string[] = [];
   const meet = (page: Page, who: string) => {
@@ -82,7 +82,11 @@ test('a whole game, run by the display', async ({ browser }) => {
     if (score === best) {
       await expect(phone.page.getByRole('heading', { name: /You won/ })).toBeVisible();
       await expect(display.locator('.winner')).toContainText(phone.name);
-    } else await expect(party.row(phone.name).locator('> b')).toHaveText(shown);
+    }
+    const place = display.locator('.podium li, .standings li', { hasText: phone.name });
+    await expect(place.locator(':scope > b, .block > span')).toHaveText(
+      new RegExp(`^${shown}( points)?$`),
+    );
   }
   // Nobody asked for a new phase but the clock, once the space bar had started it.
   expect(lines.filter(({ type }) => type === 'next')).toHaveLength(1);
@@ -145,6 +149,7 @@ async function question(party: Party, phones: Phone[], round: number, n: number)
     if (i === 0) await expect(party.row(phone.name)).toHaveClass(/answered/);
   }
   await revealed(party, phones);
+  await allFits(party);
   return undefined;
 }
 
@@ -154,8 +159,10 @@ async function revealed(party: Party, phones: Phone[]) {
   const asked = await display.locator('h1.question').innerText();
   await expect(display.locator('.answers .correct')).toContainText(rightAnswer(asked));
   for (const phone of phones) await phone.page.locator('.result').waitFor();
-  expect(await fits(display)).toBe(true);
 }
+
+/** Last, because it waits for everything to land, and by then the phones may have moved on. */
+const allFits = async ({ display }: Party) => expect(await fits(display)).toBe(true);
 
 /** One phone's Wi-Fi dies in the middle of a question. It taps all the same, and it counts. */
 async function dropped(party: Party, phones: Phone[], far: Phone) {
@@ -172,6 +179,7 @@ async function dropped(party: Party, phones: Phone[], far: Phone) {
   await revealed(party, phones);
   await expect(far.page.getByRole('heading', { name: 'Right!' })).toBeVisible();
   await expect(far.page.getByText('5th right answer')).toBeVisible();
+  await allFits(party);
 }
 
 async function speedRound(party: Party, number: number) {
@@ -183,7 +191,7 @@ async function speedRound(party: Party, number: number) {
   for (const phone of order) {
     await phone.question.waitFor();
     if (phone === order[0]) {
-      await (await phone.button(false)).click();
+      await phone.stumble();
       await expect(phone.page.locator('.wait')).toBeVisible();
       await expect(phone.page.locator('.wait')).toBeHidden();
     }
@@ -197,7 +205,10 @@ async function speedRound(party: Party, number: number) {
   }
 }
 
-/** No question before it opens, and no right answer before the reveal, in anything that was sent. */
+/**
+ * In anything that was sent: no question before it opens, no right answer before the reveal, and no
+ * word to the display about a joker until then either.
+ */
 function noSecrets(heard: Heard[], rounds: ReturnType<typeof roundsOf>) {
   const seen = new Set<string>();
   for (const { who, text, message } of heard) {
@@ -211,8 +222,14 @@ function noSecrets(heard: Heard[], rounds: ReturnType<typeof roundsOf>) {
     seen.add(`${message.view.role} ${stage.name}`);
     if (stage.name === 'lobby' || stage.name === 'final') continue;
     const { round, question: n } = stage.where;
-    // Those the game had come to by then.
-    const open = stage.name === 'intro' || stage.name === 'joker' ? n - 1 : n;
+    const { role } = message.view;
+    const racing = stage.name === 'speed' || stage.name === 'countdown';
+    const shut = racing || stage.name === 'intro' || stage.name === 'joker';
+    // Those the game had come to by then. A race is run on the phones, each at its own question.
+    const open = stage.name === 'speed' && role === 'team' ? Infinity : shut ? n - 1 : n;
+    if (role === 'screen' && (stage.name === 'joker' || stage.name === 'answer')) {
+      expect(text, `${who}, ${stage.name}`).not.toMatch(/thief|block|double|fifty/i);
+    }
     for (const [r, { questions }] of rounds.entries()) {
       for (const [i, { text: words }] of questions.entries()) {
         const come = r < round - 1 || (r === round - 1 && i < open);
@@ -220,9 +237,11 @@ function noSecrets(heard: Heard[], rounds: ReturnType<typeof roundsOf>) {
       }
     }
     if (stage.name === 'reveal') continue;
-    const now = rounds[round - 1]?.questions[n - 1];
+    const asked = rounds[round - 1]?.questions ?? [];
     expect(text, `${who}, ${stage.name}`).not.toMatch(/"(correct|fact|difficulty|earned)":|"right":(true|false)/);
-    if (now?.fact) expect(text, `${who}, ${stage.name}`).not.toContain(now.fact);
+    for (const { fact } of asked.slice(racing ? 0 : n - 1, racing ? undefined : n)) {
+      if (fact) expect(text, `${who}, ${stage.name}`).not.toContain(fact);
+    }
   }
   // That all of it was looked at, for phones and for the display.
   for (const role of ['team', 'screen']) {
