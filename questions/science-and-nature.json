@@ -479,11 +479,11 @@
     "id": "science-and-nature-049",
     "category": "science-and-nature",
     "difficulty": 5,
-    "question": "On which planet is a day longer than a year?",
+    "question": "Which planet takes longer to spin round once than to go round the Sun?",
     "correct": "Venus",
     "wrong": ["Mercury", "Mars", "Neptune"],
     "for": "kids",
-    "fact": "It takes 243 Earth days to turn round once, and 225 to go round the Sun.",
+    "fact": "One spin takes 243 Earth days, and one trip round the Sun takes 225.",
     "source": "https://en.wikipedia.org/wiki/Venus"
   },
   {

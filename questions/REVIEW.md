@@ -577,7 +577,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | The metal hafnium takes its name from the Latin name of which capital city?<br><sub>It was discovered there in the 1920s.</sub> | **Copenhagen** | Helsinki · Stockholm · Budapest | [046](https://en.wikipedia.org/wiki/Hafnium) |
 | What are you doing if you enjoy some nephelococcygia? | **Finding shapes in clouds** | Listening to frogs · Counting sheep · Skimming stones | [047](https://en.wiktionary.org/wiki/nephelococcygia) |
 | 🧒 Which dwarf planet is in the asteroid belt? | **Ceres** | Pluto · Eris · Makemake | [048](https://en.wikipedia.org/wiki/Ceres_%28dwarf_planet%29) |
-| 🧒 On which planet is a day longer than a year?<br><sub>It takes 243 Earth days to turn round once, and 225 to go round the Sun.</sub> | **Venus** | Mercury · Mars · Neptune | [049](https://en.wikipedia.org/wiki/Venus) |
+| 🧒 Which planet takes longer to spin round once than to go round the Sun?<br><sub>One spin takes 243 Earth days, and one trip round the Sun takes 225.</sub> | **Venus** | Mercury · Mars · Neptune | [049](https://en.wikipedia.org/wiki/Venus) |
 | 🧒 What is a baby echidna called?<br><sub>It hatches from an egg, though the echidna is a mammal.</sub> | **A puggle** | A joey · A hoglet · A squab | [050](https://en.wikipedia.org/wiki/Echidna) |
 | 🧒 Only one of these is a prime number. Which?<br><sub>51 is 3 times 17, 57 is 3 times 19, and 91 is 7 times 13.</sub> | **97** | 51 · 57 · 91 | [051](https://en.wikipedia.org/wiki/List_of_prime_numbers) |
 
@@ -674,7 +674,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | --- | --- | --- | --- |
 | How many points is a Z worth in Scrabble?<br><sub>Only Q is worth as much.</sub> | **10** | 4 · 5 · 8 | [011](https://en.wikipedia.org/wiki/Scrabble_letter_distributions) |
 | In chess, the queen moves like which two other pieces put together? | **Rook and bishop** | Rook and knight · Bishop and knight · King and knight | [012](https://en.wikipedia.org/wiki/Queen_%28chess%29) |
-| Which was the first city to hold the Summer Olympics three times?<br><sub>They were in 1908, 1948 and 2012.</sub> | **London** | Paris · Athens · Los Angeles | [013](https://en.wikipedia.org/wiki/2012_Summer_Olympics) |
+| Which was the first city to hold the Summer Olympics three times?<br><sub>They were in 1908, 1948 and 2012.</sub> | **London** | Paris · Tokyo · Los Angeles | [013](https://en.wikipedia.org/wiki/2012_Summer_Olympics) |
 | At which bridge does the Oxford and Cambridge Boat Race start?<br><sub>The crews row up the river while the tide is coming in.</sub> | **Putney Bridge** | Hammersmith Bridge · Tower Bridge · Chiswick Bridge | [014](https://en.wikipedia.org/wiki/The_Boat_Race) |
 | Who won the women's singles at Wimbledon nine times, a record? | **Martina Navratilova** | Billie Jean King · Steffi Graf · Serena Williams | [015](https://en.wikipedia.org/wiki/Martina_Navratilova) |
 | 👵 Who was the first to run a mile in under four minutes, in 1954?<br><sub>It took him 3 minutes 59.4 seconds, in Oxford.</sub> | **Roger Bannister** | Chris Chataway · Gordon Pirie · Sebastian Coe | [016](https://en.wikipedia.org/wiki/Roger_Bannister) |
@@ -693,7 +693,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 The World Cup was stolen in London in 1966. Who found it?<br><sub>It was beside a parked car, wrapped in newspaper.</sub> | **A dog called Pickles** | A bus driver · Two schoolboys · A window cleaner | [024](https://en.wikipedia.org/wiki/Pickles_%28dog%29) |
 | 🧒 What does Pikachu turn into when it evolves?<br><sub>Pichu is what it was before.</sub> | **Raichu** | Pichu · Eevee · Jolteon | [025](https://en.wikipedia.org/wiki/Pikachu) |
 | 🧒 What is the money called in Roblox?<br><sub>V-Bucks are the money in Fortnite.</sub> | **Robux** | V-Bucks · Blockcoins · Minecoins | [026](https://en.wikipedia.org/wiki/Roblox) |
-| 🧒 In the Legend of Zelda games, what is the name of the hero you play?<br><sub>Zelda is the princess. Epona is his horse.</sub> | **Link** | Zelda · Ganon · Epona | [027](https://en.wikipedia.org/wiki/Link_%28The_Legend_of_Zelda%29) |
+| 🧒 In the Legend of Zelda games, what is the name of the hero you usually play?<br><sub>Zelda is the princess. Epona is his horse.</sub> | **Link** | Zelda · Ganon · Epona | [027](https://en.wikipedia.org/wiki/Link_%28The_Legend_of_Zelda%29) |
 
 ### Sport and games 5: one or two teams in the room
 

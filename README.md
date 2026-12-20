@@ -40,6 +40,8 @@ The order in which answers arrive decides the points:
 
 No answer is always 0, so you can hold back.
 
+The last round starts harder than the others. Every round has some questions that children may find easier than the adults do, and some for whoever remembers the 1950s and 1960s. The last round has the most.
+
 Before each question a team can play one **joker**, without knowing what the question is. Everyone starts with two of each:
 
 - **50/50** takes away two wrong answers.
