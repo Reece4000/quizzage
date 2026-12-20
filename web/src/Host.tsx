@@ -76,6 +76,8 @@ function Now({ view }: { view: HostView }) {
           <p>{ruleOf(stage.where.plan, stage.where.questions)}</p>
         </>
       );
+    case 'countdown':
+      return <h1>3, 2, 1…</h1>;
     case 'joker':
       return (
         <>
@@ -97,8 +99,7 @@ function Now({ view }: { view: HostView }) {
           </ul>
           <p>
             <b>
-              {teams.filter((team) => team.status === 'answered').length} of{' '}
-              {teams.filter((team) => team.status !== 'blocked').length}
+              {teams.filter((team) => team.status === 'answered').length} of {teams.length}
             </b>{' '}
             have answered
           </p>
@@ -189,6 +190,8 @@ function nextUp(stage: RoomStage): [string, boolean] | null {
       return ['Start the quiz', false];
     case 'intro':
       return [stage.where.plan.kind === 'speed' ? 'Go!' : 'First question', false];
+    case 'countdown':
+      return ['Go now', true];
     case 'joker':
       return ['Show the question now', true];
     case 'answer':

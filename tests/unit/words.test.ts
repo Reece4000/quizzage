@@ -8,9 +8,9 @@ test('each round of a game says its rule in one sentence', () => {
     DEFAULT_SETTINGS.rounds.map((plan) => ruleOf(plan, 5)),
     [
       'Every right answer scores, and the quickest scores most.',
-      'Answer all 5 questions as fast as you can: the quicker you finish, the more jokers you win.',
+      'Get 5 right as fast as you can: the quicker you finish, the more jokers you win.',
       'Only the three quickest right answers score, and a wrong answer loses 5 points.',
-      'Answer all 5 questions as fast as you can: the quicker you finish, the more jokers you win.',
+      'Get 5 right as fast as you can: the quicker you finish, the more jokers you win.',
       'Only the quickest right answer scores, and a wrong answer loses 10 points.',
     ],
   );

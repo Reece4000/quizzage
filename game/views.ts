@@ -1,10 +1,12 @@
 // What each screen is told. Everything a phone, the shared display or the remote receives about a
 // game is built here, so this is the one place a secret could get out:
 // - no question while jokers are being picked, to anyone;
+// - no word of who played which joker before the reveal, except to a team that is blocked. A team
+//   that knew it was being stolen from would get the question wrong on purpose;
 // - no right answer before the reveal, not even to the display that runs the game, as whoever
 //   started it there may be playing too.
-import { blockOn, canPlay, hasFifty, hasPlayed, isTaken } from './jokers.ts';
-import { questionAt, secondsFor } from './engine.ts';
+import { blockOn, canPlay, hasFifty, isTaken } from './jokers.ts';
+import { questionAt, secondsFor, waitedFor } from './engine.ts';
 import { standings } from './scoring.ts';
 import type { RoundPlan } from './settings.ts';
 import {
@@ -42,9 +44,10 @@ export interface LiveTeam extends TeamLabel {
   score: number;
   /** What it has just got: for a question at the reveal, or for the whole round after it. */
   gained: number | null;
-  /** What it has done in this phase. Never whether it was right. */
-  status: 'played' | 'answered' | 'blocked' | 'finished' | null;
-  /** In a speed round: questions answered, of how many. */
+  /** What it has done in this phase. Never whether it was right, nor anything about a joker:
+   * a team that has played one and a team that keeps its own are both just ready. */
+  status: 'ready' | 'answered' | 'finished' | null;
+  /** In a speed round: how many it has got right. */
   done: number;
 }
 
@@ -64,7 +67,7 @@ export interface ShownPlay {
   team: TeamLabel;
   joker: Joker;
   target: TeamLabel | null;
-  /** At the reveal, what a thief came away with. */
+  /** What a thief came away with. */
   stolen?: number;
 }
 
@@ -91,6 +94,7 @@ export interface Target extends TeamLabel {
 export type TeamStage =
   | { name: 'lobby'; teams: number }
   | { name: 'intro'; where: Where }
+  | { name: 'countdown'; where: Where }
   | {
       name: 'joker';
       where: Where;
@@ -128,7 +132,6 @@ export type TeamStage =
       where: Where;
       /** null once the team has finished. */
       question: OpenQuestion | null;
-      tried: number[];
       waitUntil: number;
       waitSeconds: number;
       /** From 1, once the team has finished. */
@@ -142,7 +145,12 @@ export interface TeamView {
   role: 'team';
   code: string;
   team: TeamLabel & { score: number; jokers: Hand };
+  /** Sent back with "ready", so that it can't count for a later screen. */
+  step: number;
   clock: Clock | null;
+  /** Whether this team has said it's ready, and how many others the game is waiting for. null when
+   * the game doesn't ask. */
+  ready: { said: boolean; others: number } | null;
   stage: TeamStage;
 }
 
@@ -150,8 +158,9 @@ export interface TeamView {
 export type RoomStage =
   | { name: 'lobby' }
   | { name: 'intro'; where: Where }
+  | { name: 'countdown'; where: Where }
   | { name: 'joker'; where: Where }
-  | { name: 'answer'; where: Where; question: OpenQuestion; plays: ShownPlay[] }
+  | { name: 'answer'; where: Where; question: OpenQuestion }
   | {
       name: 'reveal';
       where: Where;
@@ -210,7 +219,11 @@ function whereIs(game: Game, round: number, index = 0): Where {
     plan,
     number: game.rounds.slice(0, round + 1).filter((r) => r.kind === plan.kind).length,
     question: index + 1,
-    questions: game.rounds[round]?.questions.length ?? 0,
+    // A speed round has spare questions, which nobody needs to know of.
+    questions:
+      plan.kind === 'speed'
+        ? game.settings.questionsPerSpeedRound
+        : (game.rounds[round]?.questions.length ?? 0),
   };
 }
 
@@ -249,8 +262,19 @@ export function teamView(game: Game, id: string): TeamView {
     role: 'team',
     code: game.code,
     team: { ...label(team), score: team.score, jokers: team.jokers },
+    step: game.step,
     clock: clockOf(game),
+    ready: readyOf(game, id),
     stage: teamStage(game, game.phase, team),
+  };
+}
+
+function readyOf(game: Game, id: string): TeamView['ready'] {
+  if (!('ready' in game.phase)) return null;
+  const waiting = waitedFor(game) ?? [];
+  return {
+    said: !waiting.includes(id),
+    others: waiting.filter((other) => other !== id).length,
   };
 }
 
@@ -260,7 +284,8 @@ function teamStage(game: Game, phase: Phase, team: Team): TeamStage {
     case 'lobby':
       return { name: 'lobby', teams: game.teams.length };
     case 'intro':
-      return { name: 'intro', where: whereIs(game, phase.round) };
+    case 'countdown':
+      return { name: phase.name, where: whereIs(game, phase.round) };
     case 'joker': {
       const { round, index, plays } = phase;
       const played = plays.find((play) => play.team === team.id);
@@ -327,9 +352,8 @@ function teamStage(game: Game, phase: Phase, team: Team): TeamStage {
       const playing = run !== undefined && run.ms === null;
       return {
         name: 'speed',
-        where: whereIs(game, round, playing ? run.index : 0),
+        where: whereIs(game, round, playing ? run.right : 0),
         question: playing ? openQuestion(game, round, run.index) : null,
-        tried: run?.tried ?? [],
         waitUntil: run?.waitUntil ?? 0,
         waitSeconds: settings.speedWaitSeconds,
         finished: finishedAt(finished, team.id),
@@ -361,6 +385,7 @@ function roomStage(game: Game): RoomStage {
     case 'final':
       return { name: phase.name };
     case 'intro':
+    case 'countdown':
     case 'scores':
     case 'speed':
       return { name: phase.name, where: whereIs(game, phase.round) };
@@ -371,7 +396,6 @@ function roomStage(game: Game): RoomStage {
         name: 'answer',
         where: whereIs(game, phase.round, phase.index),
         question: openQuestion(game, phase.round, phase.index),
-        plays: shownPlays(game, phase.plays),
       };
     case 'reveal': {
       const { round, index, plays, answers, results } = phase;
@@ -406,19 +430,13 @@ function roomStage(game: Game): RoomStage {
   }
 }
 
-function statusOf({ phase }: Game, team: string): LiveTeam['status'] {
-  switch (phase.name) {
-    case 'joker':
-      // That it played, not what: the thief's target shouldn't see it coming.
-      return hasPlayed(phase.plays, team) ? 'played' : null;
-    case 'answer':
-      if (blockOn(phase.plays, team)) return 'blocked';
-      return phase.answers.some((answer) => answer.team === team) ? 'answered' : null;
-    case 'speed':
-      return phase.finished.includes(team) ? 'finished' : null;
-    default:
-      return null;
+function statusOf(game: Game, team: string): LiveTeam['status'] {
+  const { phase } = game;
+  if ('ready' in phase) return waitedFor(game)?.includes(team) ? null : 'ready';
+  if (phase.name === 'answer') {
+    return phase.answers.some((answer) => answer.team === team) ? 'answered' : null;
   }
+  return phase.name === 'speed' && phase.finished.includes(team) ? 'finished' : null;
 }
 
 function gainedBy({ phase }: Game, team: Team): number | null {
@@ -440,7 +458,7 @@ const liveTeams = (game: Game, here: ReadonlySet<string>): LiveTeam[] =>
         score,
         gained: gainedBy(game, team),
         status: statusOf(game, id),
-        done: game.phase.name === 'speed' ? (game.phase.runs[id]?.index ?? 0) : 0,
+        done: game.phase.name === 'speed' ? (game.phase.runs[id]?.right ?? 0) : 0,
       },
     ];
   });

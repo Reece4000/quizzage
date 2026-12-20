@@ -297,6 +297,11 @@ export class Connection {
     this.#send({ t: 'joker', ...joker });
   }
 
+  /** Nothing more to do on this screen. */
+  ready(step: number): void {
+    this.#send({ t: 'ready', step });
+  }
+
   create(): void {
     this.#set({ problem: null });
     this.#send({ t: 'create' });

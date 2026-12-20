@@ -1,14 +1,13 @@
 // The shared display: the quiz master. The whole room looks at it, so it is read from across the
 // room, and the scores and the state of every phone are always on it. With the key it also runs
 // the game, with a few small controls that stay out of the way.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { renderSVG } from 'uqr';
 import type { Moment } from '../../game/moments.ts';
 import { JOKERS, type Joker } from '../../game/types.ts';
 import type {
   Clock,
   LiveTeam,
-  OpenQuestion,
   RoomStage,
   ScreenView,
   ShownAnswer,
@@ -16,20 +15,23 @@ import type {
   Where,
 } from '../../game/views.ts';
 import { categoryName, JOKER_WORDS, score, signed } from '../../game/words.ts';
+import { podiumTimes, REVEAL } from './beats.ts';
 import { useAwake, useConnection, useGame, useTimeLeft } from './game.tsx';
 import { Home } from './Home.tsx';
 import { useMoments } from './moments.ts';
+import { Climbing, Later, Sky, type SkyHandle, useCurtain, useGlide } from './motion.tsx';
 import {
   Countdown,
   JokerIcon,
   Message,
   OfflineNote,
-  QuestionText,
   roundTitle,
   RoundRule,
   Shape,
   TeamName,
 } from './parts.tsx';
+import { Sound } from './sound/index.ts';
+import './show.css';
 
 type Stage<N extends RoomStage['name']> = Extract<RoomStage, { name: N }>;
 
@@ -45,36 +47,96 @@ export function Screen() {
   );
 }
 
-function Display({ view }: { view: ScreenView }) {
-  const { stage, teams, clock, runs } = view;
-  const [news, setNews] = useState<{ text: string; id: number } | null>(null);
-  const [asking, setAsking] = useState<LiveTeam | null>(null);
+/** What stays up, with parts of it changing, has one name. A new name is a new scene. */
+function sceneOf(stage: RoomStage): string {
+  if ('question' in stage) return `question ${stage.question.q}`;
+  return 'where' in stage ? `${stage.name} ${stage.where.round}.${stage.where.question}` : stage.name;
+}
 
-  // Every moment of the game comes through here. This is where sounds and transitions start.
-  const hear = useCallback((moment: Moment) => {
-    const text = newsOf(moment);
-    if (text) setNews((last) => ({ text, id: (last?.id ?? 0) + 1 }));
-  }, []);
+function Display({ view }: { view: ScreenView }) {
+  const { clock, runs, step } = view;
+  // A second screen in the same room starts quiet, so that there is only one band.
+  const [sound] = useState(() => new Sound(!runs));
+  useEffect(() => sound.start(), [sound]);
+  const { shown, curtain } = useCurtain(view);
+  const { stage, teams } = shown;
+  const sky = useRef<SkyHandle>(null);
+  const [news, setNews] = useState<{ text: string; id: number } | null>(null);
+  const [splash, setSplash] = useState<{ text: string; step: number } | null>(null);
+  const [late, setLate] = useState<{ left: number; step: number } | null>(null);
+  const [asking, setAsking] = useState<LiveTeam | null>(null);
+  const paused = clock !== null && clock.stoppedAt !== null;
+
+  // Every moment of the game comes through here: the sounds, and whatever moves because of it.
+  const hear = useCallback(
+    (moment: Moment) => {
+      sound.hear(moment);
+      const text = newsOf(moment);
+      if (text) setNews((last) => ({ text, id: (last?.id ?? 0) + 1 }));
+      switch (moment.name) {
+        case 'round-opened':
+        case 'round-won':
+        case 'game-won':
+          sky.current?.gust();
+          break;
+        case 'team-joined':
+          requestAnimationFrame(() => sky.current?.burst('.chips li:last-child', 24));
+          break;
+        case 'last-seconds':
+          setLate({ left: moment.left, step });
+          break;
+        case 'race-started':
+          setSplash({ text: 'GO!', step });
+          break;
+        case 'team-finished':
+          sky.current?.burst(`.race [data-id="${moment.team.id}"] .runner`, 40);
+          break;
+        case 'reveal':
+          if (moment.right > 0) {
+            setTimeout(() => sky.current?.burst('.answers .correct', 70), REVEAL.right * 1000);
+          }
+          break;
+        case 'podium':
+          if (moment.place === 1) {
+            sky.current?.burst('.podium .place1', 160);
+            sky.current?.rain(9);
+          }
+          break;
+        default:
+      }
+    },
+    [sound, step],
+  );
   useMoments(view, hear);
+  useEffect(() => sound.scene(view.stage.name, paused), [sound, view.stage.name, paused]);
 
   const onRemove = runs ? setAsking : null;
-  const paused = clock !== null && clock.stoppedAt !== null;
   const ownList = stage.name === 'lobby' || stage.name === 'scores' || stage.name === 'final';
   return (
     <main className={`screen on-${stage.name} ${ownList ? 'wide' : ''}`}>
+      <Sky ref={sky} />
+      <div className="lights" aria-hidden="true">
+        {Array.from({ length: 28 }, (_, i) => (
+          <i key={i} />
+        ))}
+      </div>
       <OfflineNote />
-      <section className="stage">
+      <section className="stage" key={paused ? 'paused' : sceneOf(stage)}>
         {paused ? (
           <Message title="Paused">
             <p className="lead">Back in a moment.</p>
           </Message>
         ) : (
-          <Now view={view} onRemove={onRemove} />
+          <Now view={shown} onRemove={onRemove} hear={hear} />
         )}
       </section>
       {!ownList && (
         <aside aria-label="Scores">
-          <Scoreboard teams={teams} onRemove={onRemove} />
+          <Scoreboard
+            teams={teams}
+            onRemove={onRemove}
+            wait={stage.name === 'reveal' ? REVEAL.scores : 0}
+          />
         </aside>
       )}
       <footer>
@@ -88,16 +150,58 @@ function Display({ view }: { view: ScreenView }) {
             {news.text}
           </output>
         )}
-        {runs && <Controls key={view.step} view={view} paused={paused} />}
+        <div className="controls">
+          <SoundButton sound={sound} />
+          {runs && <Controls key={view.step} view={view} paused={paused} />}
+        </div>
       </footer>
       {clock && !paused && !COUNTED.has(stage.name) && <Passing clock={clock} />}
+      {late?.step === step && !paused && <div key={late.left} className="heartbeat" aria-hidden="true" />}
+      {splash?.step === step && <div className="splash">{splash.text}</div>}
+      {curtain !== null && <Curtain key={curtain} />}
       {asking && <Remove team={asking} onDone={() => setAsking(null)} />}
     </main>
   );
 }
 
+const Curtain = () => (
+  <div className="curtain" aria-hidden="true">
+    <i />
+    <i />
+    <i />
+  </div>
+);
+
+const SOUND_WORDS = { on: '🔊 Sound', off: '🔇 Sound off', waiting: '🔇 Click for sound' };
+
+function SoundButton({ sound }: { sound: Sound }) {
+  const state = useSyncExternalStore(sound.subscribe, sound.state);
+  useEffect(() => {
+    const press = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() === 'm' && !event.repeat) sound.toggle();
+    };
+    addEventListener('keydown', press);
+    return () => removeEventListener('keydown', press);
+  }, [sound]);
+  return (
+    <button
+      type="button"
+      className={`sound ${state}`}
+      title="M"
+      aria-pressed={state !== 'off'}
+      onClick={(event) => {
+        // The click itself is what lets it play, when the browser was waiting for one.
+        if (state !== 'waiting') sound.toggle();
+        event.currentTarget.blur();
+      }}
+    >
+      {SOUND_WORDS[state]}
+    </button>
+  );
+}
+
 /** The stages with a countdown of their own. The others show quietly that they are moving on. */
-const COUNTED = new Set<RoomStage['name']>(['joker', 'answer', 'speed']);
+const COUNTED = new Set<RoomStage['name']>(['countdown', 'joker', 'answer', 'speed']);
 
 const addressOf = (view: ScreenView) =>
   view.joinUrl.replace(/^https?:\/\//, '').replace(/\/\w+$/, '');
@@ -115,26 +219,22 @@ function newsOf(moment: Moment): string | null {
   }
 }
 
-function Now({ view, onRemove }: { view: ScreenView; onRemove: OnRemove }) {
+type Hear = (moment: Moment) => void;
+
+function Now({ view, onRemove, hear }: { view: ScreenView; onRemove: OnRemove; hear: Hear }) {
   const { stage, teams, clock } = view;
   switch (stage.name) {
     case 'lobby':
       return <Lobby view={view} onRemove={onRemove} />;
     case 'intro':
       return <RoundRule where={stage.where} />;
+    case 'countdown':
+      return clock && <CountIn clock={clock} />;
     case 'joker':
       return <PickJokers stage={stage} clock={clock} />;
     case 'answer':
-      return (
-        <>
-          <Top where={stage.where} clock={clock} question={stage.question} />
-          <QuestionText text={stage.question.text} />
-          <Choices choices={stage.question.choices} />
-          <Plays plays={stage.plays} />
-        </>
-      );
     case 'reveal':
-      return <Reveal stage={stage} />;
+      return <Asked stage={stage} clock={stage.name === 'answer' ? clock : null} />;
     case 'scores':
       return (
         <>
@@ -147,7 +247,7 @@ function Now({ view, onRemove }: { view: ScreenView; onRemove: OnRemove }) {
     case 'speedResults':
       return <SpeedResults stage={stage} />;
     case 'final':
-      return <Final teams={teams} onRemove={onRemove} />;
+      return <Final teams={teams} onRemove={onRemove} hear={hear} />;
   }
 }
 
@@ -158,13 +258,8 @@ const density = (count: number) => (count > 30 ? 'packed' : count > 12 ? 'dense'
 
 type OnRemove = ((team: LiveTeam) => void) | null;
 
-const STATUS = { played: '🃏', answered: '✓', blocked: '✋', finished: '🏁' };
-const STATUS_WORDS = {
-  played: 'has played a joker',
-  answered: 'has answered',
-  blocked: 'is blocked',
-  finished: 'has finished',
-};
+const STATUS = { ready: '👍', answered: '✓', finished: '🏁' };
+const STATUS_WORDS = { ready: 'is ready', answered: 'has answered', finished: 'has finished' };
 
 function RemoveButton({ team, onRemove }: { team: LiveTeam; onRemove: OnRemove }) {
   if (!onRemove) return null;
@@ -181,12 +276,28 @@ function RemoveButton({ team, onRemove }: { team: LiveTeam; onRemove: OnRemove }
 }
 
 /** Always in view, always live: score, phone, and whether the team has acted. */
-function Scoreboard({ teams, onRemove }: { teams: LiveTeam[]; onRemove: OnRemove }) {
+function Scoreboard({
+  teams,
+  onRemove,
+  wait,
+}: {
+  teams: LiveTeam[];
+  onRemove: OnRemove;
+  /** After a question the points go on once everything else has been seen. */
+  wait: number;
+}) {
+  const list = useGlide<HTMLOListElement>(wait);
   return (
-    <ol className={`scoreboard ${density(teams.length)}`}>
+    <ol ref={list} className={`scoreboard ${density(teams.length)}`} style={{ '--wait': `${wait}s` }}>
       {teams.map((team) => (
-        <li key={team.id} className={`${team.status ?? ''} ${team.here ? '' : 'away'}`}>
-          <span className="place">{team.place}</span>
+        <li
+          key={team.id}
+          data-id={team.id}
+          className={`${team.status ?? ''} ${team.here ? '' : 'away'}`}
+        >
+          <span className="place">
+            <Later value={team.place} wait={wait} />
+          </span>
           <span className="who">
             <TeamName team={team} />
             {!team.here && <small>📵 Phone dropped</small>}
@@ -199,7 +310,9 @@ function Scoreboard({ teams, onRemove }: { teams: LiveTeam[]; onRemove: OnRemove
           {team.gained !== null && team.gained !== 0 && (
             <span className={`gain ${team.gained < 0 ? 'minus' : ''}`}>{signed(team.gained)}</span>
           )}
-          <b className={team.score < 0 ? 'minus' : ''}>{score(team.score)}</b>
+          <b className={team.score < 0 ? 'minus' : ''}>
+            <Climbing value={team.score} wait={wait} />
+          </b>
           <RemoveButton team={team} onRemove={onRemove} />
         </li>
       ))}
@@ -211,8 +324,12 @@ function Scoreboard({ teams, onRemove }: { teams: LiveTeam[]; onRemove: OnRemove
 function Standings({ teams, onRemove }: { teams: LiveTeam[]; onRemove: OnRemove }) {
   return (
     <ol className={`standings ${density(teams.length)}`}>
-      {teams.map((team) => (
-        <li key={team.id} className={`place${team.place} ${team.here ? '' : 'away'}`}>
+      {teams.map((team, i) => (
+        <li
+          key={team.id}
+          className={`place${team.place} ${team.here ? '' : 'away'}`}
+          style={{ '--i': teams.length - i, '--n': teams.length }}
+        >
           <span className="place">{team.place}</span>
           <TeamName team={team} />
           {!team.here && <small title="Phone dropped">📵</small>}
@@ -323,15 +440,13 @@ function Controls({ view, paused }: { view: ScreenView; paused: boolean }) {
   if (stage.name === 'lobby') return null;
   if (stage.name === 'final') {
     return (
-      <nav className="controls">
-        <a className="button" href="/screen">
-          New game
-        </a>
-      </nav>
+      <a className="button" href="/screen">
+        New game
+      </a>
     );
   }
   return (
-    <nav className="controls">
+    <>
       <button
         type="button"
         title="Space"
@@ -354,7 +469,7 @@ function Controls({ view, paused }: { view: ScreenView; paused: boolean }) {
       >
         Next ▸
       </button>
-    </nav>
+    </>
   );
 }
 
@@ -401,32 +516,35 @@ function Passing({ clock }: { clock: Clock }) {
 
 // A question ----------------------------------------------------------------------------------
 
-const Top = ({
-  where,
-  clock,
-  question,
-}: {
-  where: Where;
-  clock: Clock | null;
-  question?: OpenQuestion;
-}) => (
+const Top = ({ where, clock, category }: { where: Where; clock: Clock | null; category?: string }) => (
   <div className="top">
     <p className="kicker">
       {roundTitle(where)} · Question {where.question} of {where.questions}
-      {question && <> · {categoryName(question.category)}</>}
+      {category && <> · {categoryName(category)}</>}
     </p>
     {clock && <Countdown clock={clock} />}
   </div>
 );
 
+/** 3, 2, 1, as big as it goes. */
+function CountIn({ clock }: { clock: Clock }) {
+  const left = Math.max(1, Math.ceil(useTimeLeft(clock.deadline, clock.stoppedAt) / 1000));
+  return (
+    <div className="count-in">
+      <p className="kicker">Get ready to race</p>
+      <b key={left}>{left}</b>
+    </div>
+  );
+}
+
 function PickJokers({ stage, clock }: { stage: Stage<'joker'>; clock: Clock | null }) {
   return (
     <>
       <Top where={stage.where} clock={clock} />
-      <h1>Play a joker?</h1>
+      <h1>Play a joker? Keep it secret!</h1>
       <ul className="joker-guide">
-        {JOKERS.map((joker) => (
-          <li key={joker}>
+        {JOKERS.map((joker, i) => (
+          <li key={joker} style={{ '--i': i }}>
             <JokerIcon joker={joker} />
             <b>{JOKER_WORDS[joker].name}</b>
             <span>{JOKER_WORDS[joker].does}</span>
@@ -438,13 +556,13 @@ function PickJokers({ stage, clock }: { stage: Stage<'joker'>; clock: Clock | nu
 }
 
 const DID: Record<Joker, string> = {
-  fifty: 'plays 50/50',
-  double: 'goes double',
-  thief: 'steals from',
-  block: 'blocks',
+  fifty: 'played 50/50',
+  double: 'went double',
+  thief: 'stole from',
+  block: 'blocked',
 };
 
-/** In a full room there can be dozens. Each team it happens to hears of it on its own phone. */
+/** Secret until now. In a full room there can be dozens, and each team hears of its own. */
 const MOST_PLAYS = 8;
 
 function Plays({ plays }: { plays: ShownPlay[] }) {
@@ -452,8 +570,8 @@ function Plays({ plays }: { plays: ShownPlay[] }) {
   const more = plays.length - MOST_PLAYS;
   return (
     <ul className={`plays ${plays.length > 4 ? 'dense' : ''}`}>
-      {plays.slice(0, MOST_PLAYS).map(({ team, joker, target, stolen }) => (
-        <li key={team.id}>
+      {plays.slice(0, MOST_PLAYS).map(({ team, joker, target, stolen }, i) => (
+        <li key={team.id} style={{ '--at': `${REVEAL.jokers + i * REVEAL.eachJoker}s` }}>
           <JokerIcon joker={joker} />
           <TeamName team={team} /> {DID[joker]} {target && <TeamName team={target} />}
           {stolen !== undefined && <b className={stolen < 0 ? 'minus' : ''}>{signed(stolen)}</b>}
@@ -464,45 +582,73 @@ function Plays({ plays }: { plays: ShownPlay[] }) {
   );
 }
 
-function Choices({ choices, correct }: { choices: string[]; correct?: number }) {
+/** Words that land one after another. Their places never change, so a place names a word. */
+const Words = ({ text }: { text: string }) => {
+  const words = text.split(' ').map((word, i) => ({ word, i, id: `${i} ${word}` }));
   return (
-    <ul className="answers">
-      {choices.map((choice, i) => {
-        const fate = correct === undefined ? '' : i === correct ? 'correct' : 'gone';
-        return (
-          <li key={choice} className={`answer c${i} ${fate}`}>
-            <Shape choice={i} />
-            <span>{choice}</span>
-            {fate === 'correct' && <span className="tick">✓</span>}
-          </li>
-        );
-      })}
-    </ul>
+    <h1 className={`question ${text.length > 70 ? 'long' : ''}`}>
+      {words.map(({ word, i, id }) => (
+        <span key={id}>
+          <span className="word" style={{ '--i': i }}>
+            {word}
+          </span>{' '}
+        </span>
+      ))}
+    </h1>
+  );
+};
+
+/** The same from the question to its answer, so that what is on the screen stays and changes. */
+function Asked({ stage, clock }: { stage: Stage<'answer'> | Stage<'reveal'>; clock: Clock | null }) {
+  const { question, where } = stage;
+  const correct = stage.name === 'reveal' ? stage.correct : null;
+  return (
+    <>
+      <Top where={where} clock={clock} category={question.category} />
+      <Words text={question.text} />
+      <ul className="answers">
+        {question.choices.map((choice, i) => {
+          const fate = correct === null ? '' : i === correct ? 'correct' : 'gone';
+          // The right one doesn't take a turn at dropping out.
+          const turn = correct !== null && i > correct ? i - 1 : i;
+          const at = fate === 'gone' ? (REVEAL.wrong[turn] ?? 0) : REVEAL.right;
+          return (
+            <li
+              key={choice}
+              className={`answer c${i} ${fate}`}
+              style={{ '--i': i, '--at': `${at}s` }}
+            >
+              <Shape choice={i} />
+              <span>{choice}</span>
+              {fate === 'correct' && <span className="tick">✓</span>}
+            </li>
+          );
+        })}
+      </ul>
+      {stage.name === 'reveal' && (
+        <>
+          {stage.fact && <p className="fact">{stage.fact}</p>}
+          <InOrder answers={stage.answers} />
+          <Plays plays={stage.plays} />
+        </>
+      )}
+    </>
   );
 }
 
 const seconds = (ms: number) => `${(ms / 1000).toFixed(2)}s`;
 
-function Reveal({ stage }: { stage: Stage<'reveal'> }) {
-  const { answers, question, correct, fact, plays } = stage;
-  return (
-    <>
-      <QuestionText text={question.text} />
-      <Choices choices={question.choices} correct={correct} />
-      {fact && <p className="fact">{fact}</p>}
-      <InOrder answers={answers} />
-      <Plays plays={plays} />
-    </>
-  );
-}
-
 /** Who answered, quickest first: the order the points hang on. */
 function InOrder({ answers }: { answers: ShownAnswer[] }) {
-  if (answers.length === 0) return <p className="lead">Nobody answered.</p>;
+  if (answers.length === 0) return <p className="lead in-order">Nobody answered.</p>;
   return (
     <ol className={`in-order ${density(answers.length)}`}>
-      {answers.map(({ team, choice, ms, right, earned }) => (
-        <li key={team.id} className={right ? 'was-right' : ''}>
+      {answers.map(({ team, choice, ms, right, earned }, i) => (
+        <li
+          key={team.id}
+          className={right ? 'was-right' : ''}
+          style={{ '--at': `${REVEAL.order + Math.min(i, 20) * 0.05}s` }}
+        >
           <span className={`answer c${choice}`}>
             <Shape choice={choice} />
           </span>
@@ -540,7 +686,11 @@ function Race({
       </div>
       <ul className={`race ${density(lanes.length)}`}>
         {lanes.map((team) => (
-          <li key={team.id} className={team.status === 'finished' ? 'done' : ''}>
+          <li
+            key={team.id}
+            data-id={team.id}
+            className={team.status === 'finished' ? 'done' : ''}
+          >
             <span className="name">{team.name}</span>
             <span className="track">
               <span className="runner" style={{ '--part': team.done / where.questions }}>
@@ -560,7 +710,11 @@ function SpeedResults({ stage }: { stage: Stage<'speedResults'> }) {
       <h1>{stage.finished.length > 0 ? 'Jokers won' : 'Nobody finished in time'}</h1>
       <ol className={`standings wins ${density(stage.finished.length)}`}>
         {stage.finished.map((team, i) => (
-          <li key={team.id} className={`place${i + 1}`}>
+          <li
+            key={team.id}
+            className={`place${i + 1}`}
+            style={{ '--i': i, '--n': stage.finished.length }}
+          >
             <span className="place">{i + 1}</span>
             <TeamName team={team} />
             <span className="time">{seconds(team.ms)}</span>
@@ -578,20 +732,64 @@ function SpeedResults({ stage }: { stage: Stage<'speedResults'> }) {
   );
 }
 
-function Final({ teams, onRemove }: { teams: LiveTeam[]; onRemove: OnRemove }) {
+/** Third, second, and then the winner. Equal scores share a step. */
+function Final({ teams, onRemove, hear }: { teams: LiveTeam[]; onRemove: OnRemove; hear: Hear }) {
+  const steps = [2, 1, 3].flatMap((place) => {
+    const here = teams.filter((team) => team.place === place);
+    return here.length > 0 ? [{ place, here }] : [];
+  });
+  const places = steps.map(({ place }) => place).join(' ');
+  const [up, setUp] = useState<number>(4);
+  useEffect(() => {
+    const times = podiumTimes(places.split(' ').map(Number));
+    const timers = [...times].map(([place, at]) =>
+      setTimeout(() => {
+        setUp(place);
+        hear({ name: 'podium', place });
+      }, at * 1000),
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [places, hear]);
+
   const winners = teams.filter((team) => team.place === 1);
+  const rest = teams.filter((team) => team.place > 3);
+  const over = up === 1;
   return (
-    <>
-      <p className="kicker">{winners.length > 1 ? 'The winners are' : 'The winner is'}</p>
-      <h1 className={`winner ${density(winners.length * 4)}`}>
-        {winners.map((team) => (
-          <span key={team.id}>
-            {team.emoji} {team.name}
-          </span>
-        ))}
-      </h1>
-      <p className="lead">🏆 with {score(winners[0]?.score ?? 0)} points</p>
-      <Standings teams={teams.slice(winners.length)} onRemove={onRemove} />
-    </>
+    <div className={`finale ${rest.length > 0 ? 'with-rest' : ''} ${over ? 'over' : ''}`}>
+      <div className="ceremony">
+        <p className="kicker">
+          {!over ? 'And now…' : winners.length > 1 ? 'The winners are' : 'The winner is'}
+        </p>
+        <h1 className={`winner ${density(winners.length * 4)}`}>
+          {over
+            ? winners.map((team) => (
+                <span key={team.id}>
+                  {team.emoji} {team.name}
+                </span>
+              ))
+            : 'Who has won?'}
+        </h1>
+        <ol className="podium">
+          {steps.map(({ place, here }) => (
+            <li key={place} className={`place${place} ${up <= place ? 'up' : ''}`}>
+              <div className="on-step">
+                {here.slice(0, 3).map((team) => (
+                  <span key={team.id}>
+                    <span className="face">{team.emoji}</span>
+                    <b>{team.name}</b>
+                  </span>
+                ))}
+                {here.length > 3 && <span>and {here.length - 3} more</span>}
+              </div>
+              <div className="block">
+                <b>{place}</b>
+                <span>{score(here[0]?.score ?? 0)} points</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      {rest.length > 0 && <Standings teams={rest} onRemove={onRemove} />}
+    </div>
   );
 }

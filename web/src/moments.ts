@@ -1,7 +1,6 @@
 // The one place on the shared display that hears each moment as it happens: a team joining or
-// dropping, a joker, a question, an answer, the last seconds, the reveal, the scores, the winners.
-// For sound or movement, act on the moment in `hear` (see Screen.tsx). Browsers only allow sound
-// after a click on the page, and creating or starting a game on the display is that click.
+// dropping, a question, an answer, the last seconds, the reveal, the scores, the winners. What is
+// done about each is in `hear` in Screen.tsx, and what it sounds like is in sound/index.ts.
 import { useEffect, useRef } from 'react';
 import { LAST_SECONDS, type Moment, momentsBetween } from '../../game/moments.ts';
 import type { ScreenView } from '../../game/views.ts';
@@ -17,16 +16,19 @@ export function useMoments(view: ScreenView | null, hear: (moment: Moment) => vo
     for (const moment of moments) hear(moment);
   }, [view, hear]);
 
-  // The last seconds aren't in any view: they are just time going by.
-  const ticking = view?.stage.name === 'answer' || view?.stage.name === 'speed';
-  const deadline = ticking && view.clock?.stoppedAt === null ? view.clock.deadline : null;
+  // Seconds aren't in any view: they are just time going by.
+  const stage = view?.stage.name;
+  const from = stage === 'countdown' ? 3 : stage === 'answer' || stage === 'speed' ? LAST_SECONDS : 0;
+  const deadline = from > 0 && view?.clock?.stoppedAt === null ? view.clock.deadline : null;
   useEffect(() => {
     if (deadline === null) return undefined;
+    const name = from === 3 ? 'count-in' : 'last-seconds';
     const timers: ReturnType<typeof setTimeout>[] = [];
-    for (let left = LAST_SECONDS; left > 0; left--) {
+    for (let left = from; left > 0; left--) {
       const wait = deadline - left * 1000 - connection.now();
-      if (wait >= 0) timers.push(setTimeout(() => hear({ name: 'last-seconds', left }), wait));
+      // The first of a 3, 2, 1 is due at the very moment we hear of it.
+      if (wait >= -300) timers.push(setTimeout(() => hear({ name, left }), Math.max(0, wait)));
     }
     return () => timers.forEach(clearTimeout);
-  }, [connection, deadline, hear]);
+  }, [connection, deadline, from, hear]);
 }
