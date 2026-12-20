@@ -102,8 +102,11 @@ export function pickRounds(bank: BankQuestion[], settings: Settings, random: Ran
   );
   // Then every other round chooses the ones for an age, the last round first, as it has the most.
   const lastRound = settings.rounds.findLastIndex(({ kind }) => kind === 'round');
-  const plans = settings.rounds.map(() => ({
-    levels: climb(settings.questionsPerRound, settings.roundDifficulties),
+  const plans = settings.rounds.map((_, i) => ({
+    levels: climb(
+      settings.questionsPerRound,
+      i === lastRound ? settings.lastRoundDifficulties : settings.roundDifficulties,
+    ),
     used: new Map<string, number>(),
     forAges: [] as BankQuestion[],
   }));

@@ -65,7 +65,7 @@ Some questions are hard for most of the room and easy for one age. They have one
 - Leave the line out when the question is for everyone.
 - `difficulty` is still how hard it is for the whole room.
 
-The last round has two of each, and the other rounds of 10 have one of each. Speed rounds don't look at it. To change how many, see `forEachAgeInLastRound` and `forEachAgeInOtherRounds` in [game/settings.ts](../game/settings.ts). Nobody playing sees the mark.
+The last round starts at difficulty 2 and has two of each. The other rounds of 10 start at 1 and have one of each. Speed rounds don't look at it. To change how many, see `forEachAgeInLastRound` and `forEachAgeInOtherRounds` in [game/settings.ts](../game/settings.ts). Nobody playing sees the mark.
 
 ## A good one
 

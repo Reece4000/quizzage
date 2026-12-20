@@ -21,6 +21,15 @@ const markedBank = (perLevel = 40): BankQuestion[] =>
     return age ? { ...q, for: age } : q;
   });
 
+/** The difficulties a round should have, in order. The last one starts harder. */
+const levelsFor = (round: number, settings = DEFAULT_SETTINGS) =>
+  climb(
+    settings.questionsPerRound,
+    round === settings.rounds.length - 1
+      ? settings.lastRoundDifficulties
+      : settings.roundDifficulties,
+  );
+
 /** How many questions of each ordinary round are for the kids, and for the grandparents. */
 const agesIn = (rounds: Round[], from: BankQuestion[]) => {
   const ageOf = new Map(from.map((q) => [q.id, q.for]));
@@ -50,12 +59,12 @@ test('over many games: no repeats, each round rises, speed rounds are easy', () 
     const rounds = pickRounds(bank(12), DEFAULT_SETTINGS, seeded(seed));
     const ids = rounds.flatMap((round) => round.questions.map((q) => q.id));
     assert.equal(new Set(ids).size, ids.length);
-    for (const round of rounds) {
+    for (const [i, round] of rounds.entries()) {
       const levels = round.questions.map((q) => q.difficulty);
-      if (round.kind === 'round') assert.deepEqual(levels, [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
+      if (round.kind === 'round') assert.deepEqual(levels, levelsFor(i));
       else {
         assert.deepEqual(levels.slice(0, 5), [1, 1, 1, 2, 2]);
-        // 24 easy ones in this bank, less 12 for the rounds and 10 for these, is 1 spare each.
+        // 24 easy ones in this bank, less 11 for the rounds and 10 for these, is 1 spare each.
         assert.equal(levels.length, 6);
         assert.ok(levels.every((level) => level <= 2));
       }
@@ -90,6 +99,8 @@ test('the right answer is still right after the shuffle, and lands in every posi
 test('a difficulty that runs short borrows from the nearest, and the round still rises', () => {
   const thin = bank(12).filter((q) => q.difficulty !== 4 || q.id.endsWith('-0'));
   for (const round of pickRounds(thin, DEFAULT_SETTINGS, seeded(1))) {
+    // The spare questions at the end of a speed round come in any order.
+    if (round.kind === 'speed') continue;
     const levels = round.questions.map((q) => q.difficulty);
     assert.deepEqual(levels, levels.toSorted());
   }
@@ -102,9 +113,9 @@ test('the last round has two for the kids and two for the grandparents, others o
     assert.deepEqual(agesIn(rounds, marked), [[1, 1], [1, 1], [2, 2]]);
     const ids = rounds.flatMap((round) => round.questions.map((q) => q.id));
     assert.equal(new Set(ids).size, ids.length);
-    for (const { kind, questions } of rounds) {
+    for (const [i, { kind, questions }] of rounds.entries()) {
       if (kind !== 'round') continue;
-      assert.deepEqual(questions.map((q) => q.difficulty), [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
+      assert.deepEqual(questions.map((q) => q.difficulty), levelsFor(i));
     }
   }
 });
@@ -125,17 +136,19 @@ test('a short game takes the ones it has room for, and climbs as it would have',
   const marked = markedBank();
   for (let questionsPerRound = 1; questionsPerRound <= 6; questionsPerRound++) {
     const settings: Settings = { ...DEFAULT_SETTINGS, questionsPerRound };
-    const levels = climb(questionsPerRound, settings.roundDifficulties);
-    const room = levels.filter((level) => level > 2).length;
+    const roomIn = (round: number) =>
+      levelsFor(round, settings).filter((level) => level > 2).length;
+    const room = roomIn(0);
     const seen = new Set<string>();
     for (let seed = 0; seed < 20; seed++) {
       const rounds = pickRounds(marked, settings, seeded(seed));
-      for (const { kind, questions } of rounds) {
-        if (kind === 'round') assert.deepEqual(questions.map((q) => q.difficulty), levels);
+      for (const [i, { kind, questions }] of rounds.entries()) {
+        if (kind !== 'round') continue;
+        assert.deepEqual(questions.map((q) => q.difficulty), levelsFor(i, settings));
       }
       const ages = agesIn(rounds, marked);
       const totals = ages.map(([kids = 0, grandparents = 0]) => kids + grandparents);
-      assert.deepEqual(totals, [Math.min(2, room), Math.min(2, room), Math.min(4, room)]);
+      assert.deepEqual(totals, [Math.min(2, room), Math.min(2, room), Math.min(4, roomIn(4))]);
       seen.add(String(ages[0]));
     }
     if (room === 1) assert.deepEqual([...seen].toSorted(), ['0,1', '1,0'], 'the ages take turns');
@@ -202,6 +215,7 @@ test('climb', () => {
   assert.deepEqual(climb(10, [1, 2, 3, 4, 5]), [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
   assert.deepEqual(climb(5, [2, 1]), [1, 1, 1, 2, 2]);
   assert.deepEqual(climb(3, [1, 2, 3, 4, 5]), [1, 2, 4]);
+  assert.deepEqual(climb(10, [2, 3, 4, 5]), [2, 2, 2, 3, 3, 4, 4, 4, 5, 5]);
 });
 
 test('a question from the bank is checked', () => {
