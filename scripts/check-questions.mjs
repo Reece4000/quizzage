@@ -17,7 +17,8 @@ export const RULES = {
 
 const DIFFICULTIES = [1, 2, 3, 4, 5];
 const REQUIRED = ['id', 'category', 'difficulty', 'question', 'correct', 'wrong'];
-const OPTIONAL = ['fact', 'source'];
+const OPTIONAL = ['for', 'fact', 'source'];
+const AGES = ['kids', 'grandparents'];
 
 // "The Beatles?" and "the beatles" count as the same.
 const sameAs = (text) => {
@@ -109,6 +110,9 @@ export function checkQuestions(files, rules = RULES) {
         answerSeen.add(sameAs(answer));
       }
 
+      if ('for' in q && !AGES.includes(q.for)) {
+        problem('"for" must be "kids" or "grandparents". Leave it out when the question is for everyone.');
+      }
       if ('fact' in q) textIsFine(q.fact, 'the fact', rules.maxFact);
       if ('source' in q && !(typeof q.source === 'string' && /^https?:\/\/\S+$/.test(q.source) && URL.canParse(q.source))) {
         problem('the source must be a web address, starting with https://.');
@@ -155,6 +159,8 @@ if (import.meta.main) {
       const spread = DIFFICULTIES.map((d) => list.filter((q) => q.difficulty === d).length).join(' ');
       console.log(`${category.padEnd(22)} ${String(list.length).padStart(3)}   by difficulty: ${spread}`);
     }
+    const forAge = AGES.map((age) => `${Object.values(bank).flat().filter((q) => q.for === age).length} for ${age}`);
+    console.log(`${'marked for an age'.padEnd(22)} ${forAge.join(', ')}`);
     console.log(`All ${total} questions are fine, and REVIEW.md is up to date.`);
   }
 }

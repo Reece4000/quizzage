@@ -243,5 +243,358 @@
     "wrong": ["1962", "1972", "1992"],
     "fact": "It sank in battle in 1545.",
     "source": "https://en.wikipedia.org/wiki/Mary_Rose"
+  },
+  {
+    "id": "history-026",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Which farm machine did Jethro Tull make in 1701?",
+    "correct": "A seed drill",
+    "wrong": ["A threshing machine", "A combine harvester", "A milking machine"],
+    "fact": "It sowed the seeds in neat rows. A rock band took his name.",
+    "source": "https://en.wikipedia.org/wiki/Jethro_Tull_(agriculturist)"
+  },
+  {
+    "id": "history-027",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Which king was killed at the Battle of Bosworth Field in 1485?",
+    "correct": "Richard III",
+    "wrong": ["Henry VI", "Edward IV", "Richard II"],
+    "fact": "In 2012 his bones were found under a car park in Leicester.",
+    "source": "https://en.wikipedia.org/wiki/Richard_III_of_England"
+  },
+  {
+    "id": "history-028",
+    "category": "history",
+    "difficulty": 3,
+    "question": "To which island was Napoleon sent after he lost the Battle of Waterloo?",
+    "correct": "St Helena",
+    "wrong": ["Elba", "Corsica", "Malta"],
+    "fact": "He had escaped from Elba, so this one was in the middle of the Atlantic.",
+    "source": "https://en.wikipedia.org/wiki/Napoleon"
+  },
+  {
+    "id": "history-029",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Which of his wives was Henry VIII married to for longest?",
+    "correct": "Catherine of Aragon",
+    "wrong": ["Anne Boleyn", "Jane Seymour", "Catherine Parr"],
+    "fact": "Almost 24 years. The other five marriages came to about ten between them.",
+    "source": "https://en.wikipedia.org/wiki/Wives_of_Henry_VIII"
+  },
+  {
+    "id": "history-030",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Which designer helped to make the miniskirt famous, from her shop in Chelsea?",
+    "correct": "Mary Quant",
+    "wrong": ["Barbara Hulanicki", "Laura Ashley", "Vivienne Westwood"],
+    "for": "grandparents",
+    "fact": "She is said to have named it after her favourite car, the Mini.",
+    "source": "https://en.wikipedia.org/wiki/Mary_Quant"
+  },
+  {
+    "id": "history-031",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Whose report led to the closing of so many railway lines in the 1960s?",
+    "correct": "Dr Beeching",
+    "wrong": ["Ernest Marples", "Barbara Castle", "Lord Reith"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Richard_Beeching"
+  },
+  {
+    "id": "history-032",
+    "category": "history",
+    "difficulty": 3,
+    "question": "What does the machine called ERNIE pick?",
+    "correct": "Premium Bond winners",
+    "wrong": ["Lottery balls", "Postcodes", "Jury members"],
+    "for": "grandparents",
+    "fact": "It has done it since 1957.",
+    "source": "https://en.wikipedia.org/wiki/Premium_Bonds"
+  },
+  {
+    "id": "history-033",
+    "category": "history",
+    "difficulty": 3,
+    "question": "When making a mummy, what did the Egyptians pull out through the nose?",
+    "correct": "The brain",
+    "wrong": ["The heart", "The tongue", "The lungs"],
+    "for": "kids",
+    "fact": "They left the heart in, because they thought it did the thinking.",
+    "source": "https://en.wikipedia.org/wiki/Mummy"
+  },
+  {
+    "id": "history-034",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Which King of England faced the Peasants' Revolt of 1381?",
+    "correct": "Richard II",
+    "wrong": ["Edward III", "Henry IV", "Henry V"],
+    "fact": "He was only 14 at the time.",
+    "source": "https://en.wikipedia.org/wiki/Peasants'_Revolt"
+  },
+  {
+    "id": "history-035",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Which was the last Apollo mission to land people on the Moon?",
+    "correct": "Apollo 17",
+    "wrong": ["Apollo 13", "Apollo 15", "Apollo 18"],
+    "fact": "It was in December 1972.",
+    "source": "https://en.wikipedia.org/wiki/Apollo_17"
+  },
+  {
+    "id": "history-036",
+    "category": "history",
+    "difficulty": 4,
+    "question": "What did angry Protestants in Prague do to two of the emperor's men in 1618?",
+    "correct": "Threw them out of a window",
+    "wrong": ["Locked them in a cellar", "Pushed them in the river", "Tied them to their horses"],
+    "fact": "They fell 70 feet and lived. It led to the Thirty Years' War.",
+    "source": "https://en.wikipedia.org/wiki/Defenestrations_of_Prague"
+  },
+  {
+    "id": "history-037",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Kublai Khan sent two fleets to invade Japan. What wrecked them?",
+    "correct": "Storms",
+    "wrong": ["Earthquakes", "Whirlpools", "Icebergs"],
+    "fact": "The Japanese called it the kamikaze, the divine wind.",
+    "source": "https://en.wikipedia.org/wiki/Mongol_invasions_of_Japan"
+  },
+  {
+    "id": "history-038",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Whose polio vaccine was announced to the world in 1955?",
+    "correct": "Jonas Salk",
+    "wrong": ["Edward Jenner", "Alexander Fleming", "Louis Pasteur"],
+    "fact": "Asked who owned the patent, he said: There is no patent. Could you patent the Sun?",
+    "source": "https://en.wikipedia.org/wiki/Jonas_Salk"
+  },
+  {
+    "id": "history-039",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Before 1971, how many pennies were there in a pound?",
+    "correct": "240",
+    "wrong": ["100", "120", "144"],
+    "for": "grandparents",
+    "fact": "Twelve pennies made a shilling, and 20 shillings made a pound.",
+    "source": "https://en.wikipedia.org/wiki/%C2%A3sd"
+  },
+  {
+    "id": "history-040",
+    "category": "history",
+    "difficulty": 4,
+    "question": "How much was a guinea worth?",
+    "correct": "21 shillings",
+    "wrong": ["19 shillings", "24 shillings", "30 shillings"],
+    "for": "grandparents",
+    "fact": "That is £1.05 now. Racehorses are still sold in guineas.",
+    "source": "https://en.wikipedia.org/wiki/Guinea_(coin)"
+  },
+  {
+    "id": "history-041",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Which coin did people call a tanner?",
+    "correct": "A sixpence",
+    "wrong": ["A shilling", "A threepenny bit", "A half-crown"],
+    "for": "grandparents",
+    "fact": "A shilling was a bob.",
+    "source": "https://en.wikipedia.org/wiki/Sixpence_(British_coin)"
+  },
+  {
+    "id": "history-042",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Which news reached Britain on the morning of the Queen's coronation in 1953?",
+    "correct": "Everest had been climbed",
+    "wrong": ["The four-minute mile was run", "Rationing had ended", "Sputnik was in space"],
+    "for": "grandparents",
+    "fact": "Hillary and Tenzing had reached the top four days before.",
+    "source": "https://en.wikipedia.org/wiki/1953_British_Mount_Everest_expedition"
+  },
+  {
+    "id": "history-043",
+    "category": "history",
+    "difficulty": 4,
+    "question": "What did shoppers collect from the till and stick into books, to swap for gifts?",
+    "correct": "Green Shield Stamps",
+    "wrong": ["Luncheon Vouchers", "Premium Bonds", "Cigarette cards"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Green_Shield_Stamps"
+  },
+  {
+    "id": "history-044",
+    "category": "history",
+    "difficulty": 4,
+    "question": "What were Spangles?",
+    "correct": "Boiled sweets",
+    "wrong": ["Hair slides", "Dancing shoes", "Breakfast cereal"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Spangles_(sweets)"
+  },
+  {
+    "id": "history-045",
+    "category": "history",
+    "difficulty": 4,
+    "question": "In ancient Egypt, what were the jars that held a mummy's insides called?",
+    "correct": "Canopic jars",
+    "wrong": ["Amphoras", "Reliquaries", "Scarabs"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Canopic_jar"
+  },
+  {
+    "id": "history-046",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Which ancient Egyptian god has the head of a jackal?",
+    "correct": "Anubis",
+    "wrong": ["Horus", "Thoth", "Ra"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Anubis"
+  },
+  {
+    "id": "history-047",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Which Stone Age village came to light in Orkney after a storm in 1850?",
+    "correct": "Skara Brae",
+    "wrong": ["Sutton Hoo", "Star Carr", "Maiden Castle"],
+    "for": "kids",
+    "fact": "The houses have beds and dressers made of stone.",
+    "source": "https://en.wikipedia.org/wiki/Skara_Brae"
+  },
+  {
+    "id": "history-048",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Roman soldiers made a testudo out of their shields. Which animal is it named after?",
+    "correct": "A tortoise",
+    "wrong": ["A hedgehog", "A crab", "A beetle"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Testudo_formation"
+  },
+  {
+    "id": "history-049",
+    "category": "history",
+    "difficulty": 4,
+    "question": "What did the Maya use as money, as well as to make a drink?",
+    "correct": "Cacao beans",
+    "wrong": ["Coffee beans", "Vanilla pods", "Dried chillies"],
+    "for": "kids",
+    "fact": "Some people made fakes. Chocolate is made from the real ones.",
+    "source": "https://en.wikipedia.org/wiki/Maya_civilization"
+  },
+  {
+    "id": "history-050",
+    "category": "history",
+    "difficulty": 5,
+    "question": "Which English king was the husband of Eleanor of Aquitaine?",
+    "correct": "Henry II",
+    "wrong": ["Henry I", "Stephen", "Edward I"],
+    "fact": "She had been Queen of France before, and two of her sons were kings after him.",
+    "source": "https://en.wikipedia.org/wiki/Eleanor_of_Aquitaine"
+  },
+  {
+    "id": "history-051",
+    "category": "history",
+    "difficulty": 5,
+    "question": "After a huge volcano erupted, which year became known as the Year Without a Summer?",
+    "correct": "1816",
+    "wrong": ["1784", "1851", "1884"],
+    "fact": "The volcano was Mount Tambora. That gloomy summer, Mary Shelley began Frankenstein.",
+    "source": "https://en.wikipedia.org/wiki/Year_Without_a_Summer"
+  },
+  {
+    "id": "history-052",
+    "category": "history",
+    "difficulty": 5,
+    "question": "Which coin was worth two shillings, the same as the first 10p?",
+    "correct": "A florin",
+    "wrong": ["A crown", "A half-crown", "A farthing"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Florin_(British_coin)"
+  },
+  {
+    "id": "history-053",
+    "category": "history",
+    "difficulty": 5,
+    "question": "Which bird was on the back of the old farthing?",
+    "correct": "A wren",
+    "wrong": ["A robin", "A sparrow", "An owl"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Farthing_(British_coin)"
+  },
+  {
+    "id": "history-054",
+    "category": "history",
+    "difficulty": 5,
+    "question": "Food rationing ended in 1954. What was the last thing to come off it?",
+    "correct": "Meat",
+    "wrong": ["Sugar", "Butter", "Tea"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Rationing_in_the_United_Kingdom"
+  },
+  {
+    "id": "history-055",
+    "category": "history",
+    "difficulty": 5,
+    "question": "In the old phone boxes, what was Button B for?",
+    "correct": "Getting your money back",
+    "wrong": ["Calling the operator", "Calling the police", "Ringing another country"],
+    "for": "grandparents",
+    "fact": "You pressed Button A when somebody answered.",
+    "source": "https://en.wikipedia.org/wiki/Payphone"
+  },
+  {
+    "id": "history-056",
+    "category": "history",
+    "difficulty": 5,
+    "question": "In London, which letters did you dial to hear the speaking clock?",
+    "correct": "TIM",
+    "wrong": ["CLK", "BEN", "HRS"],
+    "for": "grandparents",
+    "fact": "At the third stroke, it will be ...",
+    "source": "https://en.wikipedia.org/wiki/Speaking_clock"
+  },
+  {
+    "id": "history-057",
+    "category": "history",
+    "difficulty": 5,
+    "question": "Britain's first stretch of motorway opened in 1958. Which town did it go round?",
+    "correct": "Preston",
+    "wrong": ["Luton", "Doncaster", "Stafford"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Preston_Bypass"
+  },
+  {
+    "id": "history-058",
+    "category": "history",
+    "difficulty": 5,
+    "question": "What did the Vikings call the meeting where they made their laws?",
+    "correct": "A thing",
+    "wrong": ["A saga", "A rune", "A wyrm"],
+    "for": "kids",
+    "fact": "Iceland's parliament is still called the Althing.",
+    "source": "https://en.wikipedia.org/wiki/Thing_(assembly)"
+  },
+  {
+    "id": "history-059",
+    "category": "history",
+    "difficulty": 5,
+    "question": "Mary Anning was 12 when she dug up which sea reptile at Lyme Regis?",
+    "correct": "An ichthyosaur",
+    "wrong": ["A plesiosaur", "A megalodon", "A mosasaur"],
+    "for": "kids",
+    "fact": "Her brother Joseph had found its skull.",
+    "source": "https://en.wikipedia.org/wiki/Mary_Anning"
   }
 ]

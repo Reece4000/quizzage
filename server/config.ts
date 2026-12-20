@@ -11,6 +11,13 @@ export interface Config {
   hostKey: string | undefined;
   questionsDir: string;
   dataDir: string;
+  /** Where to keep a copy of the logs, on a server whose own disk doesn't outlive it. */
+  copiesDir: string | undefined;
+  /**
+   * How many servers of the host's own stand between this one and the internet. Each adds the address
+   * it was called from to x-forwarded-for, and anything before those could be made up.
+   */
+  proxies: number;
   /** The built front end. */
   pagesDir: string;
   settings: Settings;
@@ -20,12 +27,18 @@ export interface Config {
 export function readConfig(env: NodeJS.ProcessEnv): Config {
   const port = Number(env.PORT || 2512);
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error(`PORT is ${env.PORT}`);
+  const proxies = Number(env.QUIZZAGE_PROXIES || 0);
+  if (!Number.isInteger(proxies) || proxies < 0) {
+    throw new Error(`QUIZZAGE_PROXIES is ${env.QUIZZAGE_PROXIES}`);
+  }
   return {
     port,
     publicUrl: env.QUIZZAGE_URL ? new URL(env.QUIZZAGE_URL).href.replace(/\/+$/, '') : undefined,
     hostKey: env.QUIZZAGE_HOST_KEY || undefined,
     questionsDir: resolve(env.QUIZZAGE_QUESTIONS || 'questions'),
     dataDir: resolve(env.QUIZZAGE_DATA || 'data'),
+    copiesDir: env.QUIZZAGE_COPIES ? resolve(env.QUIZZAGE_COPIES) : undefined,
+    proxies,
     pagesDir: resolve(import.meta.dirname, '../dist'),
     settings: settingsWith(JSON.parse(env.QUIZZAGE_SETTINGS || '{}')),
     dev: env.QUIZZAGE_DEV === '1',

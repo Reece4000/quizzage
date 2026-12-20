@@ -373,6 +373,28 @@ button:active:not(:disabled) {
   color: var(--gold);
 }
 
+/* The name of a quiz, on the big screen and on the page its code opens. */
+.room {
+  color: var(--gold);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.arrivals .room {
+  font-size: 2.2rem;
+  line-height: 1.15;
+}
+
+.join header {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.message > .join {
+  width: 100%;
+  margin: 0;
+}
+
 /* Phone ------------------------------------------------------------------------------------- */
 
 .phone,
@@ -1058,6 +1080,11 @@ dialog .danger {
   gap: 0.5rem;
 }
 
+/* With the code right beside it, the name of the quiz says enough. */
+.arrivals:has(.dense, .packed) .room + h1 {
+  display: none;
+}
+
 .arrivals:has(.packed) h1 + .lead {
   display: none;
 }
@@ -1065,8 +1092,14 @@ dialog .danger {
 .scan {
   display: grid;
   gap: 1rem;
+  /* As wide as the code, whatever the address is. */
+  width: 23rem;
   text-align: center;
   font-size: 1.4rem;
+}
+
+.address span {
+  white-space: nowrap;
 }
 
 .qr {
