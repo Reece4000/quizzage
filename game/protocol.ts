@@ -19,6 +19,8 @@ export type ClientMessage =
   | { t: 'create' }
   | { t: 'joker'; q: string; joker: Joker; target?: string }
   | { t: 'answer'; q: string; choice: number; tap: string }
+  /** Nothing more to do on this screen. When every team says so, the game moves on. */
+  | { t: 'ready'; step: number }
   | { t: 'ping'; c: number };
 
 export interface OpenGame {

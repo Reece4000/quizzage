@@ -69,6 +69,21 @@ export class Phone {
     );
   }
 
+  /** Gets one wrong in a speed round, which brings another question at once. */
+  async stumble() {
+    const before = await this.question.innerText();
+    await (await this.button(false)).click();
+    await this.page.waitForFunction(
+      (text) => document.querySelector('h1.question')?.textContent !== text,
+      before,
+    );
+  }
+
+  /** Taps the button that says this team needs no more time. */
+  async ready() {
+    await this.page.locator('button.ready').click();
+  }
+
   async joker(name: string, target?: string) {
     await this.page.locator('.jokers button', { hasText: name }).click();
     if (target) await this.page.locator('.targets button', { hasText: target }).click();
@@ -168,9 +183,13 @@ export async function closePages(browser: Browser) {
   await Promise.all(browser.contexts().map((context) => context.close()));
 }
 
-/** Nothing on the page runs off the screen, or under the foot of the display. */
+/** Once everything has landed, nothing runs off the screen, or under the foot of the display. */
 export const fits = (page: Page): Promise<boolean> =>
-  page.evaluate(() => {
+  page.evaluate(async () => {
+    const landing = document
+      .getAnimations()
+      .filter(({ effect }) => effect?.getTiming().iterations !== Infinity);
+    await Promise.allSettled(landing.map(({ finished }) => finished));
     const { scrollWidth, scrollHeight } = document.documentElement;
     if (scrollWidth > innerWidth || scrollHeight > innerHeight + 1) return false;
     const foot = document.querySelector('.screen footer')?.getBoundingClientRect().top;

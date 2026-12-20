@@ -21,14 +21,14 @@ test('a game goes from the lobby through each round in turn, and ends with the s
   assert.equal(
     seen.join(' '),
     'lobby ' +
-      'intro answer reveal answer reveal scores intro speed speedResults ' +
+      'intro answer reveal answer reveal scores intro countdown speed speedResults ' +
       // Nobody won a joker in the speed round, so there are still none to pick.
-      'intro answer reveal answer reveal scores intro speed speedResults ' +
+      'intro answer reveal answer reveal scores intro countdown speed speedResults ' +
       'intro answer reveal answer reveal final',
   );
 });
 
-test('30 questions in 3 rounds of 10, and 2 speed rounds of 5', () => {
+test('30 questions in 3 rounds of 10, and 2 speed rounds of 5 with 15 to spare', () => {
   assert.deepEqual(
     new Table({ rounds: DEFAULT_SETTINGS.rounds }).game.rounds.map(({ kind, questions }) => [
       kind,
@@ -36,9 +36,9 @@ test('30 questions in 3 rounds of 10, and 2 speed rounds of 5', () => {
     ]),
     [
       ['round', 10],
-      ['speed', 5],
+      ['speed', 20],
       ['round', 10],
-      ['speed', 5],
+      ['speed', 20],
       ['round', 10],
     ],
   );
@@ -340,16 +340,35 @@ test('a tie: in the same millisecond, the answer the server took first wins', ()
   );
 });
 
-test('a wrong answer costs that team 3 seconds, and no other', () => {
+test('a wrong answer brings another question at once, and it takes 5 right ones to finish', () => {
   const table = race('a', 'b');
+  const first = table.question('a');
   assert.equal(table.wrong('a'), 'wrong');
-  assert.equal(table.right('b'), 'right');
-  table.wait(2999);
-  assert.equal(table.right('a'), 'wait');
+  assert.notEqual(table.question('a').id, first.id, 'a new question, not the same one again');
+  assert.equal(table.right('b'), 'right', 'it holds up no other team');
+  table.wait(999);
+  assert.equal(table.right('a'), 'wait', 'so that tapping at random is no quicker than reading');
   table.wait(1);
-  assert.equal(table.wrong('a'), 'tried', 'the same wrong answer again costs nothing');
+  for (let i = 0; i < 4; i++) table.right('a');
+  assert.equal(table.phase('speed').finished.length, 0, '5 answered, 4 of them right');
   assert.equal(table.right('a'), 'right');
-  assert.equal(table.phase('speed').runs.a?.index, 1);
+  assert.deepEqual(table.phase('speed').finished, ['a']);
+  assert.equal(table.tap('a', first.correct, { q: first.q }), 'late', 'there is no going back');
+});
+
+test('a team that gets more wrong than there are questions sees them come round again', () => {
+  const table = race('a', 'b');
+  const { id } = table.question('a');
+  const seen = new Set<string>();
+  for (let i = 0; i < 20; i++) {
+    seen.add(table.question('a').id);
+    assert.equal(table.wait(1000).wrong('a'), 'wrong');
+  }
+  assert.equal(seen.size, 20, '5 and 15 spare');
+  assert.equal(table.question('a').id, id);
+  table.wait(1000);
+  finish(table, 'a');
+  assert.deepEqual(table.phase('speed').finished, ['a']);
 });
 
 test('a right answer sent twice moves on once', () => {
@@ -358,7 +377,7 @@ test('a right answer sent twice moves on once', () => {
   assert.equal(table.tap('a', correct, { q, tap: 'x' }), 'right');
   assert.equal(table.tap('a', correct, { q, tap: 'x' }), 'right');
   assert.equal(table.tap('a', correct, { q, tap: 'y' }), 'late');
-  assert.deepEqual(table.phase('speed').runs.a, { index: 1, tried: [], waitUntil: 0, ms: null });
+  assert.deepEqual(table.phase('speed').runs.a, { index: 1, right: 1, waitUntil: 0, ms: null });
 });
 
 test('a team that arrives during a speed round can still finish it', () => {
@@ -422,6 +441,63 @@ test('a game can be rebuilt from its log, at any point', () => {
   }
 });
 
+// No sitting about ----------------------------------------------------------------------------
+
+test('a screen is over as soon as every team is ready, and not before', () => {
+  const table = new Table({ questionsPerRound: 1 }).join('a', 'b').to('intro');
+  assert.deepEqual(table.ready('a', 'a'), ['ok', 'ignored'], 'saying so twice is once');
+  table.phase('intro');
+  table.ready('b');
+  table.phase('joker');
+  table.joker('a', 'double');
+  table.phase('joker');
+  table.ready('b');
+  table.phase('answer');
+  assert.deepEqual(table.ready('a'), ['ignored'], 'a question waits for answers');
+  table.right('a');
+  table.right('b');
+  table.phase('reveal');
+  table.ready('b', 'a');
+  table.phase('scores');
+  table.ready('b', 'a');
+  table.phase('intro');
+  table.ready('b', 'a');
+  table.phase('countdown');
+  assert.deepEqual(table.ready('a', 'b'), ['ignored', 'ignored'], 'nobody skips the 3, 2, 1');
+  table.timeUp();
+  finish(table, 'a');
+  finish(table, 'b');
+  table.phase('speedResults');
+  table.ready('a', 'b');
+  table.phase('intro');
+});
+
+test('a tap meant for one screen never counts for the next', () => {
+  const table = two().to('reveal');
+  const { step: before } = table.game;
+  table.next();
+  assert.equal(table.send({ type: 'ready', team: 'a', step: before }).outcome, 'ignored');
+  assert.deepEqual(table.phase('joker').ready, []);
+});
+
+test('a team that keeps its jokers can change its mind while there is time', () => {
+  const table = two().to('joker');
+  table.ready('a');
+  assert.equal(table.joker('a', 'thief', 'b'), 'played');
+  assert.equal(table.phase('joker').plays.length, 1);
+});
+
+test('nobody waits for a team that has left, or while the game is paused', () => {
+  const table = new Table().join('a', 'b', 'c').to('reveal');
+  table.ready('a');
+  table.send({ type: 'paused' });
+  assert.deepEqual(table.ready('b'), ['ignored']);
+  table.send({ type: 'unpaused' });
+  table.ready('b');
+  table.send({ type: 'removed', team: 'c' });
+  table.phase('joker');
+});
+
 // Running by itself ---------------------------------------------------------------------------
 
 test('once started, a game gets to the end with nobody pressing anything', () => {
@@ -436,13 +512,14 @@ test('once started, a game gets to the end with nobody pressing anything', () =>
     stays.set(name, (table.at - at) / 1000);
   }
   assert.deepEqual(Object.fromEntries(stays), {
-    intro: 12,
+    intro: 8,
+    countdown: 3,
     joker: 10,
     answer: 20,
-    reveal: 10,
-    scores: 12,
+    reveal: 6,
+    scores: 8,
     speed: 120,
-    speedResults: 12,
+    speedResults: 8,
   });
 });
 
@@ -478,9 +555,9 @@ test('a pause stops the clock, and nothing counts until the game goes on', () =>
 test('a pause also holds the wait after a wrong answer in a speed round', () => {
   const table = race('a', 'b');
   table.wrong('a');
-  table.wait(1000).send({ type: 'paused' });
+  table.wait(400).send({ type: 'paused' });
   table.wait(10_000).send({ type: 'unpaused' });
-  assert.equal(table.wait(1999).right('a'), 'wait');
+  assert.equal(table.wait(599).right('a'), 'wait');
   assert.equal(table.wait(1).right('a'), 'right');
 });
 
@@ -560,6 +637,6 @@ test('after a restart the countdown carries on where it stopped', () => {
   const speed = race('a', 'b');
   speed.wrong('a');
   speed.wait(60_000).send({ type: 'restarted' });
-  assert.equal(speed.wait(2999).right('a'), 'wait');
+  assert.equal(speed.wait(999).right('a'), 'wait');
   assert.equal(speed.wait(1).right('a'), 'right');
 });

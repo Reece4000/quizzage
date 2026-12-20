@@ -10,6 +10,7 @@ import './style.css';
 // Phones don't need these, and phones are the ones on slow Wi-Fi.
 const Screen = lazy(async () => ({ default: (await import('./Screen.tsx')).Screen }));
 const Host = lazy(async () => ({ default: (await import('./Host.tsx')).Host }));
+const Sounds = lazy(async () => ({ default: (await import('./Sounds.tsx')).Sounds }));
 const AskForKey = lazy(async () => ({ default: (await import('./Home.tsx')).AskForKey }));
 
 /** The secret this phone is known by in this game. It is what makes it the same team tomorrow. */
@@ -39,6 +40,7 @@ const codeInAddress = () => {
 function App() {
   const first = location.pathname.split('/')[1] ?? '';
   if (first === 'screen' || first === 'host') return <WithKey role={first} />;
+  if (first === 'sounds') return <Sounds />;
   if (first === 'watch') return <AskForCode to="/screen/" title="Watch a game" />;
   const code = first.toUpperCase();
   if (!CODE.test(code)) return <AskForCode to="/" title="Join the quiz" wrong={first !== ''} />;

@@ -72,14 +72,15 @@ export interface TeamResult {
   gained: number;
 }
 
-/** How far a team has got in a speed round. */
+/** How far a team has got in a speed round. Right or wrong, every answer brings a new question. */
 export interface Run {
+  /** The question the team is on. After the last of the round they come round again. */
   index: number;
-  /** Wrong answers already tried on the question the team is on. */
-  tried: number[];
-  /** No answer counts before this time. */
+  /** How many it has got right. */
+  right: number;
+  /** No answer counts before this time, so that guessing doesn't beat reading. */
   waitUntil: number;
-  /** Set when the team has answered them all. */
+  /** Set when the team has got enough right. */
   ms: number | null;
 }
 
@@ -93,17 +94,26 @@ interface OnRound {
   round: number;
 }
 
+/** A phase that ends as soon as every team says it's ready, or when its time is up. */
+interface Waits {
+  ready: string[];
+}
+
 interface OnQuestion extends OnRound {
   index: number;
   plays: Play[];
 }
 
 export type TimedPhase =
-  | ({ name: 'intro' } & OnRound & Timed)
-  | ({ name: 'joker' } & OnQuestion & Timed)
+  | ({ name: 'intro' } & OnRound & Waits & Timed)
+  /** 3, 2, 1, before a speed round. */
+  | ({ name: 'countdown' } & OnRound & Timed)
+  | ({ name: 'joker' } & OnQuestion & Waits & Timed)
   | ({ name: 'answer'; answers: Answer[] } & OnQuestion & Timed)
-  | ({ name: 'reveal'; answers: Answer[]; results: Record<string, TeamResult> } & OnQuestion & Timed)
-  | ({ name: 'scores' } & OnRound & Timed)
+  | ({ name: 'reveal'; answers: Answer[]; results: Record<string, TeamResult> } & OnQuestion &
+      Waits &
+      Timed)
+  | ({ name: 'scores' } & OnRound & Waits & Timed)
   | ({ name: 'speed'; runs: Record<string, Run>; finished: string[] } & OnRound & Timed)
   | ({
       name: 'speedResults';
@@ -112,6 +122,7 @@ export type TimedPhase =
       /** The jokers each finishing team won. */
       won: Record<string, Hand>;
     } & OnRound &
+      Waits &
       Timed);
 
 export type Phase = { name: 'lobby' } | TimedPhase | { name: 'final' };
@@ -154,6 +165,8 @@ export type EventBody =
   | { type: 'timeup'; step: number }
   | { type: 'joker'; team: string; q: string; joker: Joker; target?: string }
   | { type: 'answer'; team: string; q: string; choice: number; tap: string }
+  /** The team doesn't need the rest of this phase: no joker this time, or it has read enough. */
+  | { type: 'ready'; team: string; step: number }
   | { type: 'removed'; team: string }
   | { type: 'paused' }
   | { type: 'unpaused' }
@@ -170,9 +183,8 @@ export type AnswerOutcome =
   | 'blocked' // the team can't answer this one
   | 'removed' // a 50/50 took that answer away
   | 'right' // speed round: on to the next
-  | 'wrong' // speed round: wait, then try again
-  | 'tried' // speed round: that one was already wrong
-  | 'wait'; // speed round: still waiting after a wrong answer
+  | 'wrong' // speed round: on to the next too, but it doesn't count
+  | 'wait'; // speed round: too soon after a wrong answer
 
 export type JokerOutcome =
   | 'played'

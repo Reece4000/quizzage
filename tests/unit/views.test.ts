@@ -152,14 +152,46 @@ test('while jokers are picked, a taken target is greyed out, and the target isnâ
     ['a', false],
     ['b', false],
   ]);
-  assert.ok(!JSON.stringify(display(table)).includes('thief'));
-  table.to('answer');
-  const { stage } = display(table);
-  assert.ok(stage.name === 'answer');
-  assert.deepEqual(
-    stage.plays.map((play) => [play.team.id, play.joker, play.target?.id]),
-    [['a', 'thief', 'c']],
-  );
+});
+
+test('nobody can tell that a joker was played until the reveal', () => {
+  // The same question twice: team a plays a joker, or says that it keeps them.
+  const pair = (act: (table: Table) => void) => {
+    const played = new Table().join(...TEAMS).to('joker');
+    const kept = new Table().join(...TEAMS).to('joker');
+    act(played);
+    kept.ready('a');
+    return { played, kept };
+  };
+  const seenBy = (who: string[], { game }: Table) => {
+    const all: Record<string, unknown> = everything(game);
+    return who.map((each) => all[each]);
+  };
+  const room = ['screen', 'watcher', 'host'];
+  const same = (who: string[], { played, kept }: ReturnType<typeof pair>, when: string) =>
+    assert.deepEqual(seenBy(who, played), seenBy(who, kept), when);
+
+  const cases = [
+    // Above all, a team that knew of the thief would get it wrong on purpose.
+    { what: 'a thief on c', act: (t: Table) => t.joker('a', 'thief', 'c'), picking: ['c'], open: ['b', 'c'] },
+    // Team c has to be told that it can't answer, but the room isn't.
+    { what: 'a block on c', act: (t: Table) => t.joker('a', 'block', 'c'), picking: ['c'], open: ['b'] },
+    { what: 'a double', act: (t: Table) => t.joker('a', 'double'), picking: ['b', 'c'], open: ['b', 'c'] },
+    { what: 'a 50/50', act: (t: Table) => t.joker('a', 'fifty'), picking: ['b', 'c'], open: ['b', 'c'] },
+  ];
+  for (const { what, act, picking, open } of cases) {
+    const tables = pair((table) => assert.equal(act(table), 'played'));
+    same([...room, ...picking], tables, `${what}, while jokers are picked`);
+    tables.played.to('answer');
+    tables.kept.to('answer');
+    same([...room, ...open], tables, `${what}, while the question is open`);
+    for (const table of [tables.played, tables.kept]) table.right('b');
+    same([...room, ...open], tables, `${what}, once a team has answered`);
+    tables.played.to('reveal');
+    const { stage } = display(tables.played);
+    assert.ok(stage.name === 'reveal');
+    assert.deepEqual(stage.plays.map(({ team }) => team.id), ['a'], `${what}, at the reveal`);
+  }
 });
 
 test('the reveal tells each team what happened to it', () => {
