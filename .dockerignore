@@ -1,0 +1,9 @@
+*
+!package.json
+!package-lock.json
+!game
+!server
+!questions
+!web
+!vite.config.ts
+!tsconfig.json

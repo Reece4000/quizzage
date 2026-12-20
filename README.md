@@ -6,14 +6,16 @@ A Christmas quiz for a room of family or colleagues. One screen everyone can see
 
 ## Run it
 
-You need [Node](https://nodejs.org) 24.2 or newer, and everyone on the same Wi-Fi.
+There are two ways. **Online**, phones can be on any network, so joining is only a scan. [infra/README.md](infra/README.md) puts it on Google Cloud. Then open its address on the big screen, press **Run a quiz** and sign in with your password. Teams never need one.
+
+**On your own computer**, you need [Node](https://nodejs.org) 24.2 or newer, and everyone on the same Wi-Fi.
 
 ```
 npm install
 npm start
 ```
 
-It prints a link. Open it on the laptop or TV that everyone can see, and press **New game**. Keep the link to yourself: whoever has it can run the game.
+It prints a link. Open it on the laptop or TV that everyone can see. Keep the link to yourself: whoever has it can run the game.
 
 Turn the volume up: the display has music and sound effects, and phones stay quiet. The **M** key turns the sound off and on. If the sound button says "Click for sound", the browser is waiting for a click or a key. To set the volume before a game, open `/sounds` at the same address and try them all.
 
@@ -25,10 +27,11 @@ If phones can't open the QR code:
 
 ## Play it
 
-1. Teams scan the code, type a name and say how many they are.
-2. Press the **space bar** to start. The game then runs itself, and the space bar pauses it. The **right arrow** moves on sooner.
-3. There are three rounds of 10 questions, with a speed round between them. Questions get harder through a round.
-4. Nobody has to wait for a clock. A question ends when the last team answers, and the other screens have a button on the phones, such as **Next** or **No joker this time**. Once every team has pressed it, the game moves on.
+1. Give the quiz a name, or keep the one it made up, and press **New game**. Teams see the name when they join.
+2. Teams scan the code, type a name and say how many they are.
+3. Press the **space bar** to start. The game then runs itself, and the space bar pauses it. The **right arrow** moves on sooner.
+4. There are three rounds of 10 questions, with a speed round between them. Questions get harder through a round.
+5. Nobody has to wait for a clock. A question ends when the last team answers, and the other screens have a button on the phones, such as **Next** or **No joker this time**. Once every team has pressed it, the game moves on.
 
 The order in which answers arrive decides the points:
 
@@ -51,7 +54,7 @@ Jokers are secret. The display shows only that a team is ready, and who played w
 
 In a **speed round** each team races to get 5 right, at its own pace. A wrong answer brings a different question, which can be answered a second later. The five quickest teams win 5, 4, 3, 2 and 1 more jokers.
 
-A phone that locks, reloads or loses the Wi-Fi comes back as the same team. To take a team out, point at its name on the display and press ×.
+A phone that locks, reloads or loses its connection comes back as the same team. To take a team out, point at its name on the display and press ×.
 
 ## More
 
@@ -60,7 +63,7 @@ A phone that locks, reloads or loses the Wi-Fi comes back as the same team. To t
 - **After a crash or a restart**, `npm start` again. Games from the last 12 hours carry on where they were.
 - **Questions** are in [questions/](questions/README.md), one file for each category.
 - **Points, times and jokers** are all in [game/settings.ts](game/settings.ts). To change one for a single run: `QUIZZAGE_SETTINGS='{"answerSeconds": 30}' npm start`.
-- **Port, address, key and folders** are in [.env.example](.env.example).
+- **Port, address, password and folders** are in [.env.example](.env.example).
 
 ## Work on it
 

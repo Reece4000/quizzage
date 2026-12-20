@@ -1,0 +1,51 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  SERVICE: quizzage
+  IMAGE: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/quizzage/server:${{ github.sha }}
+
+jobs:
+  deploy:
+    # Until the variables are set there is nowhere to deploy to. See infra/README.md.
+    if: vars.GCP_PROJECT_ID != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Build the image
+        run: |
+          gcloud auth configure-docker "${{ vars.GCP_REGION }}-docker.pkg.dev" --quiet
+          docker build --tag "$IMAGE" .
+          docker push "$IMAGE"
+      - name: Not in the middle of a game
+        run: |
+          status=$(curl --fail --silent --show-error --max-time 30 "${{ vars.QUIZZAGE_URL }}/status")
+          if [ "$(jq .inUse <<<"$status")" != 0 ]; then
+            echo "::error::Someone is playing. Run this job again when they have finished."
+            exit 1
+          fi
+      - name: Start it
+        run: |
+          gcloud run services update "$SERVICE" --image "$IMAGE" --quiet \
+            --project "${{ vars.GCP_PROJECT_ID }}" --region "${{ vars.GCP_REGION }}"
+          curl --fail --silent --show-error --max-time 60 "${{ vars.QUIZZAGE_URL }}/status"

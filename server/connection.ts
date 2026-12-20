@@ -12,6 +12,8 @@ import { hashOf, type Rooms } from './rooms.ts';
 const MAX_MESSAGES_PER_SECOND = 40;
 const MAX_WRONG_KEYS = 10;
 const WRONG_KEYS_FORGOTTEN_MS = 60_000;
+/** A connection that hasn't said who it is by now isn't one of ours. */
+const SAY_HELLO_WITHIN_MS = 10_000;
 
 /** Guessing the quiz master's key gets nowhere: a few tries a minute from one address. */
 export class KeyCheck {
@@ -76,7 +78,7 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
     if (team) return enter(found, { role: 'team', team: team.id });
     waiting = tokenHash;
     room = found;
-    return send(socket, { t: 'who', maxTeamSize: found.game.settings.maxTeamSize });
+    return send(socket, { t: 'who', maxTeamSize: found.game.settings.maxTeamSize, room: found.game.name });
   };
 
   const join = (m: Extract<ClientMessage, { t: 'join' }>) => {
@@ -93,9 +95,9 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
     if (team) enter(room, { role: 'team', team: team.id });
   };
 
-  const create = (as: Seat) => {
+  const create = (as: Seat, name: string | undefined) => {
     try {
-      const code = rooms.create();
+      const code = rooms.create(name);
       const made = rooms.get(code);
       send(socket, { t: 'created', code });
       if (made) enter(made, as);
@@ -114,7 +116,7 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
       case 'join':
         return join(m);
       case 'create':
-        return hasKey ? create(asks) : undefined;
+        return hasKey ? create(asks, m.name) : undefined;
       case 'next':
         if (hasKey && room) room.apply({ type: 'next', step: m.step });
         return undefined;
@@ -166,6 +168,12 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
       return send(socket, { t: 'problem', text: 'That didn’t work. Please try again.' });
     }
   });
-  socket.on('close', () => leave());
+  const silent = setTimeout(() => {
+    if (!room && !hasKey) socket.close(4002, 'no hello');
+  }, SAY_HELLO_WITHIN_MS);
+  socket.on('close', () => {
+    clearTimeout(silent);
+    leave();
+  });
   socket.on('error', () => socket.terminate());
 }

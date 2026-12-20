@@ -23,7 +23,7 @@ export interface Snapshot {
   online: boolean;
   view: View | null;
   /** The game wants to know who this is. */
-  who: { maxTeamSize: number } | null;
+  who: { maxTeamSize: number; room: string } | null;
   /** The quiz master's list of games to carry on with. */
   games: OpenGame[] | null;
   refused: Refusal | null;
@@ -302,9 +302,9 @@ export class Connection {
     this.#send({ t: 'ready', step });
   }
 
-  create(): void {
+  create(name: string): void {
     this.#set({ problem: null });
-    this.#send({ t: 'create' });
+    this.#send({ t: 'create', ...(name && { name }) });
   }
 
   next(step: number): void {

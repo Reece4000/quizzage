@@ -61,6 +61,9 @@ export function serveFiles(dir: string): Handler {
       'cache-control': file.cache,
       'x-content-type-options': 'nosniff',
       'referrer-policy': 'no-referrer',
+      // Nobody else's page may put ours in a frame, and it isn't for search engines.
+      'content-security-policy': "frame-ancestors 'none'",
+      'x-robots-tag': 'noindex',
       vary: 'accept-encoding',
       ...(zip && { 'content-encoding': 'gzip' }),
     });

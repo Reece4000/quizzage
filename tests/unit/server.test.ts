@@ -1,6 +1,9 @@
 // The server over real sockets, with a real log on disk.
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
 import { appendFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer, type IncomingMessage } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { after, test, type TestContext } from 'node:test';
@@ -10,9 +13,10 @@ import type { CreatedEvent } from '../../game/types.ts';
 import type { ScreenView } from '../../game/views.ts';
 import { type Config, networkAddresses, readConfig } from '../../server/config.ts';
 import { readLog, rebuild } from '../../server/log.ts';
+import { Keeper } from '../../server/keep.ts';
 import { cleanName, parseMessage } from '../../server/messages.ts';
 import { loadQuestions } from '../../server/questions.ts';
-import { startServer } from '../../server/server.ts';
+import { callerOf, startServer } from '../../server/server.ts';
 import { report } from '../../server/story.ts';
 import { TestClient } from '../client.ts';
 
@@ -28,6 +32,8 @@ const config = (settings: object = {}, changes: Partial<Config> = {}): Config =>
   hostKey: KEY,
   questionsDir: join(fixtures, 'questions'),
   dataDir: join(scratch, `${(folders += 1)}`),
+  bucket: undefined,
+  proxies: 0,
   pagesDir: join(fixtures, 'pages'),
   settings: settingsWith(settings),
   dev: false,
@@ -354,6 +360,7 @@ test('names are tidied', () => {
   assert.equal(cleanName('\u202eevil'), 'evil');
   assert.equal(cleanName('\u200b \u2066'), '');
   assert.equal(cleanName('x'.repeat(50)).length, 20);
+  assert.equal(cleanName('x'.repeat(50), 28).length, 28);
   assert.equal(cleanName('👨‍👩‍👧 Smiths'), '👨‍👩‍👧 Smiths');
 });
 
@@ -387,4 +394,99 @@ test('only messages in the right shape get through', () => {
   ]) {
     assert.equal(parse(message), undefined, JSON.stringify(message));
   }
+});
+
+/** As much of Google's storage as we use, in memory. `down` makes it fail. */
+async function storage(t: TestContext) {
+  const files = new Map<string, { body: Buffer; updated: string }>();
+  const state = { files, down: false, api: '' };
+  const server = createServer(async (request, response) => {
+    const url = new URL(request.url ?? '', 'http://storage');
+    const chunks: Buffer[] = [];
+    for await (const chunk of request) chunks.push(chunk as Buffer);
+    if (state.down) return response.writeHead(503).end();
+    if (request.headers.authorization !== 'Bearer a pass') return response.writeHead(401).end();
+    if (request.method === 'POST' && url.pathname === '/upload/storage/v1/b/logs/o') {
+      const updated = new Date().toISOString();
+      files.set(url.searchParams.get('name') ?? '', { body: Buffer.concat(chunks), updated });
+      return response.end('{}');
+    }
+    if (url.pathname === '/storage/v1/b/logs/o') {
+      const items = [...files].map(([name, { updated }]) => ({ name, updated }));
+      return response.end(JSON.stringify(items.length > 0 ? { items } : {}));
+    }
+    const file = files.get(decodeURIComponent(url.pathname.split('/').at(-1) ?? ''));
+    return file ? response.end(file.body) : response.writeHead(404).end();
+  });
+  await new Promise<void>((done) => {
+    server.listen(0, done);
+  });
+  t.after(() => server.close());
+  state.api = `http://localhost:${(server.address() as AddressInfo).port}`;
+  const bucket = { name: 'logs', api: state.api, token: async () => 'a pass', everyMs: 20 };
+  return { state, bucket };
+}
+
+test('a game goes on when its server is gone, disk and all', async (t) => {
+  const { state, bucket } = await storage(t);
+  const using = config({}, { bucket: { ...bucket, everyMs: 60_000 } });
+  const { close, code, a: phone, question, correct } = await atFirstQuestion(t, using);
+  const copy = () => String(state.files.get(`games/${code}.jsonl`)?.body);
+  // Phones call back at once, so the copy has to be there by the time they hear.
+  const atHangUp = once(phone.socket, 'close').then(copy);
+  await close();
+  assert.equal(await atHangUp, readFileSync(logOf(using, code), 'utf8'));
+
+  // Another computer, with an empty disk. An old game stays where it is.
+  state.files.set('games/BBBB.jsonl', { body: Buffer.from('old'), updated: '2020-01-01T00:00:00Z' });
+  const { url } = await running(t, config({}, { bucket }));
+  const a = await TestClient.team(url, code, 'Tinsel');
+  await a.stage('answer');
+  assert.equal((await a.answer(question.q, correct)).outcome, 'locked');
+});
+
+test('when storage is down the game doesn’t notice, and the copy is made later', async (t) => {
+  const { state, bucket } = await storage(t);
+  const dir = mkdtempSync(join(scratch, 'keep-'));
+  t.mock.method(console, 'error', () => {});
+  const keeper = new Keeper(bucket, dir);
+  writeFileSync(join(dir, 'BCDF.jsonl'), 'one line');
+  state.down = true;
+  keeper.changed('BCDF.jsonl');
+  await keeper.save();
+  assert.equal(state.files.size, 0);
+  state.down = false;
+  await keeper.close();
+  assert.equal(String(state.files.get('games/BCDF.jsonl')?.body), 'one line');
+});
+
+test('a phone that is back within a moment was never gone', async (t) => {
+  const { url, host, code, a } = await atFirstQuestion(t, config());
+  const seen = host.received.length;
+  a.socket.terminate();
+  const back = await TestClient.team(url, code, 'Tinsel');
+  await back.stage('answer');
+  // Something else that everyone hears of, after it.
+  host.send({ t: 'pause', on: true });
+  await host.until((view) => typeof view.clock?.stoppedAt === 'number');
+  assert.ok(host.received.slice(seen).every((text) => !text.includes('"here":false')));
+});
+
+test('the address of a caller is the one our own host wrote down', () => {
+  const request = (forwarded?: string) =>
+    ({
+      socket: { remoteAddress: '10.0.0.1' },
+      headers: forwarded === undefined ? {} : { 'x-forwarded-for': forwarded },
+    }) as unknown as IncomingMessage;
+  assert.equal(callerOf(request('1.1.1.1'), 0), '10.0.0.1', 'on a laptop anyone could write it');
+  assert.equal(callerOf(request('made up, 203.0.113.7'), 1), '203.0.113.7');
+  assert.equal(callerOf(request(), 1), '10.0.0.1');
+});
+
+test('whether anyone is playing, for whoever wants to update the server', async (t) => {
+  const { url, host, a, b } = await atFirstQuestion(t, config());
+  const inUse = async () => ((await (await fetch(`${url}/status`)).json()) as { inUse: number }).inUse;
+  assert.equal(await inUse(), 1);
+  for (const { socket } of [host, a, b]) socket.terminate();
+  while ((await inUse()) > 0) await new Promise((done) => setImmediate(done));
 });

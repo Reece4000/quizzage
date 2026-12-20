@@ -365,6 +365,7 @@ function Lobby({ view, onRemove }: { view: ScreenView; onRemove: OnRemove }) {
         </p>
       </div>
       <div className="arrivals">
+        {view.name && <p className="room">{view.name}</p>}
         <h1>Scan to play</h1>
         <p className="lead">One phone for each team of 1 to 3 people.</p>
         {runs && <Start key={view.step} view={view} />}

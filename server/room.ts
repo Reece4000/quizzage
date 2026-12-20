@@ -7,6 +7,13 @@ import type { CreatedEvent, EventBody, Game, GameEvent } from '../game/types.ts'
 import { hostView, screenView, teamView } from '../game/views.ts';
 import { GameLog, type LogLine, readLog, rebuild } from './log.ts';
 
+/** What a room needs from the server it is in. */
+export interface House {
+  joinUrl: (code: string) => string;
+  /** Something was added to the log of this game. */
+  changed: (code: string) => void;
+}
+
 /** The server's clock: the time of day, but it never jumps or runs backwards. */
 export const clock = () => Math.floor(performance.timeOrigin + performance.now());
 
@@ -27,32 +34,40 @@ interface Client {
 const FLUSH_MS = 15;
 /** A phone on bad Wi-Fi with this much still waiting to go out gets the next view instead. */
 const MAX_WAITING_BYTES = 64 * 1024;
+/**
+ * A phone that comes back this soon was never gone. Going from Wi-Fi to mobile data takes a moment,
+ * and some hosts cut every connection once an hour, which would be a whole room at once.
+ */
+const BACK_WITHIN_MS = 2000;
 
 export class Room {
   #game: Game;
   readonly #log: GameLog;
   readonly #clients = new Set<Client>();
-  readonly #joinUrl: (code: string) => string;
+  readonly #house: House;
+  /** Teams whose phone left a moment ago. */
+  readonly #justLeft = new Map<string, NodeJS.Timeout>();
   #clock: NodeJS.Timeout | undefined;
   #flush: NodeJS.Timeout | undefined;
 
-  private constructor(game: Game, log: GameLog, joinUrl: (code: string) => string) {
+  private constructor(game: Game, log: GameLog, house: House) {
     this.#game = game;
     this.#log = log;
-    this.#joinUrl = joinUrl;
+    this.#house = house;
   }
 
-  static create(path: string, event: CreatedEvent, joinUrl: (code: string) => string): Room {
+  static create(path: string, event: CreatedEvent, house: House): Room {
     const log = GameLog.create(path);
     log.append({ ...event, outcome: 'ok' });
     log.sync();
-    return new Room(createGame(event), log, joinUrl);
+    house.changed(event.code);
+    return new Room(createGame(event), log, house);
   }
 
   /** Rebuilds a game after a restart. Its countdown carries on from the last thing in the log. */
-  static restore(path: string, joinUrl: (code: string) => string): Room {
+  static restore(path: string, house: House): Room {
     const { lines, length } = readLog(path);
-    const room = new Room(rebuild(lines), GameLog.open(path, length), joinUrl);
+    const room = new Room(rebuild(lines), GameLog.open(path, length), house);
     room.apply({ type: 'restarted' });
     return room;
   }
@@ -76,6 +91,8 @@ export class Room {
     if (result.record) {
       this.#log.append({ ...event, outcome: result.outcome } as LogLine);
       this.#game = result.game;
+      // A restart by itself isn't news, or a game that is over would be brought back for ever.
+      if (body.type !== 'restarted') this.#house.changed(result.game.code);
       const { phase, pausedAt, step: at } = result.game;
       // The clock changed: another phase, a pause, or a restart.
       if (phase !== before.phase || pausedAt !== before.pausedAt) this.#setClock();
@@ -110,12 +127,32 @@ export class Room {
   add(socket: WebSocket, seat: Seat): () => void {
     const client: Client = { socket, seat, sent: '' };
     this.#clients.add(client);
+    if (seat.role === 'team') this.#forgetLeaving(seat.team);
     this.#sendTo([client]);
     this.#flushSoon();
     return () => {
-      this.#clients.delete(client);
+      if (this.#clients.delete(client) && seat.role === 'team') this.#leaving(seat.team);
       this.#flushSoon();
     };
+  }
+
+  #leaving(team: string): void {
+    this.#forgetLeaving(team);
+    const timer = setTimeout(() => {
+      this.#justLeft.delete(team);
+      this.#flushSoon();
+    }, BACK_WITHIN_MS);
+    this.#justLeft.set(team, timer);
+  }
+
+  #forgetLeaving(team: string): void {
+    clearTimeout(this.#justLeft.get(team));
+    this.#justLeft.delete(team);
+  }
+
+  /** Someone is looking at it, and it isn't over. */
+  get inUse(): boolean {
+    return this.#clients.size > 0 && this.#game.phase.name !== 'final';
   }
 
   /** Tells the phone of a team that was taken out, and hangs up. */
@@ -129,7 +166,7 @@ export class Room {
   }
 
   #view(seat: Seat, here: ReadonlySet<string>): View {
-    const url = this.#joinUrl(this.#game.code);
+    const url = this.#house.joinUrl(this.#game.code);
     switch (seat.role) {
       case 'team':
         return teamView(this.#game, seat.team);
@@ -150,7 +187,7 @@ export class Room {
   /** Makes every message first and sends them after, so a question reaches all phones together. */
   #sendTo(clients: Iterable<Client>): void {
     const out: [Client, string][] = [];
-    const here = new Set<string>();
+    const here = new Set(this.#justLeft.keys());
     for (const { seat } of this.#clients) if (seat.role === 'team') here.add(seat.team);
     for (const client of clients) {
       if (client.socket.readyState !== client.socket.OPEN) continue;
@@ -171,6 +208,8 @@ export class Room {
   close(): void {
     clearTimeout(this.#clock);
     clearTimeout(this.#flush);
+    for (const timer of this.#justLeft.values()) clearTimeout(timer);
+    this.#clients.clear();
     this.#log.close();
   }
 }

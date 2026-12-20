@@ -16,7 +16,8 @@ export type ClientMessage =
   | { t: 'next'; step: number }
   | { t: 'pause'; on: boolean }
   | { t: 'remove'; team: string }
-  | { t: 'create' }
+  /** `name`: what to call the quiz. Left out, it gets one made up for it. */
+  | { t: 'create'; name?: string }
   | { t: 'joker'; q: string; joker: Joker; target?: string }
   | { t: 'answer'; q: string; choice: number; tap: string }
   /** Nothing more to do on this screen. When every team says so, the game moves on. */
@@ -25,16 +26,23 @@ export type ClientMessage =
 
 export interface OpenGame {
   code: string;
+  name: string;
   teams: number;
   started: boolean;
 }
 
-export type Refusal = 'no-game' | 'wrong-key' | 'too-many-tries' | 'removed';
+export type Refusal =
+  | 'no-game'
+  | 'wrong-key'
+  | 'too-many-tries'
+  | 'removed'
+  /** Nothing has happened for hours, and a page left open shouldn't keep the server up. */
+  | 'asleep';
 
 export type ServerMessage =
   | { t: 'view'; now: number; seq: number; view: View }
   /** The game is there, and wants to know who you are. */
-  | { t: 'who'; maxTeamSize: number }
+  | { t: 'who'; maxTeamSize: number; room: string }
   | { t: 'home'; games: OpenGame[] }
   | { t: 'created'; code: string }
   | { t: 'answered'; tap: string; outcome: AnswerOutcome; seq: number }
@@ -49,3 +57,4 @@ export type ServerMessage =
 export const CODE_LETTERS = 'BCDFGHJKLMNPQRSTVWXZ';
 export const CODE = /^[BCDFGHJKLMNPQRSTVWXZ]{4}$/;
 export const MAX_NAME = 20;
+export const MAX_ROOM_NAME = 28;

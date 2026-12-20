@@ -20,3 +20,9 @@ data/
 # Test output
 test-results/
 playwright-report/
+
+# Terraform's own files
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfplan

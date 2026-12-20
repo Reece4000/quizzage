@@ -67,3 +67,23 @@ export function categoryName(category: string): string {
 export const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 
 export const score = (n: number) => (n < 0 ? `−${-n}` : `${n}`);
+
+const JOLLY = ['Merry', 'Jolly', 'Frosty', 'Cosy', 'Sparkly', 'Snowy', 'Golden', 'Twinkly'];
+const PLACES = [
+  'Robin',
+  'Reindeer',
+  'Snowman',
+  'Pudding',
+  'Cracker',
+  'Mistletoe',
+  'Gingerbread',
+  'Nutcracker',
+  'Bauble',
+  'Penguin',
+];
+
+/** A name for a quiz that nobody has named, such as "The Jolly Robin". */
+export function madeUpName(random: () => number): string {
+  const any = (words: string[]) => words[Math.floor(random() * words.length)] ?? '';
+  return `The ${any(JOLLY)} ${any(PLACES)}`;
+}
