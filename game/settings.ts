@@ -30,6 +30,13 @@ export interface Settings {
   questionsPerSpeedRound: number;
   /** A round climbs through these, the same number of questions at each. */
   roundDifficulties: number[];
+  /**
+   * How many of the last round's questions are ones the children find easier, and how many are ones
+   * the grandparents do. Fewer if the round is too short, or the bank has none marked.
+   */
+  forEachAgeInLastRound: number;
+  /** The same for the ordinary rounds before it. */
+  forEachAgeInOtherRounds: number;
   /** A speed round uses only these. */
   speedDifficulties: number[];
   /** What an x2 multiplies by. */
@@ -78,6 +85,8 @@ export const DEFAULT_SETTINGS: Settings = {
   questionsPerRound: 10,
   questionsPerSpeedRound: 5,
   roundDifficulties: [1, 2, 3, 4, 5],
+  forEachAgeInLastRound: 2,
+  forEachAgeInOtherRounds: 1,
   speedDifficulties: [1, 2],
   doubleBy: 2,
   startingJokers: { fifty: 2, double: 2, thief: 2, block: 2 },
@@ -134,6 +143,8 @@ const CHECKS: Record<keyof Settings, Check> = {
   questionsPerRound: isCount,
   questionsPerSpeedRound: isCount,
   roundDifficulties: listOf(isDifficulty, 1),
+  forEachAgeInLastRound: isHowMany,
+  forEachAgeInOtherRounds: isHowMany,
   speedDifficulties: listOf(isDifficulty, 1),
   doubleBy: isPositive,
   startingJokers: shape({

@@ -243,5 +243,269 @@
     "wrong": ["Robert Boyle", "Edmond Halley", "Isaac Newton"],
     "fact": "The little boxes reminded him of the rooms that monks lived in.",
     "source": "https://en.wikipedia.org/wiki/Cell_(biology)"
+  },
+  {
+    "id": "science-and-nature-026",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "Which part of a flower makes the pollen?",
+    "correct": "The stamen",
+    "wrong": ["The stigma", "The sepal", "The petal"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Stamen"
+  },
+  {
+    "id": "science-and-nature-027",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "Which kind of rock is made when melted rock cools down?",
+    "correct": "Igneous",
+    "wrong": ["Sedimentary", "Metamorphic", "Calcareous"],
+    "for": "kids",
+    "fact": "Granite and basalt are igneous.",
+    "source": "https://en.wikipedia.org/wiki/Igneous_rock"
+  },
+  {
+    "id": "science-and-nature-028",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "Which planet is tipped so far over that it spins on its side?",
+    "correct": "Uranus",
+    "wrong": ["Saturn", "Mars", "Mercury"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Uranus"
+  },
+  {
+    "id": "science-and-nature-029",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "On which planet is Olympus Mons, a volcano more than twice as high as Everest?",
+    "correct": "Mars",
+    "wrong": ["Venus", "Mercury", "Saturn"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Olympus_Mons"
+  },
+  {
+    "id": "science-and-nature-030",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "Which of these mammals is covered in scales?",
+    "correct": "Pangolin",
+    "wrong": ["Echidna", "Anteater", "Porcupine"],
+    "for": "kids",
+    "fact": "It rolls up into a ball when it is frightened.",
+    "source": "https://en.wikipedia.org/wiki/Pangolin"
+  },
+  {
+    "id": "science-and-nature-031",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "Which part of the body has the islets of Langerhans?",
+    "correct": "The pancreas",
+    "wrong": ["The liver", "The kidneys", "The inner ear"],
+    "fact": "They make insulin.",
+    "source": "https://en.wikipedia.org/wiki/Pancreatic_islets"
+  },
+  {
+    "id": "science-and-nature-032",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "At which temperature do Celsius and Fahrenheit show the same number?",
+    "correct": "Minus 40",
+    "wrong": ["Minus 18", "Zero", "Minus 100"],
+    "source": "https://en.wikipedia.org/wiki/Fahrenheit"
+  },
+  {
+    "id": "science-and-nature-033",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "Titania, Oberon and Puck are moons of which planet?",
+    "correct": "Uranus",
+    "wrong": ["Neptune", "Saturn", "Jupiter"],
+    "fact": "Its moons are named after characters in Shakespeare and Alexander Pope.",
+    "source": "https://en.wikipedia.org/wiki/Moons_of_Uranus"
+  },
+  {
+    "id": "science-and-nature-034",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "To a botanist, which of these fruits is not a berry?",
+    "correct": "Strawberry",
+    "wrong": ["Banana", "Tomato", "Grape"],
+    "source": "https://en.wikipedia.org/wiki/Berry_(botany)"
+  },
+  {
+    "id": "science-and-nature-035",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "What is a group of vultures called when they are feeding?",
+    "correct": "A wake",
+    "wrong": ["A murder", "A parliament", "A banquet"],
+    "source": "https://en.wikipedia.org/wiki/Vulture"
+  },
+  {
+    "id": "science-and-nature-036",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "What did Foucault's famous pendulum show, in Paris in 1851?",
+    "correct": "That the Earth spins",
+    "wrong": ["That the Earth is round", "That light bends", "That air has weight"],
+    "fact": "It swung under the dome of the Panthéon.",
+    "source": "https://en.wikipedia.org/wiki/Foucault_pendulum"
+  },
+  {
+    "id": "science-and-nature-037",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "How many fingers did a Tyrannosaurus rex have on each hand?",
+    "correct": "Two",
+    "wrong": ["Three", "Four", "Five"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Tyrannosaurus"
+  },
+  {
+    "id": "science-and-nature-038",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "Which dinosaur's name means swift thief?",
+    "correct": "Velociraptor",
+    "wrong": ["Allosaurus", "Spinosaurus", "Iguanodon"],
+    "for": "kids",
+    "fact": "It was about as big as a turkey, and it had feathers.",
+    "source": "https://en.wikipedia.org/wiki/Velociraptor"
+  },
+  {
+    "id": "science-and-nature-039",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "What was the name of the little helicopter that flew on Mars?",
+    "correct": "Ingenuity",
+    "wrong": ["Perseverance", "Curiosity", "Opportunity"],
+    "for": "kids",
+    "fact": "It made 72 flights.",
+    "source": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  },
+  {
+    "id": "science-and-nature-040",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "What can an axolotl do that you can't?",
+    "correct": "Grow a new leg",
+    "wrong": ["Change into a frog", "Sleep for a year", "Walk up walls"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Axolotl"
+  },
+  {
+    "id": "science-and-nature-041",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "What do you call a triangle whose three sides are all different lengths?",
+    "correct": "Scalene",
+    "wrong": ["Isosceles", "Equilateral", "Rhomboid"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Triangle"
+  },
+  {
+    "id": "science-and-nature-042",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "How many faces does a triangular prism have?",
+    "correct": "5",
+    "wrong": ["3", "4", "6"],
+    "for": "kids",
+    "fact": "Two triangles at the ends, and three sides.",
+    "source": "https://en.wikipedia.org/wiki/Triangular_prism"
+  },
+  {
+    "id": "science-and-nature-043",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "On the Caribbean island of Montserrat, what kind of animal is a mountain chicken?",
+    "correct": "A frog",
+    "wrong": ["A lizard", "An owl", "A wild goat"],
+    "fact": "It is one of the biggest frogs in the world, and people say it tastes of chicken.",
+    "source": "https://en.wikipedia.org/wiki/Leptodactylus_fallax"
+  },
+  {
+    "id": "science-and-nature-044",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "What do hoatzin chicks have on their wings, to climb trees with?",
+    "correct": "Claws",
+    "wrong": ["Suckers", "Hooks of bone", "Sticky feathers"],
+    "fact": "The hoatzin is a South American bird that smells of manure.",
+    "source": "https://en.wikipedia.org/wiki/Hoatzin"
+  },
+  {
+    "id": "science-and-nature-045",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "Which of these looks like a lizard, but isn't one?",
+    "correct": "Tuatara",
+    "wrong": ["Gecko", "Chameleon", "Komodo dragon"],
+    "fact": "It lives in New Zealand, and its nearest relatives died out long ago.",
+    "source": "https://en.wikipedia.org/wiki/Tuatara"
+  },
+  {
+    "id": "science-and-nature-046",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "The metal hafnium takes its name from the Latin name of which capital city?",
+    "correct": "Copenhagen",
+    "wrong": ["Helsinki", "Stockholm", "Budapest"],
+    "fact": "It was discovered there in the 1920s.",
+    "source": "https://en.wikipedia.org/wiki/Hafnium"
+  },
+  {
+    "id": "science-and-nature-047",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "What are you doing if you enjoy some nephelococcygia?",
+    "correct": "Finding shapes in clouds",
+    "wrong": ["Listening to frogs", "Counting sheep", "Skimming stones"],
+    "source": "https://en.wiktionary.org/wiki/nephelococcygia"
+  },
+  {
+    "id": "science-and-nature-048",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "Which dwarf planet is in the asteroid belt?",
+    "correct": "Ceres",
+    "wrong": ["Pluto", "Eris", "Makemake"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Ceres_(dwarf_planet)"
+  },
+  {
+    "id": "science-and-nature-049",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "On which planet is a day longer than a year?",
+    "correct": "Venus",
+    "wrong": ["Mercury", "Mars", "Neptune"],
+    "for": "kids",
+    "fact": "It takes 243 Earth days to turn round once, and 225 to go round the Sun.",
+    "source": "https://en.wikipedia.org/wiki/Venus"
+  },
+  {
+    "id": "science-and-nature-050",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "What is a baby echidna called?",
+    "correct": "A puggle",
+    "wrong": ["A joey", "A hoglet", "A squab"],
+    "for": "kids",
+    "fact": "It hatches from an egg, though the echidna is a mammal.",
+    "source": "https://en.wikipedia.org/wiki/Echidna"
+  },
+  {
+    "id": "science-and-nature-051",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "Only one of these is a prime number. Which?",
+    "correct": "97",
+    "wrong": ["51", "57", "91"],
+    "for": "kids",
+    "fact": "51 is 3 times 17, 57 is 3 times 19, and 91 is 7 times 13.",
+    "source": "https://en.wikipedia.org/wiki/List_of_prime_numbers"
   }
 ]
