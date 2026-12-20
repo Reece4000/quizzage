@@ -129,6 +129,8 @@ export type Phase = { name: 'lobby' } | TimedPhase | { name: 'final' };
 
 export interface Game {
   code: string;
+  /** What people call this quiz. Empty in a log from before quizzes had names. */
+  name: string;
   createdAt: number;
   settings: Settings;
   rounds: Round[];
@@ -155,6 +157,7 @@ export interface Stamp {
 export interface CreatedEvent extends Stamp {
   type: 'created';
   code: string;
+  name?: string;
   settings: Settings;
   rounds: Round[];
 }

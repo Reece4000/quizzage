@@ -1,5 +1,5 @@
 // Turns what came in over a socket into a message we know, or nothing.
-import { type ClientMessage, CODE, MAX_NAME } from '../game/protocol.ts';
+import { type ClientMessage, CODE, MAX_NAME, MAX_ROOM_NAME } from '../game/protocol.ts';
 import { type Joker, JOKERS } from '../game/types.ts';
 
 const isText = (value: unknown, max: number): value is string =>
@@ -36,8 +36,10 @@ export function parseMessage(data: string): ClientMessage | undefined {
       return typeof m.on === 'boolean' ? { t: 'pause', on: m.on } : undefined;
     case 'remove':
       return isText(m.team, 10) ? { t: 'remove', team: m.team } : undefined;
-    case 'create':
-      return { t: 'create' };
+    case 'create': {
+      const name = typeof m.name === 'string' ? cleanName(m.name, MAX_ROOM_NAME) : '';
+      return { t: 'create', ...(name && { name }) };
+    }
     case 'join': {
       const name = typeof m.name === 'string' ? cleanName(m.name) : '';
       return name && isWhole(m.people) ? { t: 'join', name, people: m.people } : undefined;
@@ -69,7 +71,7 @@ function parseHello(m: Record<string, unknown>): ClientMessage | undefined {
 const letters = new Intl.Segmenter('en', { granularity: 'grapheme' });
 
 /** A name that fits on the big screen and can't play tricks with it. Empty when nothing is left. */
-export function cleanName(raw: string): string {
+export function cleanName(raw: string, most = MAX_NAME): string {
   const plain = raw
     .slice(0, 500)
     .normalize('NFC')
@@ -81,7 +83,7 @@ export function cleanName(raw: string): string {
   if (!/[\p{L}\p{N}\p{P}\p{S}]/u.test(plain)) return '';
   // A letter with a pile of accents on it counts as one, so there is a limit on those too.
   return [...letters.segment(plain)]
-    .slice(0, MAX_NAME)
+    .slice(0, most)
     .map(({ segment }) => segment.slice(0, 16))
     .join('')
     .trim();

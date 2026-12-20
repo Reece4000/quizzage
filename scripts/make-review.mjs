@@ -14,6 +14,9 @@ const LEVELS = {
   5: 'one or two teams in the room',
 };
 
+// Beside a question that one age is likely to find easier than everyone else.
+const MARKS = { kids: '🧒', grandparents: '👵' };
+
 const title = (category) => {
   const words = category.replaceAll('-', ' ');
   return words[0].toUpperCase() + words.slice(1);
@@ -31,6 +34,8 @@ export function renderReview(bank) {
     '',
     `${total} questions in ${categories.length} categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.`,
     '',
+    `${MARKS.kids} marks one that the children may find easier than the adults do, and ${MARKS.grandparents} one that the grandparents may.`,
+    '',
     "Don't edit this page: `node scripts/make-review.mjs` makes it from the question files. To strike or change a question, find its id in `questions/<category>.json`; [README.md](README.md) says how.",
     '',
     ...categories.map((category) => `- [${title(category)}](#${category})`),
@@ -42,7 +47,8 @@ export function renderReview(bank) {
       if (questions.length === 0) continue;
       lines.push('', `### ${title(category)} ${level}: ${meaning}`, '', '| Question | Right | Wrong | Id |', '| --- | --- | --- | --- |');
       for (const q of questions) {
-        const question = cell(q.question) + (q.fact ? `<br><sub>${cell(q.fact)}</sub>` : '');
+        const mark = q.for ? `${MARKS[q.for]} ` : '';
+        const question = mark + cell(q.question) + (q.fact ? `<br><sub>${cell(q.fact)}</sub>` : '');
         const number = q.id.slice(category.length + 1);
         const id = q.source ? `[${number}](${q.source.replaceAll('(', '%28').replaceAll(')', '%29')})` : number;
         lines.push(`| ${question} | **${cell(q.correct)}** | ${q.wrong.map(cell).join(' · ')} | ${id} |`);

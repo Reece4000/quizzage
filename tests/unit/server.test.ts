@@ -1,6 +1,17 @@
 // The server over real sockets, with a real log on disk.
 import assert from 'node:assert/strict';
-import { appendFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { once } from 'node:events';
+import {
+  appendFileSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from 'node:fs';
+import type { IncomingMessage } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { after, test, type TestContext } from 'node:test';
@@ -10,9 +21,10 @@ import type { CreatedEvent } from '../../game/types.ts';
 import type { ScreenView } from '../../game/views.ts';
 import { type Config, networkAddresses, readConfig } from '../../server/config.ts';
 import { readLog, rebuild } from '../../server/log.ts';
+import { Keeper } from '../../server/keep.ts';
 import { cleanName, parseMessage } from '../../server/messages.ts';
 import { loadQuestions } from '../../server/questions.ts';
-import { startServer } from '../../server/server.ts';
+import { callerOf, startServer } from '../../server/server.ts';
 import { report } from '../../server/story.ts';
 import { TestClient } from '../client.ts';
 
@@ -28,6 +40,8 @@ const config = (settings: object = {}, changes: Partial<Config> = {}): Config =>
   hostKey: KEY,
   questionsDir: join(fixtures, 'questions'),
   dataDir: join(scratch, `${(folders += 1)}`),
+  copiesDir: undefined,
+  proxies: 0,
   pagesDir: join(fixtures, 'pages'),
   settings: settingsWith(settings),
   dev: false,
@@ -354,6 +368,7 @@ test('names are tidied', () => {
   assert.equal(cleanName('\u202eevil'), 'evil');
   assert.equal(cleanName('\u200b \u2066'), '');
   assert.equal(cleanName('x'.repeat(50)).length, 20);
+  assert.equal(cleanName('x'.repeat(50), 28).length, 28);
   assert.equal(cleanName('👨‍👩‍👧 Smiths'), '👨‍👩‍👧 Smiths');
 });
 
@@ -387,4 +402,120 @@ test('only messages in the right shape get through', () => {
   ]) {
     assert.equal(parse(message), undefined, JSON.stringify(message));
   }
+});
+
+/** A second folder for the logs, which can go out of reach, and come back. */
+function copies() {
+  const copiesDir = mkdtempSync(join(scratch, 'copies-'));
+  const away = `${copiesDir}-away`;
+  return {
+    copiesDir,
+    path: (code: string) => join(copiesDir, `${code}.jsonl`),
+    lose: () => renameSync(copiesDir, away),
+    findAgain: () => renameSync(away, copiesDir),
+  };
+}
+
+test('a game goes on when its server is gone, disk and all', async (t) => {
+  const { copiesDir, path } = copies();
+  const using = config({}, { copiesDir });
+  const { close, code, a: phone, question, correct } = await atFirstQuestion(t, using);
+  const copy = () => readFileSync(path(code), 'utf8');
+  // Phones call back at once, so the copy has to be there by the time they hear.
+  const atHangUp = once(phone.socket, 'close').then(copy);
+  await close();
+  assert.equal(await atHangUp, readFileSync(logOf(using, code), 'utf8'));
+
+  // Another computer, with an empty disk. An old game stays where it is.
+  writeFileSync(path('BBBB'), 'old');
+  utimesSync(path('BBBB'), 0, 0);
+  const { url } = await running(t, config({}, { copiesDir }));
+  const master = await TestClient.open(url, { t: 'hello', role: 'host', key: KEY });
+  const home = await master.next((m) => m.t === 'home');
+  assert.deepEqual(home.t === 'home' && home.games.map((game) => game.code), [code]);
+  const a = await TestClient.team(url, code, 'Tinsel');
+  await a.stage('answer');
+  assert.equal((await a.answer(question.q, correct)).outcome, 'locked');
+});
+
+test('a new server that was up before the old one stopped still has all of it', async (t) => {
+  const { copiesDir } = copies();
+  const old = await atFirstQuestion(t, config({}, { copiesDir }));
+  const { url } = await running(t, config({}, { copiesDir }));
+  // The quiz master looks at the list on the new one, while the game goes on on the old one.
+  const master = await TestClient.open(url, { t: 'hello', role: 'host', key: KEY });
+  await master.next((m) => m.t === 'home');
+  await old.a.answer(old.question.q, old.correct);
+  await old.close();
+
+  // Everyone calls back at once.
+  const [a, b] = await Promise.all([
+    TestClient.team(url, old.code, 'Tinsel'),
+    TestClient.team(url, old.code, 'Baubles'),
+  ]);
+  const { locked } = await a.stage('answer');
+  assert.equal(locked, old.correct);
+  assert.equal((await b.answer(old.question.q, old.correct)).outcome, 'locked');
+  assert.equal((await b.stage('reveal')).result.gained, 13);
+});
+
+test('a phone that asks while the copies are out of reach is told to call back', async (t) => {
+  const { copiesDir, lose, findAgain } = copies();
+  t.mock.method(console, 'error', () => {});
+  const { close, code } = await atFirstQuestion(t, config({}, { copiesDir }));
+  await close();
+  const { url } = await running(t, config({}, { copiesDir }));
+  lose();
+  const token = 'token-of-Tinsel-'.padEnd(24, 'x');
+  const phone = await TestClient.open(url, { t: 'hello', role: 'team', code, token });
+  await once(phone.socket, 'close');
+  assert.deepEqual(phone.received, [], 'not that there is no such game');
+  findAgain();
+  await (await TestClient.team(url, code, 'Tinsel')).stage('answer');
+});
+
+test('when the copies are out of reach the game doesn’t notice, and they are made later', async (t) => {
+  const { copiesDir, path, lose, findAgain } = copies();
+  const dir = mkdtempSync(join(scratch, 'keep-'));
+  t.mock.method(console, 'error', () => {});
+  const keeper = new Keeper(copiesDir, dir);
+  writeFileSync(join(dir, 'BCDF.jsonl'), 'one line');
+  lose();
+  keeper.changed('BCDF.jsonl');
+  await keeper.save();
+  findAgain();
+  assert.equal(existsSync(path('BCDF')), false);
+  await keeper.close();
+  assert.equal(readFileSync(path('BCDF'), 'utf8'), 'one line');
+});
+
+test('a phone that is back within a moment was never gone', async (t) => {
+  const { url, host, code, a } = await atFirstQuestion(t, config());
+  const seen = host.received.length;
+  a.socket.terminate();
+  const back = await TestClient.team(url, code, 'Tinsel');
+  await back.stage('answer');
+  // Something else that everyone hears of, after it.
+  host.send({ t: 'pause', on: true });
+  await host.until((view) => typeof view.clock?.stoppedAt === 'number');
+  assert.ok(host.received.slice(seen).every((text) => !text.includes('"here":false')));
+});
+
+test('the address of a caller is the one our own host wrote down', () => {
+  const request = (forwarded?: string) =>
+    ({
+      socket: { remoteAddress: '10.0.0.1' },
+      headers: forwarded === undefined ? {} : { 'x-forwarded-for': forwarded },
+    }) as unknown as IncomingMessage;
+  assert.equal(callerOf(request('1.1.1.1'), 0), '10.0.0.1', 'on a laptop anyone could write it');
+  assert.equal(callerOf(request('made up, 203.0.113.7'), 1), '203.0.113.7');
+  assert.equal(callerOf(request(), 1), '10.0.0.1');
+});
+
+test('whether anyone is playing, for whoever wants to update the server', async (t) => {
+  const { url, host, a, b } = await atFirstQuestion(t, config());
+  const inUse = async () => ((await (await fetch(`${url}/status`)).json()) as { inUse: number }).inUse;
+  assert.equal(await inUse(), 1);
+  for (const { socket } of [host, a, b]) socket.terminate();
+  while ((await inUse()) > 0) await new Promise((done) => setImmediate(done));
 });
