@@ -118,7 +118,7 @@
     "difficulty": 3,
     "question": "Which was the first city to hold the Summer Olympics three times?",
     "correct": "London",
-    "wrong": ["Paris", "Athens", "Los Angeles"],
+    "wrong": ["Paris", "Tokyo", "Los Angeles"],
     "fact": "They were in 1908, 1948 and 2012.",
     "source": "https://en.wikipedia.org/wiki/2012_Summer_Olympics"
   },
@@ -261,7 +261,7 @@
     "id": "sport-and-games-027",
     "category": "sport-and-games",
     "difficulty": 4,
-    "question": "In the Legend of Zelda games, what is the name of the hero you play?",
+    "question": "In the Legend of Zelda games, what is the name of the hero you usually play?",
     "correct": "Link",
     "wrong": ["Zelda", "Ganon", "Epona"],
     "for": "kids",
