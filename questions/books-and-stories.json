@@ -237,5 +237,238 @@
     "correct": "Edith",
     "wrong": ["Elizabeth", "Emily", "Eleanor"],
     "source": "https://en.wikipedia.org/wiki/E._Nesbit"
+  },
+  {
+    "id": "books-and-stories-026",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "In which English seaside town does Count Dracula come ashore?",
+    "correct": "Whitby",
+    "wrong": ["Scarborough", "Great Yarmouth", "Margate"],
+    "fact": "His ship runs aground, and something like a huge dog leaps off it.",
+    "source": "https://en.wikipedia.org/wiki/Dracula"
+  },
+  {
+    "id": "books-and-stories-027",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "In Little Women, which of the March sisters marries Laurie?",
+    "correct": "Amy",
+    "wrong": ["Jo", "Meg", "Beth"],
+    "fact": "He had asked Jo first, and she said no.",
+    "source": "https://en.wikipedia.org/wiki/Little_Women"
+  },
+  {
+    "id": "books-and-stories-028",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "In Greek myth, seeds from which fruit tied Persephone to the underworld?",
+    "correct": "Pomegranate",
+    "wrong": ["Fig", "Grape", "Apple"],
+    "fact": "She has to spend a third of every year down there, and that is when we have winter.",
+    "source": "https://en.wikipedia.org/wiki/Persephone"
+  },
+  {
+    "id": "books-and-stories-029",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "In The Hitchhiker's Guide to the Galaxy, what is the answer to everything?",
+    "correct": "42",
+    "wrong": ["7", "101", "99"],
+    "fact": "A computer called Deep Thought takes seven and a half million years to work it out.",
+    "source": "https://en.wikipedia.org/wiki/Phrases_from_The_Hitchhiker's_Guide_to_the_Galaxy"
+  },
+  {
+    "id": "books-and-stories-030",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "What is Greg's best friend called in Diary of a Wimpy Kid?",
+    "correct": "Rowley",
+    "wrong": ["Rodrick", "Manny", "Fregley"],
+    "for": "kids",
+    "fact": "Rodrick and Manny are his brothers.",
+    "source": "https://en.wikipedia.org/wiki/Diary_of_a_Wimpy_Kid"
+  },
+  {
+    "id": "books-and-stories-031",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "What was the real name of George Orwell, who wrote Animal Farm?",
+    "correct": "Eric Blair",
+    "wrong": ["David Cornwell", "John Wilson", "Cecil Smith"],
+    "fact": "He took the name Orwell from a river in Suffolk.",
+    "source": "https://en.wikipedia.org/wiki/George_Orwell"
+  },
+  {
+    "id": "books-and-stories-032",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "What kind of animal is Tommy Brock in the Beatrix Potter stories?",
+    "correct": "A badger",
+    "wrong": ["A fox", "An otter", "A hedgehog"],
+    "fact": "He is in The Tale of Mr. Tod. Brock is an old word for a badger.",
+    "source": "https://en.wikipedia.org/wiki/The_Tale_of_Mr._Tod"
+  },
+  {
+    "id": "books-and-stories-033",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "In The Hobbit, who kills the dragon Smaug?",
+    "correct": "Bard the Bowman",
+    "wrong": ["Bilbo Baggins", "Thorin Oakenshield", "Gandalf"],
+    "fact": "A thrush tells him where the dragon's armour has a gap.",
+    "source": "https://en.wikipedia.org/wiki/The_Hobbit"
+  },
+  {
+    "id": "books-and-stories-034",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "In Greek myth, what did a suitor drop to slow Atalanta down in their race?",
+    "correct": "Golden apples",
+    "wrong": ["Silver coins", "Pearls", "Red roses"],
+    "fact": "She stopped to pick them up, and he won the race and her hand.",
+    "source": "https://en.wikipedia.org/wiki/Atalanta"
+  },
+  {
+    "id": "books-and-stories-035",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "In Greek myth, who gave Theseus a thread to find his way out of the Labyrinth?",
+    "correct": "Ariadne",
+    "wrong": ["Helen", "Pandora", "Medea"],
+    "fact": "The Minotaur lived in the middle of it.",
+    "source": "https://en.wikipedia.org/wiki/Ariadne"
+  },
+  {
+    "id": "books-and-stories-036",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "Which space hero was on the front page of the Eagle comic?",
+    "correct": "Dan Dare",
+    "wrong": ["Flash Gordon", "Buck Rogers", "Captain Scarlet"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Eagle_(British_comics)"
+  },
+  {
+    "id": "books-and-stories-037",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "In the Dog Man books, who is called the world's most evilest cat?",
+    "correct": "Petey",
+    "wrong": ["Flippy", "Zuzu", "Chief"],
+    "for": "kids",
+    "fact": "Flippy is a fish, and Zuzu is a poodle.",
+    "source": "https://en.wikipedia.org/wiki/Dog_Man_(book_series)"
+  },
+  {
+    "id": "books-and-stories-038",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "In the Percy Jackson books, which god is Percy's father?",
+    "correct": "Poseidon",
+    "wrong": ["Zeus", "Hades", "Hermes"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Percy_Jackson"
+  },
+  {
+    "id": "books-and-stories-039",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "In the Treehouse books, how many storeys does the house grow in each new one?",
+    "correct": "13",
+    "wrong": ["5", "10", "20"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/The_13-Storey_Treehouse"
+  },
+  {
+    "id": "books-and-stories-040",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "When he isn't a superhero, what is Captain Underpants's job?",
+    "correct": "Head teacher",
+    "wrong": ["School caretaker", "Policeman", "Fireman"],
+    "for": "kids",
+    "fact": "Two of his pupils hypnotised him.",
+    "source": "https://en.wikipedia.org/wiki/Captain_Underpants"
+  },
+  {
+    "id": "books-and-stories-041",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "Who is the leader of the Bad Guys in the books by Aaron Blabey?",
+    "correct": "Mr Wolf",
+    "wrong": ["Mr Snake", "Mr Shark", "Mr Piranha"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/The_Bad_Guys_(book_series)"
+  },
+  {
+    "id": "books-and-stories-042",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "In phonics, what is the name for two letters that make one sound, like sh?",
+    "correct": "A digraph",
+    "wrong": ["A syllable", "A trigraph", "An adverb"],
+    "for": "kids",
+    "fact": "Three letters that make one sound, like igh, are a trigraph.",
+    "source": "https://en.wikipedia.org/wiki/Digraph_(orthography)"
+  },
+  {
+    "id": "books-and-stories-043",
+    "category": "books-and-stories",
+    "difficulty": 5,
+    "question": "In Oliver Twist, what is the Artful Dodger's real name?",
+    "correct": "Jack Dawkins",
+    "wrong": ["Charley Bates", "Toby Crackit", "Noah Claypole"],
+    "source": "https://en.wikipedia.org/wiki/Artful_Dodger"
+  },
+  {
+    "id": "books-and-stories-044",
+    "category": "books-and-stories",
+    "difficulty": 5,
+    "question": "In Greek myth, Talos was a man made of bronze. Which island did he guard?",
+    "correct": "Crete",
+    "wrong": ["Rhodes", "Cyprus", "Ithaca"],
+    "fact": "He ran round and round it, keeping the pirates away.",
+    "source": "https://en.wikipedia.org/wiki/Talos"
+  },
+  {
+    "id": "books-and-stories-045",
+    "category": "books-and-stories",
+    "difficulty": 5,
+    "question": "What is Alice's cat called in Alice's Adventures in Wonderland?",
+    "correct": "Dinah",
+    "wrong": ["Duchess", "Tabitha", "Mabel"],
+    "source": "https://en.wikipedia.org/wiki/Alice_(Alice's_Adventures_in_Wonderland)"
+  },
+  {
+    "id": "books-and-stories-046",
+    "category": "books-and-stories",
+    "difficulty": 5,
+    "question": "In which girls' comic were the Four Marys?",
+    "correct": "Bunty",
+    "wrong": ["Jackie", "Judy", "Tammy"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Bunty"
+  },
+  {
+    "id": "books-and-stories-047",
+    "category": "books-and-stories",
+    "difficulty": 5,
+    "question": "In Harry Potter, what animal is Hermione's Patronus?",
+    "correct": "An otter",
+    "wrong": ["A stag", "A hare", "A swan"],
+    "for": "kids",
+    "fact": "It is J. K. Rowling's favourite animal.",
+    "source": "https://en.wikipedia.org/wiki/Hermione_Granger"
+  },
+  {
+    "id": "books-and-stories-048",
+    "category": "books-and-stories",
+    "difficulty": 5,
+    "question": "Last night, we ate pizza. At school, what do they call the words Last night?",
+    "correct": "A fronted adverbial",
+    "wrong": ["A subordinate clause", "A split infinitive", "A relative pronoun"],
+    "for": "kids",
+    "source": "https://www.bbc.co.uk/bitesize/topics/zwwp8mn/articles/zp937p3"
   }
 ]
