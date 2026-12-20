@@ -28,7 +28,7 @@ export function Phone() {
   useEffect(() => {
     if (screen) scrollTo(0, 0);
   }, [screen]);
-  if (who) return <Join maxTeamSize={who.maxTeamSize} />;
+  if (who) return <Join maxTeamSize={who.maxTeamSize} room={who.room} />;
   if (view?.role !== 'team') {
     return (
       <main className="phone">
@@ -169,7 +169,7 @@ const buzz = (...pattern: number[]) => {
 
 // Joining -------------------------------------------------------------------------------------
 
-function Join({ maxTeamSize }: { maxTeamSize: number }) {
+function Join({ maxTeamSize, room }: { maxTeamSize: number; room: string }) {
   const connection = useConnection();
   const { problem } = useGame();
   const [name, setName] = useState('');
@@ -187,7 +187,10 @@ function Join({ maxTeamSize }: { maxTeamSize: number }) {
     <main className="phone">
       <OfflineNote />
       <form className="join" onSubmit={join}>
-        <h1>Join the quiz</h1>
+        <header>
+          <p>Join the quiz</p>
+          {room && <h1 className="room">{room}</h1>}
+        </header>
         <label>
           Your team’s name
           <input

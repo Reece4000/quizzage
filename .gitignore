@@ -20,3 +20,6 @@ data/
 # Test output
 test-results/
 playwright-report/
+
+# Where and how it's hosted: not part of the app, and this repository is public
+/infra/

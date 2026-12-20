@@ -1,36 +1,32 @@
 # quizzage
 
-A Christmas quiz for a room of family or colleagues. One screen everyone can see is the quiz master. Each team of 1 to 3 people plays on one phone, and joins by scanning a QR code. There's nothing to install on the phones.
+A Christmas quiz for a room of family or colleagues. The big screen runs the game, so nobody has to be the quiz master. Each team of 1 to 3 people plays on one phone, and joins by scanning a QR code. There's nothing to install.
 
-![The shared display during a question](docs/screenshots/question-display.png)
-
-## Run it
-
-You need [Node](https://nodejs.org) 24.2 or newer, and everyone on the same Wi-Fi.
-
-```
-npm install
-npm start
-```
-
-It prints a link. Open it on the laptop or TV that everyone can see, and press **New game**. Keep the link to yourself: whoever has it can run the game.
-
-Turn the volume up: the display has music and sound effects, and phones stay quiet. The **M** key turns the sound off and on. If the sound button says "Click for sound", the browser is waiting for a click or a key. To set the volume before a game, open `/sounds` at the same address and try them all.
-
-If phones can't open the QR code:
-
-- Your computer may have more than one network address. `npm start` lists the others. Set the right one, such as `QUIZZAGE_URL=http://192.168.1.20:2512 npm start`.
-- Its firewall may be asking whether to let Node accept connections. Allow it.
-- Guest and office Wi-Fi often stops devices from talking to each other. A phone's hotspot works.
+![The big screen while teams join](docs/screenshots/lobby-display.png)
 
 ## Play it
 
-1. Teams scan the code, type a name and say how many they are.
-2. Press the **space bar** to start. The game then runs itself, and the space bar pauses it. The **right arrow** moves on sooner.
-3. There are three rounds of 10 questions, with a speed round between them. Questions get harder through a round.
-4. Nobody has to wait for a clock. A question ends when the last team answers, and the other screens have a button on the phones, such as **Next** or **No joker this time**. Once every team has pressed it, the game moves on.
+1. On the laptop or TV that everyone can see, open quizzage and press **Run a quiz**. Sign in with your password. Only you need one.
+2. Give the quiz a name, or keep the one it made up, and press **New game**.
+3. Teams scan the code, see the name of the quiz, type a name of their own and say how many they are.
+4. Press the **space bar** to start. From there the game runs itself.
 
-The order in which answers arrive decides the points:
+| Key | |
+|---|---|
+| Space bar | Starts, pauses and carries on |
+| Right arrow | Moves on sooner |
+| M | Turns the sound off and on |
+
+- **Turn the volume up.** The big screen has music and sound effects, and phones stay quiet. If the sound button says "Click for sound", the browser is waiting for a click or a key. To set the volume before anyone arrives, open `/sounds` at the same address.
+- **Nobody has to wait for a clock.** A question ends when the last team answers. Other screens have a button on the phones, such as **Next** or **No joker this time**, and once every team has pressed it the game moves on.
+- **A phone that locks, reloads or loses its connection** comes back as the same team.
+- **To take a team out**, point at its name on the big screen and press ×.
+- **If the big screen closes**, open quizzage again and sign in. The game is listed under **Or carry on with**.
+- **A remote control** for your own phone is at `/host`. You don't need it.
+
+## The rules
+
+There are three rounds of 10 questions, with a speed round between them. Questions get harder through a round.
 
 | Round | Right answer | Wrong answer |
 |---|---|---|
@@ -40,29 +36,61 @@ The order in which answers arrive decides the points:
 
 No answer is always 0, so you can hold back.
 
-The last round starts harder than the others. Every round has some questions that children may find easier than the adults do, and some for whoever remembers the 1950s and 1960s. The last round has the most.
+![The big screen with the answer](docs/screenshots/reveal-display.png)
 
-Before each question a team can play one **joker**, without knowing what the question is. Everyone starts with two of each:
+**Jokers.** Before each question a team can play one, without knowing what the question is. Everyone starts with two of each:
 
 - **50/50** takes away two wrong answers.
 - **Double** doubles what you get, plus or minus.
 - **Thief** takes what another team gets, plus or minus.
 - **Block** stops another team answering.
 
-Jokers are secret. The display shows only that a team is ready, and who played what comes out with the answer. The one exception is a blocked team, whose own phone has to say so.
+Jokers are secret. The big screen shows only that a team is ready, and who played what comes out with the answer. The one exception is a blocked team, whose own phone has to say so.
 
-In a **speed round** each team races to get 5 right, at its own pace. A wrong answer brings a different question, which can be answered a second later. The five quickest teams win 5, 4, 3, 2 and 1 more jokers.
+**Speed rounds.** Each team races to get 5 right, at its own pace. A wrong answer brings a different question, which can be answered a second later. The five quickest teams win 5, 4, 3, 2 and 1 more jokers.
 
-A phone that locks, reloads or loses the Wi-Fi comes back as the same team. To take a team out, point at its name on the display and press ×.
+## The questions
 
-## More
+There are 390, in 11 categories: four about Christmas, and the rest on books, history, places, science, music, screen and radio, and sport and games. Each is graded from 1, which most seven-year-olds get, to 5, which one or two teams in the room will.
 
-- **A remote.** `npm start` also prints a link to a remote control for a phone. You don't need it.
-- **Who answered what, in what order.** `npm run report -- CODE` tells the story of a game from its log, with the four letters of the game.
-- **After a crash or a restart**, `npm start` again. Games from the last 12 hours carry on where they were.
-- **Questions** are in [questions/](questions/README.md), one file for each category.
-- **Points, times and jokers** are all in [game/settings.ts](game/settings.ts). To change one for a single run: `QUIZZAGE_SETTINGS='{"answerSeconds": 30}' npm start`.
-- **Port, address, key and folders** are in [.env.example](.env.example).
+Some give one age the edge. Children get their own books, games and school work, and whoever remembers the 1950s and 1960s gets old money and the radio. Every round of 10 has at least one for each age. The last has two, and starts harder.
+
+- [questions/README.md](questions/README.md) says how to change, add or remove one.
+- [questions/REVIEW.md](questions/REVIEW.md) lists them all with their answers, so reading it spoils the game.
+- [questions/CREDITS.md](questions/CREDITS.md) says which began in the Open Trivia Database, and under what licence.
+
+## Put it online
+
+Phones can then be on any network, so scanning the code is all it takes to join. Any host will do that runs Node 24.2 or newer and allows WebSockets. Build the pages with `npm run build`, then start it with `node server/main.ts`. All its settings are in [.env.example](.env.example):
+
+- **`QUIZZAGE_URL`** is its address, for the QR code, and **`QUIZZAGE_HOST_KEY`** is your password.
+- **Run one server only.** A game lives in its memory.
+- **If its disk is wiped when it restarts**, set `QUIZZAGE_COPIES` to a folder that isn't. A new server then carries on with the game.
+- **If it's behind a proxy**, set `QUIZZAGE_PROXIES`, so that a stranger guessing passwords can't lock you out.
+- **Before you update it**, look at `/status`. `{"inUse":0}` means that nobody is playing.
+
+## Run it on your own computer
+
+You need [Node](https://nodejs.org) 24.2 or newer, and everyone on the same Wi-Fi.
+
+```
+npm install
+npm start
+```
+
+It prints a link that signs you in by itself. Open it on the big screen, and keep it to yourself: whoever has it can run the game. After a crash, `npm start` again. Games from the last 12 hours carry on where they were.
+
+If phones can't open the QR code:
+
+- Your computer may have more than one network address. `npm start` lists the others. Set the right one, such as `QUIZZAGE_URL=http://192.168.1.20:2512 npm start`.
+- Its firewall may be asking whether to let Node accept connections. Allow it.
+- Guest and office Wi-Fi often stops devices from talking to each other. A phone's hotspot works.
+
+To change things:
+
+- **Points, times, jokers and rounds** are in [game/settings.ts](game/settings.ts). To change one for a single run: `QUIZZAGE_SETTINGS='{"answerSeconds": 30}' npm start`.
+- **Port, address, password and folders** are in [.env.example](.env.example).
+- **Who answered what, in what order:** `npm run report -- CODE` tells the story of a game from its log, with the four letters of the game.
 
 ## Work on it
 
@@ -72,9 +100,10 @@ A phone that locks, reloads or loses the Wi-Fi comes back as the same team. To t
 | `npm run check` | Types, lint, unit tests and whole games in real browsers |
 | `npm run test:load` | 60 phones at once: how long from a tap to knowing it counted |
 | `npm run screenshots` | A picture of every screen, in `test-results/screenshots` |
+| `node scripts/check-questions.mjs` | Whether every question is in order |
 
 The browser tests need `npx playwright install chromium webkit` once.
 
 - `game/` holds the rules, with no I/O: a game and an event go in, a game comes out. `views.ts` decides what each screen is told, so it's where secrets are kept.
-- `server/` holds the one true state. It stamps each event with a number and the time, writes it to `data/games/CODE.jsonl`, and only then tells anyone.
-- `web/` is the phone, the display and the remote. `web/src/moments.ts` is the one place on the display that hears each moment of a game, for sounds and movement. The sounds are made in `web/src/sound/`, with no files to load, and `web/src/beats.ts` keeps them in step with the pictures.
+- `server/` holds the one true state. It stamps each event with a number and the time, writes it to `data/games/CODE.jsonl`, and only then tells anyone. `keep.ts` can copy that log to a second folder, so another server can carry on with the game.
+- `web/` is the phone, the big screen and the remote. `web/src/moments.ts` is the one place on the big screen that hears each moment of a game, for sounds and movement. The sounds are made in `web/src/sound/`, with no files to load, and `web/src/beats.ts` keeps them in step with the pictures.

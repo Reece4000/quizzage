@@ -1,7 +1,7 @@
 // The shared display: the quiz master. The whole room looks at it, so it is read from across the
 // room, and the scores and the state of every phone are always on it. With the key it also runs
 // the game, with a few small controls that stay out of the way.
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { renderSVG } from 'uqr';
 import type { Moment } from '../../game/moments.ts';
 import { JOKERS, type Joker } from '../../game/types.ts';
@@ -359,12 +359,22 @@ function Lobby({ view, onRemove }: { view: ScreenView; onRemove: OnRemove }) {
           src={`data:image/svg+xml,${encodeURIComponent(renderSVG(joinUrl, { border: 2 }))}`}
         />
         <p>
-          or go to <b>{addressOf(view)}</b>
+          or go to{' '}
+          <b className="address">
+            {/* A long one goes on two lines, and never breaks in the middle of a word. */}
+            {[...addressOf(view).matchAll(/[^.]+\.?/g)].map(({ 0: part, index }) => (
+              <Fragment key={index}>
+                <wbr />
+                <span>{part}</span>
+              </Fragment>
+            ))}
+          </b>
           <br />
           and type <b className="code">{code}</b>
         </p>
       </div>
       <div className="arrivals">
+        {view.name && <p className="room">{view.name}</p>}
         <h1>Scan to play</h1>
         <p className="lead">One phone for each team of 1 to 3 people.</p>
         {runs && <Start key={view.step} view={view} />}
