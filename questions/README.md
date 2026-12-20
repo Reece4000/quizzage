@@ -35,6 +35,7 @@ Copy a whole question, from `{` to `}`, paste it below another, and change every
 - Give it the next free number, and a comma between it and its neighbours. The last one in the file has no comma after it.
 - The order in the file doesn't matter, and the game shuffles the answers.
 - `fact` and `source` can be left out.
+- `for` is for a question that one age finds easier than the rest do. See [For one age](#for-one-age).
 - Most characters: 110 in a question, 30 in an answer, 140 in a fact.
 
 ## Remove one
@@ -51,12 +52,27 @@ Delete it, from `{` to `}`, and its comma. Every category needs at least 5 quest
 | 4 | Hard |
 | 5 | One or two teams in the room |
 
+## For one age
+
+Some questions are hard for most of the room and easy for one age. They have one more line, under `wrong`:
+
+```json
+  "for": "kids",
+```
+
+- `"kids"`: children from about 7 to 12 have the edge, such as with a book or a game of theirs, or something from school.
+- `"grandparents"`: somebody who grew up in Britain in the 1950s and 1960s has it, such as with old money or the radio.
+- Leave the line out when the question is for everyone.
+- `difficulty` is still how hard it is for the whole room.
+
+The last round has two of each, and the other rounds of 10 have one of each. Speed rounds don't look at it. To change how many, see `forEachAgeInLastRound` and `forEachAgeInOtherRounds` in [game/settings.ts](../game/settings.ts). Nobody playing sees the mark.
+
 ## A good one
 
 - One answer is right beyond argument, and still will be next year.
 - The three wrong ones are tempting, the same kind of thing and about as long.
 - Nothing to upset a child, or to spoil Father Christmas.
-- In your own words, and checked: this repository is public.
+- In your own words, and checked: this repository is public. [CREDITS.md](CREDITS.md) lists the questions that began somewhere else.
 
 ## A new category
 

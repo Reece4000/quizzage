@@ -44,6 +44,13 @@ test('fact and source can be left out', () => {
   assert.deepEqual(problemsIn(list), []);
 });
 
+test('a question can be marked for the kids or for the grandparents', () => {
+  const list = goodList();
+  list[6].for = 'kids';
+  list[7].for = 'grandparents';
+  assert.deepEqual(problemsIn(list), []);
+});
+
 test('lengths right at the limit are fine', () => {
   const list = goodList();
   list[6].question = 'é'.repeat(RULES.maxQuestion);
@@ -69,6 +76,8 @@ broken('a question that is too long', (q) => (q.question = 'a'.repeat(RULES.maxQ
 broken('an answer that is too long', (q) => (q.wrong[0] = 'a'.repeat(RULES.maxAnswer + 1)), /is 31 characters/);
 broken('a fact that is too long', (q) => (q.fact = 'a'.repeat(RULES.maxFact + 1)), /the fact is 141 characters/);
 broken('an empty fact', (q) => (q.fact = ''), /the fact is missing or empty/);
+broken('an age there is no mark for', (q) => (q.for = 'teenagers'), /"for" must be "kids" or "grandparents"/);
+broken('an age left empty', (q) => (q.for = ''), /"for" must be "kids" or "grandparents"/);
 broken('a source that is not an address', (q) => (q.source = 'Wikipedia'), /the source must be a web address/);
 
 test('catches an id from another category', () => {
@@ -129,6 +138,16 @@ test('the review page shows every question, and keeps odd characters out of the 
   for (const q of list) assert.ok(page.includes(`[${q.id.slice(-3)}](https://example.org/page)`), q.id);
   assert.ok(page.includes('Is it a \\| or a \\*?'));
   assert.ok(page.includes('**Right** | Wrong one · Wrong two · Wrong three'));
+});
+
+test('the review page marks the questions for one age, and no others', () => {
+  const list = goodList();
+  list[6].for = 'kids';
+  list[7].for = 'grandparents';
+  const rows = renderReview({ places: list }).split('\n').filter((line) => line.includes('**Right**'));
+  assert.equal(rows.length, 25);
+  assert.deepEqual(rows.filter((row) => row.includes('🧒')), [rows[6]]);
+  assert.deepEqual(rows.filter((row) => row.includes('👵')), [rows[7]]);
 });
 
 test('the command', async (t) => {

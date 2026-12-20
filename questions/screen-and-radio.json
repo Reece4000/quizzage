@@ -1,0 +1,385 @@
+[
+  {
+    "id": "screen-and-radio-001",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "What kind of fish is Nemo in Finding Nemo?",
+    "correct": "A clownfish",
+    "wrong": ["A goldfish", "A shark", "A pufferfish"],
+    "source": "https://en.wikipedia.org/wiki/Finding_Nemo"
+  },
+  {
+    "id": "screen-and-radio-002",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "In Toy Story, what is the space ranger called?",
+    "correct": "Buzz Lightyear",
+    "wrong": ["Woody", "Rex", "Mr Potato Head"],
+    "fact": "He is named after Buzz Aldrin, the second person to walk on the Moon.",
+    "source": "https://en.wikipedia.org/wiki/Buzz_Lightyear"
+  },
+  {
+    "id": "screen-and-radio-003",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "What colour are the Minions?",
+    "correct": "Yellow",
+    "wrong": ["Green", "Purple", "Orange"],
+    "source": "https://en.wikipedia.org/wiki/Minions_(Despicable_Me)"
+  },
+  {
+    "id": "screen-and-radio-004",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "What is the name of Wallace's clever dog?",
+    "correct": "Gromit",
+    "wrong": ["Shaun", "Snoopy", "Scooby"],
+    "fact": "He never says a word.",
+    "source": "https://en.wikipedia.org/wiki/Wallace_&_Gromit"
+  },
+  {
+    "id": "screen-and-radio-005",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "In The Lion King, what is the name of the cub who grows up to be king?",
+    "correct": "Simba",
+    "wrong": ["Mufasa", "Scar", "Timon"],
+    "fact": "Simba means lion in Swahili.",
+    "source": "https://en.wikipedia.org/wiki/Simba"
+  },
+  {
+    "id": "screen-and-radio-006",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "In which film does Robin Williams dress up as an old lady to see his children?",
+    "correct": "Mrs. Doubtfire",
+    "wrong": ["Nanny McPhee", "Mary Poppins", "Jumanji"],
+    "source": "https://en.wikipedia.org/wiki/Mrs._Doubtfire"
+  },
+  {
+    "id": "screen-and-radio-007",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "Which crumbly cheese does Wallace love, in Wallace and Gromit?",
+    "correct": "Wensleydale",
+    "wrong": ["Cheddar", "Stilton", "Gouda"],
+    "fact": "It was hardly selling in the early 1990s. Then Wallace talked about it.",
+    "source": "https://en.wikipedia.org/wiki/Wensleydale_cheese"
+  },
+  {
+    "id": "screen-and-radio-008",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "In which country were the Lord of the Rings films made?",
+    "correct": "New Zealand",
+    "wrong": ["Scotland", "Iceland", "Canada"],
+    "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series)"
+  },
+  {
+    "id": "screen-and-radio-009",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "What does Dorothy follow to find the Wizard of Oz?",
+    "correct": "The yellow brick road",
+    "wrong": ["A shooting star", "A trail of crumbs", "The river"],
+    "source": "https://en.wikipedia.org/wiki/Yellow_brick_road"
+  },
+  {
+    "id": "screen-and-radio-010",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "Who played Mary Poppins in the 1964 film?",
+    "correct": "Julie Andrews",
+    "wrong": ["Audrey Hepburn", "Emily Blunt", "Angela Lansbury"],
+    "fact": "She won an Oscar for it. It was her first film.",
+    "source": "https://en.wikipedia.org/wiki/Mary_Poppins_(film)"
+  },
+  {
+    "id": "screen-and-radio-011",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "In which seaside town is the hotel in Fawlty Towers?",
+    "correct": "Torquay",
+    "wrong": ["Bournemouth", "Eastbourne", "Blackpool"],
+    "fact": "A stay at a real hotel there gave John Cleese the idea.",
+    "source": "https://en.wikipedia.org/wiki/Fawlty_Towers"
+  },
+  {
+    "id": "screen-and-radio-012",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "Who played Willy Wonka in the 1971 film?",
+    "correct": "Gene Wilder",
+    "wrong": ["Johnny Depp", "Dick Van Dyke", "Mel Brooks"],
+    "fact": "The limp and the somersault when he first comes out were his idea.",
+    "source": "https://en.wikipedia.org/wiki/Willy_Wonka_&_the_Chocolate_Factory"
+  },
+  {
+    "id": "screen-and-radio-013",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "In Back to the Future, how fast must the car go to travel through time?",
+    "correct": "88 miles an hour",
+    "wrong": ["66 miles an hour", "77 miles an hour", "100 miles an hour"],
+    "source": "https://en.wikipedia.org/wiki/DeLorean_time_machine"
+  },
+  {
+    "id": "screen-and-radio-014",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "What did a muscly man strike at the start of J. Arthur Rank films?",
+    "correct": "A gong",
+    "wrong": ["A drum", "A match", "A bell"],
+    "for": "grandparents",
+    "fact": "The gong was made of plaster or papier-mâché. A real one was played for the sound.",
+    "source": "https://en.wikipedia.org/wiki/Gongman"
+  },
+  {
+    "id": "screen-and-radio-015",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "Which puppet mule danced on top of Annette Mills's piano?",
+    "correct": "Muffin",
+    "wrong": ["Dobbin", "Neddy", "Crumpet"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Muffin_the_Mule"
+  },
+  {
+    "id": "screen-and-radio-016",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "In Dad's Army, who keeps saying that they are all doomed?",
+    "correct": "Private Frazer",
+    "wrong": ["Corporal Jones", "Private Godfrey", "Private Pike"],
+    "for": "grandparents",
+    "fact": "He was a Scottish undertaker.",
+    "source": "https://en.wikipedia.org/wiki/Private_Frazer"
+  },
+  {
+    "id": "screen-and-radio-017",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "Which of these was not one of the Goons on the radio?",
+    "correct": "Kenneth Williams",
+    "wrong": ["Spike Milligan", "Harry Secombe", "Peter Sellers"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/The_Goon_Show"
+  },
+  {
+    "id": "screen-and-radio-018",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "What is Bluey's little sister called?",
+    "correct": "Bingo",
+    "wrong": ["Chilli", "Muffin", "Coco"],
+    "for": "kids",
+    "fact": "Chilli is their mum, and Bandit is their dad.",
+    "source": "https://en.wikipedia.org/wiki/Bluey_(TV_series)"
+  },
+  {
+    "id": "screen-and-radio-019",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "Who presents Deadly 60, the programme about dangerous animals?",
+    "correct": "Steve Backshall",
+    "wrong": ["Chris Packham", "Bear Grylls", "Gordon Buchanan"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Deadly_(franchise)"
+  },
+  {
+    "id": "screen-and-radio-020",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "Who was the first actor to play the Doctor in Doctor Who?",
+    "correct": "William Hartnell",
+    "wrong": ["Patrick Troughton", "Jon Pertwee", "Peter Cushing"],
+    "fact": "He began in 1963.",
+    "source": "https://en.wikipedia.org/wiki/William_Hartnell"
+  },
+  {
+    "id": "screen-and-radio-021",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "Which television policeman greeted everyone with Evening, all?",
+    "correct": "George Dixon",
+    "wrong": ["Charlie Barlow", "Jack Regan", "Fancy Smith"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Dixon_of_Dock_Green"
+  },
+  {
+    "id": "screen-and-radio-022",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "Which television cook was helped by a man called Johnnie?",
+    "correct": "Fanny Cradock",
+    "wrong": ["Marguerite Patten", "Delia Smith", "Zena Skinner"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Fanny_Cradock"
+  },
+  {
+    "id": "screen-and-radio-023",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "Which newsreader surprised everyone by dancing with Morecambe and Wise in 1976?",
+    "correct": "Angela Rippon",
+    "wrong": ["Anna Ford", "Moira Stuart", "Jan Leeming"],
+    "for": "grandparents",
+    "fact": "It was on their Christmas show. She came out from behind a news desk.",
+    "source": "https://en.wikipedia.org/wiki/Angela_Rippon"
+  },
+  {
+    "id": "screen-and-radio-024",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "In which comedy film do robbers rent rooms from old Mrs Wilberforce?",
+    "correct": "The Ladykillers",
+    "wrong": ["The Lavender Hill Mob", "Whisky Galore!", "Passport to Pimlico"],
+    "for": "grandparents",
+    "fact": "Alec Guinness led the gang, which had Peter Sellers in it.",
+    "source": "https://en.wikipedia.org/wiki/The_Ladykillers_(1955_film)"
+  },
+  {
+    "id": "screen-and-radio-025",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "What is the girl playing on the BBC's old test card?",
+    "correct": "Noughts and crosses",
+    "wrong": ["Snakes and ladders", "Hopscotch", "Solitaire"],
+    "for": "grandparents",
+    "fact": "She is Carole Hersee. With her on the card is Bubbles the Clown.",
+    "source": "https://en.wikipedia.org/wiki/Test_Card_F"
+  },
+  {
+    "id": "screen-and-radio-026",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "Which radio programme asked, Are you sitting comfortably? Then I'll begin?",
+    "correct": "Listen with Mother",
+    "wrong": ["Children's Hour", "Music and Movement", "Woman's Hour"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Listen_with_Mother"
+  },
+  {
+    "id": "screen-and-radio-027",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "Which comedian lived at 23 Railway Cuttings, East Cheam, on the radio?",
+    "correct": "Tony Hancock",
+    "wrong": ["Kenneth Horne", "Jimmy Edwards", "Ted Ray"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Hancock's_Half_Hour"
+  },
+  {
+    "id": "screen-and-radio-028",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "What is Mr Krabs's first name in SpongeBob SquarePants?",
+    "correct": "Eugene",
+    "wrong": ["Sheldon", "Horace", "Squilliam"],
+    "for": "kids",
+    "fact": "Sheldon is Plankton's first name.",
+    "source": "https://en.wikipedia.org/wiki/Mr._Krabs"
+  },
+  {
+    "id": "screen-and-radio-029",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "In Inside Out 2, which new feeling takes over Riley's mind?",
+    "correct": "Anxiety",
+    "wrong": ["Envy", "Embarrassment", "Boredom"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Inside_Out_2"
+  },
+  {
+    "id": "screen-and-radio-030",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "In Wicked, what is the name of the witch with green skin?",
+    "correct": "Elphaba",
+    "wrong": ["Glinda", "Nessarose", "Dorothy"],
+    "for": "kids",
+    "fact": "Her name comes from the initials of L. Frank Baum, who wrote the first Oz book.",
+    "source": "https://en.wikipedia.org/wiki/Elphaba"
+  },
+  {
+    "id": "screen-and-radio-031",
+    "category": "screen-and-radio",
+    "difficulty": 5,
+    "question": "Which animal did Disney add to Winnie-the-Pooh, who isn't in the books?",
+    "correct": "Gopher",
+    "wrong": ["Tigger", "Kanga", "Owl"],
+    "fact": "He likes to say that he is not in the book.",
+    "source": "https://en.wikipedia.org/wiki/List_of_Winnie-the-Pooh_characters"
+  },
+  {
+    "id": "screen-and-radio-032",
+    "category": "screen-and-radio",
+    "difficulty": 5,
+    "question": "How did the makers of The Wizard of Oz colour the horse that changes colour?",
+    "correct": "With jelly powder",
+    "wrong": ["With face paint", "With coloured chalk", "With wet paper"],
+    "source": "https://en.wikipedia.org/wiki/The_Wizard_of_Oz"
+  },
+  {
+    "id": "screen-and-radio-033",
+    "category": "screen-and-radio",
+    "difficulty": 5,
+    "question": "Who wrote the theme tune of Doctor Who?",
+    "correct": "Ron Grainer",
+    "wrong": ["Barry Gray", "Ronnie Hazlehurst", "Laurie Johnson"],
+    "fact": "Delia Derbyshire made it out of electronic sounds at the BBC.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Who_theme_music"
+  },
+  {
+    "id": "screen-and-radio-034",
+    "category": "screen-and-radio",
+    "difficulty": 5,
+    "question": "Which was the first film Alfred Hitchcock made in colour?",
+    "correct": "Rope",
+    "wrong": ["Vertigo", "Rear Window", "Psycho"],
+    "source": "https://en.wikipedia.org/wiki/Rope_(film)"
+  },
+  {
+    "id": "screen-and-radio-035",
+    "category": "screen-and-radio",
+    "difficulty": 5,
+    "question": "Until 1957, what did British television do between six and seven in the evening?",
+    "correct": "It went off the air",
+    "wrong": ["It showed only cartoons", "It showed only hymns", "It played only records"],
+    "for": "grandparents",
+    "fact": "It was the Toddlers' Truce, to help parents get children to bed.",
+    "source": "https://en.wikipedia.org/wiki/Toddlers'_Truce"
+  },
+  {
+    "id": "screen-and-radio-036",
+    "category": "screen-and-radio",
+    "difficulty": 5,
+    "question": "In the radio serial about Mrs Dale, who was she always worried about?",
+    "correct": "Jim",
+    "wrong": ["Walter", "Reggie", "Arthur"],
+    "for": "grandparents",
+    "fact": "He was her husband, a doctor.",
+    "source": "https://en.wikipedia.org/wiki/Mrs_Dale's_Diary"
+  },
+  {
+    "id": "screen-and-radio-037",
+    "category": "screen-and-radio",
+    "difficulty": 5,
+    "question": "Peter Brough was a ventriloquist on the radio. What was his dummy called?",
+    "correct": "Archie Andrews",
+    "wrong": ["Lord Charles", "Charlie McCarthy", "Orville"],
+    "for": "grandparents",
+    "fact": "It was on the radio, so nobody could see whose lips were moving.",
+    "source": "https://en.wikipedia.org/wiki/Educating_Archie"
+  },
+  {
+    "id": "screen-and-radio-038",
+    "category": "screen-and-radio",
+    "difficulty": 5,
+    "question": "Who hosts the Horrible Histories programmes on television?",
+    "correct": "A talking rat",
+    "wrong": ["A talking skull", "A singing knight", "A ghostly queen"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Horrible_Histories_(2009_TV_series)"
+  }
+]
