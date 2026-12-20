@@ -44,6 +44,7 @@ type Of<T extends EventBody['type']> = Extract<GameEvent, { type: T }>;
 export function createGame(event: CreatedEvent): Game {
   return {
     code: event.code,
+    name: event.name ?? '',
     createdAt: event.at,
     // A log from before a setting was added has no value for it.
     settings: { ...DEFAULT_SETTINGS, ...event.settings },

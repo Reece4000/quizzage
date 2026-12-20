@@ -82,11 +82,35 @@ test('without the key a display only watches', async ({ browser }) => {
 
   // A phone gets nowhere near the controls by changing its address.
   await a.page.goto(`${server.url}/screen`);
-  await expect(a.page.getByLabel('Your key')).toBeVisible();
-  await a.page.getByLabel('Your key').fill('not the key');
-  await a.page.getByRole('button', { name: 'Go' }).click();
-  await expect(a.page.getByText('That isn’t the key.').first()).toBeVisible();
+  await expect(a.page.getByLabel('Password')).toBeVisible();
+  await a.page.getByLabel('Password').fill('not the password');
+  await a.page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(a.page.getByText('That isn’t the password.').first()).toBeVisible();
   await expect(a.page.getByRole('button', { name: 'New game' })).toHaveCount(0);
+});
+
+test('the quiz master signs in and names a quiz, and phones see the name', async ({ browser }) => {
+  const display = await (await browser.newContext()).newPage();
+  await display.goto(server.url);
+  await display.getByRole('link', { name: 'Run a quiz' }).click();
+  await display.getByLabel('Password').fill(KEY);
+  await display.getByRole('button', { name: 'Sign in' }).click();
+  await display.getByLabel('Name of the quiz').fill('Christmas at Number 9');
+  await display.getByRole('button', { name: 'New game' }).click();
+  await expect(display.getByText('Christmas at Number 9')).toBeVisible();
+  await display.waitForURL(/\/screen\/[A-Z]{4}$/);
+
+  // All that a phone needs is the link in the QR code.
+  const phone = await (await browser.newContext({ viewport: PHONE })).newPage();
+  await phone.goto(`${server.url}/${display.url().slice(-4)}`);
+  await expect(phone.getByRole('heading', { name: 'Christmas at Number 9' })).toBeVisible();
+  await expect(phone.getByLabel('Password')).toHaveCount(0);
+
+  await display.goto(`${server.url}/screen`);
+  await expect(display.getByRole('link', { name: /Christmas at Number 9/ })).toBeVisible();
+  await display.getByRole('button', { name: 'Sign out' }).click();
+  await display.goto(`${server.url}/screen`);
+  await expect(display.getByLabel('Password')).toBeVisible();
 });
 
 test('the sound can be turned off, and stays off', async ({ browser }) => {

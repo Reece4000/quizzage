@@ -12,6 +12,8 @@ import { hashOf, type Rooms } from './rooms.ts';
 const MAX_MESSAGES_PER_SECOND = 40;
 const MAX_WRONG_KEYS = 10;
 const WRONG_KEYS_FORGOTTEN_MS = 60_000;
+/** A connection that hasn't said who it is by now isn't one of ours. */
+const SAY_HELLO_WITHIN_MS = 10_000;
 
 /** Guessing the quiz master's key gets nowhere: a few tries a minute from one address. */
 export class KeyCheck {
@@ -43,6 +45,7 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
   let asks: Seat = { role: 'host' };
   let leave = () => {};
   let hasKey = false;
+  let greeted = false;
   let second = 0;
   let count = 0;
 
@@ -58,16 +61,19 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
     leave = into.add(socket, as);
   };
 
-  const hello = (m: Extract<ClientMessage, { t: 'hello' }>) => {
-    if (room || waiting !== undefined) return;
+  const hello = async (m: Extract<ClientMessage, { t: 'hello' }>) => {
+    if (greeted) return;
+    greeted = true;
     if (m.role !== 'team' && m.key !== undefined) {
       const verdict = keys.try(m.key, address);
       if (verdict !== 'ok') return refuse(verdict);
       hasKey = true;
       if (m.role === 'screen') asks = { role: 'screen', runs: true };
-      if (m.code === undefined) return send(socket, { t: 'home', games: rooms.open() });
+      if (m.code === undefined) return send(socket, { t: 'home', games: await rooms.open() });
     }
-    const found = rooms.get(m.code ?? '');
+    const found = await rooms.find(m.code ?? '');
+    // It may have hung up while the game was being picked up.
+    if (socket.readyState !== socket.OPEN) return;
     if (!found) return refuse('no-game');
     if (m.role === 'host') return enter(found, { role: 'host' });
     if (m.role === 'screen') return enter(found, { role: 'screen', runs: hasKey });
@@ -76,7 +82,7 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
     if (team) return enter(found, { role: 'team', team: team.id });
     waiting = tokenHash;
     room = found;
-    return send(socket, { t: 'who', maxTeamSize: found.game.settings.maxTeamSize });
+    return send(socket, { t: 'who', maxTeamSize: found.game.settings.maxTeamSize, room: found.game.name });
   };
 
   const join = (m: Extract<ClientMessage, { t: 'join' }>) => {
@@ -93,12 +99,11 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
     if (team) enter(room, { role: 'team', team: team.id });
   };
 
-  const create = (as: Seat) => {
+  const create = (as: Seat, name: string | undefined) => {
     try {
-      const code = rooms.create();
-      const made = rooms.get(code);
-      send(socket, { t: 'created', code });
-      if (made) enter(made, as);
+      const made = rooms.create(name);
+      send(socket, { t: 'created', code: made.game.code });
+      enter(made, as);
     } catch (error) {
       if (!(error instanceof NotEnoughQuestions)) throw error;
       send(socket, { t: 'problem', text: `${error.message}. Add some to the questions folder.` });
@@ -110,11 +115,15 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
       case 'ping':
         return send(socket, { t: 'pong', c: m.c, now: clock() });
       case 'hello':
-        return hello(m);
+        // Such as when the copies can't be reached. A page that is hung up on soon calls back.
+        return void hello(m).catch((error: unknown) => {
+          console.error(error);
+          socket.close(1011, 'try again');
+        });
       case 'join':
         return join(m);
       case 'create':
-        return hasKey ? create(asks) : undefined;
+        return hasKey ? create(asks, m.name) : undefined;
       case 'next':
         if (hasKey && room) room.apply({ type: 'next', step: m.step });
         return undefined;
@@ -166,6 +175,12 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
       return send(socket, { t: 'problem', text: 'That didn’t work. Please try again.' });
     }
   });
-  socket.on('close', () => leave());
+  const silent = setTimeout(() => {
+    if (!room && !hasKey) socket.close(4002, 'no hello');
+  }, SAY_HELLO_WITHIN_MS);
+  socket.on('close', () => {
+    clearTimeout(silent);
+    leave();
+  });
   socket.on('error', () => socket.terminate());
 }

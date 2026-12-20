@@ -11,7 +11,7 @@ import './style.css';
 const Screen = lazy(async () => ({ default: (await import('./Screen.tsx')).Screen }));
 const Host = lazy(async () => ({ default: (await import('./Host.tsx')).Host }));
 const Sounds = lazy(async () => ({ default: (await import('./Sounds.tsx')).Sounds }));
-const AskForKey = lazy(async () => ({ default: (await import('./Home.tsx')).AskForKey }));
+const SignIn = lazy(async () => ({ default: (await import('./Home.tsx')).SignIn }));
 
 /** The secret this phone is known by in this game. It is what makes it the same team tomorrow. */
 function phoneToken(code: string): string {
@@ -55,6 +55,8 @@ function App() {
                 Join again
               </button>
             </Notice>
+          ) : why === 'asleep' ? (
+            <Asleep />
           ) : (
             <AskForCode to="/" title="Join the quiz" wrong />
           )
@@ -74,10 +76,10 @@ function WithKey({ role }: { role: 'screen' | 'host' }) {
   const mayWatch = role === 'screen' && codeInAddress() !== undefined;
   if (!key && !mayWatch) {
     return (
-      <AskForKey
-        title={role === 'screen' ? 'Quizzage' : 'Remote control'}
+      <SignIn
+        title={role === 'screen' ? 'Run a quiz' : 'Remote control'}
         wrong={wrong}
-        onKey={(typed) => {
+        onPassword={(typed) => {
           remember('key', typed);
           setKey(typed);
         }}
@@ -100,7 +102,9 @@ function WithKey({ role }: { role: 'screen' | 'host' }) {
     <Connected key={key} hello={hello}>
       <Unless
         refused={(why) =>
-          why === 'no-game' ? (
+          why === 'asleep' ? (
+            <Asleep />
+          ) : why === 'no-game' ? (
             <Notice title="That game isn’t here any more.">
               <a className="button main" href={`/${role}`}>
                 Start another
@@ -110,7 +114,7 @@ function WithKey({ role }: { role: 'screen' | 'host' }) {
             <Notice
               title={
                 why === 'wrong-key'
-                  ? 'That isn’t the key.'
+                  ? 'That isn’t the password.'
                   : 'Too many tries. Wait a minute, then try again.'
               }
             >
@@ -147,6 +151,14 @@ const Notice = ({ title, children }: { title: string; children: ReactNode }) => 
   </main>
 );
 
+const Asleep = () => (
+  <Notice title="Nobody has played for hours, so this page went to sleep.">
+    <button type="button" className="main" onClick={() => location.reload()}>
+      Wake it up
+    </button>
+  </Notice>
+);
+
 function AskForCode({ to, title, wrong = false }: { to: string; title: string; wrong?: boolean }) {
   const [code, setCode] = useState('');
   const go = (event: FormEvent) => {
@@ -173,6 +185,11 @@ function AskForCode({ to, title, wrong = false }: { to: string; title: string; w
         <button type="submit" className="main" disabled={!CODE.test(code)}>
           Go
         </button>
+        {to === '/' && (
+          <a className="button quiet" href="/screen">
+            Run a quiz
+          </a>
+        )}
       </form>
     </main>
   );

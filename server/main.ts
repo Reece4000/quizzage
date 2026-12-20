@@ -15,9 +15,9 @@ try {
 
   Open this on the screen everyone can see:  http://localhost:${port}/screen${key}
 
-  ${config.hostKey ? 'It asks for your key (QUIZZAGE_HOST_KEY).' : 'Keep the link to yourself: whoever has it runs the game.'}
+  ${config.hostKey ? 'Sign in with your password (QUIZZAGE_HOST_KEY).' : 'Keep the link to yourself: whoever has it runs the game.'}
   A remote control for a phone, if you want one: ${url}/host${key}
-  Phones must be on the same Wi-Fi as this computer.
+  ${config.publicUrl ? `Phones join at ${url}` : 'Phones must be on the same Wi-Fi as this computer.'}
   ${questions.length} questions, from ${config.questionsDir}
 `);
   for (const problem of problems) console.warn(`  Question left out: ${problem}`);
