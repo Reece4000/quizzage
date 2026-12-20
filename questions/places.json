@@ -242,5 +242,94 @@
     "wrong": ["Faroe Islands", "Lofoten", "Shetland"],
     "fact": "In winter, the Sun does not rise there for nearly four months.",
     "source": "https://en.wikipedia.org/wiki/Longyearbyen"
+  },
+  {
+    "id": "places-026",
+    "category": "places",
+    "difficulty": 3,
+    "question": "Which is the only country whose flag doesn't have four sides?",
+    "correct": "Nepal",
+    "wrong": ["Bhutan", "Mongolia", "Sri Lanka"],
+    "fact": "It is shaped like two pennants, one above the other.",
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Nepal"
+  },
+  {
+    "id": "places-027",
+    "category": "places",
+    "difficulty": 3,
+    "question": "Cars from which country carry the letters CH?",
+    "correct": "Switzerland",
+    "wrong": ["China", "Chile", "Czech Republic"],
+    "fact": "They stand for Confoederatio Helvetica, its name in Latin.",
+    "source": "https://en.wikipedia.org/wiki/International_vehicle_registration_code"
+  },
+  {
+    "id": "places-028",
+    "category": "places",
+    "difficulty": 3,
+    "question": "The Welsh village with the longest place name in Britain is on which island?",
+    "correct": "Anglesey",
+    "wrong": ["Holy Island", "Bardsey", "Caldey"],
+    "fact": "The long version has 58 letters. Most people say Llanfair.",
+    "source": "https://en.wikipedia.org/wiki/Llanfairpwllgwyngyll"
+  },
+  {
+    "id": "places-029",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Which lake holds more fresh water than any other?",
+    "correct": "Lake Baikal",
+    "wrong": ["Lake Superior", "Lake Victoria", "Lake Titicaca"],
+    "fact": "It is in Siberia, and it is the deepest lake in the world as well.",
+    "source": "https://en.wikipedia.org/wiki/Lake_Baikal"
+  },
+  {
+    "id": "places-030",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Which tiny country says it is the oldest republic in the world?",
+    "correct": "San Marino",
+    "wrong": ["Monaco", "Andorra", "Liechtenstein"],
+    "fact": "The story goes that a stonemason founded it in the year 301.",
+    "source": "https://en.wikipedia.org/wiki/San_Marino"
+  },
+  {
+    "id": "places-031",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Which country has three capital cities?",
+    "correct": "South Africa",
+    "wrong": ["Bolivia", "Nigeria", "Switzerland"],
+    "fact": "Pretoria, Cape Town and Bloemfontein share the work.",
+    "source": "https://en.wikipedia.org/wiki/South_Africa"
+  },
+  {
+    "id": "places-032",
+    "category": "places",
+    "difficulty": 5,
+    "question": "With which country does France have its longest land border?",
+    "correct": "Brazil",
+    "wrong": ["Spain", "Germany", "Belgium"],
+    "fact": "French Guiana, in South America, is part of France.",
+    "source": "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border"
+  },
+  {
+    "id": "places-033",
+    "category": "places",
+    "difficulty": 5,
+    "question": "The Russian city of Kaliningrad was German until 1945. What was it called?",
+    "correct": "Königsberg",
+    "wrong": ["Danzig", "Breslau", "Stettin"],
+    "source": "https://en.wikipedia.org/wiki/Kaliningrad"
+  },
+  {
+    "id": "places-034",
+    "category": "places",
+    "difficulty": 5,
+    "question": "How many countries are bigger than Australia?",
+    "correct": "5",
+    "wrong": ["3", "4", "8"],
+    "fact": "Russia, Canada, China, the United States and Brazil.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
   }
 ]

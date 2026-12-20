@@ -1,6 +1,8 @@
 # Every question, to skim
 
-200 questions in 8 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+390 questions in 11 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+
+🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
 Don't edit this page: `node scripts/make-review.mjs` makes it from the question files. To strike or change a question, find its id in `questions/<category>.json`; [README.md](README.md) says how.
 
@@ -10,8 +12,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 - [Christmas music](#christmas-music)
 - [Christmas traditions](#christmas-traditions)
 - [History](#history)
+- [Music](#music)
 - [Places](#places)
 - [Science and nature](#science-and-nature)
+- [Screen and radio](#screen-and-radio)
+- [Sport and games](#sport-and-games)
 
 ## Books and stories
 
@@ -44,6 +49,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In Alice in Wonderland, which birds are used as croquet mallets?<br><sub>The balls are live hedgehogs.</sub> | **Flamingos** | Herons · Ostriches · Peacocks | [013](https://en.wikipedia.org/wiki/Alice%27s_Adventures_in_Wonderland) |
 | Which country does Agatha Christie's detective Hercule Poirot come from?<br><sub>He is proud of his moustache, and of his little grey cells.</sub> | **Belgium** | France · Switzerland · Luxembourg | [014](https://en.wikipedia.org/wiki/Hercule_Poirot) |
 | Which horrible vegetable does the BFG have to eat?<br><sub>It looks like a cucumber, and tastes of frog skin and rotten fish.</sub> | **Snozzcumber** | Frobscottle · Wangdoodle · Whizzpopper | [015](https://en.wikipedia.org/wiki/The_BFG) |
+| In which English seaside town does Count Dracula come ashore?<br><sub>His ship runs aground, and something like a huge dog leaps off it.</sub> | **Whitby** | Scarborough · Great Yarmouth · Margate | [026](https://en.wikipedia.org/wiki/Dracula) |
+| In Little Women, which of the March sisters marries Laurie?<br><sub>He had asked Jo first, and she said no.</sub> | **Amy** | Jo · Meg · Beth | [027](https://en.wikipedia.org/wiki/Little_Women) |
+| In Greek myth, seeds from which fruit tied Persephone to the underworld?<br><sub>She has to spend a third of every year down there, and that is when we have winter.</sub> | **Pomegranate** | Fig · Grape · Apple | [028](https://en.wikipedia.org/wiki/Persephone) |
+| In The Hitchhiker's Guide to the Galaxy, what is the answer to everything?<br><sub>A computer called Deep Thought takes seven and a half million years to work it out.</sub> | **42** | 7 · 101 · 99 | [029](https://en.wikipedia.org/wiki/Phrases_from_The_Hitchhiker's_Guide_to_the_Galaxy) |
+| 🧒 What is Greg's best friend called in Diary of a Wimpy Kid?<br><sub>Rodrick and Manny are his brothers.</sub> | **Rowley** | Rodrick · Manny · Fregley | [030](https://en.wikipedia.org/wiki/Diary_of_a_Wimpy_Kid) |
 
 ### Books and stories 4: hard
 
@@ -54,6 +64,18 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | What was Lewis Carroll's real name?<br><sub>He taught mathematics at Oxford.</sub> | **Charles Dodgson** | Samuel Clemens · Eric Blair · David Cornwell | [018](https://en.wikipedia.org/wiki/Lewis_Carroll) |
 | What is Long John Silver's parrot called in Treasure Island?<br><sub>It is fond of squawking pieces of eight.</sub> | **Captain Flint** | Billy Bones · Ben Gunn · Black Dog | [019](https://en.wikipedia.org/wiki/Long_John_Silver) |
 | What is the name of Captain Ahab's ship in Moby-Dick? | **Pequod** | Nautilus · Hispaniola · Dawn Treader | [020](https://en.wikipedia.org/wiki/Pequod_%28Moby-Dick%29) |
+| What was the real name of George Orwell, who wrote Animal Farm?<br><sub>He took the name Orwell from a river in Suffolk.</sub> | **Eric Blair** | David Cornwell · John Wilson · Cecil Smith | [031](https://en.wikipedia.org/wiki/George_Orwell) |
+| What kind of animal is Tommy Brock in the Beatrix Potter stories?<br><sub>He is in The Tale of Mr. Tod. Brock is an old word for a badger.</sub> | **A badger** | A fox · An otter · A hedgehog | [032](https://en.wikipedia.org/wiki/The_Tale_of_Mr._Tod) |
+| In The Hobbit, who kills the dragon Smaug?<br><sub>A thrush tells him where the dragon's armour has a gap.</sub> | **Bard the Bowman** | Bilbo Baggins · Thorin Oakenshield · Gandalf | [033](https://en.wikipedia.org/wiki/The_Hobbit) |
+| In Greek myth, what did a suitor drop to slow Atalanta down in their race?<br><sub>She stopped to pick them up, and he won the race and her hand.</sub> | **Golden apples** | Silver coins · Pearls · Red roses | [034](https://en.wikipedia.org/wiki/Atalanta) |
+| In Greek myth, who gave Theseus a thread to find his way out of the Labyrinth?<br><sub>The Minotaur lived in the middle of it.</sub> | **Ariadne** | Helen · Pandora · Medea | [035](https://en.wikipedia.org/wiki/Ariadne) |
+| 👵 Which space hero was on the front page of the Eagle comic? | **Dan Dare** | Flash Gordon · Buck Rogers · Captain Scarlet | [036](https://en.wikipedia.org/wiki/Eagle_%28British_comics%29) |
+| 🧒 In the Dog Man books, who is called the world's most evilest cat?<br><sub>Flippy is a fish, and Zuzu is a poodle.</sub> | **Petey** | Flippy · Zuzu · Chief | [037](https://en.wikipedia.org/wiki/Dog_Man_%28book_series%29) |
+| 🧒 In the Percy Jackson books, which god is Percy's father? | **Poseidon** | Zeus · Hades · Hermes | [038](https://en.wikipedia.org/wiki/Percy_Jackson) |
+| 🧒 In the Treehouse books, how many storeys does the house grow in each new one? | **13** | 5 · 10 · 20 | [039](https://en.wikipedia.org/wiki/The_13-Storey_Treehouse) |
+| 🧒 When he isn't a superhero, what is Captain Underpants's job?<br><sub>Two of his pupils hypnotised him.</sub> | **Head teacher** | School caretaker · Policeman · Fireman | [040](https://en.wikipedia.org/wiki/Captain_Underpants) |
+| 🧒 Who is the leader of the Bad Guys in the books by Aaron Blabey? | **Mr Wolf** | Mr Snake · Mr Shark · Mr Piranha | [041](https://en.wikipedia.org/wiki/The_Bad_Guys_%28book_series%29) |
+| 🧒 In phonics, what is the name for two letters that make one sound, like sh?<br><sub>Three letters that make one sound, like igh, are a trigraph.</sub> | **A digraph** | A syllable · A trigraph · An adverb | [042](https://en.wikipedia.org/wiki/Digraph_%28orthography%29) |
 
 ### Books and stories 5: one or two teams in the room
 
@@ -64,6 +86,12 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | What does Sherlock Holmes keep when he retires to the Sussex Downs? | **Bees** | Pigeons · Roses · Greyhounds | [023](https://en.wikipedia.org/wiki/Sherlock_Holmes) |
 | What is the dog called in Three Men in a Boat? | **Montmorency** | Bullseye · Jip · Greyfriars Bobby | [024](https://en.wikipedia.org/wiki/Three_Men_in_a_Boat) |
 | What does the E stand for in E. Nesbit, who wrote The Railway Children? | **Edith** | Elizabeth · Emily · Eleanor | [025](https://en.wikipedia.org/wiki/E._Nesbit) |
+| In Oliver Twist, what is the Artful Dodger's real name? | **Jack Dawkins** | Charley Bates · Toby Crackit · Noah Claypole | [043](https://en.wikipedia.org/wiki/Artful_Dodger) |
+| In Greek myth, Talos was a man made of bronze. Which island did he guard?<br><sub>He ran round and round it, keeping the pirates away.</sub> | **Crete** | Rhodes · Cyprus · Ithaca | [044](https://en.wikipedia.org/wiki/Talos) |
+| What is Alice's cat called in Alice's Adventures in Wonderland? | **Dinah** | Duchess · Tabitha · Mabel | [045](https://en.wikipedia.org/wiki/Alice_%28Alice's_Adventures_in_Wonderland%29) |
+| 👵 In which girls' comic were the Four Marys? | **Bunty** | Jackie · Judy · Tammy | [046](https://en.wikipedia.org/wiki/Bunty) |
+| 🧒 In Harry Potter, what animal is Hermione's Patronus?<br><sub>It is J. K. Rowling's favourite animal.</sub> | **An otter** | A stag · A hare · A swan | [047](https://en.wikipedia.org/wiki/Hermione_Granger) |
+| 🧒 Last night, we ate pizza. At school, what do they call the words Last night? | **A fronted adverbial** | A subordinate clause · A split infinitive · A relative pronoun | [048](https://www.bbc.co.uk/bitesize/topics/zwwp8mn/articles/zp937p3) |
 
 ## Christmas films
 
@@ -304,6 +332,14 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Whose tomb did Howard Carter find in Egypt in 1922?<br><sub>It took him and his team about ten years to empty it.</sub> | **Tutankhamun** | Cleopatra · Ramesses the Great · Nefertiti | [013](https://en.wikipedia.org/wiki/Howard_Carter) |
 | Which animals did Hannibal take over the Alps to fight the Romans? | **Elephants** | Camels · Lions · Bears | [014](https://en.wikipedia.org/wiki/Hannibal) |
 | Who led the first expedition to reach the South Pole, in 1911?<br><sub>He beat Captain Scott's team by about five weeks.</sub> | **Roald Amundsen** | Robert Scott · Ernest Shackleton · Robert Peary | [015](https://en.wikipedia.org/wiki/Amundsen%27s_South_Pole_expedition) |
+| Which farm machine did Jethro Tull make in 1701?<br><sub>It sowed the seeds in neat rows. A rock band took his name.</sub> | **A seed drill** | A threshing machine · A combine harvester · A milking machine | [026](https://en.wikipedia.org/wiki/Jethro_Tull_%28agriculturist%29) |
+| Which king was killed at the Battle of Bosworth Field in 1485?<br><sub>In 2012 his bones were found under a car park in Leicester.</sub> | **Richard III** | Henry VI · Edward IV · Richard II | [027](https://en.wikipedia.org/wiki/Richard_III_of_England) |
+| To which island was Napoleon sent after he lost the Battle of Waterloo?<br><sub>He had escaped from Elba, so this one was in the middle of the Atlantic.</sub> | **St Helena** | Elba · Corsica · Malta | [028](https://en.wikipedia.org/wiki/Napoleon) |
+| Which of his wives was Henry VIII married to for longest?<br><sub>Almost 24 years. The other five marriages came to about ten between them.</sub> | **Catherine of Aragon** | Anne Boleyn · Jane Seymour · Catherine Parr | [029](https://en.wikipedia.org/wiki/Wives_of_Henry_VIII) |
+| 👵 Which designer helped to make the miniskirt famous, from her shop in Chelsea?<br><sub>She is said to have named it after her favourite car, the Mini.</sub> | **Mary Quant** | Barbara Hulanicki · Laura Ashley · Vivienne Westwood | [030](https://en.wikipedia.org/wiki/Mary_Quant) |
+| 👵 Whose report led to the closing of so many railway lines in the 1960s? | **Dr Beeching** | Ernest Marples · Barbara Castle · Lord Reith | [031](https://en.wikipedia.org/wiki/Richard_Beeching) |
+| 👵 What does the machine called ERNIE pick?<br><sub>It has done it since 1957.</sub> | **Premium Bond winners** | Lottery balls · Postcodes · Jury members | [032](https://en.wikipedia.org/wiki/Premium_Bonds) |
+| 🧒 When making a mummy, what did the Egyptians pull out through the nose?<br><sub>They left the heart in, because they thought it did the thinking.</sub> | **The brain** | The heart · The tongue · The lungs | [033](https://en.wikipedia.org/wiki/Mummy) |
 
 ### History 4: hard
 
@@ -314,6 +350,22 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which town was the first capital of Roman Britain? | **Colchester** | Chester · Lincoln · St Albans | [018](https://en.wikipedia.org/wiki/Colchester) |
 | Who was the first British person in space?<br><sub>She flew to the Mir space station in 1991, after answering a radio advert.</sub> | **Helen Sharman** | Tim Peake · Michael Foale · Piers Sellers | [019](https://en.wikipedia.org/wiki/Helen_Sharman) |
 | When Britain changed its calendar in 1752, how many days were skipped?<br><sub>People went to bed on 2 September and woke up on the 14th.</sub> | **11** | 3 · 7 · 30 | [020](https://en.wikipedia.org/wiki/Calendar_%28New_Style%29_Act_1750) |
+| Which King of England faced the Peasants' Revolt of 1381?<br><sub>He was only 14 at the time.</sub> | **Richard II** | Edward III · Henry IV · Henry V | [034](https://en.wikipedia.org/wiki/Peasants'_Revolt) |
+| Which was the last Apollo mission to land people on the Moon?<br><sub>It was in December 1972.</sub> | **Apollo 17** | Apollo 13 · Apollo 15 · Apollo 18 | [035](https://en.wikipedia.org/wiki/Apollo_17) |
+| What did angry Protestants in Prague do to two of the emperor's men in 1618?<br><sub>They fell 70 feet and lived. It led to the Thirty Years' War.</sub> | **Threw them out of a window** | Locked them in a cellar · Pushed them in the river · Tied them to their horses | [036](https://en.wikipedia.org/wiki/Defenestrations_of_Prague) |
+| Kublai Khan sent two fleets to invade Japan. What wrecked them?<br><sub>The Japanese called it the kamikaze, the divine wind.</sub> | **Storms** | Earthquakes · Whirlpools · Icebergs | [037](https://en.wikipedia.org/wiki/Mongol_invasions_of_Japan) |
+| Whose polio vaccine was announced to the world in 1955?<br><sub>Asked who owned the patent, he said: There is no patent. Could you patent the Sun?</sub> | **Jonas Salk** | Edward Jenner · Alexander Fleming · Louis Pasteur | [038](https://en.wikipedia.org/wiki/Jonas_Salk) |
+| 👵 Before 1971, how many pennies were there in a pound?<br><sub>Twelve pennies made a shilling, and 20 shillings made a pound.</sub> | **240** | 100 · 120 · 144 | [039](https://en.wikipedia.org/wiki/%C2%A3sd) |
+| 👵 How much was a guinea worth?<br><sub>That is £1.05 now. Racehorses are still sold in guineas.</sub> | **21 shillings** | 19 shillings · 24 shillings · 30 shillings | [040](https://en.wikipedia.org/wiki/Guinea_%28coin%29) |
+| 👵 Which coin did people call a tanner?<br><sub>A shilling was a bob.</sub> | **A sixpence** | A shilling · A threepenny bit · A half-crown | [041](https://en.wikipedia.org/wiki/Sixpence_%28British_coin%29) |
+| 👵 Which news reached Britain on the morning of the Queen's coronation in 1953?<br><sub>Hillary and Tenzing had reached the top four days before.</sub> | **Everest had been climbed** | The four-minute mile was run · Rationing had ended · Sputnik was in space | [042](https://en.wikipedia.org/wiki/1953_British_Mount_Everest_expedition) |
+| 👵 What did shoppers collect from the till and stick into books, to swap for gifts? | **Green Shield Stamps** | Luncheon Vouchers · Premium Bonds · Cigarette cards | [043](https://en.wikipedia.org/wiki/Green_Shield_Stamps) |
+| 👵 What were Spangles? | **Boiled sweets** | Hair slides · Dancing shoes · Breakfast cereal | [044](https://en.wikipedia.org/wiki/Spangles_%28sweets%29) |
+| 🧒 In ancient Egypt, what were the jars that held a mummy's insides called? | **Canopic jars** | Amphoras · Reliquaries · Scarabs | [045](https://en.wikipedia.org/wiki/Canopic_jar) |
+| 🧒 Which ancient Egyptian god has the head of a jackal? | **Anubis** | Horus · Thoth · Ra | [046](https://en.wikipedia.org/wiki/Anubis) |
+| 🧒 Which Stone Age village came to light in Orkney after a storm in 1850?<br><sub>The houses have beds and dressers made of stone.</sub> | **Skara Brae** | Sutton Hoo · Star Carr · Maiden Castle | [047](https://en.wikipedia.org/wiki/Skara_Brae) |
+| 🧒 Roman soldiers made a testudo out of their shields. Which animal is it named after? | **A tortoise** | A hedgehog · A crab · A beetle | [048](https://en.wikipedia.org/wiki/Testudo_formation) |
+| 🧒 What did the Maya use as money, as well as to make a drink?<br><sub>Some people made fakes. Chocolate is made from the real ones.</sub> | **Cacao beans** | Coffee beans · Vanilla pods · Dried chillies | [049](https://en.wikipedia.org/wiki/Maya_civilization) |
 
 ### History 5: one or two teams in the room
 
@@ -324,6 +376,71 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which wonder of the ancient world stood at Halicarnassus?<br><sub>It was the tomb of a ruler called Mausolus.</sub> | **The Mausoleum** | The Colossus · The Lighthouse · The Hanging Gardens | [023](https://en.wikipedia.org/wiki/Mausoleum_at_Halicarnassus) |
 | Who was crowned emperor in Rome on Christmas Day in the year 800?<br><sub>He was already king of the Franks.</sub> | **Charlemagne** | Otto the Great · Justinian · Constantine | [024](https://en.wikipedia.org/wiki/Charlemagne) |
 | In which year was Henry VIII's ship the Mary Rose lifted from the sea?<br><sub>It sank in battle in 1545.</sub> | **1982** | 1962 · 1972 · 1992 | [025](https://en.wikipedia.org/wiki/Mary_Rose) |
+| Which English king was the husband of Eleanor of Aquitaine?<br><sub>She had been Queen of France before, and two of her sons were kings after him.</sub> | **Henry II** | Henry I · Stephen · Edward I | [050](https://en.wikipedia.org/wiki/Eleanor_of_Aquitaine) |
+| After a huge volcano erupted, which year became known as the Year Without a Summer?<br><sub>The volcano was Mount Tambora. That gloomy summer, Mary Shelley began Frankenstein.</sub> | **1816** | 1784 · 1851 · 1884 | [051](https://en.wikipedia.org/wiki/Year_Without_a_Summer) |
+| 👵 Which coin was worth two shillings, the same as the first 10p? | **A florin** | A crown · A half-crown · A farthing | [052](https://en.wikipedia.org/wiki/Florin_%28British_coin%29) |
+| 👵 Which bird was on the back of the old farthing? | **A wren** | A robin · A sparrow · An owl | [053](https://en.wikipedia.org/wiki/Farthing_%28British_coin%29) |
+| 👵 Food rationing ended in 1954. What was the last thing to come off it? | **Meat** | Sugar · Butter · Tea | [054](https://en.wikipedia.org/wiki/Rationing_in_the_United_Kingdom) |
+| 👵 In the old phone boxes, what was Button B for?<br><sub>You pressed Button A when somebody answered.</sub> | **Getting your money back** | Calling the operator · Calling the police · Ringing another country | [055](https://en.wikipedia.org/wiki/Payphone) |
+| 👵 In London, which letters did you dial to hear the speaking clock?<br><sub>At the third stroke, it will be ...</sub> | **TIM** | CLK · BEN · HRS | [056](https://en.wikipedia.org/wiki/Speaking_clock) |
+| 👵 Britain's first stretch of motorway opened in 1958. Which town did it go round? | **Preston** | Luton · Doncaster · Stafford | [057](https://en.wikipedia.org/wiki/Preston_Bypass) |
+| 🧒 What did the Vikings call the meeting where they made their laws?<br><sub>Iceland's parliament is still called the Althing.</sub> | **A thing** | A saga · A rune · A wyrm | [058](https://en.wikipedia.org/wiki/Thing_%28assembly%29) |
+| 🧒 Mary Anning was 12 when she dug up which sea reptile at Lyme Regis?<br><sub>Her brother Joseph had found its skull.</sub> | **An ichthyosaur** | A plesiosaur · A megalodon · A mosasaur | [059](https://en.wikipedia.org/wiki/Mary_Anning) |
+
+## Music
+
+### Music 1: most seven-year-olds get it
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| Which of these instruments do you blow into? | **A trumpet** | A drum · A violin · A piano | [001](https://en.wikipedia.org/wiki/Trumpet) |
+| Which film has the song Let It Go?<br><sub>Elsa sings it as she builds her palace of ice.</sub> | **Frozen** | Moana · Encanto · Shrek | [002](https://en.wikipedia.org/wiki/Let_It_Go) |
+| In the nursery rhyme, who sat on a wall and had a great fall?<br><sub>Nothing in the rhyme says that he is an egg.</sub> | **Humpty Dumpty** | Little Bo-Peep · Jack and Jill · Old King Cole | [003](https://en.wikipedia.org/wiki/Humpty_Dumpty) |
+| Who stands at the front of an orchestra and waves a small stick?<br><sub>The stick is called a baton.</sub> | **The conductor** | The composer · The drummer · The singer | [004](https://en.wikipedia.org/wiki/Conducting) |
+| In the nursery rhyme, what did the three blind mice have cut off? | **Their tails** | Their ears · Their whiskers · Their noses | [005](https://en.wikipedia.org/wiki/Three_Blind_Mice) |
+
+### Music 2: most adults get it
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| With which song did ABBA win Eurovision in 1974?<br><sub>The contest was held in Brighton.</sub> | **Waterloo** | Dancing Queen · Mamma Mia · Fernando | [006](https://en.wikipedia.org/wiki/Waterloo_%28song%29) |
+| A piccolo is a small version of which instrument? | **The flute** | The trumpet · The violin · The clarinet | [007](https://en.wikipedia.org/wiki/Piccolo) |
+| Which of the brass instruments in an orchestra plays the lowest notes? | **The tuba** | The trumpet · The trombone · The French horn | [008](https://en.wikipedia.org/wiki/Tuba) |
+| Who wrote the Moonlight Sonata?<br><sub>The name came later, from a poet who was reminded of moonlight on a lake.</sub> | **Beethoven** | Mozart · Bach · Chopin | [009](https://en.wikipedia.org/wiki/Piano_Sonata_No._14_%28Beethoven%29) |
+| Freddie Mercury was the lead singer of which band? | **Queen** | The Who · Genesis · Pink Floyd | [010](https://en.wikipedia.org/wiki/Freddie_Mercury) |
+
+### Music 3: a good pub quiz question
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| Which Beatle is barefoot on the cover of Abbey Road?<br><sub>He is out of step with the other three as well.</sub> | **Paul McCartney** | John Lennon · George Harrison · Ringo Starr | [011](https://en.wikipedia.org/wiki/Abbey_Road) |
+| Who sang the theme song of the James Bond film Goldfinger?<br><sub>She sang Diamonds Are Forever and Moonraker too.</sub> | **Shirley Bassey** | Dusty Springfield · Cilla Black · Petula Clark | [012](https://en.wikipedia.org/wiki/Shirley_Bassey) |
+| How many keys do most pianos have?<br><sub>52 are white and 36 are black.</sub> | **88** | 64 · 76 · 100 | [013](https://en.wikipedia.org/wiki/Piano) |
+| 👵 Which singer, known for her bare feet, won Eurovision with Puppet on a String?<br><sub>It was in 1967, and it was the first time that the United Kingdom won.</sub> | **Sandie Shaw** | Lulu · Cilla Black · Dusty Springfield | [014](https://en.wikipedia.org/wiki/Sandie_Shaw) |
+| 👵 Which singer was known as the Forces' Sweetheart?<br><sub>In 2009, aged 92, she became the oldest living artist to have a number one album.</sub> | **Vera Lynn** | Gracie Fields · Petula Clark · Alma Cogan | [015](https://en.wikipedia.org/wiki/Vera_Lynn) |
+| 🧒 In Encanto, which member of the family must nobody talk about?<br><sub>We Don't Talk About Bruno was a UK number one in 2022.</sub> | **Bruno** | Félix · Camilo · Agustín | [016](https://en.wikipedia.org/wiki/We_Don't_Talk_About_Bruno) |
+
+### Music 4: hard
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| Which of the four Beatles was the oldest?<br><sub>He was born three months before John Lennon, in 1940.</sub> | **Ringo Starr** | John Lennon · Paul McCartney · George Harrison | [017](https://en.wikipedia.org/wiki/Ringo_Starr) |
+| Which composer's red hair got him the nickname the Red Priest?<br><sub>He wrote The Four Seasons. He really was a priest.</sub> | **Vivaldi** | Verdi · Puccini · Rossini | [018](https://en.wikipedia.org/wiki/Antonio_Vivaldi) |
+| In Peter and the Wolf, which instruments play the tune of the wolf?<br><sub>The duck is an oboe, and the grandfather is a bassoon.</sub> | **French horns** | Trumpets · Bassoons · Cellos | [019](https://en.wikipedia.org/wiki/Peter_and_the_Wolf) |
+| 👵 Who had a number one in 1962 with Telstar, a tune named after a satellite? | **The Tornados** | The Shadows · The Searchers · The Tremeloes | [020](https://en.wikipedia.org/wiki/Telstar_%28instrumental%29) |
+| 👵 Which television pop show began with the words The weekend starts here? | **Ready Steady Go!** | Top of the Pops · Juke Box Jury · Six-Five Special | [021](https://en.wikipedia.org/wiki/Ready_Steady_Go!) |
+| 🧒 What is the girl group called in KPop Demon Hunters?<br><sub>They fight demons between concerts. Their rivals are the Saja Boys.</sub> | **Huntrix** | Blackpink · Saja Girls · Twice | [022](https://en.wikipedia.org/wiki/KPop_Demon_Hunters) |
+
+### Music 5: one or two teams in the room
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| How many hemidemisemiquavers last as long as one crotchet?<br><sub>A crotchet is 2 quavers, 4 semiquavers or 8 demisemiquavers.</sub> | **16** | 8 · 32 · 64 | [023](https://en.wikipedia.org/wiki/Sixty-fourth_note) |
+| La Fenice, an opera house named after the phoenix, is in which city?<br><sub>It has burned down and been rebuilt.</sub> | **Venice** | Milan · Naples · Florence | [024](https://en.wikipedia.org/wiki/La_Fenice) |
+| 👵 What was Cliff Richard's first hit, in 1958? | **Move It** | Living Doll · Travellin' Light · The Young Ones | [025](https://en.wikipedia.org/wiki/Move_It) |
+| 👵 Who took How Much Is That Doggie in the Window to number one in Britain in 1953?<br><sub>She disliked the song so much that she never sang it live.</sub> | **Lita Roza** | Alma Cogan · Ruby Murray · Petula Clark | [026](https://en.wikipedia.org/wiki/Lita_Roza) |
+| 👵 What was the first whole record played on Radio 1, when it opened in 1967?<br><sub>It was by the Move. Tony Blackburn played it.</sub> | **Flowers in the Rain** | All You Need Is Love · Massachusetts · Itchycoo Park | [027](https://en.wikipedia.org/wiki/BBC_Radio_1) |
+| 👵 On Juke Box Jury, a bell meant a hit. What sound meant a miss? | **A hooter** | A gong · A whistle · A raspberry | [028](https://en.wikipedia.org/wiki/Juke_Box_Jury) |
 
 ## Places
 
@@ -356,6 +473,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In which country is the Inca city of Machu Picchu?<br><sub>It is on a mountain ridge, 2,430 metres up.</sub> | **Peru** | Mexico · Chile · Colombia | [013](https://en.wikipedia.org/wiki/Machu_Picchu) |
 | Which is the largest of the Channel Islands? | **Jersey** | Guernsey · Alderney · Sark | [014](https://en.wikipedia.org/wiki/Channel_Islands) |
 | Rovaniemi calls itself the home town of Father Christmas. Which country is it in?<br><sub>It is a few miles south of the Arctic Circle.</sub> | **Finland** | Norway · Sweden · Iceland | [015](https://en.wikipedia.org/wiki/Rovaniemi) |
+| Which is the only country whose flag doesn't have four sides?<br><sub>It is shaped like two pennants, one above the other.</sub> | **Nepal** | Bhutan · Mongolia · Sri Lanka | [026](https://en.wikipedia.org/wiki/Flag_of_Nepal) |
+| Cars from which country carry the letters CH?<br><sub>They stand for Confoederatio Helvetica, its name in Latin.</sub> | **Switzerland** | China · Chile · Czech Republic | [027](https://en.wikipedia.org/wiki/International_vehicle_registration_code) |
+| The Welsh village with the longest place name in Britain is on which island?<br><sub>The long version has 58 letters. Most people say Llanfair.</sub> | **Anglesey** | Holy Island · Bardsey · Caldey | [028](https://en.wikipedia.org/wiki/Llanfairpwllgwyngyll) |
 
 ### Places 4: hard
 
@@ -366,6 +486,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | What is the capital city of Mongolia?<br><sub>It is the coldest capital city in the world.</sub> | **Ulaanbaatar** | Tashkent · Bishkek · Astana | [018](https://en.wikipedia.org/wiki/Ulaanbaatar) |
 | In which English county does the River Thames begin?<br><sub>It starts as a spring in a field in the Cotswolds.</sub> | **Gloucestershire** | Oxfordshire · Wiltshire · Berkshire | [019](https://en.wikipedia.org/wiki/Thames_Head) |
 | Mount Rushmore has four presidents carved in it. Which US state is it in?<br><sub>Each head is about 18 metres tall.</sub> | **South Dakota** | Wyoming · Montana · Colorado | [020](https://en.wikipedia.org/wiki/Mount_Rushmore) |
+| Which lake holds more fresh water than any other?<br><sub>It is in Siberia, and it is the deepest lake in the world as well.</sub> | **Lake Baikal** | Lake Superior · Lake Victoria · Lake Titicaca | [029](https://en.wikipedia.org/wiki/Lake_Baikal) |
+| Which tiny country says it is the oldest republic in the world?<br><sub>The story goes that a stonemason founded it in the year 301.</sub> | **San Marino** | Monaco · Andorra · Liechtenstein | [030](https://en.wikipedia.org/wiki/San_Marino) |
+| Which country has three capital cities?<br><sub>Pretoria, Cape Town and Bloemfontein share the work.</sub> | **South Africa** | Bolivia · Nigeria · Switzerland | [031](https://en.wikipedia.org/wiki/South_Africa) |
 
 ### Places 5: one or two teams in the room
 
@@ -376,6 +499,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | The world's biggest island in a lake, Manitoulin, is in which of the Great Lakes?<br><sub>It has more than 100 lakes of its own, some with islands in them.</sub> | **Lake Huron** | Lake Superior · Lake Michigan · Lake Ontario | [023](https://en.wikipedia.org/wiki/Manitoulin_Island) |
 | Which is the most northerly of Britain's islands where people live?<br><sub>It is in Shetland, and has a bus shelter with its own television.</sub> | **Unst** | Fair Isle · Yell · Westray | [024](https://en.wikipedia.org/wiki/Unst) |
 | Longyearbyen, one of the most northerly towns in the world, is on which islands?<br><sub>In winter, the Sun does not rise there for nearly four months.</sub> | **Svalbard** | Faroe Islands · Lofoten · Shetland | [025](https://en.wikipedia.org/wiki/Longyearbyen) |
+| With which country does France have its longest land border?<br><sub>French Guiana, in South America, is part of France.</sub> | **Brazil** | Spain · Germany · Belgium | [032](https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border) |
+| The Russian city of Kaliningrad was German until 1945. What was it called? | **Königsberg** | Danzig · Breslau · Stettin | [033](https://en.wikipedia.org/wiki/Kaliningrad) |
+| How many countries are bigger than Australia?<br><sub>Russia, Canada, China, the United States and Brazil.</sub> | **5** | 3 · 4 · 8 | [034](https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area) |
 
 ## Science and nature
 
@@ -408,6 +534,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Where in your body is your smallest bone?<br><sub>It is the stirrup, and is about 3 millimetres long.</sub> | **The ear** | The nose · The little finger · The little toe | [013](https://en.wikipedia.org/wiki/Stapes) |
 | Which animal does cube-shaped poos?<br><sub>The shape is thought to stop them rolling away.</sub> | **Wombat** | Koala · Hedgehog · Armadillo | [014](https://en.wikipedia.org/wiki/Wombat) |
 | What colour is a polar bear's skin, under all its fur?<br><sub>The long outer hairs are see-through and hollow.</sub> | **Black** | White · Pink · Grey | [015](https://en.wikipedia.org/wiki/Polar_bear) |
+| 🧒 Which part of a flower makes the pollen? | **The stamen** | The stigma · The sepal · The petal | [026](https://en.wikipedia.org/wiki/Stamen) |
+| 🧒 Which kind of rock is made when melted rock cools down?<br><sub>Granite and basalt are igneous.</sub> | **Igneous** | Sedimentary · Metamorphic · Calcareous | [027](https://en.wikipedia.org/wiki/Igneous_rock) |
+| 🧒 Which planet is tipped so far over that it spins on its side? | **Uranus** | Saturn · Mars · Mercury | [028](https://en.wikipedia.org/wiki/Uranus) |
+| 🧒 On which planet is Olympus Mons, a volcano more than twice as high as Everest? | **Mars** | Venus · Mercury · Saturn | [029](https://en.wikipedia.org/wiki/Olympus_Mons) |
+| 🧒 Which of these mammals is covered in scales?<br><sub>It rolls up into a ball when it is frightened.</sub> | **Pangolin** | Echidna · Anteater · Porcupine | [030](https://en.wikipedia.org/wiki/Pangolin) |
 
 ### Science and nature 4: hard
 
@@ -418,6 +549,18 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which is the biggest moon in the solar system?<br><sub>It goes round Jupiter, and is bigger than the planet Mercury.</sub> | **Ganymede** | Titan · Europa · Callisto | [018](https://en.wikipedia.org/wiki/Ganymede_%28moon%29) |
 | What is a group of flamingos called?<br><sub>They are pink because of what they eat.</sub> | **A flamboyance** | A carnival · A parade · A murmuration | [019](https://en.wikipedia.org/wiki/Flamingo) |
 | Which mineral is the softest on the Mohs scale of hardness?<br><sub>Diamond is at the other end of the scale.</sub> | **Talc** | Chalk · Graphite · Gypsum | [020](https://en.wikipedia.org/wiki/Mohs_scale) |
+| Which part of the body has the islets of Langerhans?<br><sub>They make insulin.</sub> | **The pancreas** | The liver · The kidneys · The inner ear | [031](https://en.wikipedia.org/wiki/Pancreatic_islets) |
+| At which temperature do Celsius and Fahrenheit show the same number? | **Minus 40** | Minus 18 · Zero · Minus 100 | [032](https://en.wikipedia.org/wiki/Fahrenheit) |
+| Titania, Oberon and Puck are moons of which planet?<br><sub>Its moons are named after characters in Shakespeare and Alexander Pope.</sub> | **Uranus** | Neptune · Saturn · Jupiter | [033](https://en.wikipedia.org/wiki/Moons_of_Uranus) |
+| To a botanist, which of these fruits is not a berry? | **Strawberry** | Banana · Tomato · Grape | [034](https://en.wikipedia.org/wiki/Berry_%28botany%29) |
+| What is a group of vultures called when they are feeding? | **A wake** | A murder · A parliament · A banquet | [035](https://en.wikipedia.org/wiki/Vulture) |
+| What did Foucault's famous pendulum show, in Paris in 1851?<br><sub>It swung under the dome of the Panthéon.</sub> | **That the Earth spins** | That the Earth is round · That light bends · That air has weight | [036](https://en.wikipedia.org/wiki/Foucault_pendulum) |
+| 🧒 How many fingers did a Tyrannosaurus rex have on each hand? | **Two** | Three · Four · Five | [037](https://en.wikipedia.org/wiki/Tyrannosaurus) |
+| 🧒 Which dinosaur's name means swift thief?<br><sub>It was about as big as a turkey, and it had feathers.</sub> | **Velociraptor** | Allosaurus · Spinosaurus · Iguanodon | [038](https://en.wikipedia.org/wiki/Velociraptor) |
+| 🧒 What was the name of the little helicopter that flew on Mars?<br><sub>It made 72 flights.</sub> | **Ingenuity** | Perseverance · Curiosity · Opportunity | [039](https://en.wikipedia.org/wiki/Ingenuity_%28helicopter%29) |
+| 🧒 What can an axolotl do that you can't? | **Grow a new leg** | Change into a frog · Sleep for a year · Walk up walls | [040](https://en.wikipedia.org/wiki/Axolotl) |
+| 🧒 What do you call a triangle whose three sides are all different lengths? | **Scalene** | Isosceles · Equilateral · Rhomboid | [041](https://en.wikipedia.org/wiki/Triangle) |
+| 🧒 How many faces does a triangular prism have?<br><sub>Two triangles at the ends, and three sides.</sub> | **5** | 3 · 4 · 6 | [042](https://en.wikipedia.org/wiki/Triangular_prism) |
 
 ### Science and nature 5: one or two teams in the room
 
@@ -428,3 +571,136 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which element is named after a village in Scotland?<br><sub>The village is Strontian, where the mineral it comes from was found.</sub> | **Strontium** | Barium · Scandium · Cobalt | [023](https://en.wikipedia.org/wiki/Strontium) |
 | On which moon did the Huygens probe land in 2005?<br><sub>Titan has seas and rain, but of liquid methane.</sub> | **Titan** | Europa · Enceladus · Triton | [024](https://en.wikipedia.org/wiki/Titan_%28moon%29) |
 | Who first used the word cell in biology, after looking at cork in 1665?<br><sub>The little boxes reminded him of the rooms that monks lived in.</sub> | **Robert Hooke** | Robert Boyle · Edmond Halley · Isaac Newton | [025](https://en.wikipedia.org/wiki/Cell_%28biology%29) |
+| On the Caribbean island of Montserrat, what kind of animal is a mountain chicken?<br><sub>It is one of the biggest frogs in the world, and people say it tastes of chicken.</sub> | **A frog** | A lizard · An owl · A wild goat | [043](https://en.wikipedia.org/wiki/Leptodactylus_fallax) |
+| What do hoatzin chicks have on their wings, to climb trees with?<br><sub>The hoatzin is a South American bird that smells of manure.</sub> | **Claws** | Suckers · Hooks of bone · Sticky feathers | [044](https://en.wikipedia.org/wiki/Hoatzin) |
+| Which of these looks like a lizard, but isn't one?<br><sub>It lives in New Zealand, and its nearest relatives died out long ago.</sub> | **Tuatara** | Gecko · Chameleon · Komodo dragon | [045](https://en.wikipedia.org/wiki/Tuatara) |
+| The metal hafnium takes its name from the Latin name of which capital city?<br><sub>It was discovered there in the 1920s.</sub> | **Copenhagen** | Helsinki · Stockholm · Budapest | [046](https://en.wikipedia.org/wiki/Hafnium) |
+| What are you doing if you enjoy some nephelococcygia? | **Finding shapes in clouds** | Listening to frogs · Counting sheep · Skimming stones | [047](https://en.wiktionary.org/wiki/nephelococcygia) |
+| 🧒 Which dwarf planet is in the asteroid belt? | **Ceres** | Pluto · Eris · Makemake | [048](https://en.wikipedia.org/wiki/Ceres_%28dwarf_planet%29) |
+| 🧒 On which planet is a day longer than a year?<br><sub>It takes 243 Earth days to turn round once, and 225 to go round the Sun.</sub> | **Venus** | Mercury · Mars · Neptune | [049](https://en.wikipedia.org/wiki/Venus) |
+| 🧒 What is a baby echidna called?<br><sub>It hatches from an egg, though the echidna is a mammal.</sub> | **A puggle** | A joey · A hoglet · A squab | [050](https://en.wikipedia.org/wiki/Echidna) |
+| 🧒 Only one of these is a prime number. Which?<br><sub>51 is 3 times 17, 57 is 3 times 19, and 91 is 7 times 13.</sub> | **97** | 51 · 57 · 91 | [051](https://en.wikipedia.org/wiki/List_of_prime_numbers) |
+
+## Screen and radio
+
+### Screen and radio 1: most seven-year-olds get it
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| What kind of fish is Nemo in Finding Nemo? | **A clownfish** | A goldfish · A shark · A pufferfish | [001](https://en.wikipedia.org/wiki/Finding_Nemo) |
+| In Toy Story, what is the space ranger called?<br><sub>He is named after Buzz Aldrin, the second person to walk on the Moon.</sub> | **Buzz Lightyear** | Woody · Rex · Mr Potato Head | [002](https://en.wikipedia.org/wiki/Buzz_Lightyear) |
+| What colour are the Minions? | **Yellow** | Green · Purple · Orange | [003](https://en.wikipedia.org/wiki/Minions_%28Despicable_Me%29) |
+| What is the name of Wallace's clever dog?<br><sub>He never says a word.</sub> | **Gromit** | Shaun · Snoopy · Scooby | [004](https://en.wikipedia.org/wiki/Wallace_&_Gromit) |
+| In The Lion King, what is the name of the cub who grows up to be king?<br><sub>Simba means lion in Swahili.</sub> | **Simba** | Mufasa · Scar · Timon | [005](https://en.wikipedia.org/wiki/Simba) |
+
+### Screen and radio 2: most adults get it
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| In which film does Robin Williams dress up as an old lady to see his children? | **Mrs. Doubtfire** | Nanny McPhee · Mary Poppins · Jumanji | [006](https://en.wikipedia.org/wiki/Mrs._Doubtfire) |
+| Which crumbly cheese does Wallace love, in Wallace and Gromit?<br><sub>It was hardly selling in the early 1990s. Then Wallace talked about it.</sub> | **Wensleydale** | Cheddar · Stilton · Gouda | [007](https://en.wikipedia.org/wiki/Wensleydale_cheese) |
+| In which country were the Lord of the Rings films made? | **New Zealand** | Scotland · Iceland · Canada | [008](https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_%28film_series%29) |
+| What does Dorothy follow to find the Wizard of Oz? | **The yellow brick road** | A shooting star · A trail of crumbs · The river | [009](https://en.wikipedia.org/wiki/Yellow_brick_road) |
+| Who played Mary Poppins in the 1964 film?<br><sub>She won an Oscar for it. It was her first film.</sub> | **Julie Andrews** | Audrey Hepburn · Emily Blunt · Angela Lansbury | [010](https://en.wikipedia.org/wiki/Mary_Poppins_%28film%29) |
+
+### Screen and radio 3: a good pub quiz question
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| In which seaside town is the hotel in Fawlty Towers?<br><sub>A stay at a real hotel there gave John Cleese the idea.</sub> | **Torquay** | Bournemouth · Eastbourne · Blackpool | [011](https://en.wikipedia.org/wiki/Fawlty_Towers) |
+| Who played Willy Wonka in the 1971 film?<br><sub>The limp and the somersault when he first comes out were his idea.</sub> | **Gene Wilder** | Johnny Depp · Dick Van Dyke · Mel Brooks | [012](https://en.wikipedia.org/wiki/Willy_Wonka_&_the_Chocolate_Factory) |
+| In Back to the Future, how fast must the car go to travel through time? | **88 miles an hour** | 66 miles an hour · 77 miles an hour · 100 miles an hour | [013](https://en.wikipedia.org/wiki/DeLorean_time_machine) |
+| 👵 What did a muscly man strike at the start of J. Arthur Rank films?<br><sub>The gong was made of plaster or papier-mâché. A real one was played for the sound.</sub> | **A gong** | A drum · A match · A bell | [014](https://en.wikipedia.org/wiki/Gongman) |
+| 👵 Which puppet mule danced on top of Annette Mills's piano? | **Muffin** | Dobbin · Neddy · Crumpet | [015](https://en.wikipedia.org/wiki/Muffin_the_Mule) |
+| 👵 In Dad's Army, who keeps saying that they are all doomed?<br><sub>He was a Scottish undertaker.</sub> | **Private Frazer** | Corporal Jones · Private Godfrey · Private Pike | [016](https://en.wikipedia.org/wiki/Private_Frazer) |
+| 👵 Which of these was not one of the Goons on the radio? | **Kenneth Williams** | Spike Milligan · Harry Secombe · Peter Sellers | [017](https://en.wikipedia.org/wiki/The_Goon_Show) |
+| 🧒 What is Bluey's little sister called?<br><sub>Chilli is their mum, and Bandit is their dad.</sub> | **Bingo** | Chilli · Muffin · Coco | [018](https://en.wikipedia.org/wiki/Bluey_%28TV_series%29) |
+| 🧒 Who presents Deadly 60, the programme about dangerous animals? | **Steve Backshall** | Chris Packham · Bear Grylls · Gordon Buchanan | [019](https://en.wikipedia.org/wiki/Deadly_%28franchise%29) |
+
+### Screen and radio 4: hard
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| Who was the first actor to play the Doctor in Doctor Who?<br><sub>He began in 1963.</sub> | **William Hartnell** | Patrick Troughton · Jon Pertwee · Peter Cushing | [020](https://en.wikipedia.org/wiki/William_Hartnell) |
+| 👵 Which television policeman greeted everyone with Evening, all? | **George Dixon** | Charlie Barlow · Jack Regan · Fancy Smith | [021](https://en.wikipedia.org/wiki/Dixon_of_Dock_Green) |
+| 👵 Which television cook was helped by a man called Johnnie? | **Fanny Cradock** | Marguerite Patten · Delia Smith · Zena Skinner | [022](https://en.wikipedia.org/wiki/Fanny_Cradock) |
+| 👵 Which newsreader surprised everyone by dancing with Morecambe and Wise in 1976?<br><sub>It was on their Christmas show. She came out from behind a news desk.</sub> | **Angela Rippon** | Anna Ford · Moira Stuart · Jan Leeming | [023](https://en.wikipedia.org/wiki/Angela_Rippon) |
+| 👵 In which comedy film do robbers rent rooms from old Mrs Wilberforce?<br><sub>Alec Guinness led the gang, which had Peter Sellers in it.</sub> | **The Ladykillers** | The Lavender Hill Mob · Whisky Galore! · Passport to Pimlico | [024](https://en.wikipedia.org/wiki/The_Ladykillers_%281955_film%29) |
+| 👵 What is the girl playing on the BBC's old test card?<br><sub>She is Carole Hersee. With her on the card is Bubbles the Clown.</sub> | **Noughts and crosses** | Snakes and ladders · Hopscotch · Solitaire | [025](https://en.wikipedia.org/wiki/Test_Card_F) |
+| 👵 Which radio programme asked, Are you sitting comfortably? Then I'll begin? | **Listen with Mother** | Children's Hour · Music and Movement · Woman's Hour | [026](https://en.wikipedia.org/wiki/Listen_with_Mother) |
+| 👵 Which comedian lived at 23 Railway Cuttings, East Cheam, on the radio? | **Tony Hancock** | Kenneth Horne · Jimmy Edwards · Ted Ray | [027](https://en.wikipedia.org/wiki/Hancock's_Half_Hour) |
+| 🧒 What is Mr Krabs's first name in SpongeBob SquarePants?<br><sub>Sheldon is Plankton's first name.</sub> | **Eugene** | Sheldon · Horace · Squilliam | [028](https://en.wikipedia.org/wiki/Mr._Krabs) |
+| 🧒 In Inside Out 2, which new feeling takes over Riley's mind? | **Anxiety** | Envy · Embarrassment · Boredom | [029](https://en.wikipedia.org/wiki/Inside_Out_2) |
+| 🧒 In Wicked, what is the name of the witch with green skin?<br><sub>Her name comes from the initials of L. Frank Baum, who wrote the first Oz book.</sub> | **Elphaba** | Glinda · Nessarose · Dorothy | [030](https://en.wikipedia.org/wiki/Elphaba) |
+
+### Screen and radio 5: one or two teams in the room
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| Which animal did Disney add to Winnie-the-Pooh, who isn't in the books?<br><sub>He likes to say that he is not in the book.</sub> | **Gopher** | Tigger · Kanga · Owl | [031](https://en.wikipedia.org/wiki/List_of_Winnie-the-Pooh_characters) |
+| How did the makers of The Wizard of Oz colour the horse that changes colour? | **With jelly powder** | With face paint · With coloured chalk · With wet paper | [032](https://en.wikipedia.org/wiki/The_Wizard_of_Oz) |
+| Who wrote the theme tune of Doctor Who?<br><sub>Delia Derbyshire made it out of electronic sounds at the BBC.</sub> | **Ron Grainer** | Barry Gray · Ronnie Hazlehurst · Laurie Johnson | [033](https://en.wikipedia.org/wiki/Doctor_Who_theme_music) |
+| Which was the first film Alfred Hitchcock made in colour? | **Rope** | Vertigo · Rear Window · Psycho | [034](https://en.wikipedia.org/wiki/Rope_%28film%29) |
+| 👵 Until 1957, what did British television do between six and seven in the evening?<br><sub>It was the Toddlers' Truce, to help parents get children to bed.</sub> | **It went off the air** | It showed only cartoons · It showed only hymns · It played only records | [035](https://en.wikipedia.org/wiki/Toddlers'_Truce) |
+| 👵 In the radio serial about Mrs Dale, who was she always worried about?<br><sub>He was her husband, a doctor.</sub> | **Jim** | Walter · Reggie · Arthur | [036](https://en.wikipedia.org/wiki/Mrs_Dale's_Diary) |
+| 👵 Peter Brough was a ventriloquist on the radio. What was his dummy called?<br><sub>It was on the radio, so nobody could see whose lips were moving.</sub> | **Archie Andrews** | Lord Charles · Charlie McCarthy · Orville | [037](https://en.wikipedia.org/wiki/Educating_Archie) |
+| 🧒 Who hosts the Horrible Histories programmes on television? | **A talking rat** | A talking skull · A singing knight · A ghostly queen | [038](https://en.wikipedia.org/wiki/Horrible_Histories_%282009_TV_series%29) |
+
+## Sport and games
+
+### Sport and games 1: most seven-year-olds get it
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| How many do you need in a row to win at noughts and crosses? | **Three** | Two · Four · Five | [001](https://en.wikipedia.org/wiki/Tic-tac-toe) |
+| Which sport do people play at Wimbledon? | **Tennis** | Golf · Cricket · Rugby | [002](https://en.wikipedia.org/wiki/Wimbledon_Championships) |
+| Which chess piece looks like a horse's head?<br><sub>It can jump over other pieces.</sub> | **The knight** | The rook · The bishop · The pawn | [003](https://en.wikipedia.org/wiki/Knight_%28chess%29) |
+| In snakes and ladders, what do you do when you land at the foot of a ladder?<br><sub>The game came to Britain from India.</sub> | **Climb up it** | Slide down it · Miss a turn · Go back to the start | [004](https://en.wikipedia.org/wiki/Snakes_and_ladders) |
+| How many rings are on the Olympic flag? | **Five** | Four · Six · Seven | [005](https://en.wikipedia.org/wiki/Olympic_symbols) |
+
+### Sport and games 2: most adults get it
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| In cricket, what is it called when a batter is out without scoring?<br><sub>It is short for duck's egg, because of the shape of the 0.</sub> | **A duck** | A maiden · A googly · A bouncer | [006](https://en.wikipedia.org/wiki/Duck_%28cricket%29) |
+| In Monopoly, what happens if you throw three doubles one after another? | **You go to jail** | You win £200 · You miss a turn · You go to Mayfair | [007](https://en.wikipedia.org/wiki/Monopoly_%28game%29) |
+| How many cards are in a full pack, without the jokers? | **52** | 48 · 50 · 54 | [008](https://en.wikipedia.org/wiki/Standard_52-card_deck) |
+| How long is a marathon?<br><sub>In 1908 the race was made longer, so that it could start at Windsor Castle.</sub> | **Just over 26 miles** | Just over 13 miles · Just over 20 miles · Just over 30 miles | [009](https://en.wikipedia.org/wiki/Marathon) |
+| Which of these is not a suspect in Cluedo? | **Captain Blue** | Colonel Mustard · Professor Plum · Miss Scarlett | [010](https://en.wikipedia.org/wiki/Cluedo) |
+
+### Sport and games 3: a good pub quiz question
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| How many points is a Z worth in Scrabble?<br><sub>Only Q is worth as much.</sub> | **10** | 4 · 5 · 8 | [011](https://en.wikipedia.org/wiki/Scrabble_letter_distributions) |
+| In chess, the queen moves like which two other pieces put together? | **Rook and bishop** | Rook and knight · Bishop and knight · King and knight | [012](https://en.wikipedia.org/wiki/Queen_%28chess%29) |
+| Which was the first city to hold the Summer Olympics three times?<br><sub>They were in 1908, 1948 and 2012.</sub> | **London** | Paris · Athens · Los Angeles | [013](https://en.wikipedia.org/wiki/2012_Summer_Olympics) |
+| At which bridge does the Oxford and Cambridge Boat Race start?<br><sub>The crews row up the river while the tide is coming in.</sub> | **Putney Bridge** | Hammersmith Bridge · Tower Bridge · Chiswick Bridge | [014](https://en.wikipedia.org/wiki/The_Boat_Race) |
+| Who won the women's singles at Wimbledon nine times, a record? | **Martina Navratilova** | Billie Jean King · Steffi Graf · Serena Williams | [015](https://en.wikipedia.org/wiki/Martina_Navratilova) |
+| 👵 Who was the first to run a mile in under four minutes, in 1954?<br><sub>It took him 3 minutes 59.4 seconds, in Oxford.</sub> | **Roger Bannister** | Chris Chataway · Gordon Pirie · Sebastian Coe | [016](https://en.wikipedia.org/wiki/Roger_Bannister) |
+| 👵 Which horse won the Grand National three times in the 1970s? | **Red Rum** | Arkle · Shergar · Foinavon | [017](https://en.wikipedia.org/wiki/Red_Rum) |
+| 🧒 Which green monster in Minecraft creeps up on you and explodes?<br><sub>It came from a mistake. Its maker was trying to make a pig.</sub> | **A creeper** | An enderman · A zombie · A slime | [018](https://en.wikipedia.org/wiki/Creeper_%28Minecraft%29) |
+
+### Sport and games 4: hard
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| Which king in a pack of cards has no moustache?<br><sub>He seems to be sticking his sword into his own head.</sub> | **The king of hearts** | The king of spades · The king of clubs · The king of diamonds | [019](https://en.wikipedia.org/wiki/King_of_hearts) |
+| In curling, what is the last stone of an end called?<br><sub>The team that has it has the advantage.</sub> | **The hammer** | The anvil · The button · The broom | [020](https://en.wikipedia.org/wiki/Curling) |
+| Which football club is nicknamed the Tigers?<br><sub>They play in black and amber.</sub> | **Hull City** | Norwich City · Watford · Leicester City | [021](https://en.wikipedia.org/wiki/Hull_City_A.F.C.) |
+| 👵 Which team did England beat in the semi-final of the 1966 World Cup?<br><sub>It was 2-1. Bobby Charlton scored both of England's goals.</sub> | **Portugal** | Argentina · Brazil · The Soviet Union | [022](https://en.wikipedia.org/wiki/1966_FIFA_World_Cup) |
+| 👵 What was the wrestler Shirley Crabtree better known as? | **Big Daddy** | Giant Haystacks · Kendo Nagasaki · Mick McManus | [023](https://en.wikipedia.org/wiki/Big_Daddy_%28wrestler%29) |
+| 👵 The World Cup was stolen in London in 1966. Who found it?<br><sub>It was beside a parked car, wrapped in newspaper.</sub> | **A dog called Pickles** | A bus driver · Two schoolboys · A window cleaner | [024](https://en.wikipedia.org/wiki/Pickles_%28dog%29) |
+| 🧒 What does Pikachu turn into when it evolves?<br><sub>Pichu is what it was before.</sub> | **Raichu** | Pichu · Eevee · Jolteon | [025](https://en.wikipedia.org/wiki/Pikachu) |
+| 🧒 What is the money called in Roblox?<br><sub>V-Bucks are the money in Fortnite.</sub> | **Robux** | V-Bucks · Blockcoins · Minecoins | [026](https://en.wikipedia.org/wiki/Roblox) |
+| 🧒 In the Legend of Zelda games, what is the name of the hero you play?<br><sub>Zelda is the princess. Epona is his horse.</sub> | **Link** | Zelda · Ganon · Epona | [027](https://en.wikipedia.org/wiki/Link_%28The_Legend_of_Zelda%29) |
+
+### Sport and games 5: one or two teams in the room
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| In Monopoly, where do you land if your very first throw is a double six? | **Electric Company** | Pall Mall · Whitehall · King's Cross Station | [028](https://en.wikipedia.org/wiki/Template:London_Monopoly_board_layout) |
+| What was Don Bradman's average in Test cricket?<br><sub>He needed four runs in his last innings to make it 100, and was out for a duck.</sub> | **99.94** | 89.94 · 96.49 · 100.01 | [029](https://en.wikipedia.org/wiki/Don_Bradman) |
+| The name Lego comes from two Danish words. What do they mean?<br><sub>The words are leg godt.</sub> | **Play well** | Build high · Little brick · Good house | [030](https://en.wikipedia.org/wiki/Lego) |
+| 👵 The FA Cup final of 1953 is known by the name of which player?<br><sub>Blackpool were 3-1 down and won 4-3. Stan Mortensen scored three of the goals.</sub> | **Stanley Matthews** | Tom Finney · Nat Lofthouse · Billy Wright | [031](https://en.wikipedia.org/wiki/1953_FA_Cup_final) |
+| 🧒 In Minecraft, which block do you use to build a portal to the Nether? | **Obsidian** | Bedrock · Netherite · Redstone | [032](https://en.wikipedia.org/wiki/Minecraft) |

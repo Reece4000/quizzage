@@ -1,0 +1,283 @@
+[
+  {
+    "id": "music-001",
+    "category": "music",
+    "difficulty": 1,
+    "question": "Which of these instruments do you blow into?",
+    "correct": "A trumpet",
+    "wrong": ["A drum", "A violin", "A piano"],
+    "source": "https://en.wikipedia.org/wiki/Trumpet"
+  },
+  {
+    "id": "music-002",
+    "category": "music",
+    "difficulty": 1,
+    "question": "Which film has the song Let It Go?",
+    "correct": "Frozen",
+    "wrong": ["Moana", "Encanto", "Shrek"],
+    "fact": "Elsa sings it as she builds her palace of ice.",
+    "source": "https://en.wikipedia.org/wiki/Let_It_Go"
+  },
+  {
+    "id": "music-003",
+    "category": "music",
+    "difficulty": 1,
+    "question": "In the nursery rhyme, who sat on a wall and had a great fall?",
+    "correct": "Humpty Dumpty",
+    "wrong": ["Little Bo-Peep", "Jack and Jill", "Old King Cole"],
+    "fact": "Nothing in the rhyme says that he is an egg.",
+    "source": "https://en.wikipedia.org/wiki/Humpty_Dumpty"
+  },
+  {
+    "id": "music-004",
+    "category": "music",
+    "difficulty": 1,
+    "question": "Who stands at the front of an orchestra and waves a small stick?",
+    "correct": "The conductor",
+    "wrong": ["The composer", "The drummer", "The singer"],
+    "fact": "The stick is called a baton.",
+    "source": "https://en.wikipedia.org/wiki/Conducting"
+  },
+  {
+    "id": "music-005",
+    "category": "music",
+    "difficulty": 1,
+    "question": "In the nursery rhyme, what did the three blind mice have cut off?",
+    "correct": "Their tails",
+    "wrong": ["Their ears", "Their whiskers", "Their noses"],
+    "source": "https://en.wikipedia.org/wiki/Three_Blind_Mice"
+  },
+  {
+    "id": "music-006",
+    "category": "music",
+    "difficulty": 2,
+    "question": "With which song did ABBA win Eurovision in 1974?",
+    "correct": "Waterloo",
+    "wrong": ["Dancing Queen", "Mamma Mia", "Fernando"],
+    "fact": "The contest was held in Brighton.",
+    "source": "https://en.wikipedia.org/wiki/Waterloo_(song)"
+  },
+  {
+    "id": "music-007",
+    "category": "music",
+    "difficulty": 2,
+    "question": "A piccolo is a small version of which instrument?",
+    "correct": "The flute",
+    "wrong": ["The trumpet", "The violin", "The clarinet"],
+    "source": "https://en.wikipedia.org/wiki/Piccolo"
+  },
+  {
+    "id": "music-008",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Which of the brass instruments in an orchestra plays the lowest notes?",
+    "correct": "The tuba",
+    "wrong": ["The trumpet", "The trombone", "The French horn"],
+    "source": "https://en.wikipedia.org/wiki/Tuba"
+  },
+  {
+    "id": "music-009",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Who wrote the Moonlight Sonata?",
+    "correct": "Beethoven",
+    "wrong": ["Mozart", "Bach", "Chopin"],
+    "fact": "The name came later, from a poet who was reminded of moonlight on a lake.",
+    "source": "https://en.wikipedia.org/wiki/Piano_Sonata_No._14_(Beethoven)"
+  },
+  {
+    "id": "music-010",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Freddie Mercury was the lead singer of which band?",
+    "correct": "Queen",
+    "wrong": ["The Who", "Genesis", "Pink Floyd"],
+    "source": "https://en.wikipedia.org/wiki/Freddie_Mercury"
+  },
+  {
+    "id": "music-011",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Which Beatle is barefoot on the cover of Abbey Road?",
+    "correct": "Paul McCartney",
+    "wrong": ["John Lennon", "George Harrison", "Ringo Starr"],
+    "fact": "He is out of step with the other three as well.",
+    "source": "https://en.wikipedia.org/wiki/Abbey_Road"
+  },
+  {
+    "id": "music-012",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Who sang the theme song of the James Bond film Goldfinger?",
+    "correct": "Shirley Bassey",
+    "wrong": ["Dusty Springfield", "Cilla Black", "Petula Clark"],
+    "fact": "She sang Diamonds Are Forever and Moonraker too.",
+    "source": "https://en.wikipedia.org/wiki/Shirley_Bassey"
+  },
+  {
+    "id": "music-013",
+    "category": "music",
+    "difficulty": 3,
+    "question": "How many keys do most pianos have?",
+    "correct": "88",
+    "wrong": ["64", "76", "100"],
+    "fact": "52 are white and 36 are black.",
+    "source": "https://en.wikipedia.org/wiki/Piano"
+  },
+  {
+    "id": "music-014",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Which singer, known for her bare feet, won Eurovision with Puppet on a String?",
+    "correct": "Sandie Shaw",
+    "wrong": ["Lulu", "Cilla Black", "Dusty Springfield"],
+    "for": "grandparents",
+    "fact": "It was in 1967, and it was the first time that the United Kingdom won.",
+    "source": "https://en.wikipedia.org/wiki/Sandie_Shaw"
+  },
+  {
+    "id": "music-015",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Which singer was known as the Forces' Sweetheart?",
+    "correct": "Vera Lynn",
+    "wrong": ["Gracie Fields", "Petula Clark", "Alma Cogan"],
+    "for": "grandparents",
+    "fact": "In 2009, aged 92, she became the oldest living artist to have a number one album.",
+    "source": "https://en.wikipedia.org/wiki/Vera_Lynn"
+  },
+  {
+    "id": "music-016",
+    "category": "music",
+    "difficulty": 3,
+    "question": "In Encanto, which member of the family must nobody talk about?",
+    "correct": "Bruno",
+    "wrong": ["Félix", "Camilo", "Agustín"],
+    "for": "kids",
+    "fact": "We Don't Talk About Bruno was a UK number one in 2022.",
+    "source": "https://en.wikipedia.org/wiki/We_Don't_Talk_About_Bruno"
+  },
+  {
+    "id": "music-017",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Which of the four Beatles was the oldest?",
+    "correct": "Ringo Starr",
+    "wrong": ["John Lennon", "Paul McCartney", "George Harrison"],
+    "fact": "He was born three months before John Lennon, in 1940.",
+    "source": "https://en.wikipedia.org/wiki/Ringo_Starr"
+  },
+  {
+    "id": "music-018",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Which composer's red hair got him the nickname the Red Priest?",
+    "correct": "Vivaldi",
+    "wrong": ["Verdi", "Puccini", "Rossini"],
+    "fact": "He wrote The Four Seasons. He really was a priest.",
+    "source": "https://en.wikipedia.org/wiki/Antonio_Vivaldi"
+  },
+  {
+    "id": "music-019",
+    "category": "music",
+    "difficulty": 4,
+    "question": "In Peter and the Wolf, which instruments play the tune of the wolf?",
+    "correct": "French horns",
+    "wrong": ["Trumpets", "Bassoons", "Cellos"],
+    "fact": "The duck is an oboe, and the grandfather is a bassoon.",
+    "source": "https://en.wikipedia.org/wiki/Peter_and_the_Wolf"
+  },
+  {
+    "id": "music-020",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Who had a number one in 1962 with Telstar, a tune named after a satellite?",
+    "correct": "The Tornados",
+    "wrong": ["The Shadows", "The Searchers", "The Tremeloes"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Telstar_(instrumental)"
+  },
+  {
+    "id": "music-021",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Which television pop show began with the words The weekend starts here?",
+    "correct": "Ready Steady Go!",
+    "wrong": ["Top of the Pops", "Juke Box Jury", "Six-Five Special"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Ready_Steady_Go!"
+  },
+  {
+    "id": "music-022",
+    "category": "music",
+    "difficulty": 4,
+    "question": "What is the girl group called in KPop Demon Hunters?",
+    "correct": "Huntrix",
+    "wrong": ["Blackpink", "Saja Girls", "Twice"],
+    "for": "kids",
+    "fact": "They fight demons between concerts. Their rivals are the Saja Boys.",
+    "source": "https://en.wikipedia.org/wiki/KPop_Demon_Hunters"
+  },
+  {
+    "id": "music-023",
+    "category": "music",
+    "difficulty": 5,
+    "question": "How many hemidemisemiquavers last as long as one crotchet?",
+    "correct": "16",
+    "wrong": ["8", "32", "64"],
+    "fact": "A crotchet is 2 quavers, 4 semiquavers or 8 demisemiquavers.",
+    "source": "https://en.wikipedia.org/wiki/Sixty-fourth_note"
+  },
+  {
+    "id": "music-024",
+    "category": "music",
+    "difficulty": 5,
+    "question": "La Fenice, an opera house named after the phoenix, is in which city?",
+    "correct": "Venice",
+    "wrong": ["Milan", "Naples", "Florence"],
+    "fact": "It has burned down and been rebuilt.",
+    "source": "https://en.wikipedia.org/wiki/La_Fenice"
+  },
+  {
+    "id": "music-025",
+    "category": "music",
+    "difficulty": 5,
+    "question": "What was Cliff Richard's first hit, in 1958?",
+    "correct": "Move It",
+    "wrong": ["Living Doll", "Travellin' Light", "The Young Ones"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Move_It"
+  },
+  {
+    "id": "music-026",
+    "category": "music",
+    "difficulty": 5,
+    "question": "Who took How Much Is That Doggie in the Window to number one in Britain in 1953?",
+    "correct": "Lita Roza",
+    "wrong": ["Alma Cogan", "Ruby Murray", "Petula Clark"],
+    "for": "grandparents",
+    "fact": "She disliked the song so much that she never sang it live.",
+    "source": "https://en.wikipedia.org/wiki/Lita_Roza"
+  },
+  {
+    "id": "music-027",
+    "category": "music",
+    "difficulty": 5,
+    "question": "What was the first whole record played on Radio 1, when it opened in 1967?",
+    "correct": "Flowers in the Rain",
+    "wrong": ["All You Need Is Love", "Massachusetts", "Itchycoo Park"],
+    "for": "grandparents",
+    "fact": "It was by the Move. Tony Blackburn played it.",
+    "source": "https://en.wikipedia.org/wiki/BBC_Radio_1"
+  },
+  {
+    "id": "music-028",
+    "category": "music",
+    "difficulty": 5,
+    "question": "On Juke Box Jury, a bell meant a hit. What sound meant a miss?",
+    "correct": "A hooter",
+    "wrong": ["A gong", "A whistle", "A raspberry"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Juke_Box_Jury"
+  }
+]

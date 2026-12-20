@@ -1,8 +1,35 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { climb, NotEnoughQuestions, pickRounds, problemWith } from '../../game/pick.ts';
-import { DEFAULT_SETTINGS, settingsWith } from '../../game/settings.ts';
+import { createGame } from '../../game/engine.ts';
+import {
+  AGES,
+  type BankQuestion,
+  climb,
+  NotEnoughQuestions,
+  pickRounds,
+  problemWith,
+} from '../../game/pick.ts';
+import { DEFAULT_SETTINGS, type Settings, settingsWith } from '../../game/settings.ts';
+import type { Round } from '../../game/types.ts';
+import { loadQuestions } from '../../server/questions.ts';
 import { bank, seeded } from './helpers.ts';
+
+/** A bank in which some of the harder questions are for the kids and some for the grandparents. */
+const markedBank = (perLevel = 40): BankQuestion[] =>
+  bank(perLevel).map((q, i) => {
+    const age = q.difficulty > 2 ? AGES[i % 4] : undefined;
+    return age ? { ...q, for: age } : q;
+  });
+
+/** How many questions of each ordinary round are for the kids, and for the grandparents. */
+const agesIn = (rounds: Round[], from: BankQuestion[]) => {
+  const ageOf = new Map(from.map((q) => [q.id, q.for]));
+  return rounds
+    .filter((round) => round.kind === 'round')
+    .map(({ questions }) =>
+      AGES.map((age) => questions.filter((q) => ageOf.get(q.id) === age).length),
+    );
+};
 
 test('round, speed round, round, speed round, round; 10 questions, and 5 with 15 to spare', () => {
   const rounds = pickRounds(bank(), DEFAULT_SETTINGS, seeded(1));
@@ -68,6 +95,103 @@ test('a difficulty that runs short borrows from the nearest, and the round still
   }
 });
 
+test('the last round has two for the kids and two for the grandparents, others one of each', () => {
+  const marked = markedBank();
+  for (let seed = 0; seed < 50; seed++) {
+    const rounds = pickRounds(marked, DEFAULT_SETTINGS, seeded(seed));
+    assert.deepEqual(agesIn(rounds, marked), [[1, 1], [1, 1], [2, 2]]);
+    const ids = rounds.flatMap((round) => round.questions.map((q) => q.id));
+    assert.equal(new Set(ids).size, ids.length);
+    for (const { kind, questions } of rounds) {
+      if (kind !== 'round') continue;
+      assert.deepEqual(questions.map((q) => q.difficulty), [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
+    }
+  }
+});
+
+test('how many for each age is a setting, and 0 turns it off', () => {
+  const marked = markedBank();
+  const count = (forEachAgeInLastRound: number, forEachAgeInOtherRounds: number) => {
+    const settings = settingsWith({ forEachAgeInLastRound, forEachAgeInOtherRounds });
+    return agesIn(pickRounds(marked, settings, seeded(1)), marked);
+  };
+  assert.deepEqual(count(3, 2), [[2, 2], [2, 2], [3, 3]]);
+  assert.deepEqual(count(0, 0), [[0, 0], [0, 0], [0, 0]]);
+  assert.throws(() => settingsWith({ forEachAgeInLastRound: -1 }), /can't be -1/);
+  assert.throws(() => settingsWith({ forEachAgeInOtherRounds: 1.5 }), /can't be 1.5/);
+});
+
+test('a short game takes the ones it has room for, and climbs as it would have', () => {
+  const marked = markedBank();
+  for (let questionsPerRound = 1; questionsPerRound <= 6; questionsPerRound++) {
+    const settings: Settings = { ...DEFAULT_SETTINGS, questionsPerRound };
+    const levels = climb(questionsPerRound, settings.roundDifficulties);
+    const room = levels.filter((level) => level > 2).length;
+    const seen = new Set<string>();
+    for (let seed = 0; seed < 20; seed++) {
+      const rounds = pickRounds(marked, settings, seeded(seed));
+      for (const { kind, questions } of rounds) {
+        if (kind === 'round') assert.deepEqual(questions.map((q) => q.difficulty), levels);
+      }
+      const ages = agesIn(rounds, marked);
+      const totals = ages.map(([kids = 0, grandparents = 0]) => kids + grandparents);
+      assert.deepEqual(totals, [Math.min(2, room), Math.min(2, room), Math.min(4, room)]);
+      seen.add(String(ages[0]));
+    }
+    if (room === 1) assert.deepEqual([...seen].toSorted(), ['0,1', '1,0'], 'the ages take turns');
+  }
+});
+
+test('a bank with none for an age, or too few, still makes a game', () => {
+  const kidsOnly = markedBank().filter((q) => q.for !== 'grandparents');
+  assert.deepEqual(agesIn(pickRounds(kidsOnly, DEFAULT_SETTINGS, seeded(1)), kidsOnly), [
+    [1, 0],
+    [1, 0],
+    [2, 0],
+  ]);
+  const [first, ...rest] = bank().filter((q) => q.difficulty === 5);
+  assert.ok(first);
+  const one: BankQuestion[] = [
+    { ...first, for: 'kids' },
+    ...rest,
+    ...bank().filter((q) => q.difficulty !== 5),
+  ];
+  assert.deepEqual(agesIn(pickRounds(one, DEFAULT_SETTINGS, seeded(1)), one), [
+    [0, 0],
+    [0, 0],
+    [1, 0],
+  ]);
+});
+
+test('who a question is for stays in the bank: it is not in the game', () => {
+  for (const round of pickRounds(markedBank(), DEFAULT_SETTINGS, seeded(1))) {
+    for (const question of round.questions) assert.ok(!('for' in question), question.id);
+  }
+});
+
+test('the real bank has enough for every age, game after game', () => {
+  const { questions: real, problems } = loadQuestions(
+    new URL('../../questions', import.meta.url).pathname,
+  );
+  assert.deepEqual(problems, []);
+  for (let seed = 0; seed < 30; seed++) {
+    const rounds = pickRounds(real, DEFAULT_SETTINGS, seeded(seed));
+    assert.deepEqual(agesIn(rounds, real), [[1, 1], [1, 1], [2, 2]]);
+  }
+});
+
+test('a game recorded before there were ages is read as it was', () => {
+  const { forEachAgeInLastRound, forEachAgeInOtherRounds, ...before } = DEFAULT_SETTINGS;
+  const rounds = pickRounds(bank(), DEFAULT_SETTINGS, seeded(1));
+  const settings = before as Settings;
+  const game = createGame({ type: 'created', seq: 1, at: 1, code: 'TEST', settings, rounds });
+  assert.deepEqual(game.rounds, rounds);
+  assert.deepEqual(
+    [game.settings.forEachAgeInLastRound, game.settings.forEachAgeInOtherRounds],
+    [forEachAgeInLastRound, forEachAgeInOtherRounds],
+  );
+});
+
 test('a bank too small for a game says so', () => {
   assert.throws(() => pickRounds(bank(2), DEFAULT_SETTINGS, seeded(1)), NotEnoughQuestions);
   const noEasy = bank(30).filter((q) => q.difficulty > 2);
@@ -84,6 +208,7 @@ test('a question from the bank is checked', () => {
   const [good] = bank(1);
   assert.equal(problemWith(good), undefined);
   assert.equal(problemWith({ ...good, fact: undefined, source: 'https://example.com' }), undefined);
+  for (const age of AGES) assert.equal(problemWith({ ...good, for: age }), undefined);
   const broken: [object, RegExp][] = [
     [{ id: '' }, /"id"/],
     [{ category: 3 }, /"category"/],
@@ -96,6 +221,8 @@ test('a question from the bank is checked', () => {
     [{ wrong: ['a', 'A ', 'b'] }, /the same/],
     [{ correct: 'A', wrong: ['a', 'b', 'c'] }, /the same/],
     [{ fact: 7 }, /"fact"/],
+    [{ for: 'teenagers' }, /"for" must be "kids" or "grandparents"/],
+    [{ for: null }, /"for"/],
   ];
   for (const [change, says] of broken) {
     assert.match(problemWith({ ...good, ...change }) ?? 'no problem', says);
