@@ -466,5 +466,16 @@
     "wrong": ["Deck the Halls", "Christmas with the Kranks", "The Family Stone"],
     "fact": "A fan of the film bought the house, and opened it as a museum in 2006.",
     "source": "https://en.wikipedia.org/wiki/A_Christmas_Story_House"
+  },
+  {
+    "id": "christmas-films-905",
+    "category": "christmas-films",
+    "difficulty": 3,
+    "question": "In which film set at Christmas do thieves open a vault to this tune?",
+    "music": "ode-to-joy.mp3",
+    "correct": "Die Hard",
+    "wrong": ["Home Alone", "Lethal Weapon", "Batman Returns"],
+    "fact": "It is Ode to Joy, from Beethoven's Ninth Symphony.",
+    "source": "https://en.wikipedia.org/wiki/Die_Hard"
   }
 ]

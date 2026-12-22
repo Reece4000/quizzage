@@ -785,5 +785,27 @@
     "wrong": ["Norway", "Iceland", "Scotland"],
     "fact": "It is Skellig Michael. Monks lived on it for hundreds of years.",
     "source": "https://en.wikipedia.org/wiki/Skellig_Michael"
+  },
+  {
+    "id": "screen-and-radio-908",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "In which war film do helicopters attack to this music?",
+    "music": "valkyries.mp3",
+    "correct": "Apocalypse Now",
+    "wrong": ["Platoon", "Where Eagles Dare", "The Deer Hunter"],
+    "fact": "It is Wagner's Ride of the Valkyries.",
+    "source": "https://en.wikipedia.org/wiki/Ride_of_the_Valkyries"
+  },
+  {
+    "id": "screen-and-radio-909",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "Which 1973 film with Paul Newman and Robert Redford made this old tune a hit again?",
+    "music": "entertainer.mp3",
+    "correct": "The Sting",
+    "wrong": ["Butch Cassidy", "Cabaret", "Chinatown"],
+    "fact": "It is The Entertainer, by Scott Joplin, from 1902.",
+    "source": "https://en.wikipedia.org/wiki/The_Entertainer_(rag)"
   }
 ]

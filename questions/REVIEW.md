@@ -1,10 +1,10 @@
 # Every question, to skim
 
-870 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+878 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
-52 are about a picture (🖼️) and 28 about a clip (🎵). They are only asked in a picture round or a music round. Click the mark to see it or hear it; [CREDITS.md](CREDITS.md) says whose it is.
+52 are about a picture (🖼️) and 36 about a clip (🎵). They are only asked in a picture round or a music round. Click the mark to see it or hear it; [CREDITS.md](CREDITS.md) says whose it is.
 
 Don't edit this page: `node scripts/make-review.mjs` makes it from the question files. To strike or change a question, find its id in `questions/<category>.json`; [README.md](README.md) says how.
 
@@ -172,6 +172,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 In the cartoon film Klaus, what is Jesper's job in the cold northern town?<br><sub>He has to post 6,000 letters in a year, in a town where nobody writes any.</sub> | **Postman** | Teacher · Policeman · Fisherman | [037](https://en.wikipedia.org/wiki/Klaus_%28film%29) |
 | 🧒 In The Snowman and the Snowdog, what does the Snowdog have for ears?<br><sub>They are odd ones. His nose is a satsuma.</sub> | **Socks** | Gloves · Leaves · Slippers | [038](https://channel4.com/press/news/snowman-and-snowdog-press-pack) |
 | [🖼️](media/plaza-hotel.webp) In which Christmas film does a boy stay at this New York hotel by himself?<br><sub>It is the Plaza Hotel, on the edge of Central Park.</sub> | **Home Alone 2** | Miracle on 34th Street · Scrooged · Elf | [902](https://en.wikipedia.org/wiki/Plaza_Hotel) |
+| [🎵](media/ode-to-joy.mp3) In which film set at Christmas do thieves open a vault to this tune?<br><sub>It is Ode to Joy, from Beethoven's Ninth Symphony.</sub> | **Die Hard** | Home Alone · Lethal Weapon · Batman Returns | [905](https://en.wikipedia.org/wiki/Die_Hard) |
 
 ### Christmas films 4: hard
 
@@ -666,6 +667,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which singer's fans are called Swifties? | **Taylor Swift** | Adele · Dua Lipa · Harry Styles | [052](https://en.wikipedia.org/wiki/Swifties) |
 | In the song, what kind of animal is Nellie, who packs her trunk and leaves the circus?<br><sub>The beat is about the right speed for giving heart massage, so it helps to teach first aid.</sub> | **An elephant** | A lion · A monkey · A horse | [053](https://en.wikipedia.org/wiki/Nellie_the_Elephant) |
 | [🖼️](media/abbey-road.webp) Which band made this zebra crossing famous?<br><sub>It is on Abbey Road in London, and has been a listed structure since 2010.</sub> | **The Beatles** | Queen · The Rolling Stones · Oasis | [901](https://en.wikipedia.org/wiki/Abbey_Road) |
+| [🎵](media/cancan.mp3) Which dance is this?<br><sub>Offenbach wrote the tune for an opera about the Greek gods.</sub> | **The cancan** | The waltz · The tango · The twist | [908](https://en.wikipedia.org/wiki/Orpheus_in_the_Underworld) |
+| [🎵](media/bumblebee.mp3) Which insect is this music about?<br><sub>It is Flight of the Bumblebee, by Rimsky-Korsakov.</sub> | **A bumblebee** | A butterfly · A ladybird · A grasshopper | [909](https://en.wikipedia.org/wiki/Flight_of_the_Bumblebee) |
 
 ### Music 2: most adults get it
 
@@ -705,7 +708,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 Which song from KPop Demon Hunters got to number one in the UK in 2025? | **Golden** | Soda Pop · Your Idol · Takedown | [080](https://en.wikipedia.org/wiki/Golden_%28Huntrix_song%29) |
 | [🖼️](media/beethoven.webp) Which composer is this?<br><sub>He sat for this in 1820, when he could hear almost nothing.</sub> | **Beethoven** | Mozart · Bach · Handel | [902](https://en.wikipedia.org/wiki/Joseph_Karl_Stieler) |
 | [🖼️](media/alphorn.webp) In which country would you be most likely to hear this played?<br><sub>It is an alphorn. Herders in the mountains called to each other with it.</sub> | **Switzerland** | Spain · Scotland · Greece | [903](https://en.wikipedia.org/wiki/Alphorn) |
-| [🎵](media/didgeridoo.mp3) Which instrument is this?<br><sub>Players breathe in through the nose while they blow, so that the sound never stops.</sub> | **A didgeridoo** | A bagpipe · A tuba · A foghorn | [908](https://en.wikipedia.org/wiki/Didgeridoo) |
+| [🎵](media/didgeridoo.mp3) Which instrument is this?<br><sub>Players breathe in through the nose while they blow, so that the sound never stops.</sub> | **A didgeridoo** | A bagpipe · A tuba · A foghorn | [910](https://en.wikipedia.org/wiki/Didgeridoo) |
+| [🎵](media/fur-elise.mp3) Beethoven wrote this for a girl. What was her name?<br><sub>Nobody is quite sure who she was.</sub> | **Elise** | Clara · Anna · Sophie | [911](https://en.wikipedia.org/wiki/F%C3%BCr_Elise) |
+| [🎵](media/spring.mp3) Which of Vivaldi's Four Seasons is this? | **Spring** | Summer · Autumn · Winter | [912](https://en.wikipedia.org/wiki/The_Four_Seasons_%28Vivaldi%29) |
 
 ### Music 3: a good pub quiz question
 
@@ -733,8 +738,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 In Encanto, which of the family sings Surface Pressure?<br><sub>Her magic gift is being super strong.</sub> | **Luisa** | Isabela · Mirabel · Dolores | [094](https://en.wikipedia.org/wiki/Surface_Pressure) |
 | [🖼️](media/glockenspiel.webp) What is this instrument called?<br><sub>Its bars are metal. The bars of a xylophone are wood.</sub> | **A glockenspiel** | A xylophone · A dulcimer · A harpsichord | [904](https://en.wikipedia.org/wiki/Glockenspiel) |
 | [🖼️](media/sitar.webp) Which instrument is this?<br><sub>George Harrison played one on Norwegian Wood.</sub> | **A sitar** | A banjo · A balalaika · A lute | [905](https://en.wikipedia.org/wiki/Sitar) |
-| [🎵](media/harpsichord.mp3) Which instrument is this?<br><sub>Its keys pluck the strings. The keys of a piano hit them.</sub> | **A harpsichord** | A harp · A church organ · An accordion | [909](https://en.wikipedia.org/wiki/Harpsichord) |
-| [🎵](media/sitar.mp3) Which instrument is this? | **A sitar** | A banjo · A harp · A ukulele | [910](https://en.wikipedia.org/wiki/Sitar) |
+| [🎵](media/mountain-king.mp3) In whose hall does this music take place?<br><sub>Grieg wrote it for the play Peer Gynt, and it gets faster until the end.</sub> | **The Mountain King's** | The Snow Queen's · Count Dracula's · The Pharaoh's | [913](https://en.wikipedia.org/wiki/In_the_Hall_of_the_Mountain_King) |
+| [🎵](media/harpsichord.mp3) Which instrument is this?<br><sub>Its keys pluck the strings. The keys of a piano hit them.</sub> | **A harpsichord** | A harp · A church organ · An accordion | [914](https://en.wikipedia.org/wiki/Harpsichord) |
+| [🎵](media/sitar.mp3) Which instrument is this? | **A sitar** | A banjo · A harp · A ukulele | [915](https://en.wikipedia.org/wiki/Sitar) |
 
 ### Music 4: hard
 
@@ -763,7 +769,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 Which number does Taylor Swift think of as lucky?<br><sub>Her birthday is on 13 December.</sub> | **13** | 7 · 22 · 99 | [109](https://en.wikipedia.org/wiki/13_%28number%29) |
 | 🧒 What is the name of the giant crab who sings Shiny in Moana?<br><sub>The song was partly inspired by David Bowie.</sub> | **Tamatoa** | Maui · Heihei · Te Kā | [110](https://en.wikipedia.org/wiki/Shiny_%28Moana_song%29) |
 | [🖼️](media/theremin.webp) How do you play this instrument?<br><sub>It is a theremin. One hand near an aerial sets the note, and the other sets how loud it is.</sub> | **Without touching it** | With a bow · By blowing into it · With your feet | [906](https://en.wikipedia.org/wiki/Theremin) |
-| [🎵](media/theremin.mp3) Which instrument is this?<br><sub>The player never touches it. Two hands move in the air beside two aerials.</sub> | **A theremin** | A violin · A musical saw · A clarinet | [911](https://en.wikipedia.org/wiki/Theremin) |
+| [🎵](media/theremin.mp3) Which instrument is this?<br><sub>The player never touches it. Two hands move in the air beside two aerials.</sub> | **A theremin** | A violin · A musical saw · A clarinet | [916](https://en.wikipedia.org/wiki/Theremin) |
 
 ### Music 5: one or two teams in the room
 
@@ -784,7 +790,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Which radio request show had With a Song in My Heart as its signature tune?<br><sub>Two of its presenters, Cliff Michelmore and Jean Metcalfe, met on the show and got married.</sub> | **Family Favourites** | Housewives' Choice · Workers' Playtime · Children's Favourites | [117](https://en.wikipedia.org/wiki/Family_Favourites) |
 | 🧒 In music, what do you call a short pattern that is played over and over again?<br><sub>It comes from the Italian for stubborn.</sub> | **An ostinato** | A cadenza · An arpeggio · A coda | [118](https://en.wikipedia.org/wiki/Ostinato) |
 | [🖼️](media/hurdy-gurdy.webp) What is this instrument called?<br><sub>You turn a handle, and a wheel rubs the strings like a bow that never ends.</sub> | **A hurdy-gurdy** | A psaltery · A zither · A spinet | [907](https://en.wikipedia.org/wiki/Hurdy-gurdy) |
-| [🎵](media/glass-harmonica.mp3) Benjamin Franklin invented this instrument. What is it made of?<br><sub>It is a glass harmonica. You touch the bowls with wet fingers as they turn.</sub> | **Glass bowls** | Silver spoons · Copper pipes · Saw blades | [912](https://en.wikipedia.org/wiki/Glass_harmonica) |
+| [🎵](media/glass-harmonica.mp3) Benjamin Franklin invented this instrument. What is it made of?<br><sub>It is a glass harmonica. You touch the bowls with wet fingers as they turn.</sub> | **Glass bowls** | Silver spoons · Copper pipes · Saw blades | [917](https://en.wikipedia.org/wiki/Glass_harmonica) |
 
 ## Places
 
@@ -1077,6 +1083,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 In Phineas and Ferb, what kind of animal is Perry, their pet?<br><sub>He is secretly a spy, called Agent P.</sub> | **A platypus** | A beaver · An otter · A duck | [062](https://en.wikipedia.org/wiki/Phineas_and_Ferb) |
 | [🖼️](media/highclere.webp) Which television series was filmed at this house?<br><sub>It is Highclere Castle, in Hampshire.</sub> | **Downton Abbey** | Brideshead Revisited · Upstairs, Downstairs · To the Manor Born | [904](https://en.wikipedia.org/wiki/Highclere_Castle) |
 | [🖼️](media/portmeirion.webp) Which 1960s television series was filmed in this Welsh village?<br><sub>It is Portmeirion. A giant white balloon chased anyone who tried to get away.</sub> | **The Prisoner** | Z-Cars · Thunderbirds · The Forsyte Saga | [905](https://en.wikipedia.org/wiki/Portmeirion) |
+| [🎵](media/valkyries.mp3) In which war film do helicopters attack to this music?<br><sub>It is Wagner's Ride of the Valkyries.</sub> | **Apocalypse Now** | Platoon · Where Eagles Dare · The Deer Hunter | [908](https://en.wikipedia.org/wiki/Ride_of_the_Valkyries) |
+| [🎵](media/entertainer.mp3) Which 1973 film with Paul Newman and Robert Redford made this old tune a hit again?<br><sub>It is The Entertainer, by Scott Joplin, from 1902.</sub> | **The Sting** | Butch Cassidy · Cabaret · Chinatown | [909](https://en.wikipedia.org/wiki/The_Entertainer_%28rag%29) |
 
 ### Screen and radio 4: hard
 

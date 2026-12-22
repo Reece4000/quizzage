@@ -83,18 +83,25 @@ Both the tune and the recording are free to use. Those with a link are from Wiki
 
 | File | What it is | By | Licence | Changed |
 | --- | --- | --- | --- | --- |
+| bumblebee.mp3 | [Flight of the Bumblebee, by Rimsky-Korsakov](https://commons.wikimedia.org/wiki/File:Rimsky-Korsakov_-_flight_of_the_bumblebee.oga) | United States Army Band | Public domain | A short piece of it, made as loud as the rest |
+| cancan.mp3 | [Offenbach's Orpheus in the Underworld](https://commons.wikimedia.org/wiki/File:Offenbach_-_Orpheus_in_the_Underworld_-_Overture.ogg) | Musopen | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | A short piece of it, made as loud as the rest |
 | dial-up.mp3 | [A modem dialling up](https://commons.wikimedia.org/wiki/File:V.90_-_3Com_USR_-_56k.wav) | EditUZB | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | A short piece of it, made as loud as the rest |
 | didgeridoo.mp3 | [A didgeridoo](https://commons.wikimedia.org/wiki/File:Didgeridoo_sound.ogg) | Cassa342 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | A short piece of it, made as loud as the rest |
+| entertainer.mp3 | [Joplin's The Entertainer](https://commons.wikimedia.org/wiki/File:The_Entertainer_-_Scott_Joplin.ogg) | IE at Wikipedia | Public domain | A short piece of it, made as loud as the rest |
 | france.mp3 | [La Marseillaise](https://commons.wikimedia.org/wiki/File:La_Marseillaise.ogg) | United States Navy Band | Public domain | A short piece of it, made as loud as the rest |
+| fur-elise.mp3 | [Beethoven's Für Elise](https://commons.wikimedia.org/wiki/File:Fur_Elise.ogg) | Sebion7125 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | A short piece of it, made as loud as the rest |
 | germany.mp3 | [The German national anthem](https://commons.wikimedia.org/wiki/File:German_national_anthem_performed_by_the_US_Navy_Band.ogg) | United States Navy Band | Public domain | A short piece of it, made as loud as the rest |
 | glass-harmonica.mp3 | [A glass harmonica](https://commons.wikimedia.org/wiki/File:Stars-GlassArmonica.ogg) | William Zeitler | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) | A short piece of it, made as loud as the rest |
 | harpsichord.mp3 | [Bach's Prelude in C, on a harpsichord](https://commons.wikimedia.org/wiki/File:Bach_C_Major_Prelude_Equal.ogg) | Robert Schröter | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | A short piece of it, made as loud as the rest |
 | howler-monkey.mp3 | [Howler monkeys](https://commons.wikimedia.org/wiki/File:Howler_monkey.ogg) | David O'Hara | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | A short piece of it, made as loud as the rest |
 | italy.mp3 | [The Italian national anthem](https://commons.wikimedia.org/wiki/File:National_anthem_of_Italy_-_U.S._Navy_Band_%28long_version%29.ogg) | United States Navy Band | Public domain | A short piece of it, made as loud as the rest |
 | kookaburra.mp3 | [A laughing kookaburra](https://commons.wikimedia.org/wiki/File:LaughingKookaburra.ogg) | Kuco | Public domain | A short piece of it, made as loud as the rest |
+| mountain-king.mp3 | [Grieg's In the Hall of the Mountain King](https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg) | Musopen Symphony | Public domain | A short piece of it, made as loud as the rest |
 | sitar.mp3 | [A sitar](https://commons.wikimedia.org/wiki/File:Sitar_clipping.ogg) | Sanath311 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | A short piece of it, made as loud as the rest |
+| spring.mp3 | [Spring, from Vivaldi's Four Seasons](https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga) | John Harrison | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en/) | A short piece of it, made as loud as the rest |
 | tawny-owl.mp3 | [A tawny owl](https://commons.wikimedia.org/wiki/File:Tawny_Owl_%28Strix_aluco%29_%28W1CDR0001427_BD9%29.ogg) | British Library | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | A short piece of it, made as loud as the rest |
 | theremin.mp3 | [A theremin](https://commons.wikimedia.org/wiki/File:Epro_theremin_middle_bach.ogg) | Effebit | Public domain | A short piece of it, made as loud as the rest |
+| valkyries.mp3 | [Wagner's Ride of the Valkyries](https://commons.wikimedia.org/wiki/File:Richard_Wagner_-_Ride_of_the_Valkyries.ogg) | American Symphony Orchestra, 1921 | Public domain | A short piece of it, made as loud as the rest |
 | wolf.mp3 | [Wolves howling](https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg) | US Fish and Wildlife Service | Public domain | A short piece of it, made as loud as the rest |
 
 These are old tunes, played by the game's own band. `scripts/make-clips.mjs` makes them.
@@ -112,6 +119,7 @@ These are old tunes, played by the game's own band. `scripts/make-clips.mjs` mak
 | joy-to-the-world.mp3 | Joy to the World, by Lowell Mason | Quizzage | Our own | |
 | o-christmas-tree.mp3 | O Christmas Tree, an old German tune | Quizzage | Our own | |
 | o-come-all-ye-faithful.mp3 | O Come, All Ye Faithful, from the 18th century | Quizzage | Our own | |
+| ode-to-joy.mp3 | Ode to Joy, by Beethoven | Quizzage | Our own | |
 | silent-night.mp3 | Silent Night, by Franz Xaver Gruber | Quizzage | Our own | |
 | the-first-noel.mp3 | The First Noel, an old carol | Quizzage | Our own | |
 | we-three-kings.mp3 | We Three Kings, by John Henry Hopkins | Quizzage | Our own | |

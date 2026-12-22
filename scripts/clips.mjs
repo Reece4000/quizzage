@@ -107,4 +107,9 @@ export const CLIPS = [
     C4 1 | F4 1.5 F4 .5 F4 1 A4 1 | G4 1.5 F4 .5 G4 1 A4 1 | F4 1.5 F4 .5 A4 1 C5 1 | D5 3
     D5 1 | C5 1.5 A4 .5 A4 1 F4 1 | G4 1.5 F4 .5 G4 1 A4 1 | F4 1.5 D4 .5 D4 1 C4 1 | F4 3`,
     'F 1 F 4 C 4 F 4 Bb 4 F 4 C 4 Bb 2 C 2 F 3'),
+
+  clip('ode-to-joy', 126, `
+    E4 1 E4 1 F4 1 G4 1 | G4 1 F4 1 E4 1 D4 1 | C4 1 C4 1 D4 1 E4 1 | E4 1.5 D4 .5 D4 2 |
+    E4 1 E4 1 F4 1 G4 1 | G4 1 F4 1 E4 1 D4 1 | C4 1 C4 1 D4 1 E4 1 | D4 1.5 C4 .5 C4 2`,
+    'C 4 G 4 Am 4 G 4 C 4 G 4 Am 2 F 2 G 2 C 2'),
 ];
