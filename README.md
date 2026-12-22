@@ -7,7 +7,7 @@ A Christmas quiz for a room of family or colleagues. The big screen runs the gam
 ## Play it
 
 1. On the laptop or TV that everyone can see, open quizzage and press **Run a quiz**. Sign in with your password. Only you need one.
-2. Give the quiz a name, or keep the one it made up, and press **New game**.
+2. Give the quiz a name, or keep the one it made up. Choose what the questions are about: everything, or a set such as Christmas, or Film and TV. Then press **New game**.
 3. Teams scan the code, see the name of the quiz, type a name of their own and say how many they are.
 4. Press the **space bar** to start. From there the game runs itself.
 
@@ -55,7 +55,9 @@ There are 390, in 11 categories: four about Christmas, and the rest on books, hi
 
 Some give one age the edge. Children get their own books, games and school work, and whoever remembers the 1950s and 1960s gets old money and the radio. Every round of 10 has at least one for each age. The last has two, and starts harder.
 
-- [questions/README.md](questions/README.md) says how to change, add or remove one.
+A quiz is about all of them, or about one of the sets in [questions/sets/sets.json](questions/sets/sets.json): Christmas, Film and TV, Music, and General knowledge.
+
+- [questions/README.md](questions/README.md) says how to change, add or remove one, and how to make a set of your own.
 - [questions/REVIEW.md](questions/REVIEW.md) lists them all with their answers, so reading it spoils the game.
 - [questions/CREDITS.md](questions/CREDITS.md) says which began in the Open Trivia Database, and under what licence.
 
@@ -100,7 +102,7 @@ To change things:
 | `npm run check` | Types, lint, unit tests and whole games in real browsers |
 | `npm run test:load` | 60 phones at once: how long from a tap to knowing it counted |
 | `npm run screenshots` | A picture of every screen, in `test-results/screenshots` |
-| `node scripts/check-questions.mjs` | Whether every question is in order |
+| `node scripts/check-questions.mjs` | Whether every question and every set is in order |
 
 The browser tests need `npx playwright install chromium webkit` once.
 
