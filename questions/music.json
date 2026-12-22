@@ -1262,6 +1262,28 @@
   {
     "id": "music-908",
     "category": "music",
+    "difficulty": 1,
+    "question": "Which dance is this?",
+    "music": "cancan.mp3",
+    "correct": "The cancan",
+    "wrong": ["The waltz", "The tango", "The twist"],
+    "fact": "Offenbach wrote the tune for an opera about the Greek gods.",
+    "source": "https://en.wikipedia.org/wiki/Orpheus_in_the_Underworld"
+  },
+  {
+    "id": "music-909",
+    "category": "music",
+    "difficulty": 1,
+    "question": "Which insect is this music about?",
+    "music": "bumblebee.mp3",
+    "correct": "A bumblebee",
+    "wrong": ["A butterfly", "A ladybird", "A grasshopper"],
+    "fact": "It is Flight of the Bumblebee, by Rimsky-Korsakov.",
+    "source": "https://en.wikipedia.org/wiki/Flight_of_the_Bumblebee"
+  },
+  {
+    "id": "music-910",
+    "category": "music",
     "difficulty": 2,
     "question": "Which instrument is this?",
     "music": "didgeridoo.mp3",
@@ -1271,7 +1293,39 @@
     "source": "https://en.wikipedia.org/wiki/Didgeridoo"
   },
   {
-    "id": "music-909",
+    "id": "music-911",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Beethoven wrote this for a girl. What was her name?",
+    "music": "fur-elise.mp3",
+    "correct": "Elise",
+    "wrong": ["Clara", "Anna", "Sophie"],
+    "fact": "Nobody is quite sure who she was.",
+    "source": "https://en.wikipedia.org/wiki/F%C3%BCr_Elise"
+  },
+  {
+    "id": "music-912",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Which of Vivaldi's Four Seasons is this?",
+    "music": "spring.mp3",
+    "correct": "Spring",
+    "wrong": ["Summer", "Autumn", "Winter"],
+    "source": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)"
+  },
+  {
+    "id": "music-913",
+    "category": "music",
+    "difficulty": 3,
+    "question": "In whose hall does this music take place?",
+    "music": "mountain-king.mp3",
+    "correct": "The Mountain King's",
+    "wrong": ["The Snow Queen's", "Count Dracula's", "The Pharaoh's"],
+    "fact": "Grieg wrote it for the play Peer Gynt, and it gets faster until the end.",
+    "source": "https://en.wikipedia.org/wiki/In_the_Hall_of_the_Mountain_King"
+  },
+  {
+    "id": "music-914",
     "category": "music",
     "difficulty": 3,
     "question": "Which instrument is this?",
@@ -1282,7 +1336,7 @@
     "source": "https://en.wikipedia.org/wiki/Harpsichord"
   },
   {
-    "id": "music-910",
+    "id": "music-915",
     "category": "music",
     "difficulty": 3,
     "question": "Which instrument is this?",
@@ -1292,7 +1346,7 @@
     "source": "https://en.wikipedia.org/wiki/Sitar"
   },
   {
-    "id": "music-911",
+    "id": "music-916",
     "category": "music",
     "difficulty": 4,
     "question": "Which instrument is this?",
@@ -1303,7 +1357,7 @@
     "source": "https://en.wikipedia.org/wiki/Theremin"
   },
   {
-    "id": "music-912",
+    "id": "music-917",
     "category": "music",
     "difficulty": 5,
     "question": "Benjamin Franklin invented this instrument. What is it made of?",
