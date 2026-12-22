@@ -317,9 +317,9 @@ test('a quiz about a set has only its questions, and everyone is told which set'
   const host = await TestClient.open<HostView>(url, { t: 'hello', role: 'host', key: KEY });
   const home = await host.next((m) => m.t === 'home');
   assert.deepEqual(home.t === 'home' && home.sets, [
-    { id: 'everything', name: 'Everything', emoji: '🎁', enough: true },
-    { id: 'christmas', name: 'Christmas', emoji: '🎄', enough: true },
-    { id: 'winter', name: 'Winter', emoji: '⛄', enough: false },
+    { id: 'everything', name: 'Everything', emoji: '🎁', enough: true, extras: ['picture', 'music'] },
+    { id: 'christmas', name: 'Christmas', emoji: '🎄', enough: true, extras: [] },
+    { id: 'winter', name: 'Winter', emoji: '⛄', enough: false, extras: [] },
   ]);
 
   const refusal = async (set: string) => {
@@ -445,6 +445,8 @@ test('only messages in the right shape get through', () => {
     { t: 'hello', role: 'screen', key: 'k' },
     { t: 'create' },
     { t: 'create', name: 'The Jolly Robin', set: 'christmas' },
+    { t: 'create', picture: true, music: true },
+    { t: 'shown', step: 4 },
   ];
   for (const message of good) assert.deepEqual(parse(message), message);
   for (const message of [
@@ -460,6 +462,7 @@ test('only messages in the right shape get through', () => {
     { t: 'pause', on: 1 },
     { t: 'remove' },
     { t: 'create', set: 7 },
+    { t: 'shown' },
   ]) {
     assert.equal(parse(message), undefined, JSON.stringify(message));
   }
@@ -579,4 +582,155 @@ test('whether anyone is playing, for whoever wants to update the server', async 
   assert.equal(await inUse(), 1);
   for (const { socket } of [host, a, b]) socket.terminate();
   while ((await inUse()) > 0) await new Promise((done) => setImmediate(done));
+});
+
+/** A game at the picture round, with a team and a display that runs it. */
+async function atPictureRound(t: TestContext, using: Config) {
+  const { url, close } = await running(t, using);
+  const hello = { t: 'hello', role: 'screen', key: KEY } as const;
+  const display = await TestClient.open<ScreenView>(url, hello);
+  await display.next((m) => m.t === 'home');
+  display.send({ t: 'create', picture: true, music: true });
+  const { code } = await display.until(() => true);
+  const phone = await TestClient.team(url, code, 'Tinsel');
+  const next = async (until: (view: ScreenView) => boolean) => {
+    display.send({ t: 'next', step: display.view?.step ?? -1 });
+    await display.until(until);
+  };
+  const kind = (view: ScreenView) => ('where' in view.stage ? view.stage.where.plan.kind : null);
+  while (display.view?.stage.name !== 'joker' || kind(display.view) !== 'picture') {
+    const { step } = display.view ?? { step: -1 };
+    await next((view) => view.step !== step);
+  }
+  /** The team keeps its jokers, and the display is told where the picture is. */
+  const picture = async () => {
+    await phone.until((view) => view.step === display.view?.step);
+    phone.send({ t: 'ready', step: phone.view?.step ?? -1 });
+    const { media } = await display.stage('cue');
+    return media?.src ?? 'nothing';
+  };
+  const again = () => TestClient.open<ScreenView>(url, { ...hello, code });
+  return { url, close, code, display, phone, next, picture, again };
+}
+
+const SHORT = { questionsPerRound: 1, questionsPerSpeedRound: 1, questionsPerMediaRound: 2 };
+
+test('the display can load the picture of the question that is open, and nobody any other', async (t) => {
+  const { url, display, phone, next, picture } = await atPictureRound(t, config(SHORT));
+  const src = await picture();
+  const response = await fetch(url + src);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('content-type'), 'image/png');
+  const bytes = Buffer.from(await response.arrayBuffer());
+  const files = readdirSync(join(fixtures, 'questions', 'media'));
+  const file = files.find((name) =>
+    bytes.equals(readFileSync(join(fixtures, 'questions', 'media', name))),
+  );
+  assert.match(file ?? 'none', /^colour-/);
+
+  const [, , code = ''] = src.split('/');
+  for (const path of [
+    src.slice(0, -1),
+    `${src}0`,
+    src.replace(code, 'BBBB'),
+    `/media/${code}/${file}`,
+    `/media/${file}`,
+    `/media/${code}/..%2f..%2fCREDITS.md`,
+  ]) {
+    assert.equal((await fetch(url + path)).status, 404, path);
+  }
+  assert.equal((await fetch(url + src, { method: 'POST' })).status, 405);
+
+  display.send({ t: 'shown', step: display.view?.step ?? -1 });
+  await display.stage('answer');
+  assert.equal((await fetch(url + src)).status, 200, 'for a display that reloads');
+  await next((view) => view.stage.name === 'reveal');
+  await next((view) => view.stage.name === 'joker');
+  assert.equal((await fetch(url + src)).status, 404, 'its question is over');
+  // A phone is never told where to look, before or after.
+  assert.ok(phone.received.every((text) => !text.includes('/media/')));
+});
+
+test('a question opens when the displays that run the game have its picture', async (t) => {
+  const { url, code, display, phone, picture, again } = await atPictureRound(t, config(SHORT));
+  const second = await again();
+  const watcher = await TestClient.screen(url, code);
+  await picture();
+  await Promise.all([second.stage('cue'), phone.stage('cue')]);
+  const { media } = await watcher.stage('cue');
+  assert.equal(media, null, 'anyone may watch, so whoever does gets it no sooner than the room');
+
+  const step = display.view?.step ?? -1;
+  /** Says it has the picture of this step, and waits until the server has heard. */
+  const say = async (client: TestClient<ScreenView> | typeof phone, at: number) => {
+    client.send({ t: 'shown', step: at });
+    client.send({ t: 'ping', c: 1 });
+    await client.next((m) => m.t === 'pong');
+  };
+  const stage = async () => {
+    // A view is sent a moment after what changed it.
+    await new Promise((done) => void setTimeout(done, 60));
+    return phone.view?.stage.name;
+  };
+  await Promise.all([say(watcher, step), say(phone, step), say(display, step - 1)]);
+  assert.equal(await stage(), 'cue');
+  await say(display, step);
+  assert.equal(await stage(), 'cue', 'the second display is still waiting for it');
+  // That one goes away, and there is nobody left to wait for.
+  await second.close();
+  await phone.stage('answer');
+});
+
+test('a display that only watches will do when no other is there', async (t) => {
+  const { url, code, display, phone, picture } = await atPictureRound(t, config(SHORT));
+  const watcher = await TestClient.screen(url, code);
+  await picture();
+  await display.close();
+  const { stage } = await watcher.until((v) => v.stage.name === 'cue' && v.stage.media !== null);
+  const media = stage.name === 'cue' ? stage.media : null;
+  assert.equal(media?.kind, 'picture');
+  watcher.send({ t: 'shown', step: watcher.view?.step ?? -1 });
+  await phone.stage('answer');
+});
+
+test('a restart while a picture is up: the display finds it at the same address', async (t) => {
+  const using = config(SHORT);
+  const { close, code, display, picture } = await atPictureRound(t, using);
+  const src = await picture();
+  await close();
+  const { url } = await running(t, using);
+  // The page may ask for it before its line is back up.
+  assert.equal((await fetch(url + src)).status, 200);
+  const back = await TestClient.open<ScreenView>(url, { t: 'hello', role: 'screen', key: KEY, code });
+  assert.equal((await back.stage('cue')).media?.src, src);
+  back.send({ t: 'shown', step: display.view?.step ?? -1 });
+  await back.stage('answer');
+});
+
+test('a question whose file or credit is missing is left out', async (t) => {
+  const questionsDir = join(mkdtempSync(join(scratch, 'media-')), 'questions');
+  cpSync(join(fixtures, 'questions'), questionsDir, { recursive: true });
+  const media = () => loadQuestions(questionsDir).questions.filter((q) => q.picture ?? q.music);
+  assert.equal(media().length, 12);
+  const red = media().find((q) => q.picture === 'colour-red.png');
+  assert.equal(red?.credit, 'A Painter, CC BY-SA 4.0');
+  assert.ok(!('credit' in (media().find((q) => q.picture === 'colour-blue.png') ?? {})));
+
+  rmSync(join(questionsDir, 'media', 'colour-red.png'));
+  const credits = join(questionsDir, 'CREDITS.md');
+  writeFileSync(credits, readFileSync(credits, 'utf8').replace(/^.*note-low\.mp3.*\n/m, ''));
+  const { problems } = loadQuestions(questionsDir);
+  assert.deepEqual(
+    problems.map((problem) => problem.replace(/^.*: /, '')),
+    ['colour-red.png isn’t in the media folder', 'note-low.mp3 isn’t in CREDITS.md'],
+  );
+  // Five of each are too few for a round, and whoever sets up a quiz hears it there.
+  t.mock.method(console, 'warn', () => {});
+  const { url } = await running(t, config({}, { questionsDir }));
+  const host = await TestClient.open(url, { t: 'hello', role: 'host', key: KEY });
+  const home = await host.next((m) => m.t === 'home');
+  assert.deepEqual(home.t === 'home' && home.sets[0]?.extras, []);
+  host.send({ t: 'create', picture: true });
+  const reply = await host.next(() => true);
+  assert.ok(reply.t === 'problem' && /for a picture round/.test(reply.text));
 });

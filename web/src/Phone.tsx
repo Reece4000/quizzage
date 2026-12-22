@@ -2,15 +2,17 @@
 import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
 import { MAX_NAME } from '../../game/protocol.ts';
 import { JOKERS, type Joker, type JokerOutcome } from '../../game/types.ts';
-import type { Clock, OpenQuestion, TeamStage, TeamView } from '../../game/views.ts';
-import { JOKER_WORDS, ordinal, score, signed } from '../../game/words.ts';
+import type { Clock, OpenQuestion, TeamStage, TeamView, Where } from '../../game/views.ts';
+import { BIG_SCREEN, JOKER_WORDS, ordinal, score, signed } from '../../game/words.ts';
 import { finalWait, REVEAL } from './beats.ts';
 import type { Snapshot } from './connection.ts';
 import { useAwake, useConnection, useGame, useTimeLeft } from './game.tsx';
 import {
+  BigScreen,
   Countdown,
   JokerIcon,
   LETTERS,
+  mediaIn,
   Message,
   OfflineNote,
   QuestionText,
@@ -83,6 +85,8 @@ function Now({ view }: { view: TeamView }) {
       return clock && <CountIn clock={clock} />;
     case 'joker':
       return <PickJoker key={stage.q} stage={stage} view={view} />;
+    case 'cue':
+      return <Cue where={stage.where} />;
     case 'answer':
       return <AnswerQuestion key={stage.question.q} stage={stage} clock={clock} />;
     case 'reveal':
@@ -151,6 +155,24 @@ function Ready({ view, children }: { view: TeamView; children: ReactNode }) {
     >
       {children}
     </button>
+  );
+}
+
+/** The question opens when the big screen has its picture or its clip: most often at once. */
+function Cue({ where }: { where: Where }) {
+  const kind = mediaIn(where) ?? 'picture';
+  return (
+    <>
+      <div className="strip">
+        <span>
+          Question {where.question} of {where.questions}
+        </span>
+      </div>
+      <Message title={BIG_SCREEN[kind].now}>
+        <p className="big-emoji">{BIG_SCREEN[kind].icon}</p>
+        <p>The question is on its way.</p>
+      </Message>
+    </>
   );
 }
 
@@ -412,6 +434,7 @@ function AnswerQuestion({ stage, clock }: { stage: Stage<'answer'>; clock: Clock
         {clock && <Countdown clock={clock} />}
       </div>
       <QuestionText text={question.text} />
+      <BigScreen where={where} />
       {blockedBy ? (
         <Message title="Blocked!">
           <JokerIcon joker="block" />

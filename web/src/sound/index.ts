@@ -6,7 +6,7 @@ import { EACH_STEP, FIRST_STEP, REVEAL, WINNER } from '../beats.ts';
 import { recall, remember } from '../storage.ts';
 import { EFFECTS, type EffectName, revealSounds } from './effects.ts';
 import { Player, type TuneName } from './music.ts';
-import { type Desk, deskFor } from './synth.ts';
+import { type Desk, deskFor, lighten } from './synth.ts';
 
 const MUSIC: Partial<Record<RoomStage['name'], TuneName[]>> = {
   lobby: ['jingle', 'halls'],
@@ -17,10 +17,23 @@ const MUSIC: Partial<Record<RoomStage['name'], TuneName[]>> = {
   speedResults: ['jingle'],
 };
 
+/** The clip of a music question comes round again after this many seconds of quiet. */
+const CLIP_GAP = 1;
+/** The view that opens a question takes a moment to get here. Nobody should miss the first note. */
+const FIRST_NOTE_MS = 1200;
+/** The two clocks don't quite agree, so a clip that has just ended can seem to have this much left. */
+const CLIP_END = 0.25;
+/** A clip is only moved when it's this far from where it should be. */
+const CLIP_DRIFT_MS = 1500;
+
 const LOUD = 0.9;
 const MUSIC_LOUD = 0.75;
 
 export type SoundState = 'on' | 'off' | 'waiting';
+
+/** Turns a file into sound. This needs no click, so a clip can be ready before there has been one. */
+export const readClip = (bytes: ArrayBuffer): Promise<AudioBuffer> =>
+  new OfflineAudioContext(2, 1, 44_100).decodeAudioData(bytes);
 
 export class Sound {
   #ctx: AudioContext | undefined;
@@ -35,6 +48,10 @@ export class Sound {
   /** How many answers have come in on this question. */
   #answers = 0;
   #joined = 0;
+  /** The clip that should be heard, and when it began, by performance.now(). */
+  #clip: { buffer: AudioBuffer; began: number } | undefined;
+  /** The clip that is. */
+  #clipOn: { source: AudioBufferSourceNode; gain: GainNode } | undefined;
   readonly #listeners = new Set<() => void>();
 
   /** `quiet`: starts muted unless someone has said otherwise here. For a second screen in a room. */
@@ -56,6 +73,8 @@ export class Sound {
       this.#player?.stop(0);
       this.#player = undefined;
       this.#playing = '';
+      this.#clip = undefined;
+      this.#clipOn = undefined;
       void this.#ctx?.close();
       this.#ctx = undefined;
       this.#effects = undefined;
@@ -69,12 +88,16 @@ export class Sound {
       this.#master = ctx.createGain();
       this.#master.gain.value = this.#muted ? 0 : LOUD;
       this.#master.connect(ctx.destination);
-      this.#effects = deskFor(ctx, this.#master);
+      const game = lighten(ctx, this.#master);
+      this.#effects = deskFor(ctx, game);
       this.#musicLoud = ctx.createGain();
       this.#musicLoud.gain.value = MUSIC_LOUD;
-      this.#musicLoud.connect(this.#master);
+      this.#musicLoud.connect(game);
       this.#music = { ctx, dry: this.#musicLoud, hall: this.#musicLoud };
-      ctx.addEventListener('statechange', () => this.#tell());
+      ctx.addEventListener('statechange', () => {
+        this.#playClip();
+        this.#tell();
+      });
     }
     if (this.#ctx.state !== 'running') void this.#ctx.resume();
     this.#score();
@@ -119,11 +142,55 @@ export class Sound {
     gain.setTargetAtTime(MUSIC_LOUD, currentTime + seconds, 0.3);
   }
 
-  /** The music that goes with a screen. A pause stops it. */
-  scene(stage: RoomStage['name'], paused: boolean): void {
+  /**
+   * Plays a clip from `at` milliseconds in, over and over, until it's told null. If the browser is
+   * still waiting for a click, it begins where it should be by then.
+   */
+  clip(buffer: AudioBuffer | null, at = 0): void {
+    const began = performance.now() - (at < FIRST_NOTE_MS ? 0 : at);
+    const same = buffer !== null && this.#clip?.buffer === buffer;
+    if (same && Math.abs((this.#clip?.began ?? 0) - began) < CLIP_DRIFT_MS) return;
+    this.#clip = buffer ? { buffer, began } : undefined;
+    this.#playClip();
+  }
+
+  #playClip(): void {
+    const before = this.#clipOn;
+    this.#clipOn = undefined;
+    const ctx = this.#ctx;
+    if (!ctx || !this.#master) return;
+    const now = ctx.currentTime;
+    if (before) {
+      before.gain.gain.cancelScheduledValues(now);
+      before.gain.gain.setTargetAtTime(0, now, 0.06);
+      before.source.stop(now + 0.5);
+    }
+    if (!this.#clip || ctx.state !== 'running') return;
+    const { buffer, began } = this.#clip;
+    const round = buffer.duration + CLIP_GAP;
+    const at = ((performance.now() - began) / 1000) % round;
+    const heard = at < buffer.duration - CLIP_END;
+    const start = heard ? now : now + round - at;
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(1, start + 0.02);
+    source.connect(gain).connect(this.#master);
+    source.start(start, heard ? at : 0);
+    source.addEventListener('ended', () => {
+      gain.disconnect();
+      if (this.#clipOn?.source === source) this.#playClip();
+    });
+    this.#clipOn = { source, gain };
+  }
+
+  /** The music that goes with a screen. A pause stops it, and a clip has the room to itself. */
+  scene(stage: RoomStage['name'], paused: boolean, clip: boolean): void {
     // The winner's tune starts when there is a winner: see 'podium'.
     if (stage === 'final' && this.#playing === 'wish') return;
-    this.#wanted = paused ? undefined : MUSIC[stage];
+    this.#wanted = paused || clip ? undefined : MUSIC[stage];
     this.#score();
   }
 
@@ -168,7 +235,7 @@ export class Sound {
         break;
       case 'question-opened':
         this.#answers = 0;
-        this.play('ask');
+        if (!moment.clip) this.play('ask');
         break;
       case 'team-answered':
         this.play('locked', 0, this.#answers);

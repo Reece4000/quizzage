@@ -1,0 +1,158 @@
+[
+  {
+    "id": "fixture-on-the-big-screen-001",
+    "category": "on-the-big-screen",
+    "difficulty": 1,
+    "question": "What colour is picture 1?",
+    "correct": "Red",
+    "wrong": [
+      "Blue",
+      "Green",
+      "Gold"
+    ],
+    "picture": "colour-red.png"
+  },
+  {
+    "id": "fixture-on-the-big-screen-002",
+    "category": "on-the-big-screen",
+    "difficulty": 2,
+    "question": "What colour is picture 2?",
+    "correct": "Blue",
+    "wrong": [
+      "Green",
+      "Gold",
+      "White"
+    ],
+    "picture": "colour-blue.png"
+  },
+  {
+    "id": "fixture-on-the-big-screen-003",
+    "category": "on-the-big-screen",
+    "difficulty": 3,
+    "question": "What colour is picture 3?",
+    "correct": "Green",
+    "wrong": [
+      "Gold",
+      "White",
+      "Purple"
+    ],
+    "picture": "colour-green.png"
+  },
+  {
+    "id": "fixture-on-the-big-screen-004",
+    "category": "on-the-big-screen",
+    "difficulty": 4,
+    "question": "What colour is picture 4?",
+    "correct": "Gold",
+    "wrong": [
+      "White",
+      "Purple",
+      "Red"
+    ],
+    "picture": "colour-gold.png"
+  },
+  {
+    "id": "fixture-on-the-big-screen-005",
+    "category": "on-the-big-screen",
+    "difficulty": 5,
+    "question": "What colour is picture 5?",
+    "correct": "White",
+    "wrong": [
+      "Purple",
+      "Red",
+      "Blue"
+    ],
+    "picture": "colour-white.png"
+  },
+  {
+    "id": "fixture-on-the-big-screen-006",
+    "category": "on-the-big-screen",
+    "difficulty": 5,
+    "question": "What colour is picture 6?",
+    "correct": "Purple",
+    "wrong": [
+      "Red",
+      "Blue",
+      "Green"
+    ],
+    "picture": "colour-purple.png"
+  },
+  {
+    "id": "fixture-on-the-big-screen-007",
+    "category": "on-the-big-screen",
+    "difficulty": 1,
+    "question": "How high is note 1?",
+    "correct": "Low",
+    "wrong": [
+      "Middle",
+      "High",
+      "Higher"
+    ],
+    "music": "note-low.mp3"
+  },
+  {
+    "id": "fixture-on-the-big-screen-008",
+    "category": "on-the-big-screen",
+    "difficulty": 2,
+    "question": "How high is note 2?",
+    "correct": "Middle",
+    "wrong": [
+      "High",
+      "Higher",
+      "Highest"
+    ],
+    "music": "note-middle.mp3"
+  },
+  {
+    "id": "fixture-on-the-big-screen-009",
+    "category": "on-the-big-screen",
+    "difficulty": 3,
+    "question": "How high is note 3?",
+    "correct": "High",
+    "wrong": [
+      "Higher",
+      "Highest",
+      "Lowest"
+    ],
+    "music": "note-high.mp3"
+  },
+  {
+    "id": "fixture-on-the-big-screen-010",
+    "category": "on-the-big-screen",
+    "difficulty": 4,
+    "question": "How high is note 4?",
+    "correct": "Higher",
+    "wrong": [
+      "Highest",
+      "Lowest",
+      "Low"
+    ],
+    "music": "note-higher.mp3"
+  },
+  {
+    "id": "fixture-on-the-big-screen-011",
+    "category": "on-the-big-screen",
+    "difficulty": 5,
+    "question": "How high is note 5?",
+    "correct": "Highest",
+    "wrong": [
+      "Lowest",
+      "Low",
+      "Middle"
+    ],
+    "music": "note-highest.mp3"
+  },
+  {
+    "id": "fixture-on-the-big-screen-012",
+    "category": "on-the-big-screen",
+    "difficulty": 5,
+    "question": "How high is note 6?",
+    "correct": "Lowest",
+    "wrong": [
+      "Low",
+      "Middle",
+      "High"
+    ],
+    "music": "note-lowest.mp3"
+  }
+]

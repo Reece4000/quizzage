@@ -1,9 +1,9 @@
 // Pieces that more than one screen uses.
 import type { ReactNode } from 'react';
 import type { SetLabel } from '../../game/sets.ts';
-import type { Joker } from '../../game/types.ts';
+import type { Joker, MediaKind } from '../../game/types.ts';
 import type { Clock, TeamLabel, Where } from '../../game/views.ts';
-import { JOKER_WORDS, payTable, ruleOf, signed } from '../../game/words.ts';
+import { BIG_SCREEN, JOKER_WORDS, payTable, ruleOf, signed } from '../../game/words.ts';
 import { useGame, useTimeLeft } from './game.tsx';
 
 export const LETTERS = ['A', 'B', 'C', 'D'];
@@ -69,8 +69,33 @@ export const JokerIcon = ({ joker }: { joker: Joker }) => (
   </span>
 );
 
+const TITLES = {
+  round: 'Round',
+  speed: 'Speed round',
+  picture: 'Picture round',
+  music: 'Music round',
+};
+
+/** There is one picture round and one music round at most, so those have no number. */
 export const roundTitle = ({ plan, number }: Where) =>
-  plan.kind === 'speed' ? `Speed round ${number}` : `Round ${number}`;
+  plan.kind === 'round' || plan.kind === 'speed'
+    ? `${TITLES[plan.kind]} ${number}`
+    : TITLES[plan.kind];
+
+/** Whether the questions of this round come with something on the big screen. */
+export const mediaIn = ({ plan }: Where): MediaKind | null =>
+  plan.kind === 'picture' || plan.kind === 'music' ? plan.kind : null;
+
+/** "Look at the big screen", in a round that has something there. */
+export function BigScreen({ where }: { where: Where }) {
+  const kind = mediaIn(where);
+  if (!kind) return null;
+  return (
+    <p className="hint big-screen">
+      <span aria-hidden="true">{BIG_SCREEN[kind].icon}</span> {BIG_SCREEN[kind].now}
+    </p>
+  );
+}
 
 /** What a round is called, how it scores in one sentence, and the numbers. */
 export function RoundRule({ where }: { where: Where }) {

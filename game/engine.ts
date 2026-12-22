@@ -77,7 +77,7 @@ export function step(game: Game, event: GameEvent): Step {
     case 'removed':
       return removed(game, event);
     case 'shown':
-      return shown(game, event);
+      return nowShown(game, event);
     case 'paused':
       return paused(game, event);
     case 'unpaused':
@@ -335,7 +335,7 @@ function openQuestion(game: Game, phase: JokerPhase, at: number): Game {
   return enter(game, timed(game, { name: 'cue', round, index, plays }, at));
 }
 
-function shown(game: Game, event: Of<'shown'>): Step {
+function nowShown(game: Game, event: Of<'shown'>): Step {
   const { phase } = game;
   if (phase.name !== 'cue' || event.step !== game.step || game.pausedAt !== null) {
     return same(game, 'ignored');

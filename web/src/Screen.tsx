@@ -11,6 +11,7 @@ import type {
   RoomStage,
   ScreenView,
   ShownAnswer,
+  ShownMedia,
   ShownPlay,
   Where,
 } from '../../game/views.ts';
@@ -18,11 +19,13 @@ import { categoryName, JOKER_WORDS, score, signed } from '../../game/words.ts';
 import { podiumTimes, REVEAL } from './beats.ts';
 import { useAwake, useConnection, useGame, useTimeLeft } from './game.tsx';
 import { Home } from './Home.tsx';
+import { type Loaded, useMedia } from './media.ts';
 import { useMoments } from './moments.ts';
 import { Climbing, Later, Sky, type SkyHandle, useCurtain, useGlide } from './motion.tsx';
 import {
   Countdown,
   JokerIcon,
+  mediaIn,
   Message,
   OfflineNote,
   roundTitle,
@@ -50,6 +53,8 @@ export function Screen() {
 
 /** What stays up, with parts of it changing, has one name. A new name is a new scene. */
 function sceneOf(stage: RoomStage): string {
+  // A question with a picture is there from the moment the picture is on its way.
+  if (stage.name === 'cue') return `question ${stage.where.round - 1}.${stage.where.question - 1}`;
   if ('question' in stage) return `question ${stage.question.q}`;
   return 'where' in stage ? `${stage.name} ${stage.where.round}.${stage.where.question}` : stage.name;
 }
@@ -109,7 +114,11 @@ function Display({ view }: { view: ScreenView }) {
     [sound, step],
   );
   useMoments(view, hear);
-  useEffect(() => sound.scene(view.stage.name, paused), [sound, view.stage.name, paused]);
+  const { loaded, clip } = useQuestionMedia(view, shown.stage, sound, paused);
+  useEffect(
+    () => sound.scene(view.stage.name, paused, clip),
+    [sound, view.stage.name, paused, clip],
+  );
 
   const onRemove = runs ? setAsking : null;
   const ownList = stage.name === 'lobby' || stage.name === 'scores' || stage.name === 'final';
@@ -128,7 +137,7 @@ function Display({ view }: { view: ScreenView }) {
             <p className="lead">Back in a moment.</p>
           </Message>
         ) : (
-          <Now view={shown} onRemove={onRemove} hear={hear} />
+          <Now view={shown} loaded={loaded} onRemove={onRemove} hear={hear} />
         )}
       </section>
       {!ownList && (
@@ -156,12 +165,62 @@ function Display({ view }: { view: ScreenView }) {
           {runs && <Controls key={view.step} view={view} paused={paused} />}
         </div>
       </footer>
+      <CantHear sound={sound} view={view} />
       {clock && !paused && !COUNTED.has(stage.name) && <Passing clock={clock} />}
       {late?.step === step && !paused && <div key={late.left} className="heartbeat" aria-hidden="true" />}
       {splash?.step === step && <div className="splash">{splash.text}</div>}
       {curtain !== null && <Curtain key={curtain} />}
       {asking && <Remove team={asking} onDone={() => setAsking(null)} />}
     </main>
+  );
+}
+
+const NOTHING_TO_SHOW = { media: null };
+
+/**
+ * Loads what the question shows or plays, tells the server when the room can see or hear it, and
+ * plays the clip for as long as the question is open.
+ */
+function useQuestionMedia(view: ScreenView, shown: RoomStage, sound: Sound, paused: boolean) {
+  const connection = useConnection();
+  const { online } = useGame();
+  const hearing = useSyncExternalStore(sound.subscribe, sound.state);
+  const { media } = 'media' in shown ? shown : NOTHING_TO_SHOW;
+  const loaded = useMedia(media);
+  const { stage, step, clock } = view;
+
+  // A clip that nobody can hear yet isn't ready, unless the sound was turned off on purpose.
+  const heard = loaded?.clip === undefined || hearing !== 'waiting';
+  const ready = stage.name === 'cue' && loaded !== null && heard && !paused;
+  useEffect(() => {
+    if (ready && online) connection.shown(step);
+  }, [connection, online, ready, step]);
+
+  const buffer = stage.name === 'answer' && !paused ? loaded?.clip : undefined;
+  // The clock moves along when the game was paused, or the server was away, and the clip with it.
+  const opened = clock ? clock.deadline - clock.seconds * 1000 : 0;
+  useEffect(() => {
+    sound.clip(buffer ?? null, connection.now() - opened);
+  }, [buffer, connection, opened, sound]);
+
+  return { loaded, clip: media?.kind === 'music' };
+}
+
+/** Said from the start of a music round, while there is still time to do something about it. */
+function CantHear({ sound, view }: { sound: Sound; view: ScreenView }) {
+  const state = useSyncExternalStore(sound.subscribe, sound.state);
+  const { stage, runs } = view;
+  const listening =
+    (stage.name === 'intro' || stage.name === 'joker' || stage.name === 'cue' || stage.name === 'answer') &&
+    mediaIn(stage.where) === 'music';
+  // A second screen in the room is quiet on purpose.
+  if (!listening || state === 'on' || (state === 'off' && !runs)) return null;
+  return (
+    <p role="alert" className="cant-hear">
+      {state === 'waiting'
+        ? '🔇 Click anywhere to turn the sound on. This round needs it.'
+        : '🔇 The sound is off, and this round needs it. Press M to turn it on.'}
+    </p>
   );
 }
 
@@ -202,7 +261,7 @@ function SoundButton({ sound }: { sound: Sound }) {
 }
 
 /** The stages with a countdown of their own. The others show quietly that they are moving on. */
-const COUNTED = new Set<RoomStage['name']>(['countdown', 'joker', 'answer', 'speed']);
+const COUNTED = new Set<RoomStage['name']>(['countdown', 'joker', 'cue', 'answer', 'speed']);
 
 const addressOf = (view: ScreenView) =>
   view.joinUrl.replace(/^https?:\/\//, '').replace(/\/\w+$/, '');
@@ -222,7 +281,17 @@ function newsOf(moment: Moment): string | null {
 
 type Hear = (moment: Moment) => void;
 
-function Now({ view, onRemove, hear }: { view: ScreenView; onRemove: OnRemove; hear: Hear }) {
+function Now({
+  view,
+  loaded,
+  onRemove,
+  hear,
+}: {
+  view: ScreenView;
+  loaded: Loaded | null;
+  onRemove: OnRemove;
+  hear: Hear;
+}) {
   const { stage, teams, clock } = view;
   switch (stage.name) {
     case 'lobby':
@@ -233,9 +302,13 @@ function Now({ view, onRemove, hear }: { view: ScreenView; onRemove: OnRemove; h
       return clock && <CountIn clock={clock} />;
     case 'joker':
       return <PickJokers stage={stage} clock={clock} />;
+    case 'cue':
+      return <Cue where={stage.where} />;
     case 'answer':
     case 'reveal':
-      return <Asked stage={stage} clock={stage.name === 'answer' ? clock : null} />;
+      return (
+        <Asked stage={stage} loaded={loaded} clock={stage.name === 'answer' ? clock : null} />
+      );
     case 'scores':
       return (
         <>
@@ -610,14 +683,53 @@ const Words = ({ text }: { text: string }) => {
   );
 };
 
+const ON_ITS_WAY = { picture: 'The picture is on its way…', music: 'The clip is on its way…' };
+const NO_LUCK = {
+  picture: 'The picture won’t load. Have a guess!',
+  music: 'The clip won’t play. Have a guess!',
+};
+
+/** Mostly gone before anyone could read it, so it says nothing until it has been there a moment. */
+const Cue = ({ where }: { where: Where }) => (
+  <>
+    <Top where={where} clock={null} />
+    <p className="on-its-way">{ON_ITS_WAY[mediaIn(where) ?? 'picture']}</p>
+  </>
+);
+
+/** What the question shows, or something to look at while it plays. */
+function Media({ media, loaded, over }: { media: ShownMedia; loaded: Loaded | null; over: boolean }) {
+  const { kind } = media;
+  const here = loaded?.picture !== undefined || loaded?.clip !== undefined;
+  if (kind === 'music' && over) return null;
+  return (
+    <div className={here ? kind : `${kind} missing`}>
+      {!here && <p className="lead">{loaded?.failed ? NO_LUCK[kind] : ON_ITS_WAY[kind]}</p>}
+      {loaded?.picture && <img src={loaded.picture} alt="What the question is about" />}
+      {loaded?.clip && BARS.map((i) => <i key={i} style={{ '--i': i }} />)}
+    </div>
+  );
+}
+
+const BARS = Array.from({ length: 21 }, (_, i) => i);
+
 /** The same from the question to its answer, so that what is on the screen stays and changes. */
-function Asked({ stage, clock }: { stage: Stage<'answer'> | Stage<'reveal'>; clock: Clock | null }) {
-  const { question, where } = stage;
+function Asked({
+  stage,
+  loaded,
+  clock,
+}: {
+  stage: Stage<'answer'> | Stage<'reveal'>;
+  loaded: Loaded | null;
+  clock: Clock | null;
+}) {
+  const { question, where, media } = stage;
   const correct = stage.name === 'reveal' ? stage.correct : null;
   return (
     <>
       <Top where={where} clock={clock} category={question.category} />
       <Words text={question.text} />
+      {media && <Media media={media} loaded={loaded} over={stage.name === 'reveal'} />}
       <ul className="answers">
         {question.choices.map((choice, i) => {
           const fate = correct === null ? '' : i === correct ? 'correct' : 'gone';
@@ -640,6 +752,11 @@ function Asked({ stage, clock }: { stage: Stage<'answer'> | Stage<'reveal'>; clo
       {stage.name === 'reveal' && (
         <>
           {stage.fact && <p className="fact">{stage.fact}</p>}
+          {stage.credit && media && (
+            <p className="credit">
+              {media.kind === 'picture' ? 'Picture' : 'Clip'}: {stage.credit}
+            </p>
+          )}
           <InOrder answers={stage.answers} />
           <Plays plays={stage.plays} />
         </>

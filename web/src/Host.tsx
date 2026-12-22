@@ -85,6 +85,16 @@ function Now({ view }: { view: HostView }) {
           <h1>Teams are picking jokers</h1>
         </>
       );
+    case 'cue':
+      return (
+        <>
+          <Where stage={stage} clock={null} />
+          <h1>
+            {stage.where.plan.kind === 'music' ? 'The clip' : 'The picture'} is on its way to the big
+            screen
+          </h1>
+        </>
+      );
     case 'answer':
       return (
         <>
@@ -162,7 +172,7 @@ const Where = ({
   stage,
   clock,
 }: {
-  stage: Extract<RoomStage, { name: 'joker' | 'answer' }>;
+  stage: Extract<RoomStage, { name: 'joker' | 'cue' | 'answer' }>;
   clock: Clock | null;
 }) => (
   <div className="strip">
@@ -193,6 +203,7 @@ function nextUp(stage: RoomStage): [string, boolean] | null {
     case 'countdown':
       return ['Go now', true];
     case 'joker':
+    case 'cue':
       return ['Show the question now', true];
     case 'answer':
       return ['Show the answer now', true];
