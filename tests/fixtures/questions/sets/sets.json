@@ -1,0 +1,4 @@
+[
+  { "id": "christmas", "name": "Christmas", "emoji": "🎄", "categories": ["christmas", "winter"] },
+  { "id": "winter", "name": "Winter", "emoji": "⛄", "categories": ["winter"] }
+]

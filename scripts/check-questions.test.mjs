@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { checkQuestions, RULES } from './check-questions.mjs';
+import { checkQuestions, checkSets, RULES } from './check-questions.mjs';
 import { renderReview } from './make-review.mjs';
 
 const CHECKER = join(import.meta.dirname, 'check-questions.mjs');
@@ -150,6 +150,20 @@ test('the review page marks the questions for one age, and no others', () => {
   assert.deepEqual(rows.filter((row) => row.includes('👵')), [rows[7]]);
 });
 
+test('a set has to name categories there are, and have enough for a whole game', () => {
+  const lists = { places: goodList(), history: goodList('history') };
+  const both = { id: 'both', name: 'Both', emoji: '🌍', categories: ['places', 'history'] };
+  const problemsWith = (...sets) => checkSets(JSON.stringify(sets), lists).problems;
+  assert.deepEqual(problemsWith(both), []);
+  assert.deepEqual(problemsWith({ ...both, categories: ['places', 'history', 'filsm'] }), [
+    'sets/sets.json, both: there is no category "filsm"',
+  ]);
+  const [few, ...none] = problemsWith({ ...both, categories: ['places'] });
+  assert.match(few, /both: its 25 questions are too few for a whole game/);
+  assert.deepEqual(none, []);
+  assert.match(checkSets('[{]', lists).problems[0], /sets\/sets\.json, not valid JSON/);
+});
+
 test('the command', async (t) => {
   const folder = mkdtempSync(join(tmpdir(), 'questions-'));
   t.after(() => rmSync(folder, { recursive: true }));
@@ -188,8 +202,18 @@ test('the command', async (t) => {
     assert.match(result.stderr, /places-007: there must be exactly 3 wrong answers/);
   });
 
+  await t.test('looks at the sets, when there are any', () => {
+    save(goodList());
+    mkdirSync(join(folder, 'sets'));
+    writeFileSync(join(folder, 'sets', 'sets.json'), '[7]');
+    const result = run(folder);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /sets\/sets\.json, set 1: it is not a set/);
+  });
+
   await t.test('passes on the real questions', () => {
     const result = run();
     assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /The sets:\neverything /);
   });
 });
