@@ -331,5 +331,395 @@
     "wrong": ["3", "4", "8"],
     "fact": "Russia, Canada, China, the United States and Brazil.",
     "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+  },
+  {
+    "id": "places-035",
+    "category": "places",
+    "difficulty": 1,
+    "question": "What is the capital city of Scotland?",
+    "correct": "Edinburgh",
+    "wrong": ["Glasgow", "Aberdeen", "Dundee"],
+    "fact": "Edinburgh Castle stands on top of an old volcano, which went out long ago.",
+    "source": "https://en.wikipedia.org/wiki/Edinburgh"
+  },
+  {
+    "id": "places-036",
+    "category": "places",
+    "difficulty": 1,
+    "question": "Which part of the United Kingdom has a red dragon on its flag?",
+    "correct": "Wales",
+    "wrong": ["England", "Scotland", "Northern Ireland"],
+    "fact": "The dragon has been a badge of Wales for hundreds of years, but the flag only became official in 1959.",
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Wales"
+  },
+  {
+    "id": "places-037",
+    "category": "places",
+    "difficulty": 1,
+    "question": "What does the Statue of Liberty hold up high in her right hand?",
+    "correct": "A torch",
+    "wrong": ["A sword", "A flag", "A crown"],
+    "fact": "She was a present to the people of America from the people of France.",
+    "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty"
+  },
+  {
+    "id": "places-038",
+    "category": "places",
+    "difficulty": 1,
+    "question": "In which loch does Nessie the monster live, so the story goes?",
+    "correct": "Loch Ness",
+    "wrong": ["Loch Lomond", "Loch Tay", "Loch Fyne"],
+    "fact": "There is more water in Loch Ness than in all the lakes of England and Wales put together.",
+    "source": "https://en.wikipedia.org/wiki/Loch_Ness"
+  },
+  {
+    "id": "places-039",
+    "category": "places",
+    "difficulty": 1,
+    "question": "What is strange about the famous tower in the Italian city of Pisa?",
+    "correct": "It leans over",
+    "wrong": ["It has no doors", "It is upside down", "It is made of glass"],
+    "fact": "It began to lean while it was still being built, because the ground was too soft.",
+    "source": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa"
+  },
+  {
+    "id": "places-040",
+    "category": "places",
+    "difficulty": 1,
+    "question": "If you are facing north, which way is directly behind you?",
+    "correct": "South",
+    "wrong": ["East", "West", "North-west"],
+    "fact": "A compass needle points both ways. Long ago, sailors from China called it the south-pointing needle.",
+    "source": "https://en.wikipedia.org/wiki/South"
+  },
+  {
+    "id": "places-041",
+    "category": "places",
+    "difficulty": 1,
+    "question": "Which of these is a continent?",
+    "correct": "Africa",
+    "wrong": ["India", "Canada", "Russia"],
+    "fact": "The Equator, the line round the middle of the Earth, goes right across it.",
+    "source": "https://en.wikipedia.org/wiki/Africa"
+  },
+  {
+    "id": "places-042",
+    "category": "places",
+    "difficulty": 1,
+    "question": "What are the blocks of an igloo made of?",
+    "correct": "Snow",
+    "wrong": ["Clay", "Wood", "Stone"],
+    "fact": "With only people to warm it, an igloo can be 16 degrees inside when it is minus 45 outside.",
+    "source": "https://en.wikipedia.org/wiki/Igloo"
+  },
+  {
+    "id": "places-043",
+    "category": "places",
+    "difficulty": 1,
+    "question": "Where in London does the royal family stand on a balcony to wave to the crowds?",
+    "correct": "Buckingham Palace",
+    "wrong": ["The Tower of London", "Westminster Abbey", "St Paul's Cathedral"],
+    "fact": "The palace has 775 rooms, and 78 of them are bathrooms.",
+    "source": "https://en.wikipedia.org/wiki/Buckingham_Palace"
+  },
+  {
+    "id": "places-044",
+    "category": "places",
+    "difficulty": 1,
+    "question": "Which country has a Great Wall that goes on for thousands of miles?",
+    "correct": "China",
+    "wrong": ["Egypt", "Mexico", "Russia"],
+    "fact": "To hold the bricks together, the builders mixed sticky rice into the mortar.",
+    "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  },
+  {
+    "id": "places-045",
+    "category": "places",
+    "difficulty": 2,
+    "question": "Near which French port do you come out of the Channel Tunnel?",
+    "correct": "Calais",
+    "wrong": ["Dunkirk", "Boulogne", "Dieppe"],
+    "fact": "On a clear day, you can see the White Cliffs of Dover from there.",
+    "source": "https://en.wikipedia.org/wiki/Calais"
+  },
+  {
+    "id": "places-046",
+    "category": "places",
+    "difficulty": 2,
+    "question": "Which English seaside town has a tower inspired by the Eiffel Tower?",
+    "correct": "Blackpool",
+    "wrong": ["Scarborough", "Skegness", "Southend"],
+    "fact": "When it opened, in 1894, it was the tallest thing that people had built in the whole British Empire.",
+    "source": "https://en.wikipedia.org/wiki/Blackpool_Tower"
+  },
+  {
+    "id": "places-047",
+    "category": "places",
+    "difficulty": 2,
+    "question": "Which language do most people speak in Brazil?",
+    "correct": "Portuguese",
+    "wrong": ["Spanish", "Italian", "French"],
+    "fact": "Brazil is the only country in the Americas where it is the main language.",
+    "source": "https://en.wikipedia.org/wiki/Brazil"
+  },
+  {
+    "id": "places-048",
+    "category": "places",
+    "difficulty": 2,
+    "question": "What is the name of the huge statue with outstretched wings beside the A1 at Gateshead?",
+    "correct": "The Angel of the North",
+    "wrong": ["The Kelpies", "The Willow Man", "Another Place"],
+    "fact": "The sculptor, Antony Gormley, based its shape on his own body.",
+    "source": "https://en.wikipedia.org/wiki/Angel_of_the_North"
+  },
+  {
+    "id": "places-049",
+    "category": "places",
+    "difficulty": 2,
+    "question": "John o' Groats is at one end of the famous journey across Britain. What is at the other?",
+    "correct": "Land's End",
+    "wrong": ["Beachy Head", "The Lizard", "Portland Bill"],
+    "fact": "It is 874 miles by road. Somebody once did it on a lawn tractor, in just over five days.",
+    "source": "https://en.wikipedia.org/wiki/Land%27s_End_to_John_o%27_Groats"
+  },
+  {
+    "id": "places-050",
+    "category": "places",
+    "difficulty": 2,
+    "question": "People from which city are known as Scousers?",
+    "correct": "Liverpool",
+    "wrong": ["Manchester", "Newcastle", "Leeds"],
+    "fact": "The name comes from lobscouse, a stew that sailors used to eat.",
+    "source": "https://en.wikipedia.org/wiki/Scouse"
+  },
+  {
+    "id": "places-051",
+    "category": "places",
+    "difficulty": 2,
+    "question": "What are the long, thin boats on the canals of Venice called?",
+    "correct": "Gondolas",
+    "wrong": ["Punts", "Dhows", "Kayaks"],
+    "fact": "They came in many colours, until a law said that they all had to be black.",
+    "source": "https://en.wikipedia.org/wiki/Gondola"
+  },
+  {
+    "id": "places-052",
+    "category": "places",
+    "difficulty": 2,
+    "question": "Which mountains lie along the border between France and Spain?",
+    "correct": "The Pyrenees",
+    "wrong": ["The Alps", "The Dolomites", "The Carpathians"],
+    "fact": "The tiny country of Andorra is squeezed in between the two.",
+    "source": "https://en.wikipedia.org/wiki/Pyrenees"
+  },
+  {
+    "id": "places-053",
+    "category": "places",
+    "difficulty": 2,
+    "question": "Ceylon tea still uses the old name of which country?",
+    "correct": "Sri Lanka",
+    "wrong": ["Indonesia", "Malaysia", "Kenya"],
+    "for": "grandparents",
+    "fact": "The country changed its name in 1972. The tea kept the old one.",
+    "source": "https://en.wikipedia.org/wiki/Sri_Lanka"
+  },
+  {
+    "id": "places-054",
+    "category": "places",
+    "difficulty": 2,
+    "question": "At which London station does a luggage trolley stick out of a wall, for Harry Potter fans?",
+    "correct": "King's Cross",
+    "wrong": ["Paddington", "Euston", "Waterloo"],
+    "for": "kids",
+    "fact": "There is no wall between the real platforms 9 and 10. The film used platforms 4 and 5 instead.",
+    "source": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station"
+  },
+  {
+    "id": "places-055",
+    "category": "places",
+    "difficulty": 3,
+    "question": "Which part of the United Kingdom isn't shown on the Union Jack?",
+    "correct": "Wales",
+    "wrong": ["Scotland", "England", "Northern Ireland"],
+    "fact": "When the first version was designed, Wales was counted as part of England.",
+    "source": "https://en.wikipedia.org/wiki/Union_Jack"
+  },
+  {
+    "id": "places-056",
+    "category": "places",
+    "difficulty": 3,
+    "question": "Which river goes through more capital cities than any other?",
+    "correct": "The Danube",
+    "wrong": ["The Rhine", "The Nile", "The Volga"],
+    "fact": "It flows through four: Vienna, Bratislava, Budapest and Belgrade.",
+    "source": "https://en.wikipedia.org/wiki/Danube"
+  },
+  {
+    "id": "places-057",
+    "category": "places",
+    "difficulty": 3,
+    "question": "Easter Island, with its giant stone heads, belongs to which country?",
+    "correct": "Chile",
+    "wrong": ["Peru", "Ecuador", "New Zealand"],
+    "fact": "The heads have bodies too. Many of them are buried up to the shoulders.",
+    "source": "https://en.wikipedia.org/wiki/Easter_Island"
+  },
+  {
+    "id": "places-058",
+    "category": "places",
+    "difficulty": 3,
+    "question": "Which big city is partly in Europe and partly in Asia?",
+    "correct": "Istanbul",
+    "wrong": ["Athens", "Moscow", "Cairo"],
+    "fact": "For hundreds of years it was called Constantinople, after the Roman emperor Constantine.",
+    "source": "https://en.wikipedia.org/wiki/Istanbul"
+  },
+  {
+    "id": "places-059",
+    "category": "places",
+    "difficulty": 3,
+    "question": "Which American state has a Union Jack on its flag?",
+    "correct": "Hawaii",
+    "wrong": ["Maine", "Virginia", "Alaska"],
+    "fact": "Hawaii was once a country with kings and queens, and this was its flag then too.",
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Hawaii"
+  },
+  {
+    "id": "places-060",
+    "category": "places",
+    "difficulty": 3,
+    "question": "Which tiny English county vanished into Leicestershire in 1974, and came back in 1997?",
+    "correct": "Rutland",
+    "wrong": ["Huntingdonshire", "Westmorland", "Middlesex"],
+    "for": "grandparents",
+    "fact": "It has only two towns, Oakham and Uppingham.",
+    "source": "https://en.wikipedia.org/wiki/Rutland"
+  },
+  {
+    "id": "places-061",
+    "category": "places",
+    "difficulty": 3,
+    "question": "What is a big, looping bend in a river called?",
+    "correct": "A meander",
+    "wrong": ["A tributary", "A delta", "An estuary"],
+    "for": "kids",
+    "fact": "The word comes from the name of a very winding river in Turkey.",
+    "source": "https://en.wikipedia.org/wiki/Meander"
+  },
+  {
+    "id": "places-062",
+    "category": "places",
+    "difficulty": 3,
+    "question": "In which country does the Madrigal family live, in Disney's Encanto?",
+    "correct": "Colombia",
+    "wrong": ["Mexico", "Peru", "Spain"],
+    "for": "kids",
+    "fact": "Before they made it, the film-makers went there to meet its cooks, craftspeople and architects.",
+    "source": "https://en.wikipedia.org/wiki/Encanto_(film)"
+  },
+  {
+    "id": "places-063",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Which country is completely surrounded by South Africa?",
+    "correct": "Lesotho",
+    "wrong": ["Eswatini", "Botswana", "Zimbabwe"],
+    "fact": "It is the only country in the world where all of the land is more than 1,000 metres up.",
+    "source": "https://en.wikipedia.org/wiki/Lesotho"
+  },
+  {
+    "id": "places-064",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Which country calls itself Magyarország?",
+    "correct": "Hungary",
+    "wrong": ["Finland", "Croatia", "Estonia"],
+    "fact": "The people call themselves Magyars, and ország is their word for country.",
+    "source": "https://en.wikipedia.org/wiki/Name_of_Hungary"
+  },
+  {
+    "id": "places-065",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Which capital city was called Kristiania until 1925?",
+    "correct": "Oslo",
+    "wrong": ["Copenhagen", "Helsinki", "Reykjavik"],
+    "fact": "It was named after King Christian IV, when it was built again after a great fire in 1624.",
+    "source": "https://en.wikipedia.org/wiki/Oslo"
+  },
+  {
+    "id": "places-066",
+    "category": "places",
+    "difficulty": 4,
+    "question": "What is the Devon seaside village of Westward Ho! named after?",
+    "correct": "A novel",
+    "wrong": ["A ship", "A sea shanty", "A pub"],
+    "fact": "It is the only place in the British Isles with an exclamation mark in its name.",
+    "source": "https://en.wikipedia.org/wiki/Westward_Ho%21"
+  },
+  {
+    "id": "places-067",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Near which seaside town did Billy Butlin open his first holiday camp, in 1936?",
+    "correct": "Skegness",
+    "wrong": ["Clacton", "Minehead", "Bognor Regis"],
+    "for": "grandparents",
+    "fact": "In the war, the Navy turned it into a training camp and called it HMS Royal Arthur.",
+    "source": "https://en.wikipedia.org/wiki/Butlin%27s"
+  },
+  {
+    "id": "places-068",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Which London railway station had a great stone arch, knocked down in the 1960s?",
+    "correct": "Euston",
+    "wrong": ["King's Cross", "Paddington", "Victoria"],
+    "for": "grandparents",
+    "fact": "More than half of the stone was found in 1994, at the bottom of a river in East London.",
+    "source": "https://en.wikipedia.org/wiki/Euston_Arch"
+  },
+  {
+    "id": "places-069",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Which sea area in the shipping forecast had its name changed to FitzRoy in 2002?",
+    "correct": "Finisterre",
+    "wrong": ["Heligoland", "Dogger", "Rockall"],
+    "for": "grandparents",
+    "fact": "FitzRoy was a pioneer of weather forecasts. He was also the captain who took Charles Darwin round the world.",
+    "source": "https://en.wikipedia.org/wiki/Shipping_Forecast"
+  },
+  {
+    "id": "places-070",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Which country has a red flag with a black, two-headed eagle on it?",
+    "correct": "Albania",
+    "wrong": ["Serbia", "Montenegro", "Austria"],
+    "for": "kids",
+    "fact": "Its own name for itself, Shqipëri, is often said to mean Land of the Eagles.",
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Albania"
+  },
+  {
+    "id": "places-071",
+    "category": "places",
+    "difficulty": 4,
+    "question": "In a rainforest, what is the top layer called, where the tallest trees poke out?",
+    "correct": "Emergent layer",
+    "wrong": ["Canopy layer", "Understorey layer", "Shrub layer"],
+    "for": "kids",
+    "fact": "Eagles, bats, butterflies and some monkeys live up there.",
+    "source": "https://en.wikipedia.org/wiki/Rainforest"
+  },
+  {
+    "id": "places-072",
+    "category": "places",
+    "difficulty": 5,
+    "question": "Which country's flag has a different picture on each side?",
+    "correct": "Paraguay",
+    "wrong": ["Uruguay", "Bolivia", "Ecuador"],
+    "fact": "The back has a yellow lion on it, from the seal of the country's treasury.",
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Paraguay"
   }
 ]
