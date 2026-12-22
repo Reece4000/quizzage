@@ -464,6 +464,17 @@
   {
     "id": "christmas-music-907",
     "category": "christmas-music",
+    "difficulty": 2,
+    "question": "Which ballet is this from?",
+    "music": "sugar-plum.mp3",
+    "correct": "The Nutcracker",
+    "wrong": ["Swan Lake", "Sleeping Beauty", "Cinderella"],
+    "fact": "It is the Dance of the Sugar Plum Fairy, by Tchaikovsky.",
+    "source": "https://en.wikipedia.org/wiki/Dance_of_the_Sugar_Plum_Fairy"
+  },
+  {
+    "id": "christmas-music-908",
+    "category": "christmas-music",
     "difficulty": 3,
     "question": "Which carol is this?",
     "music": "joy-to-the-world.mp3",
@@ -472,7 +483,7 @@
     "source": "https://en.wikipedia.org/wiki/Joy_to_the_World"
   },
   {
-    "id": "christmas-music-908",
+    "id": "christmas-music-909",
     "category": "christmas-music",
     "difficulty": 3,
     "for": "grandparents",
@@ -484,7 +495,7 @@
     "source": "https://en.wikipedia.org/wiki/The_Red_Flag"
   },
   {
-    "id": "christmas-music-909",
+    "id": "christmas-music-910",
     "category": "christmas-music",
     "difficulty": 3,
     "question": "Who were the first to hear the news, in this carol?",
@@ -495,7 +506,7 @@
     "source": "https://en.wikipedia.org/wiki/The_First_Noel"
   },
   {
-    "id": "christmas-music-910",
+    "id": "christmas-music-911",
     "category": "christmas-music",
     "difficulty": 3,
     "question": "Which word do you sing for the long run of notes in this carol?",
@@ -506,7 +517,7 @@
     "source": "https://en.wikipedia.org/wiki/Ding_Dong_Merrily_on_High"
   },
   {
-    "id": "christmas-music-911",
+    "id": "christmas-music-912",
     "category": "christmas-music",
     "difficulty": 4,
     "question": "In A Christmas Carol, a boy sings this through the keyhole to Scrooge. What is it?",
@@ -517,7 +528,7 @@
     "source": "https://en.wikipedia.org/wiki/God_Rest_Ye_Merry,_Gentlemen"
   },
   {
-    "id": "christmas-music-912",
+    "id": "christmas-music-913",
     "category": "christmas-music",
     "difficulty": 4,
     "question": "Which carol is this?",
@@ -528,7 +539,7 @@
     "source": "https://en.wikipedia.org/wiki/Hark!_The_Herald_Angels_Sing"
   },
   {
-    "id": "christmas-music-913",
+    "id": "christmas-music-914",
     "category": "christmas-music",
     "difficulty": 4,
     "question": "In which country was this carol written?",
@@ -539,7 +550,7 @@
     "source": "https://en.wikipedia.org/wiki/We_Three_Kings"
   },
   {
-    "id": "christmas-music-914",
+    "id": "christmas-music-915",
     "category": "christmas-music",
     "difficulty": 5,
     "question": "This carol began as a Ukrainian song. Which bird was it about?",

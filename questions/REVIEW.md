@@ -1,10 +1,10 @@
 # Every question, to skim
 
-878 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+885 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
-52 are about a picture (🖼️) and 36 about a clip (🎵). They are only asked in a picture round or a music round. Click the mark to see it or hear it; [CREDITS.md](CREDITS.md) says whose it is.
+52 are about a picture (🖼️) and 43 about a clip (🎵). They are only asked in a picture round or a music round. Click the mark to see it or hear it; [CREDITS.md](CREDITS.md) says whose it is.
 
 Don't edit this page: `node scripts/make-review.mjs` makes it from the question files. To strike or change a question, find its id in `questions/<category>.json`; [README.md](README.md) says how.
 
@@ -309,6 +309,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | [🎵](media/deck-the-halls.mp3) What are you told to deck the halls with, in this song?<br><sub>The tune is Welsh, and was first a song for the New Year.</sub> | **Boughs of holly** | Paper chains · Sprigs of mistletoe · Strings of lights | [904](https://en.wikipedia.org/wiki/Deck_the_Halls) |
 | [🎵](media/good-king-wenceslas.mp3) In this carol, what lay round about, deep and crisp and even? | **The snow** | The frost · The holly · The mud | [905](https://en.wikipedia.org/wiki/Good_King_Wenceslas) |
 | [🎵](media/o-come-all-ye-faithful.mp3) Which carol is this?<br><sub>Its Latin name is Adeste Fideles.</sub> | **O Come, All Ye Faithful** | Joy to the World · Hark! The Herald · Good King Wenceslas | [906](https://en.wikipedia.org/wiki/O_Come,_All_Ye_Faithful) |
+| [🎵](media/sugar-plum.mp3) Which ballet is this from?<br><sub>It is the Dance of the Sugar Plum Fairy, by Tchaikovsky.</sub> | **The Nutcracker** | Swan Lake · Sleeping Beauty · Cinderella | [907](https://en.wikipedia.org/wiki/Dance_of_the_Sugar_Plum_Fairy) |
 
 ### Christmas music 3: a good pub quiz question
 
@@ -321,10 +322,10 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In which country was Silent Night first sung, in 1818?<br><sub>It was first sung in the village church at Oberndorf, near Salzburg.</sub> | **Austria** | Germany · Switzerland · Norway | [015](https://en.wikipedia.org/wiki/Silent_Night) |
 | 👵 Who took Mary's Boy Child to number one at Christmas in 1957?<br><sub>Boney M. took it back to number one at Christmas in 1978.</sub> | **Harry Belafonte** | Nat King Cole · Johnny Mathis · Perry Como | [036](https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones) |
 | 🧒 Sparkle and Shine is a song from which Christmas film?<br><sub>The film was later made into a musical for the stage.</sub> | **Nativity!** | Arthur Christmas · The Grinch · The Polar Express | [037](https://en.wikipedia.org/wiki/Nativity!_The_Musical) |
-| [🎵](media/joy-to-the-world.mp3) Which carol is this? | **Joy to the World** | O Come, All Ye Faithful · While Shepherds Watched · I Saw Three Ships | [907](https://en.wikipedia.org/wiki/Joy_to_the_World) |
-| 👵 [🎵](media/o-christmas-tree.mp3) A political song goes to the same tune as this one. Which?<br><sub>The tune is German, and the Labour Party sings The Red Flag to it.</sub> | **The Red Flag** | Jerusalem · Land of Hope and Glory · The Internationale | [908](https://en.wikipedia.org/wiki/The_Red_Flag) |
-| [🎵](media/the-first-noel.mp3) Who were the first to hear the news, in this carol?<br><sub>It is The First Noel, and it may have come from Cornwall.</sub> | **Poor shepherds** | Three kings · The innkeepers · Little children | [909](https://en.wikipedia.org/wiki/The_First_Noel) |
-| [🎵](media/ding-dong-merrily.mp3) Which word do you sing for the long run of notes in this carol?<br><sub>It is Ding Dong Merrily on High, and the tune is an old French dance.</sub> | **Gloria** | Hallelujah · Hosanna · Noel | [910](https://en.wikipedia.org/wiki/Ding_Dong_Merrily_on_High) |
+| [🎵](media/joy-to-the-world.mp3) Which carol is this? | **Joy to the World** | O Come, All Ye Faithful · While Shepherds Watched · I Saw Three Ships | [908](https://en.wikipedia.org/wiki/Joy_to_the_World) |
+| 👵 [🎵](media/o-christmas-tree.mp3) A political song goes to the same tune as this one. Which?<br><sub>The tune is German, and the Labour Party sings The Red Flag to it.</sub> | **The Red Flag** | Jerusalem · Land of Hope and Glory · The Internationale | [909](https://en.wikipedia.org/wiki/The_Red_Flag) |
+| [🎵](media/the-first-noel.mp3) Who were the first to hear the news, in this carol?<br><sub>It is The First Noel, and it may have come from Cornwall.</sub> | **Poor shepherds** | Three kings · The innkeepers · Little children | [910](https://en.wikipedia.org/wiki/The_First_Noel) |
+| [🎵](media/ding-dong-merrily.mp3) Which word do you sing for the long run of notes in this carol?<br><sub>It is Ding Dong Merrily on High, and the tune is an old French dance.</sub> | **Gloria** | Hallelujah · Hosanna · Noel | [911](https://en.wikipedia.org/wiki/Ding_Dong_Merrily_on_High) |
 
 ### Christmas music 4: hard
 
@@ -337,9 +338,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Have Yourself a Merry Little Christmas was first sung in which film?<br><sub>Judy Garland sang it, in 1944, after asking for happier words.</sub> | **Meet Me in St. Louis** | It's a Wonderful Life · Miracle on 34th Street · The Wizard of Oz | [020](https://en.wikipedia.org/wiki/Have_Yourself_a_Merry_Little_Christmas) |
 | In 1965, two astronauts played Jingle Bells in space. One had bells. What did the other play?<br><sub>First they reported something odd, flying low from north to south.</sub> | **A harmonica** | A ukulele · A tin whistle · A kazoo | [038](https://en.wikipedia.org/wiki/Jingle_Bells) |
 | 👵 Which singing sisters had a British hit with Little Drummer Boy in 1959?<br><sub>Babs and Teddie were twins. Joy had the same birthday, three years earlier.</sub> | **The Beverley Sisters** | The Andrews Sisters · The McGuire Sisters · The Kaye Sisters | [039](https://en.wikipedia.org/wiki/The_Little_Drummer_Boy) |
-| [🎵](media/god-rest-ye-merry.mp3) In A Christmas Carol, a boy sings this through the keyhole to Scrooge. What is it?<br><sub>Scrooge picks up a ruler, and the boy runs away.</sub> | **God Rest Ye Merry, Gentlemen** | The Holly and the Ivy · Here We Come A-Wassailing · The Coventry Carol | [911](https://en.wikipedia.org/wiki/God_Rest_Ye_Merry,_Gentlemen) |
-| [🎵](media/hark-the-herald.mp3) Which carol is this?<br><sub>The words are by Charles Wesley. His first line was Hark, how all the welkin rings.</sub> | **Hark! The Herald Angels Sing** | O Come, All Ye Faithful · Once in Royal David's City · See, Amid the Winter's Snow | [912](https://en.wikipedia.org/wiki/Hark!_The_Herald_Angels_Sing) |
-| [🎵](media/we-three-kings.mp3) In which country was this carol written?<br><sub>We Three Kings was written in 1857, by a clergyman in New York.</sub> | **The United States** | England · Germany · Ireland | [913](https://en.wikipedia.org/wiki/We_Three_Kings) |
+| [🎵](media/god-rest-ye-merry.mp3) In A Christmas Carol, a boy sings this through the keyhole to Scrooge. What is it?<br><sub>Scrooge picks up a ruler, and the boy runs away.</sub> | **God Rest Ye Merry, Gentlemen** | The Holly and the Ivy · Here We Come A-Wassailing · The Coventry Carol | [912](https://en.wikipedia.org/wiki/God_Rest_Ye_Merry,_Gentlemen) |
+| [🎵](media/hark-the-herald.mp3) Which carol is this?<br><sub>The words are by Charles Wesley. His first line was Hark, how all the welkin rings.</sub> | **Hark! The Herald Angels Sing** | O Come, All Ye Faithful · Once in Royal David's City · See, Amid the Winter's Snow | [913](https://en.wikipedia.org/wiki/Hark!_The_Herald_Angels_Sing) |
+| [🎵](media/we-three-kings.mp3) In which country was this carol written?<br><sub>We Three Kings was written in 1857, by a clergyman in New York.</sub> | **The United States** | England · Germany · Ireland | [914](https://en.wikipedia.org/wiki/We_Three_Kings) |
 
 ### Christmas music 5: one or two teams in the room
 
@@ -351,7 +352,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | The tune of Good King Wenceslas began as a medieval song about what?<br><sub>Its Latin name means: the blooming time is here.</sub> | **Spring** | Harvest · Sailing · Hunting | [024](https://en.wikipedia.org/wiki/Good_King_Wenceslas) |
 | Which cathedral held the first Nine Lessons and Carols, on Christmas Eve 1880?<br><sub>The cathedral was still being built, so it was held in a temporary wooden building.</sub> | **Truro** | Canterbury · Exeter · Winchester | [025](https://en.wikipedia.org/wiki/Nine_Lessons_and_Carols) |
 | 👵 Who had the Christmas number one in 1955, with Christmas Alphabet?<br><sub>It was the first Christmas number one that was about Christmas.</sub> | **Dickie Valentine** | Frankie Vaughan · David Whitfield · Ronnie Hilton | [040](https://en.wikipedia.org/wiki/Christmas_Alphabet) |
-| [🎵](media/carol-of-the-bells.mp3) This carol began as a Ukrainian song. Which bird was it about?<br><sub>It is the Carol of the Bells. The swallow flew in to promise a good year.</sub> | **A swallow** | A nightingale · A robin · A goose | [914](https://en.wikipedia.org/wiki/Carol_of_the_Bells) |
+| [🎵](media/carol-of-the-bells.mp3) This carol began as a Ukrainian song. Which bird was it about?<br><sub>It is the Carol of the Bells. The swallow flew in to promise a good year.</sub> | **A swallow** | A nightingale · A robin · A goose | [915](https://en.wikipedia.org/wiki/Carol_of_the_Bells) |
 
 ## Christmas traditions
 
@@ -769,7 +770,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 Which number does Taylor Swift think of as lucky?<br><sub>Her birthday is on 13 December.</sub> | **13** | 7 · 22 · 99 | [109](https://en.wikipedia.org/wiki/13_%28number%29) |
 | 🧒 What is the name of the giant crab who sings Shiny in Moana?<br><sub>The song was partly inspired by David Bowie.</sub> | **Tamatoa** | Maui · Heihei · Te Kā | [110](https://en.wikipedia.org/wiki/Shiny_%28Moana_song%29) |
 | [🖼️](media/theremin.webp) How do you play this instrument?<br><sub>It is a theremin. One hand near an aerial sets the note, and the other sets how loud it is.</sub> | **Without touching it** | With a bow · By blowing into it · With your feet | [906](https://en.wikipedia.org/wiki/Theremin) |
-| [🎵](media/theremin.mp3) Which instrument is this?<br><sub>The player never touches it. Two hands move in the air beside two aerials.</sub> | **A theremin** | A violin · A musical saw · A clarinet | [916](https://en.wikipedia.org/wiki/Theremin) |
+| [🎵](media/carmen.mp3) Which opera begins with this music?<br><sub>Bizet died three months after its first night, and never knew how famous it would be.</sub> | **Carmen** | Aida · The Magic Flute · Madame Butterfly | [916](https://en.wikipedia.org/wiki/Georges_Bizet) |
+| [🎵](media/theremin.mp3) Which instrument is this?<br><sub>The player never touches it. Two hands move in the air beside two aerials.</sub> | **A theremin** | A violin · A musical saw · A clarinet | [917](https://en.wikipedia.org/wiki/Theremin) |
 
 ### Music 5: one or two teams in the room
 
@@ -790,7 +792,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Which radio request show had With a Song in My Heart as its signature tune?<br><sub>Two of its presenters, Cliff Michelmore and Jean Metcalfe, met on the show and got married.</sub> | **Family Favourites** | Housewives' Choice · Workers' Playtime · Children's Favourites | [117](https://en.wikipedia.org/wiki/Family_Favourites) |
 | 🧒 In music, what do you call a short pattern that is played over and over again?<br><sub>It comes from the Italian for stubborn.</sub> | **An ostinato** | A cadenza · An arpeggio · A coda | [118](https://en.wikipedia.org/wiki/Ostinato) |
 | [🖼️](media/hurdy-gurdy.webp) What is this instrument called?<br><sub>You turn a handle, and a wheel rubs the strings like a bow that never ends.</sub> | **A hurdy-gurdy** | A psaltery · A zither · A spinet | [907](https://en.wikipedia.org/wiki/Hurdy-gurdy) |
-| [🎵](media/glass-harmonica.mp3) Benjamin Franklin invented this instrument. What is it made of?<br><sub>It is a glass harmonica. You touch the bowls with wet fingers as they turn.</sub> | **Glass bowls** | Silver spoons · Copper pipes · Saw blades | [917](https://en.wikipedia.org/wiki/Glass_harmonica) |
+| [🎵](media/glass-harmonica.mp3) Benjamin Franklin invented this instrument. What is it made of?<br><sub>It is a glass harmonica. You touch the bowls with wet fingers as they turn.</sub> | **Glass bowls** | Silver spoons · Copper pipes · Saw blades | [918](https://en.wikipedia.org/wiki/Glass_harmonica) |
 
 ## Places
 
@@ -1063,6 +1065,10 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 In PAW Patrol, what is the name of the boy who is in charge of the pups? | **Ryder** | Rocky · Zuma · Tracker | [058](https://en.wikipedia.org/wiki/PAW_Patrol) |
 | [🖼️](media/glenfinnan.webp) Which train crosses this bridge in the Harry Potter films?<br><sub>It is the Glenfinnan Viaduct, in the Scottish Highlands.</sub> | **The Hogwarts Express** | The Orient Express · The Polar Express · The Flying Scotsman | [902](https://en.wikipedia.org/wiki/Glenfinnan_Viaduct) |
 | [🖼️](media/hobbiton.webp) Who lives in this village in the films?<br><sub>It is Hobbiton, built on a sheep farm in New Zealand.</sub> | **Hobbits** | Ewoks · Munchkins · Oompa-Loompas | [903](https://en.wikipedia.org/wiki/Hobbiton_Movie_Set) |
+| [🎵](media/sunrise.mp3) Which film about space begins with this music?<br><sub>It is Also sprach Zarathustra, by Richard Strauss.</sub> | **2001: A Space Odyssey** | Star Wars · Alien · Apollo 13 | [908](https://en.wikipedia.org/wiki/Also_sprach_Zarathustra) |
+| 👵 [🎵](media/william-tell.mp3) Which masked cowboy rode to this on television?<br><sub>It is the end of Rossini's William Tell Overture.</sub> | **The Lone Ranger** | Zorro · The Milky Bar Kid · Roy Rogers | [909](https://en.wikipedia.org/wiki/William_Tell_Overture) |
+| [🎵](media/rhapsody.mp3) Which cartoon enemies won an Oscar for a fight over a piano and this music?<br><sub>It is Liszt's Hungarian Rhapsody No. 2, in The Cat Concerto of 1947.</sub> | **Tom and Jerry** | Sylvester and Tweety · Itchy and Scratchy · Danger Mouse and Penfold | [910](https://en.wikipedia.org/wiki/The_Cat_Concerto) |
+| [🎵](media/liberty-bell.mp3) Which television comedy began with this march, and a giant foot?<br><sub>It is The Liberty Bell, by John Philip Sousa, from 1893.</sub> | **Monty Python's Flying Circus** | Dad's Army · The Goodies · Fawlty Towers | [911](https://en.wikipedia.org/wiki/The_Liberty_Bell_%28march%29) |
 
 ### Screen and radio 3: a good pub quiz question
 
@@ -1083,8 +1089,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 In Phineas and Ferb, what kind of animal is Perry, their pet?<br><sub>He is secretly a spy, called Agent P.</sub> | **A platypus** | A beaver · An otter · A duck | [062](https://en.wikipedia.org/wiki/Phineas_and_Ferb) |
 | [🖼️](media/highclere.webp) Which television series was filmed at this house?<br><sub>It is Highclere Castle, in Hampshire.</sub> | **Downton Abbey** | Brideshead Revisited · Upstairs, Downstairs · To the Manor Born | [904](https://en.wikipedia.org/wiki/Highclere_Castle) |
 | [🖼️](media/portmeirion.webp) Which 1960s television series was filmed in this Welsh village?<br><sub>It is Portmeirion. A giant white balloon chased anyone who tried to get away.</sub> | **The Prisoner** | Z-Cars · Thunderbirds · The Forsyte Saga | [905](https://en.wikipedia.org/wiki/Portmeirion) |
-| [🎵](media/valkyries.mp3) In which war film do helicopters attack to this music?<br><sub>It is Wagner's Ride of the Valkyries.</sub> | **Apocalypse Now** | Platoon · Where Eagles Dare · The Deer Hunter | [908](https://en.wikipedia.org/wiki/Ride_of_the_Valkyries) |
-| [🎵](media/entertainer.mp3) Which 1973 film with Paul Newman and Robert Redford made this old tune a hit again?<br><sub>It is The Entertainer, by Scott Joplin, from 1902.</sub> | **The Sting** | Butch Cassidy · Cabaret · Chinatown | [909](https://en.wikipedia.org/wiki/The_Entertainer_%28rag%29) |
+| [🎵](media/valkyries.mp3) In which war film do helicopters attack to this music?<br><sub>It is Wagner's Ride of the Valkyries.</sub> | **Apocalypse Now** | Platoon · Where Eagles Dare · The Deer Hunter | [912](https://en.wikipedia.org/wiki/Ride_of_the_Valkyries) |
+| [🎵](media/entertainer.mp3) Which 1973 film with Paul Newman and Robert Redford made this old tune a hit again?<br><sub>It is The Entertainer, by Scott Joplin, from 1902.</sub> | **The Sting** | Butch Cassidy · Cabaret · Chinatown | [913](https://en.wikipedia.org/wiki/The_Entertainer_%28rag%29) |
 
 ### Screen and radio 4: hard
 
@@ -1107,6 +1113,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 In the 1960s comedy Steptoe and Son, what was the name of their horse? | **Hercules** | Dobbin · Captain · Goliath | [066](https://en.wikipedia.org/wiki/List_of_Steptoe_and_Son_episodes) |
 | 🧒 In which Australian city does Bluey live?<br><sub>The people who make the programme work in Brisbane too.</sub> | **Brisbane** | Sydney · Melbourne · Perth | [067](https://en.wikipedia.org/wiki/Bluey_%28character%29) |
 | [🖼️](media/alnwick.webp) This castle was part of Hogwarts in the first Harry Potter films. What is it called?<br><sub>It is in Northumberland, and the Percy family has lived there for 700 years.</sub> | **Alnwick Castle** | Bamburgh Castle · Warwick Castle · Leeds Castle | [906](https://en.wikipedia.org/wiki/Alnwick_Castle) |
+| [🎵](media/toccata.mp3) Which Disney film begins with this piece by Bach?<br><sub>It is the Toccata and Fugue in D minor. The film has it played by an orchestra.</sub> | **Fantasia** | Dumbo · Bambi · Sleeping Beauty | [914](https://en.wikipedia.org/wiki/Fantasia_%281940_film%29) |
 
 ### Screen and radio 5: one or two teams in the room
 

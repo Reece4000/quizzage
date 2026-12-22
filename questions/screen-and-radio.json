@@ -789,6 +789,51 @@
   {
     "id": "screen-and-radio-908",
     "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "Which film about space begins with this music?",
+    "music": "sunrise.mp3",
+    "correct": "2001: A Space Odyssey",
+    "wrong": ["Star Wars", "Alien", "Apollo 13"],
+    "fact": "It is Also sprach Zarathustra, by Richard Strauss.",
+    "source": "https://en.wikipedia.org/wiki/Also_sprach_Zarathustra"
+  },
+  {
+    "id": "screen-and-radio-909",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "for": "grandparents",
+    "question": "Which masked cowboy rode to this on television?",
+    "music": "william-tell.mp3",
+    "correct": "The Lone Ranger",
+    "wrong": ["Zorro", "The Milky Bar Kid", "Roy Rogers"],
+    "fact": "It is the end of Rossini's William Tell Overture.",
+    "source": "https://en.wikipedia.org/wiki/William_Tell_Overture"
+  },
+  {
+    "id": "screen-and-radio-910",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "Which cartoon enemies won an Oscar for a fight over a piano and this music?",
+    "music": "rhapsody.mp3",
+    "correct": "Tom and Jerry",
+    "wrong": ["Sylvester and Tweety", "Itchy and Scratchy", "Danger Mouse and Penfold"],
+    "fact": "It is Liszt's Hungarian Rhapsody No. 2, in The Cat Concerto of 1947.",
+    "source": "https://en.wikipedia.org/wiki/The_Cat_Concerto"
+  },
+  {
+    "id": "screen-and-radio-911",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "Which television comedy began with this march, and a giant foot?",
+    "music": "liberty-bell.mp3",
+    "correct": "Monty Python's Flying Circus",
+    "wrong": ["Dad's Army", "The Goodies", "Fawlty Towers"],
+    "fact": "It is The Liberty Bell, by John Philip Sousa, from 1893.",
+    "source": "https://en.wikipedia.org/wiki/The_Liberty_Bell_(march)"
+  },
+  {
+    "id": "screen-and-radio-912",
+    "category": "screen-and-radio",
     "difficulty": 3,
     "question": "In which war film do helicopters attack to this music?",
     "music": "valkyries.mp3",
@@ -798,7 +843,7 @@
     "source": "https://en.wikipedia.org/wiki/Ride_of_the_Valkyries"
   },
   {
-    "id": "screen-and-radio-909",
+    "id": "screen-and-radio-913",
     "category": "screen-and-radio",
     "difficulty": 3,
     "question": "Which 1973 film with Paul Newman and Robert Redford made this old tune a hit again?",
@@ -807,5 +852,16 @@
     "wrong": ["Butch Cassidy", "Cabaret", "Chinatown"],
     "fact": "It is The Entertainer, by Scott Joplin, from 1902.",
     "source": "https://en.wikipedia.org/wiki/The_Entertainer_(rag)"
+  },
+  {
+    "id": "screen-and-radio-914",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "Which Disney film begins with this piece by Bach?",
+    "music": "toccata.mp3",
+    "correct": "Fantasia",
+    "wrong": ["Dumbo", "Bambi", "Sleeping Beauty"],
+    "fact": "It is the Toccata and Fugue in D minor. The film has it played by an orchestra.",
+    "source": "https://en.wikipedia.org/wiki/Fantasia_(1940_film)"
   }
 ]
