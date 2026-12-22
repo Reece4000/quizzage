@@ -650,10 +650,10 @@
     "id": "history-065",
     "category": "history",
     "difficulty": 1,
-    "question": "Why did the ancient Egyptians build the pyramids?",
-    "correct": "To bury their kings in",
-    "wrong": ["To keep their camels in", "To teach children in", "To play games in"],
-    "fact": "More than a hundred of them have been found in Egypt.",
+    "question": "Thousands of years ago, what were the great pyramids built for?",
+    "correct": "Burying kings in",
+    "wrong": ["Keeping camels in", "Teaching children in", "Playing games in"],
+    "fact": "More than a hundred of them have been found.",
     "source": "https://en.wikipedia.org/wiki/Egyptian_pyramids"
   },
   {

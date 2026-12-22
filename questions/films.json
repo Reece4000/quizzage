@@ -43,7 +43,7 @@
     "id": "films-005",
     "category": "films",
     "difficulty": 1,
-    "question": "In Disney's cartoon The Jungle Book, what kind of animal is Baloo?",
+    "question": "In the Disney cartoon, what kind of animal is Mowgli's friend Baloo?",
     "correct": "A bear",
     "wrong": ["A panther", "A tiger", "An elephant"],
     "source": "https://en.wikipedia.org/wiki/The_Jungle_Book_(1967_film)"
