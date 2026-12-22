@@ -1,6 +1,6 @@
 # Every question, to skim
 
-390 questions in 11 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+428 questions in 11 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
@@ -453,6 +453,16 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In which country do kangaroos live in the wild?<br><sub>A baby kangaroo is called a joey.</sub> | **Australia** | South Africa · Canada · Brazil | [003](https://en.wikipedia.org/wiki/Kangaroo) |
 | What kind of place is the Sahara?<br><sub>It is about 3,000 miles from one side to the other.</sub> | **A desert** | A jungle · An island · A mountain | [004](https://en.wikipedia.org/wiki/Sahara) |
 | In which country is the Eiffel Tower? | **France** | Spain · Italy · Germany | [005](https://en.wikipedia.org/wiki/Eiffel_Tower) |
+| What is the capital city of Scotland?<br><sub>Edinburgh Castle stands on top of an old volcano, which went out long ago.</sub> | **Edinburgh** | Glasgow · Aberdeen · Dundee | [035](https://en.wikipedia.org/wiki/Edinburgh) |
+| Which part of the United Kingdom has a red dragon on its flag?<br><sub>The dragon has been a badge of Wales for hundreds of years, but the flag only became official in 1959.</sub> | **Wales** | England · Scotland · Northern Ireland | [036](https://en.wikipedia.org/wiki/Flag_of_Wales) |
+| What does the Statue of Liberty hold up high in her right hand?<br><sub>She was a present to the people of America from the people of France.</sub> | **A torch** | A sword · A flag · A crown | [037](https://en.wikipedia.org/wiki/Statue_of_Liberty) |
+| In which loch does Nessie the monster live, so the story goes?<br><sub>There is more water in Loch Ness than in all the lakes of England and Wales put together.</sub> | **Loch Ness** | Loch Lomond · Loch Tay · Loch Fyne | [038](https://en.wikipedia.org/wiki/Loch_Ness) |
+| What is strange about the famous tower in the Italian city of Pisa?<br><sub>It began to lean while it was still being built, because the ground was too soft.</sub> | **It leans over** | It has no doors · It is upside down · It is made of glass | [039](https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa) |
+| If you are facing north, which way is directly behind you?<br><sub>A compass needle points both ways. Long ago, sailors from China called it the south-pointing needle.</sub> | **South** | East · West · North-west | [040](https://en.wikipedia.org/wiki/South) |
+| Which of these is a continent?<br><sub>The Equator, the line round the middle of the Earth, goes right across it.</sub> | **Africa** | India · Canada · Russia | [041](https://en.wikipedia.org/wiki/Africa) |
+| What are the blocks of an igloo made of?<br><sub>With only people to warm it, an igloo can be 16 degrees inside when it is minus 45 outside.</sub> | **Snow** | Clay · Wood · Stone | [042](https://en.wikipedia.org/wiki/Igloo) |
+| Where in London does the royal family stand on a balcony to wave to the crowds?<br><sub>The palace has 775 rooms, and 78 of them are bathrooms.</sub> | **Buckingham Palace** | The Tower of London · Westminster Abbey · St Paul's Cathedral | [043](https://en.wikipedia.org/wiki/Buckingham_Palace) |
+| Which country has a Great Wall that goes on for thousands of miles?<br><sub>To hold the bricks together, the builders mixed sticky rice into the mortar.</sub> | **China** | Egypt · Mexico · Russia | [044](https://en.wikipedia.org/wiki/Great_Wall_of_China) |
 
 ### Places 2: most adults get it
 
@@ -463,6 +473,16 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which is the highest mountain in Britain? | **Ben Nevis** | Snowdon · Scafell Pike · Cairn Gorm | [008](https://en.wikipedia.org/wiki/Ben_Nevis) |
 | Which river runs through the middle of Paris? | **Seine** | Rhine · Danube · Loire | [009](https://en.wikipedia.org/wiki/Seine) |
 | Which ocean is the North Pole in?<br><sub>There is no land there, only the sea and floating ice.</sub> | **Arctic** | Atlantic · Pacific · Southern | [010](https://en.wikipedia.org/wiki/North_Pole) |
+| Near which French port do you come out of the Channel Tunnel?<br><sub>On a clear day, you can see the White Cliffs of Dover from there.</sub> | **Calais** | Dunkirk · Boulogne · Dieppe | [045](https://en.wikipedia.org/wiki/Calais) |
+| Which English seaside town has a tower inspired by the Eiffel Tower?<br><sub>When it opened, in 1894, it was the tallest thing that people had built in the whole British Empire.</sub> | **Blackpool** | Scarborough · Skegness · Southend | [046](https://en.wikipedia.org/wiki/Blackpool_Tower) |
+| Which language do most people speak in Brazil?<br><sub>Brazil is the only country in the Americas where it is the main language.</sub> | **Portuguese** | Spanish · Italian · French | [047](https://en.wikipedia.org/wiki/Brazil) |
+| What is the name of the huge statue with outstretched wings beside the A1 at Gateshead?<br><sub>The sculptor, Antony Gormley, based its shape on his own body.</sub> | **The Angel of the North** | The Kelpies · The Willow Man · Another Place | [048](https://en.wikipedia.org/wiki/Angel_of_the_North) |
+| John o' Groats is at one end of the famous journey across Britain. What is at the other?<br><sub>It is 874 miles by road. Somebody once did it on a lawn tractor, in just over five days.</sub> | **Land's End** | Beachy Head · The Lizard · Portland Bill | [049](https://en.wikipedia.org/wiki/Land%27s_End_to_John_o%27_Groats) |
+| People from which city are known as Scousers?<br><sub>The name comes from lobscouse, a stew that sailors used to eat.</sub> | **Liverpool** | Manchester · Newcastle · Leeds | [050](https://en.wikipedia.org/wiki/Scouse) |
+| What are the long, thin boats on the canals of Venice called?<br><sub>They came in many colours, until a law said that they all had to be black.</sub> | **Gondolas** | Punts · Dhows · Kayaks | [051](https://en.wikipedia.org/wiki/Gondola) |
+| Which mountains lie along the border between France and Spain?<br><sub>The tiny country of Andorra is squeezed in between the two.</sub> | **The Pyrenees** | The Alps · The Dolomites · The Carpathians | [052](https://en.wikipedia.org/wiki/Pyrenees) |
+| 👵 Ceylon tea still uses the old name of which country?<br><sub>The country changed its name in 1972. The tea kept the old one.</sub> | **Sri Lanka** | Indonesia · Malaysia · Kenya | [053](https://en.wikipedia.org/wiki/Sri_Lanka) |
+| 🧒 At which London station does a luggage trolley stick out of a wall, for Harry Potter fans?<br><sub>There is no wall between the real platforms 9 and 10. The film used platforms 4 and 5 instead.</sub> | **King's Cross** | Paddington · Euston · Waterloo | [054](https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station) |
 
 ### Places 3: a good pub quiz question
 
@@ -476,6 +496,14 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which is the only country whose flag doesn't have four sides?<br><sub>It is shaped like two pennants, one above the other.</sub> | **Nepal** | Bhutan · Mongolia · Sri Lanka | [026](https://en.wikipedia.org/wiki/Flag_of_Nepal) |
 | Cars from which country carry the letters CH?<br><sub>They stand for Confoederatio Helvetica, its name in Latin.</sub> | **Switzerland** | China · Chile · Czech Republic | [027](https://en.wikipedia.org/wiki/International_vehicle_registration_code) |
 | The Welsh village with the longest place name in Britain is on which island?<br><sub>The long version has 58 letters. Most people say Llanfair.</sub> | **Anglesey** | Holy Island · Bardsey · Caldey | [028](https://en.wikipedia.org/wiki/Llanfairpwllgwyngyll) |
+| Which part of the United Kingdom isn't shown on the Union Jack?<br><sub>When the first version was designed, Wales was counted as part of England.</sub> | **Wales** | Scotland · England · Northern Ireland | [055](https://en.wikipedia.org/wiki/Union_Jack) |
+| Which river goes through more capital cities than any other?<br><sub>It flows through four: Vienna, Bratislava, Budapest and Belgrade.</sub> | **The Danube** | The Rhine · The Nile · The Volga | [056](https://en.wikipedia.org/wiki/Danube) |
+| Easter Island, with its giant stone heads, belongs to which country?<br><sub>The heads have bodies too. Many of them are buried up to the shoulders.</sub> | **Chile** | Peru · Ecuador · New Zealand | [057](https://en.wikipedia.org/wiki/Easter_Island) |
+| Which big city is partly in Europe and partly in Asia?<br><sub>For hundreds of years it was called Constantinople, after the Roman emperor Constantine.</sub> | **Istanbul** | Athens · Moscow · Cairo | [058](https://en.wikipedia.org/wiki/Istanbul) |
+| Which American state has a Union Jack on its flag?<br><sub>Hawaii was once a country with kings and queens, and this was its flag then too.</sub> | **Hawaii** | Maine · Virginia · Alaska | [059](https://en.wikipedia.org/wiki/Flag_of_Hawaii) |
+| 👵 Which tiny English county vanished into Leicestershire in 1974, and came back in 1997?<br><sub>It has only two towns, Oakham and Uppingham.</sub> | **Rutland** | Huntingdonshire · Westmorland · Middlesex | [060](https://en.wikipedia.org/wiki/Rutland) |
+| 🧒 What is a big, looping bend in a river called?<br><sub>The word comes from the name of a very winding river in Turkey.</sub> | **A meander** | A tributary · A delta · An estuary | [061](https://en.wikipedia.org/wiki/Meander) |
+| 🧒 In which country does the Madrigal family live, in Disney's Encanto?<br><sub>Before they made it, the film-makers went there to meet its cooks, craftspeople and architects.</sub> | **Colombia** | Mexico · Peru · Spain | [062](https://en.wikipedia.org/wiki/Encanto_%28film%29) |
 
 ### Places 4: hard
 
@@ -489,6 +517,15 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which lake holds more fresh water than any other?<br><sub>It is in Siberia, and it is the deepest lake in the world as well.</sub> | **Lake Baikal** | Lake Superior · Lake Victoria · Lake Titicaca | [029](https://en.wikipedia.org/wiki/Lake_Baikal) |
 | Which tiny country says it is the oldest republic in the world?<br><sub>The story goes that a stonemason founded it in the year 301.</sub> | **San Marino** | Monaco · Andorra · Liechtenstein | [030](https://en.wikipedia.org/wiki/San_Marino) |
 | Which country has three capital cities?<br><sub>Pretoria, Cape Town and Bloemfontein share the work.</sub> | **South Africa** | Bolivia · Nigeria · Switzerland | [031](https://en.wikipedia.org/wiki/South_Africa) |
+| Which country is completely surrounded by South Africa?<br><sub>It is the only country in the world where all of the land is more than 1,000 metres up.</sub> | **Lesotho** | Eswatini · Botswana · Zimbabwe | [063](https://en.wikipedia.org/wiki/Lesotho) |
+| Which country calls itself Magyarország?<br><sub>The people call themselves Magyars, and ország is their word for country.</sub> | **Hungary** | Finland · Croatia · Estonia | [064](https://en.wikipedia.org/wiki/Name_of_Hungary) |
+| Which capital city was called Kristiania until 1925?<br><sub>It was named after King Christian IV, when it was built again after a great fire in 1624.</sub> | **Oslo** | Copenhagen · Helsinki · Reykjavik | [065](https://en.wikipedia.org/wiki/Oslo) |
+| What is the Devon seaside village of Westward Ho! named after?<br><sub>It is the only place in the British Isles with an exclamation mark in its name.</sub> | **A novel** | A ship · A sea shanty · A pub | [066](https://en.wikipedia.org/wiki/Westward_Ho%21) |
+| 👵 Near which seaside town did Billy Butlin open his first holiday camp, in 1936?<br><sub>In the war, the Navy turned it into a training camp and called it HMS Royal Arthur.</sub> | **Skegness** | Clacton · Minehead · Bognor Regis | [067](https://en.wikipedia.org/wiki/Butlin%27s) |
+| 👵 Which London railway station had a great stone arch, knocked down in the 1960s?<br><sub>More than half of the stone was found in 1994, at the bottom of a river in East London.</sub> | **Euston** | King's Cross · Paddington · Victoria | [068](https://en.wikipedia.org/wiki/Euston_Arch) |
+| 👵 Which sea area in the shipping forecast had its name changed to FitzRoy in 2002?<br><sub>FitzRoy was a pioneer of weather forecasts. He was also the captain who took Charles Darwin round the world.</sub> | **Finisterre** | Heligoland · Dogger · Rockall | [069](https://en.wikipedia.org/wiki/Shipping_Forecast) |
+| 🧒 Which country has a red flag with a black, two-headed eagle on it?<br><sub>Its own name for itself, Shqipëri, is often said to mean Land of the Eagles.</sub> | **Albania** | Serbia · Montenegro · Austria | [070](https://en.wikipedia.org/wiki/Flag_of_Albania) |
+| 🧒 In a rainforest, what is the top layer called, where the tallest trees poke out?<br><sub>Eagles, bats, butterflies and some monkeys live up there.</sub> | **Emergent layer** | Canopy layer · Understorey layer · Shrub layer | [071](https://en.wikipedia.org/wiki/Rainforest) |
 
 ### Places 5: one or two teams in the room
 
@@ -502,6 +539,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | With which country does France have its longest land border?<br><sub>French Guiana, in South America, is part of France.</sub> | **Brazil** | Spain · Germany · Belgium | [032](https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border) |
 | The Russian city of Kaliningrad was German until 1945. What was it called? | **Königsberg** | Danzig · Breslau · Stettin | [033](https://en.wikipedia.org/wiki/Kaliningrad) |
 | How many countries are bigger than Australia?<br><sub>Russia, Canada, China, the United States and Brazil.</sub> | **5** | 3 · 4 · 8 | [034](https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area) |
+| Which country's flag has a different picture on each side?<br><sub>The back has a yellow lion on it, from the seal of the country's treasury.</sub> | **Paraguay** | Uruguay · Bolivia · Ecuador | [072](https://en.wikipedia.org/wiki/Flag_of_Paraguay) |
 
 ## Science and nature
 
