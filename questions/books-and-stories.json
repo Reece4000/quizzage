@@ -470,5 +470,291 @@
     "wrong": ["A subordinate clause", "A split infinitive", "A relative pronoun"],
     "for": "kids",
     "source": "https://www.bbc.co.uk/bitesize/topics/zwwp8mn/articles/zp937p3"
+  },
+  {
+    "id": "books-and-stories-049",
+    "category": "books-and-stories",
+    "difficulty": 1,
+    "question": "In the fairy tale, what does Jack swap the family cow for?",
+    "correct": "Magic beans",
+    "wrong": ["A magic lamp", "A golden egg", "A bag of gold"],
+    "source": "https://en.wikipedia.org/wiki/Jack_and_the_Beanstalk"
+  },
+  {
+    "id": "books-and-stories-050",
+    "category": "books-and-stories",
+    "difficulty": 1,
+    "question": "What does Goldilocks eat up at the three bears' house?",
+    "correct": "Porridge",
+    "wrong": ["Pancakes", "Gingerbread", "Jelly"],
+    "fact": "In the oldest version she isn't a little girl at all, but a bad old woman.",
+    "source": "https://en.wikipedia.org/wiki/Goldilocks_and_the_Three_Bears"
+  },
+  {
+    "id": "books-and-stories-051",
+    "category": "books-and-stories",
+    "difficulty": 1,
+    "question": "Which wooden puppet has a nose that grows when he tells a lie?",
+    "correct": "Pinocchio",
+    "wrong": ["Woody", "Mr Punch", "Geppetto"],
+    "fact": "His story was written in Italy, in the 1880s.",
+    "source": "https://en.wikipedia.org/wiki/Pinocchio"
+  },
+  {
+    "id": "books-and-stories-052",
+    "category": "books-and-stories",
+    "difficulty": 1,
+    "question": "What kind of animal is Winnie-the-Pooh's gloomy friend Eeyore?",
+    "correct": "A donkey",
+    "wrong": ["A cow", "A goat", "A rabbit"],
+    "fact": "His tail comes off, and Christopher Robin has to pin it back on.",
+    "source": "https://en.wikipedia.org/wiki/Eeyore"
+  },
+  {
+    "id": "books-and-stories-053",
+    "category": "books-and-stories",
+    "difficulty": 1,
+    "question": "Who does Little Red Riding Hood find in her grandmother's bed?",
+    "correct": "The wolf",
+    "wrong": ["A bear", "A troll", "The woodcutter"],
+    "source": "https://en.wikipedia.org/wiki/Little_Red_Riding_Hood"
+  },
+  {
+    "id": "books-and-stories-054",
+    "category": "books-and-stories",
+    "difficulty": 1,
+    "question": "In Judith Kerr's book, who comes to tea and eats all the food in the house?",
+    "correct": "A tiger",
+    "wrong": ["A crocodile", "An elephant", "A dragon"],
+    "fact": "She made the story up for her little girl, after a trip to the zoo.",
+    "source": "https://en.wikipedia.org/wiki/The_Tiger_Who_Came_to_Tea"
+  },
+  {
+    "id": "books-and-stories-055",
+    "category": "books-and-stories",
+    "difficulty": 1,
+    "question": "What does the Very Hungry Caterpillar eat on Monday?",
+    "correct": "One apple",
+    "wrong": ["Two pears", "Three plums", "Four strawberries"],
+    "fact": "The pages have real holes in them, where he has eaten his way through.",
+    "source": "https://en.wikipedia.org/wiki/The_Very_Hungry_Caterpillar"
+  },
+  {
+    "id": "books-and-stories-056",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "Whose garden does Peter Rabbit get chased out of?",
+    "correct": "Mr McGregor's",
+    "wrong": ["Farmer Giles's", "Mr Toad's", "Mr Bumble's"],
+    "fact": "Peter loses his jacket and shoes there, and Mr McGregor uses them to dress a scarecrow.",
+    "source": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"
+  },
+  {
+    "id": "books-and-stories-057",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "In the legend, who proved he was king by pulling a sword out of a stone?",
+    "correct": "Arthur",
+    "wrong": ["Lancelot", "Merlin", "Gawain"],
+    "source": "https://en.wikipedia.org/wiki/Excalibur"
+  },
+  {
+    "id": "books-and-stories-058",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "What does Oliver Twist ask for more of in the workhouse?",
+    "correct": "Gruel",
+    "wrong": ["Bread", "Cabbage", "Mutton stew"],
+    "fact": "The hungry boys drew lots to decide who would ask, and Oliver lost.",
+    "source": "https://en.wikipedia.org/wiki/Oliver_Twist"
+  },
+  {
+    "id": "books-and-stories-059",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "In Greek myth, what did Medusa have on her head instead of hair?",
+    "correct": "Snakes",
+    "wrong": ["Thorns", "Feathers", "Seaweed"],
+    "fact": "Anyone who looked at her was turned to stone.",
+    "source": "https://en.wikipedia.org/wiki/Medusa"
+  },
+  {
+    "id": "books-and-stories-060",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "Which of the Mr Men has very long, bendy arms?",
+    "correct": "Mr Tickle",
+    "wrong": ["Mr Bump", "Mr Greedy", "Mr Strong"],
+    "fact": "He was the first of the Mr Men, in 1971.",
+    "source": "https://en.wikipedia.org/wiki/Mr._Tickle"
+  },
+  {
+    "id": "books-and-stories-061",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "Who wrote about Noddy, the Famous Five and the Secret Seven?",
+    "correct": "Enid Blyton",
+    "wrong": ["Beatrix Potter", "Roald Dahl", "A. A. Milne"],
+    "fact": "In some years she wrote as many as fifty books.",
+    "source": "https://en.wikipedia.org/wiki/Enid_Blyton"
+  },
+  {
+    "id": "books-and-stories-062",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "What did Biggles do, in the books by Captain W. E. Johns?",
+    "correct": "Fly aeroplanes",
+    "wrong": ["Drive trains", "Race motor cars", "Command submarines"],
+    "for": "grandparents",
+    "fact": "The author once tried to turn Lawrence of Arabia away from the RAF, for giving a false name.",
+    "source": "https://en.wikipedia.org/wiki/Biggles"
+  },
+  {
+    "id": "books-and-stories-063",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "What is Horrid Henry's little brother called?",
+    "correct": "Perfect Peter",
+    "wrong": ["Rude Ralph", "Aerobic Al", "Beefy Bert"],
+    "for": "kids",
+    "fact": "Henry likes to call him a worm.",
+    "source": "https://en.wikipedia.org/wiki/Horrid_Henry"
+  },
+  {
+    "id": "books-and-stories-064",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "In the book by Jules Verne, who sets off round the world to win a bet?",
+    "correct": "Phileas Fogg",
+    "wrong": ["Captain Nemo", "Robinson Crusoe", "Allan Quatermain"],
+    "fact": "He bet £20,000 that he could do it in eighty days.",
+    "source": "https://en.wikipedia.org/wiki/Phileas_Fogg"
+  },
+  {
+    "id": "books-and-stories-065",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "What does Don Quixote charge at, thinking that they are giants?",
+    "correct": "Windmills",
+    "wrong": ["Church towers", "Oak trees", "Haystacks"],
+    "fact": "People who fight imaginary enemies are still said to be tilting at windmills.",
+    "source": "https://en.wikipedia.org/wiki/Don_Quixote"
+  },
+  {
+    "id": "books-and-stories-066",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "Which book begins on a bright cold day in April, as the clocks are striking thirteen?",
+    "correct": "Nineteen Eighty-Four",
+    "wrong": ["Brave New World", "Lord of the Flies", "The Time Machine"],
+    "fact": "Its Room 101 was named after a meeting room at the BBC.",
+    "source": "https://en.wikiquote.org/wiki/Nineteen_Eighty-Four"
+  },
+  {
+    "id": "books-and-stories-067",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "What is the favourite food of Desperate Dan, in the Dandy?",
+    "correct": "Cow pie",
+    "wrong": ["Bangers and mash", "Jam roly-poly", "Spinach"],
+    "for": "grandparents",
+    "fact": "It has the horns sticking out of it. Dan is so tough that he shaves with a blowtorch.",
+    "source": "https://en.wikipedia.org/wiki/Desperate_Dan"
+  },
+  {
+    "id": "books-and-stories-068",
+    "category": "books-and-stories",
+    "difficulty": 3,
+    "question": "What is the robot called in The Wild Robot?",
+    "correct": "Roz",
+    "wrong": ["Brightbill", "Fink", "Pinktail"],
+    "for": "kids",
+    "fact": "Brightbill is the baby goose that she looks after.",
+    "source": "https://en.wikipedia.org/wiki/The_Wild_Robot"
+  },
+  {
+    "id": "books-and-stories-069",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "What colour are Dorothy's magic shoes in the book of The Wizard of Oz?",
+    "correct": "Silver",
+    "wrong": ["Red", "Green", "Gold"],
+    "fact": "The film made them ruby red to show off its bright new Technicolor.",
+    "source": "https://en.wikipedia.org/wiki/Ruby_slippers"
+  },
+  {
+    "id": "books-and-stories-070",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "What do the tiny people of Lilliput quarrel about, in Gulliver's Travels?",
+    "correct": "How to break an egg",
+    "wrong": ["How to butter bread", "When to go to bed", "What to call the Moon"],
+    "fact": "Should it be the big end or the little end? Computer scientists have borrowed the words.",
+    "source": "https://en.wikipedia.org/wiki/Lilliput_and_Blefuscu"
+  },
+  {
+    "id": "books-and-stories-071",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "Which school did Billy Bunter go to?",
+    "correct": "Greyfriars",
+    "wrong": ["St Trinian's", "St Custard's", "St Clare's"],
+    "for": "grandparents",
+    "fact": "He was always waiting for a postal order, and it hardly ever came.",
+    "source": "https://en.wikipedia.org/wiki/Billy_Bunter"
+  },
+  {
+    "id": "books-and-stories-072",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "In which village does Rupert Bear live?",
+    "correct": "Nutwood",
+    "wrong": ["Trumpton", "Toytown", "Greendale"],
+    "for": "grandparents",
+    "fact": "He first appeared in the Daily Express, in 1920.",
+    "source": "https://en.wikipedia.org/wiki/Rupert_Bear"
+  },
+  {
+    "id": "books-and-stories-073",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "Which girl in the Just William books says she will scream and scream until she is sick?",
+    "correct": "Violet Elizabeth Bott",
+    "wrong": ["Ethel Brown", "Bessie Bunter", "Milly-Molly-Mandy"],
+    "for": "grandparents",
+    "fact": "She says it with a lisp: I'll thcream and thcream till I'm thick.",
+    "source": "https://en.wikipedia.org/wiki/Violet_Elizabeth_Bott"
+  },
+  {
+    "id": "books-and-stories-074",
+    "category": "books-and-stories",
+    "difficulty": 4,
+    "question": "What is the name of Tom's band in the Tom Gates books?",
+    "correct": "DogZombies",
+    "wrong": ["Löded Diper", "The Wrinklies", "The Fossils"],
+    "for": "kids",
+    "fact": "The Fossils and the Wrinklies are what he calls his grandparents.",
+    "source": "https://en.wikipedia.org/wiki/Tom_Gates"
+  },
+  {
+    "id": "books-and-stories-075",
+    "category": "books-and-stories",
+    "difficulty": 5,
+    "question": "In Greek myth, what was the name of Odysseus's faithful old dog?",
+    "correct": "Argos",
+    "wrong": ["Cerberus", "Sirius", "Laelaps"],
+    "fact": "After twenty years apart, and in disguise, his master came home. The dog knew him at once.",
+    "source": "https://en.wikipedia.org/wiki/Argos_(dog)"
+  },
+  {
+    "id": "books-and-stories-076",
+    "category": "books-and-stories",
+    "difficulty": 5,
+    "question": "In Murder Most Unladylike, who solves the mysteries with Daisy Wells?",
+    "correct": "Hazel Wong",
+    "wrong": ["Kitty Freebody", "Lavinia Temple", "Beanie Martineau"],
+    "for": "kids",
+    "fact": "They are at boarding school together in the 1930s, and they run their own detective society.",
+    "source": "https://en.wikipedia.org/wiki/Murder_Most_Unladylike"
   }
 ]

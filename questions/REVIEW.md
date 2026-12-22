@@ -1,6 +1,6 @@
 # Every question, to skim
 
-663 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+691 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
@@ -30,6 +30,13 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Who scares the Gruffalo away at the end of the story?<br><sub>The mouse says his favourite food is gruffalo crumble.</sub> | **The mouse** | The fox · The owl · The snake | [003](https://en.wikipedia.org/wiki/The_Gruffalo) |
 | Who loses a glass slipper at the ball? | **Cinderella** | Snow White · Rapunzel · Sleeping Beauty | [004](https://en.wikipedia.org/wiki/Cinderella) |
 | What does the third little pig build his house from? | **Bricks** | Straw · Sticks · Mud | [005](https://en.wikipedia.org/wiki/The_Three_Little_Pigs) |
+| In the fairy tale, what does Jack swap the family cow for? | **Magic beans** | A magic lamp · A golden egg · A bag of gold | [049](https://en.wikipedia.org/wiki/Jack_and_the_Beanstalk) |
+| What does Goldilocks eat up at the three bears' house?<br><sub>In the oldest version she isn't a little girl at all, but a bad old woman.</sub> | **Porridge** | Pancakes · Gingerbread · Jelly | [050](https://en.wikipedia.org/wiki/Goldilocks_and_the_Three_Bears) |
+| Which wooden puppet has a nose that grows when he tells a lie?<br><sub>His story was written in Italy, in the 1880s.</sub> | **Pinocchio** | Woody · Mr Punch · Geppetto | [051](https://en.wikipedia.org/wiki/Pinocchio) |
+| What kind of animal is Winnie-the-Pooh's gloomy friend Eeyore?<br><sub>His tail comes off, and Christopher Robin has to pin it back on.</sub> | **A donkey** | A cow · A goat · A rabbit | [052](https://en.wikipedia.org/wiki/Eeyore) |
+| Who does Little Red Riding Hood find in her grandmother's bed? | **The wolf** | A bear · A troll · The woodcutter | [053](https://en.wikipedia.org/wiki/Little_Red_Riding_Hood) |
+| In Judith Kerr's book, who comes to tea and eats all the food in the house?<br><sub>She made the story up for her little girl, after a trip to the zoo.</sub> | **A tiger** | A crocodile · An elephant · A dragon | [054](https://en.wikipedia.org/wiki/The_Tiger_Who_Came_to_Tea) |
+| What does the Very Hungry Caterpillar eat on Monday?<br><sub>The pages have real holes in them, where he has eaten his way through.</sub> | **One apple** | Two pears · Three plums · Four strawberries | [055](https://en.wikipedia.org/wiki/The_Very_Hungry_Caterpillar) |
 
 ### Books and stories 2: most adults get it
 
@@ -40,6 +47,14 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | What is Scrooge's first name in A Christmas Carol? | **Ebenezer** | Jacob · Bob · Silas | [008](https://en.wikipedia.org/wiki/Ebenezer_Scrooge) |
 | Which doctor shares rooms with Sherlock Holmes in Baker Street?<br><sub>Their address is 221B Baker Street.</sub> | **Dr Watson** | Dr Jekyll · Dr Dolittle · Dr Foster | [009](https://en.wikipedia.org/wiki/Dr._Watson) |
 | What has the crocodile in Peter Pan swallowed, that goes tick tock?<br><sub>It also ate Captain Hook's hand, and would like the rest of him.</sub> | **A clock** | A bomb · A music box · A drum | [010](https://en.wikipedia.org/wiki/Captain_Hook) |
+| Whose garden does Peter Rabbit get chased out of?<br><sub>Peter loses his jacket and shoes there, and Mr McGregor uses them to dress a scarecrow.</sub> | **Mr McGregor's** | Farmer Giles's · Mr Toad's · Mr Bumble's | [056](https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit) |
+| In the legend, who proved he was king by pulling a sword out of a stone? | **Arthur** | Lancelot · Merlin · Gawain | [057](https://en.wikipedia.org/wiki/Excalibur) |
+| What does Oliver Twist ask for more of in the workhouse?<br><sub>The hungry boys drew lots to decide who would ask, and Oliver lost.</sub> | **Gruel** | Bread · Cabbage · Mutton stew | [058](https://en.wikipedia.org/wiki/Oliver_Twist) |
+| In Greek myth, what did Medusa have on her head instead of hair?<br><sub>Anyone who looked at her was turned to stone.</sub> | **Snakes** | Thorns · Feathers · Seaweed | [059](https://en.wikipedia.org/wiki/Medusa) |
+| Which of the Mr Men has very long, bendy arms?<br><sub>He was the first of the Mr Men, in 1971.</sub> | **Mr Tickle** | Mr Bump · Mr Greedy · Mr Strong | [060](https://en.wikipedia.org/wiki/Mr._Tickle) |
+| Who wrote about Noddy, the Famous Five and the Secret Seven?<br><sub>In some years she wrote as many as fifty books.</sub> | **Enid Blyton** | Beatrix Potter · Roald Dahl · A. A. Milne | [061](https://en.wikipedia.org/wiki/Enid_Blyton) |
+| 👵 What did Biggles do, in the books by Captain W. E. Johns?<br><sub>The author once tried to turn Lawrence of Arabia away from the RAF, for giving a false name.</sub> | **Fly aeroplanes** | Drive trains · Race motor cars · Command submarines | [062](https://en.wikipedia.org/wiki/Biggles) |
+| 🧒 What is Horrid Henry's little brother called?<br><sub>Henry likes to call him a worm.</sub> | **Perfect Peter** | Rude Ralph · Aerobic Al · Beefy Bert | [063](https://en.wikipedia.org/wiki/Horrid_Henry) |
 
 ### Books and stories 3: a good pub quiz question
 
@@ -55,6 +70,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In Greek myth, seeds from which fruit tied Persephone to the underworld?<br><sub>She has to spend a third of every year down there, and that is when we have winter.</sub> | **Pomegranate** | Fig · Grape · Apple | [028](https://en.wikipedia.org/wiki/Persephone) |
 | In The Hitchhiker's Guide to the Galaxy, what is the answer to everything?<br><sub>A computer called Deep Thought takes seven and a half million years to work it out.</sub> | **42** | 7 · 101 · 99 | [029](https://en.wikipedia.org/wiki/Phrases_from_The_Hitchhiker's_Guide_to_the_Galaxy) |
 | 🧒 What is Greg's best friend called in Diary of a Wimpy Kid?<br><sub>Rodrick and Manny are his brothers.</sub> | **Rowley** | Rodrick · Manny · Fregley | [030](https://en.wikipedia.org/wiki/Diary_of_a_Wimpy_Kid) |
+| In the book by Jules Verne, who sets off round the world to win a bet?<br><sub>He bet £20,000 that he could do it in eighty days.</sub> | **Phileas Fogg** | Captain Nemo · Robinson Crusoe · Allan Quatermain | [064](https://en.wikipedia.org/wiki/Phileas_Fogg) |
+| What does Don Quixote charge at, thinking that they are giants?<br><sub>People who fight imaginary enemies are still said to be tilting at windmills.</sub> | **Windmills** | Church towers · Oak trees · Haystacks | [065](https://en.wikipedia.org/wiki/Don_Quixote) |
+| Which book begins on a bright cold day in April, as the clocks are striking thirteen?<br><sub>Its Room 101 was named after a meeting room at the BBC.</sub> | **Nineteen Eighty-Four** | Brave New World · Lord of the Flies · The Time Machine | [066](https://en.wikiquote.org/wiki/Nineteen_Eighty-Four) |
+| 👵 What is the favourite food of Desperate Dan, in the Dandy?<br><sub>It has the horns sticking out of it. Dan is so tough that he shaves with a blowtorch.</sub> | **Cow pie** | Bangers and mash · Jam roly-poly · Spinach | [067](https://en.wikipedia.org/wiki/Desperate_Dan) |
+| 🧒 What is the robot called in The Wild Robot?<br><sub>Brightbill is the baby goose that she looks after.</sub> | **Roz** | Brightbill · Fink · Pinktail | [068](https://en.wikipedia.org/wiki/The_Wild_Robot) |
 
 ### Books and stories 4: hard
 
@@ -77,6 +97,12 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 When he isn't a superhero, what is Captain Underpants's job?<br><sub>Two of his pupils hypnotised him.</sub> | **Head teacher** | School caretaker · Policeman · Fireman | [040](https://en.wikipedia.org/wiki/Captain_Underpants) |
 | 🧒 Who is the leader of the Bad Guys in the books by Aaron Blabey? | **Mr Wolf** | Mr Snake · Mr Shark · Mr Piranha | [041](https://en.wikipedia.org/wiki/The_Bad_Guys_%28book_series%29) |
 | 🧒 In phonics, what is the name for two letters that make one sound, like sh?<br><sub>Three letters that make one sound, like igh, are a trigraph.</sub> | **A digraph** | A syllable · A trigraph · An adverb | [042](https://en.wikipedia.org/wiki/Digraph_%28orthography%29) |
+| What colour are Dorothy's magic shoes in the book of The Wizard of Oz?<br><sub>The film made them ruby red to show off its bright new Technicolor.</sub> | **Silver** | Red · Green · Gold | [069](https://en.wikipedia.org/wiki/Ruby_slippers) |
+| What do the tiny people of Lilliput quarrel about, in Gulliver's Travels?<br><sub>Should it be the big end or the little end? Computer scientists have borrowed the words.</sub> | **How to break an egg** | How to butter bread · When to go to bed · What to call the Moon | [070](https://en.wikipedia.org/wiki/Lilliput_and_Blefuscu) |
+| 👵 Which school did Billy Bunter go to?<br><sub>He was always waiting for a postal order, and it hardly ever came.</sub> | **Greyfriars** | St Trinian's · St Custard's · St Clare's | [071](https://en.wikipedia.org/wiki/Billy_Bunter) |
+| 👵 In which village does Rupert Bear live?<br><sub>He first appeared in the Daily Express, in 1920.</sub> | **Nutwood** | Trumpton · Toytown · Greendale | [072](https://en.wikipedia.org/wiki/Rupert_Bear) |
+| 👵 Which girl in the Just William books says she will scream and scream until she is sick?<br><sub>She says it with a lisp: I'll thcream and thcream till I'm thick.</sub> | **Violet Elizabeth Bott** | Ethel Brown · Bessie Bunter · Milly-Molly-Mandy | [073](https://en.wikipedia.org/wiki/Violet_Elizabeth_Bott) |
+| 🧒 What is the name of Tom's band in the Tom Gates books?<br><sub>The Fossils and the Wrinklies are what he calls his grandparents.</sub> | **DogZombies** | Löded Diper · The Wrinklies · The Fossils | [074](https://en.wikipedia.org/wiki/Tom_Gates) |
 
 ### Books and stories 5: one or two teams in the room
 
@@ -93,6 +119,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 In which girls' comic were the Four Marys? | **Bunty** | Jackie · Judy · Tammy | [046](https://en.wikipedia.org/wiki/Bunty) |
 | 🧒 In Harry Potter, what animal is Hermione's Patronus?<br><sub>It is J. K. Rowling's favourite animal.</sub> | **An otter** | A stag · A hare · A swan | [047](https://en.wikipedia.org/wiki/Hermione_Granger) |
 | 🧒 Last night, we ate pizza. At school, what do they call the words Last night? | **A fronted adverbial** | A subordinate clause · A split infinitive · A relative pronoun | [048](https://www.bbc.co.uk/bitesize/topics/zwwp8mn/articles/zp937p3) |
+| In Greek myth, what was the name of Odysseus's faithful old dog?<br><sub>After twenty years apart, and in disguise, his master came home. The dog knew him at once.</sub> | **Argos** | Cerberus · Sirius · Laelaps | [075](https://en.wikipedia.org/wiki/Argos_%28dog%29) |
+| 🧒 In Murder Most Unladylike, who solves the mysteries with Daisy Wells?<br><sub>They are at boarding school together in the 1930s, and they run their own detective society.</sub> | **Hazel Wong** | Kitty Freebody · Lavinia Temple · Beanie Martineau | [076](https://en.wikipedia.org/wiki/Murder_Most_Unladylike) |
 
 ## Christmas films
 
