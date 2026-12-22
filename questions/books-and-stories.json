@@ -756,5 +756,27 @@
     "for": "kids",
     "fact": "They are at boarding school together in the 1930s, and they run their own detective society.",
     "source": "https://en.wikipedia.org/wiki/Murder_Most_Unladylike"
+  },
+  {
+    "id": "books-and-stories-901",
+    "category": "books-and-stories",
+    "difficulty": 1,
+    "question": "Which storybook rabbit is this?",
+    "picture": "peter-rabbit.webp",
+    "correct": "Peter Rabbit",
+    "wrong": ["The White Rabbit", "Benjamin Bunny", "Thumper"],
+    "fact": "His father was put in a pie by Mrs McGregor.",
+    "source": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"
+  },
+  {
+    "id": "books-and-stories-902",
+    "category": "books-and-stories",
+    "difficulty": 2,
+    "question": "In which book does this cat come and go, and leave its grin behind?",
+    "picture": "cheshire-cat.webp",
+    "correct": "Alice in Wonderland",
+    "wrong": ["The Jungle Book", "Peter Pan", "The Wind in the Willows"],
+    "fact": "It is the Cheshire Cat, drawn by John Tenniel.",
+    "source": "https://en.wikipedia.org/wiki/Cheshire_Cat"
   }
 ]

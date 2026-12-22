@@ -1181,5 +1181,136 @@
     "for": "kids",
     "fact": "It comes from the Italian for stubborn.",
     "source": "https://en.wikipedia.org/wiki/Ostinato"
+  },
+  {
+    "id": "music-901",
+    "category": "music",
+    "difficulty": 1,
+    "question": "Which band made this zebra crossing famous?",
+    "picture": "abbey-road.webp",
+    "correct": "The Beatles",
+    "wrong": ["Queen", "The Rolling Stones", "Oasis"],
+    "fact": "It is on Abbey Road in London, and has been a listed structure since 2010.",
+    "source": "https://en.wikipedia.org/wiki/Abbey_Road"
+  },
+  {
+    "id": "music-902",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Which composer is this?",
+    "picture": "beethoven.webp",
+    "correct": "Beethoven",
+    "wrong": ["Mozart", "Bach", "Handel"],
+    "fact": "He sat for this in 1820, when he could hear almost nothing.",
+    "source": "https://en.wikipedia.org/wiki/Joseph_Karl_Stieler"
+  },
+  {
+    "id": "music-903",
+    "category": "music",
+    "difficulty": 2,
+    "question": "In which country would you be most likely to hear this played?",
+    "picture": "alphorn.webp",
+    "correct": "Switzerland",
+    "wrong": ["Spain", "Scotland", "Greece"],
+    "fact": "It is an alphorn. Herders in the mountains called to each other with it.",
+    "source": "https://en.wikipedia.org/wiki/Alphorn"
+  },
+  {
+    "id": "music-904",
+    "category": "music",
+    "difficulty": 3,
+    "question": "What is this instrument called?",
+    "picture": "glockenspiel.webp",
+    "correct": "A glockenspiel",
+    "wrong": ["A xylophone", "A dulcimer", "A harpsichord"],
+    "fact": "Its bars are metal. The bars of a xylophone are wood.",
+    "source": "https://en.wikipedia.org/wiki/Glockenspiel"
+  },
+  {
+    "id": "music-905",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Which instrument is this?",
+    "picture": "sitar.webp",
+    "correct": "A sitar",
+    "wrong": ["A banjo", "A balalaika", "A lute"],
+    "fact": "George Harrison played one on Norwegian Wood.",
+    "source": "https://en.wikipedia.org/wiki/Sitar"
+  },
+  {
+    "id": "music-906",
+    "category": "music",
+    "difficulty": 4,
+    "question": "How do you play this instrument?",
+    "picture": "theremin.webp",
+    "correct": "Without touching it",
+    "wrong": ["With a bow", "By blowing into it", "With your feet"],
+    "fact": "It is a theremin. One hand near an aerial sets the note, and the other sets how loud it is.",
+    "source": "https://en.wikipedia.org/wiki/Theremin"
+  },
+  {
+    "id": "music-907",
+    "category": "music",
+    "difficulty": 5,
+    "question": "What is this instrument called?",
+    "picture": "hurdy-gurdy.webp",
+    "correct": "A hurdy-gurdy",
+    "wrong": ["A psaltery", "A zither", "A spinet"],
+    "fact": "You turn a handle, and a wheel rubs the strings like a bow that never ends.",
+    "source": "https://en.wikipedia.org/wiki/Hurdy-gurdy"
+  },
+  {
+    "id": "music-908",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Which instrument is this?",
+    "music": "didgeridoo.mp3",
+    "correct": "A didgeridoo",
+    "wrong": ["A bagpipe", "A tuba", "A foghorn"],
+    "fact": "Players breathe in through the nose while they blow, so that the sound never stops.",
+    "source": "https://en.wikipedia.org/wiki/Didgeridoo"
+  },
+  {
+    "id": "music-909",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Which instrument is this?",
+    "music": "harpsichord.mp3",
+    "correct": "A harpsichord",
+    "wrong": ["A harp", "A church organ", "An accordion"],
+    "fact": "Its keys pluck the strings. The keys of a piano hit them.",
+    "source": "https://en.wikipedia.org/wiki/Harpsichord"
+  },
+  {
+    "id": "music-910",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Which instrument is this?",
+    "music": "sitar.mp3",
+    "correct": "A sitar",
+    "wrong": ["A banjo", "A harp", "A ukulele"],
+    "source": "https://en.wikipedia.org/wiki/Sitar"
+  },
+  {
+    "id": "music-911",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Which instrument is this?",
+    "music": "theremin.mp3",
+    "correct": "A theremin",
+    "wrong": ["A violin", "A musical saw", "A clarinet"],
+    "fact": "The player never touches it. Two hands move in the air beside two aerials.",
+    "source": "https://en.wikipedia.org/wiki/Theremin"
+  },
+  {
+    "id": "music-912",
+    "category": "music",
+    "difficulty": 5,
+    "question": "Benjamin Franklin invented this instrument. What is it made of?",
+    "music": "glass-harmonica.mp3",
+    "correct": "Glass bowls",
+    "wrong": ["Silver spoons", "Copper pipes", "Saw blades"],
+    "fact": "It is a glass harmonica. You touch the bowls with wet fingers as they turn.",
+    "source": "https://en.wikipedia.org/wiki/Glass_harmonica"
   }
 ]

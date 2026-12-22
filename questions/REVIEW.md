@@ -1,8 +1,10 @@
 # Every question, to skim
 
-790 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+870 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
+
+52 are about a picture (🖼️) and 28 about a clip (🎵). They are only asked in a picture round or a music round. Click the mark to see it or hear it; [CREDITS.md](CREDITS.md) says whose it is.
 
 Don't edit this page: `node scripts/make-review.mjs` makes it from the question files. To strike or change a question, find its id in `questions/<category>.json`; [README.md](README.md) says how.
 
@@ -37,6 +39,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Who does Little Red Riding Hood find in her grandmother's bed? | **The wolf** | A bear · A troll · The woodcutter | [053](https://en.wikipedia.org/wiki/Little_Red_Riding_Hood) |
 | In Judith Kerr's book, who comes to tea and eats all the food in the house?<br><sub>She made the story up for her little girl, after a trip to the zoo.</sub> | **A tiger** | A crocodile · An elephant · A dragon | [054](https://en.wikipedia.org/wiki/The_Tiger_Who_Came_to_Tea) |
 | What does the Very Hungry Caterpillar eat on Monday?<br><sub>The pages have real holes in them, where he has eaten his way through.</sub> | **One apple** | Two pears · Three plums · Four strawberries | [055](https://en.wikipedia.org/wiki/The_Very_Hungry_Caterpillar) |
+| [🖼️](media/peter-rabbit.webp) Which storybook rabbit is this?<br><sub>His father was put in a pie by Mrs McGregor.</sub> | **Peter Rabbit** | The White Rabbit · Benjamin Bunny · Thumper | [901](https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit) |
 
 ### Books and stories 2: most adults get it
 
@@ -55,6 +58,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Who wrote about Noddy, the Famous Five and the Secret Seven?<br><sub>In some years she wrote as many as fifty books.</sub> | **Enid Blyton** | Beatrix Potter · Roald Dahl · A. A. Milne | [061](https://en.wikipedia.org/wiki/Enid_Blyton) |
 | 👵 What did Biggles do, in the books by Captain W. E. Johns?<br><sub>The author once tried to turn Lawrence of Arabia away from the RAF, for giving a false name.</sub> | **Fly aeroplanes** | Drive trains · Race motor cars · Command submarines | [062](https://en.wikipedia.org/wiki/Biggles) |
 | 🧒 What is Horrid Henry's little brother called?<br><sub>Henry likes to call him a worm.</sub> | **Perfect Peter** | Rude Ralph · Aerobic Al · Beefy Bert | [063](https://en.wikipedia.org/wiki/Horrid_Henry) |
+| [🖼️](media/cheshire-cat.webp) In which book does this cat come and go, and leave its grin behind?<br><sub>It is the Cheshire Cat, drawn by John Tenniel.</sub> | **Alice in Wonderland** | The Jungle Book · Peter Pan · The Wind in the Willows | [902](https://en.wikipedia.org/wiki/Cheshire_Cat) |
 
 ### Books and stories 3: a good pub quiz question
 
@@ -153,6 +157,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In It's a Wonderful Life, what does it mean every time a bell rings?<br><sub>The film had a new kind of fake snow. Before it, films used cornflakes, which crunched too loudly.</sub> | **An angel gets his wings** | A child has been born · A wish has come true · A sinner is forgiven | [033](https://en.wikipedia.org/wiki/It's_a_Wonderful_Life) |
 | In Love Actually, how does Mark silently tell Juliet that he loves her?<br><sub>In the film's school play, the director's daughter was a lobster.</sub> | **With words on big cards** | With a note in a cracker · With a message in the snow · With a text on her phone | [034](https://en.wikipedia.org/wiki/Love_Actually) |
 | 🧒 In Arthur Christmas, which present for a girl called Gwen gets left behind by mistake?<br><sub>Arthur sets off to deliver it with his grandad, in the old wooden sleigh.</sub> | **A bicycle** | A doll's house · A guitar · A skateboard | [035](https://en.wikipedia.org/wiki/Arthur_Christmas) |
+| [🖼️](media/culkin.webp) Which Christmas film made this man famous when he was ten?<br><sub>He is Macaulay Culkin, who was Kevin. The film came out in 1990.</sub> | **Home Alone** | Elf · The Santa Clause · Jingle All the Way | [901](https://en.wikipedia.org/wiki/Macaulay_Culkin) |
 
 ### Christmas films 3: a good pub quiz question
 
@@ -166,6 +171,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Who sings and dances alongside Bing Crosby in the 1954 film White Christmas?<br><sub>Fred Astaire had turned the part down, and Donald O'Connor fell ill.</sub> | **Danny Kaye** | Fred Astaire · Donald O'Connor · Gene Kelly | [036](https://en.wikipedia.org/wiki/White_Christmas_%28film%29) |
 | 🧒 In the cartoon film Klaus, what is Jesper's job in the cold northern town?<br><sub>He has to post 6,000 letters in a year, in a town where nobody writes any.</sub> | **Postman** | Teacher · Policeman · Fisherman | [037](https://en.wikipedia.org/wiki/Klaus_%28film%29) |
 | 🧒 In The Snowman and the Snowdog, what does the Snowdog have for ears?<br><sub>They are odd ones. His nose is a satsuma.</sub> | **Socks** | Gloves · Leaves · Slippers | [038](https://channel4.com/press/news/snowman-and-snowdog-press-pack) |
+| [🖼️](media/plaza-hotel.webp) In which Christmas film does a boy stay at this New York hotel by himself?<br><sub>It is the Plaza Hotel, on the edge of Central Park.</sub> | **Home Alone 2** | Miracle on 34th Street · Scrooged · Elf | [902](https://en.wikipedia.org/wiki/Plaza_Hotel) |
 
 ### Christmas films 4: hard
 
@@ -179,6 +185,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Which future star was the little girl in the 1947 film Miracle on 34th Street?<br><sub>She was eight. As a grown-up, she was Maria in West Side Story.</sub> | **Natalie Wood** | Elizabeth Taylor · Shirley Temple · Hayley Mills | [039](https://en.wikipedia.org/wiki/Natalie_Wood) |
 | 🧒 In the 2018 cartoon film The Grinch, what does he call his very fat reindeer?<br><sub>Fred turns out to have a family, so the Grinch lets him go home with them.</sub> | **Fred** | Gus · Boris · Kevin | [040](https://en.wikipedia.org/wiki/The_Grinch_%28film%29) |
 | 🧒 In the first Nativity! film, what is the name of the very childish classroom assistant?<br><sub>He is the head teacher's nephew, and he was looking for a job.</sub> | **Mr Poppy** | Mr Shakespeare · Mr Maddens · Mr Peterson | [041](https://en.wikipedia.org/wiki/Nativity!_%28film%29) |
+| [🖼️](media/fox-plaza.webp) Which film takes place in this Los Angeles tower on Christmas Eve?<br><sub>It is Fox Plaza, which plays the Nakatomi Plaza. It was still being built when they filmed there.</sub> | **Die Hard** | Lethal Weapon · Gremlins · Batman Returns | [903](https://en.wikipedia.org/wiki/Die_Hard) |
 
 ### Christmas films 5: one or two teams in the room
 
@@ -190,6 +197,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Who stars as a magazine food writer in Christmas in Connecticut, from 1945?<br><sub>Her character's famous recipes really come from a friend who is a chef.</sub> | **Barbara Stanwyck** | Katharine Hepburn · Bette Davis · Rosalind Russell | [024](https://en.wikipedia.org/wiki/Christmas_in_Connecticut) |
 | In which year was the oldest known film of A Christmas Carol made?<br><sub>It was a British silent film called Scrooge, or, Marley's Ghost.</sub> | **1901** | 1888 · 1915 · 1927 | [025](https://en.wikipedia.org/wiki/Scrooge,_or,_Marley%27s_Ghost) |
 | 🧒 In the cartoon film That Christmas, what is Bill's job in the seaside town?<br><sub>It comes from books by Richard Curtis, who made Love Actually too.</sub> | **Lighthouse keeper** | Lifeboat captain · Ice cream seller · Harbour master | [042](https://en.wikipedia.org/wiki/That_Christmas) |
+| [🖼️](media/christmas-story-house.webp) Which American Christmas film was shot at this house in Cleveland, Ohio?<br><sub>A fan of the film bought the house, and opened it as a museum in 2006.</sub> | **A Christmas Story** | Deck the Halls · Christmas with the Kranks · The Family Stone | [904](https://en.wikipedia.org/wiki/A_Christmas_Story_House) |
 
 ## Christmas food
 
@@ -207,6 +215,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | What usually holds the walls of a gingerbread house together?<br><sub>German bakers began to make them after the story of Hansel and Gretel came out.</sub> | **Icing** | Jam · Butter · Custard | [028](https://en.wikipedia.org/wiki/Gingerbread_house) |
 | A sprig of which plant usually goes on top of a Christmas pudding? | **Holly** | Mistletoe · Ivy · Fir | [029](https://en.wikipedia.org/wiki/Christmas_pudding) |
 | At Christmas dinner in Britain, what do people pour over their roast potatoes? | **Gravy** | Custard · Vinegar · Salad cream | [030](https://en.wikipedia.org/wiki/Christmas_dinner) |
+| [🖼️](media/candy-cane.webp) What is this sweet called? | **A candy cane** | A sherbet dip · A gobstopper · A toffee apple | [901](https://en.wikipedia.org/wiki/Candy_cane) |
+| [🖼️](media/brussels-sprouts.webp) Which vegetable is this?<br><sub>They grow up the side of one tall, thick stalk, dozens at a time.</sub> | **Brussels sprouts** | Peas · Broccoli · Lettuces | [902](https://en.wikipedia.org/wiki/Brussels_sprout) |
 
 ### Christmas food 2: most adults get it
 
@@ -222,6 +232,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which herb goes with onion in the best-known stuffing for a Christmas roast?<br><sub>Paxo stuffing was thought up by a butcher near Manchester in 1901.</sub> | **Sage** | Mint · Dill · Basil | [033](https://en.wikipedia.org/wiki/Stuffing) |
 | In the film Elf, what does the hero tip all over his spaghetti at dinner?<br><sub>He says that the four main food groups are candy, candy canes, candy corn and syrup.</sub> | **Maple syrup** | Tomato ketchup · Gravy · Hot custard | [034](https://www.dallasobserver.com/food-drink/we-tried-buddy-the-elfs-spaghetti-and-maple-syrup-18163523/) |
 | 👵 Which Christmas chocolates used to have a soldier and a lady in old-fashioned dress on the tin?<br><sub>They were called Major Quality and Miss Sweetly.</sub> | **Quality Street** | Roses · Milk Tray · All Gold | [035](https://en.wikipedia.org/wiki/Quality_Street_%28confectionery%29) |
+| [🖼️](media/panettone.webp) Which country does this Christmas cake come from?<br><sub>It is a panettone, from Milan.</sub> | **Italy** | France · Spain · Germany | [903](https://en.wikipedia.org/wiki/Panettone) |
+| [🖼️](media/yule-log.webp) What is this Christmas cake called?<br><sub>In France it is a bûche de Noël, and that means a Christmas log.</sub> | **A yule log** | A Battenberg · A Dundee cake · A Black Forest gateau | [904](https://en.wikipedia.org/wiki/Yule_log_%28cake%29) |
 
 ### Christmas food 3: a good pub quiz question
 
@@ -234,6 +246,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | What do people traditionally make on Stir-up Sunday?<br><sub>It is the last Sunday before Advent.</sub> | **Christmas pudding** | Gingerbread · Mince pies · Cranberry sauce | [015](https://en.wikipedia.org/wiki/Stir-up_Sunday) |
 | The head of which animal was carried in to Christmas feasts, and has its own old carol?<br><sub>The Queen's College in Oxford has a Boar's Head dinner every year.</sub> | **A boar** | A stag · A ram · An ox | [036](https://en.wikipedia.org/wiki/Boar's_Head_Carol) |
 | 👵 Which yellow drink do you mix with lemonade to make a Snowball?<br><sub>It is Dutch, and is made from eggs, sugar and brandy.</sub> | **Advocaat** | Limoncello · Ginger wine · Galliano | [037](https://en.wikipedia.org/wiki/Snowball_%28cocktail%29) |
+| [🖼️](media/stollen.webp) Which country does this Christmas cake come from?<br><sub>It is a stollen. Every December, Dresden parades a giant one through the streets.</sub> | **Germany** | Denmark · Poland · Hungary | [905](https://en.wikipedia.org/wiki/Stollen) |
 
 ### Christmas food 4: hard
 
@@ -274,6 +287,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In the carol Little Donkey, who is the donkey carrying to Bethlehem?<br><sub>It sounds like an old carol, but it was written in 1959.</sub> | **Mary** | A king · A shepherd · An angel | [028](https://en.wikipedia.org/wiki/Little_Donkey) |
 | In We Wish You a Merry Christmas, what do the singers ask somebody to bring them?<br><sub>In spite of its name, it didn't always have figs in it.</sub> | **Figgy pudding** | Hot chocolate · Mince pies · Roast turkey | [029](https://en.wikipedia.org/wiki/We_Wish_You_a_Merry_Christmas) |
 | In the carol The Holly and the Ivy, which of the trees in the wood bears the crown? | **The holly** | The ivy · The oak · The fir | [030](https://en.wikipedia.org/wiki/The_Holly_and_the_Ivy) |
+| [🎵](media/jingle-bells.mp3) Which Christmas song is this? | **Jingle Bells** | Deck the Halls · Frosty the Snowman · Winter Wonderland | [901](https://en.wikipedia.org/wiki/Jingle_Bells) |
+| [🎵](media/we-wish-you.mp3) What does this song wish you, besides a merry Christmas?<br><sub>It goes on to ask for figgy pudding, and to say that nobody will leave until they get some.</sub> | **A happy New Year** | A good night · A long life · Lots of presents | [902](https://en.wikipedia.org/wiki/We_Wish_You_a_Merry_Christmas) |
+| [🎵](media/silent-night.mp3) Which carol is this? | **Silent Night** | Away in a Manger · The First Noel · Once in Royal David's City | [903](https://en.wikipedia.org/wiki/Silent_Night) |
 
 ### Christmas music 2: most adults get it
 
@@ -289,6 +305,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which ballet begins at a party on Christmas Eve?<br><sub>When it opened in 1892, it wasn't a success.</sub> | **The Nutcracker** | Swan Lake · Giselle · Coppélia | [033](https://en.wikipedia.org/wiki/The_Nutcracker) |
 | Who had the Christmas number one in 1988 with Mistletoe and Wine?<br><sub>The song came from a musical of The Little Match Girl.</sub> | **Cliff Richard** | Shakin' Stevens · Paul McCartney · Chris Rea | [034](https://en.wikipedia.org/wiki/Mistletoe_and_Wine) |
 | 🧒 What food did LadBaby sing about in their Christmas number ones?<br><sub>They had five Christmas number ones in a row. The Beatles had four altogether.</sub> | **Sausage rolls** | Mince pies · Fish and chips · Brussels sprouts | [035](https://en.wikipedia.org/wiki/LadBaby) |
+| [🎵](media/deck-the-halls.mp3) What are you told to deck the halls with, in this song?<br><sub>The tune is Welsh, and was first a song for the New Year.</sub> | **Boughs of holly** | Paper chains · Sprigs of mistletoe · Strings of lights | [904](https://en.wikipedia.org/wiki/Deck_the_Halls) |
+| [🎵](media/good-king-wenceslas.mp3) In this carol, what lay round about, deep and crisp and even? | **The snow** | The frost · The holly · The mud | [905](https://en.wikipedia.org/wiki/Good_King_Wenceslas) |
+| [🎵](media/o-come-all-ye-faithful.mp3) Which carol is this?<br><sub>Its Latin name is Adeste Fideles.</sub> | **O Come, All Ye Faithful** | Joy to the World · Hark! The Herald · Good King Wenceslas | [906](https://en.wikipedia.org/wiki/O_Come,_All_Ye_Faithful) |
 
 ### Christmas music 3: a good pub quiz question
 
@@ -301,6 +320,10 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In which country was Silent Night first sung, in 1818?<br><sub>It was first sung in the village church at Oberndorf, near Salzburg.</sub> | **Austria** | Germany · Switzerland · Norway | [015](https://en.wikipedia.org/wiki/Silent_Night) |
 | 👵 Who took Mary's Boy Child to number one at Christmas in 1957?<br><sub>Boney M. took it back to number one at Christmas in 1978.</sub> | **Harry Belafonte** | Nat King Cole · Johnny Mathis · Perry Como | [036](https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones) |
 | 🧒 Sparkle and Shine is a song from which Christmas film?<br><sub>The film was later made into a musical for the stage.</sub> | **Nativity!** | Arthur Christmas · The Grinch · The Polar Express | [037](https://en.wikipedia.org/wiki/Nativity!_The_Musical) |
+| [🎵](media/joy-to-the-world.mp3) Which carol is this? | **Joy to the World** | O Come, All Ye Faithful · While Shepherds Watched · I Saw Three Ships | [907](https://en.wikipedia.org/wiki/Joy_to_the_World) |
+| 👵 [🎵](media/o-christmas-tree.mp3) A political song goes to the same tune as this one. Which?<br><sub>The tune is German, and the Labour Party sings The Red Flag to it.</sub> | **The Red Flag** | Jerusalem · Land of Hope and Glory · The Internationale | [908](https://en.wikipedia.org/wiki/The_Red_Flag) |
+| [🎵](media/the-first-noel.mp3) Who were the first to hear the news, in this carol?<br><sub>It is The First Noel, and it may have come from Cornwall.</sub> | **Poor shepherds** | Three kings · The innkeepers · Little children | [909](https://en.wikipedia.org/wiki/The_First_Noel) |
+| [🎵](media/ding-dong-merrily.mp3) Which word do you sing for the long run of notes in this carol?<br><sub>It is Ding Dong Merrily on High, and the tune is an old French dance.</sub> | **Gloria** | Hallelujah · Hosanna · Noel | [910](https://en.wikipedia.org/wiki/Ding_Dong_Merrily_on_High) |
 
 ### Christmas music 4: hard
 
@@ -313,6 +336,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Have Yourself a Merry Little Christmas was first sung in which film?<br><sub>Judy Garland sang it, in 1944, after asking for happier words.</sub> | **Meet Me in St. Louis** | It's a Wonderful Life · Miracle on 34th Street · The Wizard of Oz | [020](https://en.wikipedia.org/wiki/Have_Yourself_a_Merry_Little_Christmas) |
 | In 1965, two astronauts played Jingle Bells in space. One had bells. What did the other play?<br><sub>First they reported something odd, flying low from north to south.</sub> | **A harmonica** | A ukulele · A tin whistle · A kazoo | [038](https://en.wikipedia.org/wiki/Jingle_Bells) |
 | 👵 Which singing sisters had a British hit with Little Drummer Boy in 1959?<br><sub>Babs and Teddie were twins. Joy had the same birthday, three years earlier.</sub> | **The Beverley Sisters** | The Andrews Sisters · The McGuire Sisters · The Kaye Sisters | [039](https://en.wikipedia.org/wiki/The_Little_Drummer_Boy) |
+| [🎵](media/god-rest-ye-merry.mp3) In A Christmas Carol, a boy sings this through the keyhole to Scrooge. What is it?<br><sub>Scrooge picks up a ruler, and the boy runs away.</sub> | **God Rest Ye Merry, Gentlemen** | The Holly and the Ivy · Here We Come A-Wassailing · The Coventry Carol | [911](https://en.wikipedia.org/wiki/God_Rest_Ye_Merry,_Gentlemen) |
+| [🎵](media/hark-the-herald.mp3) Which carol is this?<br><sub>The words are by Charles Wesley. His first line was Hark, how all the welkin rings.</sub> | **Hark! The Herald Angels Sing** | O Come, All Ye Faithful · Once in Royal David's City · See, Amid the Winter's Snow | [912](https://en.wikipedia.org/wiki/Hark!_The_Herald_Angels_Sing) |
+| [🎵](media/we-three-kings.mp3) In which country was this carol written?<br><sub>We Three Kings was written in 1857, by a clergyman in New York.</sub> | **The United States** | England · Germany · Ireland | [913](https://en.wikipedia.org/wiki/We_Three_Kings) |
 
 ### Christmas music 5: one or two teams in the room
 
@@ -324,6 +350,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | The tune of Good King Wenceslas began as a medieval song about what?<br><sub>Its Latin name means: the blooming time is here.</sub> | **Spring** | Harvest · Sailing · Hunting | [024](https://en.wikipedia.org/wiki/Good_King_Wenceslas) |
 | Which cathedral held the first Nine Lessons and Carols, on Christmas Eve 1880?<br><sub>The cathedral was still being built, so it was held in a temporary wooden building.</sub> | **Truro** | Canterbury · Exeter · Winchester | [025](https://en.wikipedia.org/wiki/Nine_Lessons_and_Carols) |
 | 👵 Who had the Christmas number one in 1955, with Christmas Alphabet?<br><sub>It was the first Christmas number one that was about Christmas.</sub> | **Dickie Valentine** | Frankie Vaughan · David Whitfield · Ronnie Hilton | [040](https://en.wikipedia.org/wiki/Christmas_Alphabet) |
+| [🎵](media/carol-of-the-bells.mp3) This carol began as a Ukrainian song. Which bird was it about?<br><sub>It is the Carol of the Bells. The swallow flew in to promise a good year.</sub> | **A swallow** | A nightingale · A robin · A goose | [914](https://en.wikipedia.org/wiki/Carol_of_the_Bells) |
 
 ## Christmas traditions
 
@@ -341,6 +368,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | What can you usually find in a Christmas cracker, to wear on your head?<br><sub>Funny hats at this time of year may go right back to the Romans.</sub> | **A paper crown** | A woolly hat · A pirate's hat · A curly wig | [028](https://en.wikipedia.org/wiki/Christmas_cracker) |
 | What do people wear for Save the Children's special day every December?<br><sub>The slogan is: Make the world better with a sweater.</sub> | **A Christmas jumper** | A red nose · Odd socks · Their pyjamas | [029](https://en.wikipedia.org/wiki/Christmas_jumper) |
 | At the pantomime, somebody says, Oh no it isn't! What do you shout back?<br><sub>By custom, the good fairy and the villain come on from opposite sides of the stage.</sub> | **Oh yes it is!** | He's behind you! · Bah, humbug! · Hip hip hooray! | [030](https://en.wikipedia.org/wiki/Pantomime) |
+| [🖼️](media/reindeer.webp) Which animal is this?<br><sub>Reindeer are the only deer whose females grow antlers too.</sub> | **A reindeer** | A moose · A fallow deer · A mountain goat | [901](https://en.wikipedia.org/wiki/Reindeer) |
+| [🖼️](media/holly.webp) Which prickly Christmas plant is this?<br><sub>Only the female trees have berries.</sub> | **Holly** | Ivy · Mistletoe · A thistle | [902](https://en.wikipedia.org/wiki/Ilex_aquifolium) |
+| [🎵](media/auld-lang-syne.mp3) When do people link arms and sing this?<br><sub>It is Auld Lang Syne, and Robert Burns wrote it down.</sub> | **At New Year** | On Bonfire Night · At Easter · On Pancake Day | [908](https://en.wikipedia.org/wiki/Auld_Lang_Syne) |
 
 ### Christmas traditions 2: most adults get it
 
@@ -356,6 +386,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which Christmas plant from Mexico has bright red leaves that look like petals?<br><sub>The Aztecs grew it, and used it as a medicine.</sub> | **Poinsettia** | Cyclamen · Holly · Geranium | [033](https://en.wikipedia.org/wiki/Poinsettia) |
 | 👵 If you gave the postman a Christmas box in the old days, what did he get?<br><sub>Samuel Pepys mentions the custom in his diary, in 1663.</sub> | **A tip** | A telling-off · An empty crate · A lift home | [034](https://en.wikipedia.org/wiki/Boxing_Day) |
 | 🧒 In the Nativity story, which angel tells Mary that she is going to have a baby? | **Gabriel** | Michael · Raphael · Uriel | [035](https://en.wikipedia.org/wiki/Gabriel) |
+| [🖼️](media/poinsettia.webp) Which Christmas plant is this?<br><sub>The red parts are leaves. The flowers are the little yellow dots in the middle.</sub> | **A poinsettia** | An amaryllis · A cyclamen · A Christmas cactus | [903](https://en.wikipedia.org/wiki/Poinsettia) |
 
 ### Christmas traditions 3: a good pub quiz question
 
@@ -368,6 +399,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Who tracks Father Christmas on his journey round the world every Christmas Eve?<br><sub>It has done so every year since 1955.</sub> | **NORAD** | NASA · Interpol · UNESCO | [015](https://en.wikipedia.org/wiki/NORAD_Tracks_Santa) |
 | 👵 In which decade did England's Football League last have a big day of matches on Christmas Day?<br><sub>Teams often played each other on Christmas Day, and then again the day after.</sub> | **The 1950s** | The 1910s · The 1930s · The 1970s | [036](https://www.90min.com/posts/the-last-time-football-was-played-christmas-day-england) |
 | 🧒 At a Christingle service, what does the orange stand for?<br><sub>The candle in it stands for Jesus, the Light of the World.</sub> | **The world** | The Sun · The star · The stable | [037](https://en.wikipedia.org/wiki/Christingle) |
+| [🖼️](media/gavle-goat.webp) A Swedish town builds this straw goat every Advent. What do vandals often do to it?<br><sub>The first one, in 1966, was burnt down on New Year's Eve.</sub> | **Burn it down** | Steal its horns · Paint it pink · Push it into the river | [904](https://en.wikipedia.org/wiki/G%C3%A4vle_goat) |
+| [🖼️](media/christmas-pyramid.webp) What makes this German Christmas decoration turn round?<br><sub>It is a Christmas pyramid. Warm air rises from the candles and pushes the paddles on top.</sub> | **The heat of its candles** | Clockwork · A music box · A magnet | [905](https://en.wikipedia.org/wiki/Christmas_pyramid) |
 
 ### Christmas traditions 4: hard
 
@@ -381,6 +414,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In Caracas, in Venezuela, how did people traditionally go to early church at Christmas time?<br><sub>Children hung a string out of the window, tied to a toe, for the skaters to tug.</sub> | **On roller skates** | On donkeys · In cable cars · On stilts | [038](https://www.latinpost.com/articles/4882/20131217/christmas-latin-christmas-caracas-venezuela-venezuela-misas-de-aguinaldo-roller-skating-on-christmas.htm) |
 | What is gunfire, which British Army officers serve to soldiers in bed on Christmas Day?<br><sub>On Anzac Day, Australian soldiers have it with black coffee instead of tea.</sub> | **Tea with rum** | Cocoa with brandy · Porridge with whisky · Coffee with gin | [039](https://en.wikipedia.org/wiki/Gunfire_%28drink%29) |
 | 👵 In which year was the Queen's Christmas message first shown on television?<br><sub>She read it in the library at Sandringham.</sub> | **1957** | 1952 · 1954 · 1961 | [040](https://en.wikipedia.org/wiki/Royal_Christmas_Message) |
+| [🖼️](media/pohutukawa.webp) This tree flowers in December. Which country calls it its Christmas tree?<br><sub>It is the pōhutukawa, and its red flowers are out in time for a summer Christmas.</sub> | **New Zealand** | South Africa · Argentina · Australia | [906](https://en.wikipedia.org/wiki/P%C5%8Dhutukawa) |
 
 ### Christmas traditions 5: one or two teams in the room
 
@@ -391,6 +425,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Finland's name for Father Christmas is Joulupukki. What does it mean, word for word? | **Christmas goat** | Winter grandfather · Snow king · Gift bringer | [023](https://en.wikipedia.org/wiki/Joulupukki) |
 | In Catalonia, what do children hit with sticks at Christmas until it poos out sweets?<br><sub>It is called the Tió de Nadal. The children keep it warm under a blanket.</sub> | **A log** | A pumpkin · A straw donkey · A snowman | [024](https://en.wikipedia.org/wiki/Ti%C3%B3_de_Nadal) |
 | The Peter Pan Cup is a Christmas Day race in London's Hyde Park. What is the sport?<br><sub>J. M. Barrie, who wrote Peter Pan, presented the first cup.</sub> | **Swimming** | Rowing · Running · Cycling | [025](https://en.wikipedia.org/wiki/Serpentine_%28lake%29) |
+| [🖼️](media/nast-santa.webp) Thomas Nast drew this Santa in 1881. Which symbol did he also make famous?<br><sub>He was a cartoonist, and the Santa we all picture today began with his drawings.</sub> | **The Republican elephant** | The Michelin Man · The dove of peace · The Olympic rings | [907](https://en.wikipedia.org/wiki/Thomas_Nast) |
 
 ## Films
 
@@ -512,6 +547,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 For which job around the house did people use a mangle?<br><sub>You turned a handle, and two rollers squeezed the water out.</sub> | **Doing the washing** | Beating the carpets · Making the butter · Lighting the fire | [075](https://en.wikipedia.org/wiki/Mangle_%28machine%29) |
 | 🧒 In Victorian schools, what did children write on and then wipe clean?<br><sub>Nearly every school in the world had them then.</sub> | **Slates** | Wax tablets · Papyrus · Parchment | [076](https://en.wikipedia.org/wiki/Slate_%28writing%29) |
 | 🧒 In the Second World War, what were children sent from the cities to the country called?<br><sub>They had labels round their necks. That gave Michael Bond the idea for Paddington Bear's label.</sub> | **Evacuees** | Land girls · Boarders · Wardens | [077](https://en.wikipedia.org/wiki/Paddington_Bear) |
+| [🖼️](media/penny-black.webp) Who is on this stamp, the first in the world?<br><sub>It is the Penny Black, from 1840.</sub> | **Queen Victoria** | Queen Anne · Queen Mary · Florence Nightingale | [901](https://en.wikipedia.org/wiki/Penny_Black) |
+| [🖼️](media/terracotta-army.webp) In which country was this army of clay soldiers found?<br><sub>Farmers who were digging a well found it in 1974.</sub> | **China** | Mongolia · India · Vietnam | [902](https://en.wikipedia.org/wiki/Terracotta_Army) |
+| [🎵](media/dial-up.mp3) You often heard this at home in the 1990s. What were you waiting for?<br><sub>It is a modem, calling another computer over the telephone.</sub> | **The internet** | The television to warm up · A video to rewind · A taxi | [907](https://en.wikipedia.org/wiki/Dial-up_Internet_access) |
 
 ### History 3: a good pub quiz question
 
@@ -534,6 +572,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which of these is named after a Viking king?<br><sub>He was Harald Bluetooth, King of Denmark. The logo is his initials, in runes.</sub> | **Bluetooth** | Volvo · Nokia · Ikea | [079](https://en.wikipedia.org/wiki/Bluetooth) |
 | 👵 In the Second World War, where did families put an Anderson shelter?<br><sub>It could hold six people. After the war, many were turned into garden sheds.</sub> | **In the garden** | In the attic · Under the stairs · In the kitchen | [080](https://en.wikipedia.org/wiki/Anderson_shelter) |
 | 🧒 Which food did Samuel Pepys bury in a garden to save it from the Great Fire of London?<br><sub>It was Parmesan, from Italy. He wrote about it in his diary.</sub> | **Cheese** | Ham · Honey · Butter | [081](https://en.wikipedia.org/wiki/Samuel_Pepys) |
+| [🖼️](media/enigma.webp) What did the Germans use this machine for in the war?<br><sub>It is an Enigma machine. Bletchley Park read many of its messages.</sub> | **Writing in secret code** | Forging banknotes · Listening for aeroplanes · Working out wages | [903](https://en.wikipedia.org/wiki/Enigma_machine) |
+| [🖼️](media/the-scream.webp) Who painted this?<br><sub>It is The Scream, from 1893. He painted it more than once.</sub> | **Edvard Munch** | Vincent van Gogh · Salvador Dalí · Gustav Klimt | [904](https://en.wikipedia.org/wiki/The_Scream) |
 
 ### History 4: hard
 
@@ -563,6 +603,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which Roman emperor's nickname means little boot?<br><sub>His father's soldiers gave it to him when he was a small boy.</sub> | **Caligula** | Nero · Claudius · Augustus | [082](https://en.wikipedia.org/wiki/Caligula) |
 | In 1783, a hot-air balloon took up a sheep, a duck and which other animal?<br><sub>The King and Queen of France watched. The sheep was called Climb-to-the-Sky.</sub> | **A cockerel** | A rabbit · A goat · A piglet | [083](https://en.wikipedia.org/wiki/Montgolfier_brothers) |
 | 🧒 Rich Romans had a hypocaust at home. What was it?<br><sub>Hot air from a fire flowed under the floor, and sometimes through pipes in the walls too.</sub> | **Underfloor heating** | A cold swimming pool · A wine cellar · A private chapel | [084](https://en.wikipedia.org/wiki/Hypocaust) |
+| [🖼️](media/sutton-hoo.webp) This is a copy of a helmet from the ship burial at Sutton Hoo. Which county is that in?<br><sub>The real one was found in 1939, in hundreds of pieces.</sub> | **Suffolk** | Kent · Northumberland · Lincolnshire | [905](https://en.wikipedia.org/wiki/Sutton_Hoo) |
 
 ### History 5: one or two teams in the room
 
@@ -586,6 +627,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | How did the Incas keep a record of numbers?<br><sub>The strings were called quipu, and their colours had a meaning too.</sub> | **With knots in string** | With beads in a jar · With ink on bark · With marks on clay | [085](https://en.wikipedia.org/wiki/Quipu) |
 | Which African empire did the very rich king Mansa Musa rule in the 1320s?<br><sub>Some writers say he gave away so much gold in Cairo that gold lost some of its value there.</sub> | **Mali** | Benin · Ethiopia · Zimbabwe | [086](https://en.wikipedia.org/wiki/Mansa_Musa) |
 | What was Cleopatra's first language?<br><sub>She learned Egyptian as well, which nobody else in her family is known to have done.</sub> | **Greek** | Egyptian · Latin · Arabic | [087](https://en.wikipedia.org/wiki/Cleopatra) |
+| [🖼️](media/lewis-chessmen.webp) These chess pieces were found on the Isle of Lewis. What are most of them made of?<br><sub>They are from the 12th century, and were probably carved in Norway.</sub> | **Walrus ivory** | Reindeer antler · Boxwood · Marble | [906](https://en.wikipedia.org/wiki/Lewis_chessmen) |
 
 ## Music
 
@@ -623,6 +665,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Who lives in a pineapple under the sea, in a TV theme song? | **SpongeBob SquarePants** | Fireman Sam · Peppa Pig · Captain Barnacles | [051](https://en.wikipedia.org/wiki/SpongeBob_SquarePants_theme_song) |
 | Which singer's fans are called Swifties? | **Taylor Swift** | Adele · Dua Lipa · Harry Styles | [052](https://en.wikipedia.org/wiki/Swifties) |
 | In the song, what kind of animal is Nellie, who packs her trunk and leaves the circus?<br><sub>The beat is about the right speed for giving heart massage, so it helps to teach first aid.</sub> | **An elephant** | A lion · A monkey · A horse | [053](https://en.wikipedia.org/wiki/Nellie_the_Elephant) |
+| [🖼️](media/abbey-road.webp) Which band made this zebra crossing famous?<br><sub>It is on Abbey Road in London, and has been a listed structure since 2010.</sub> | **The Beatles** | Queen · The Rolling Stones · Oasis | [901](https://en.wikipedia.org/wiki/Abbey_Road) |
 
 ### Music 2: most adults get it
 
@@ -660,6 +703,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 What does the K stand for in K-pop?<br><sub>A K-pop song, Gangnam Style, was the first YouTube video to be watched a billion times.</sub> | **Korean** | Kids · King · Karaoke | [078](https://en.wikipedia.org/wiki/K-pop) |
 | 🧒 Which actor sings Steve's Lava Chicken in A Minecraft Movie?<br><sub>The song is only 34 seconds long.</sub> | **Jack Black** | Jason Momoa · Chris Pratt · Dwayne Johnson | [079](https://en.wikipedia.org/wiki/Steve%27s_Lava_Chicken) |
 | 🧒 Which song from KPop Demon Hunters got to number one in the UK in 2025? | **Golden** | Soda Pop · Your Idol · Takedown | [080](https://en.wikipedia.org/wiki/Golden_%28Huntrix_song%29) |
+| [🖼️](media/beethoven.webp) Which composer is this?<br><sub>He sat for this in 1820, when he could hear almost nothing.</sub> | **Beethoven** | Mozart · Bach · Handel | [902](https://en.wikipedia.org/wiki/Joseph_Karl_Stieler) |
+| [🖼️](media/alphorn.webp) In which country would you be most likely to hear this played?<br><sub>It is an alphorn. Herders in the mountains called to each other with it.</sub> | **Switzerland** | Spain · Scotland · Greece | [903](https://en.wikipedia.org/wiki/Alphorn) |
+| [🎵](media/didgeridoo.mp3) Which instrument is this?<br><sub>Players breathe in through the nose while they blow, so that the sound never stops.</sub> | **A didgeridoo** | A bagpipe · A tuba · A foghorn | [908](https://en.wikipedia.org/wiki/Didgeridoo) |
 
 ### Music 3: a good pub quiz question
 
@@ -685,6 +731,10 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Which instrument did Acker Bilk play on Stranger on the Shore?<br><sub>The crew of Apollo 10 took a tape of it on their mission to the Moon.</sub> | **The clarinet** | The trumpet · The trombone · The saxophone | [092](https://en.wikipedia.org/wiki/Stranger_on_the_Shore) |
 | 🧒 At school, what are the coloured plastic tubes that you hit to play different notes called?<br><sub>Their inventor got the idea while he was cutting up cardboard tubes for recycling.</sub> | **Boomwhackers** | Chime bars · Kazoos · Whirly tubes | [093](https://en.wikipedia.org/wiki/Boomwhacker) |
 | 🧒 In Encanto, which of the family sings Surface Pressure?<br><sub>Her magic gift is being super strong.</sub> | **Luisa** | Isabela · Mirabel · Dolores | [094](https://en.wikipedia.org/wiki/Surface_Pressure) |
+| [🖼️](media/glockenspiel.webp) What is this instrument called?<br><sub>Its bars are metal. The bars of a xylophone are wood.</sub> | **A glockenspiel** | A xylophone · A dulcimer · A harpsichord | [904](https://en.wikipedia.org/wiki/Glockenspiel) |
+| [🖼️](media/sitar.webp) Which instrument is this?<br><sub>George Harrison played one on Norwegian Wood.</sub> | **A sitar** | A banjo · A balalaika · A lute | [905](https://en.wikipedia.org/wiki/Sitar) |
+| [🎵](media/harpsichord.mp3) Which instrument is this?<br><sub>Its keys pluck the strings. The keys of a piano hit them.</sub> | **A harpsichord** | A harp · A church organ · An accordion | [909](https://en.wikipedia.org/wiki/Harpsichord) |
+| [🎵](media/sitar.mp3) Which instrument is this? | **A sitar** | A banjo · A harp · A ukulele | [910](https://en.wikipedia.org/wiki/Sitar) |
 
 ### Music 4: hard
 
@@ -712,6 +762,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 Which note lasts for as long as four crotchets?<br><sub>Americans just call it a whole note.</sub> | **A semibreve** | A minim · A quaver · A semiquaver | [108](https://en.wikipedia.org/wiki/Whole_note) |
 | 🧒 Which number does Taylor Swift think of as lucky?<br><sub>Her birthday is on 13 December.</sub> | **13** | 7 · 22 · 99 | [109](https://en.wikipedia.org/wiki/13_%28number%29) |
 | 🧒 What is the name of the giant crab who sings Shiny in Moana?<br><sub>The song was partly inspired by David Bowie.</sub> | **Tamatoa** | Maui · Heihei · Te Kā | [110](https://en.wikipedia.org/wiki/Shiny_%28Moana_song%29) |
+| [🖼️](media/theremin.webp) How do you play this instrument?<br><sub>It is a theremin. One hand near an aerial sets the note, and the other sets how loud it is.</sub> | **Without touching it** | With a bow · By blowing into it · With your feet | [906](https://en.wikipedia.org/wiki/Theremin) |
+| [🎵](media/theremin.mp3) Which instrument is this?<br><sub>The player never touches it. Two hands move in the air beside two aerials.</sub> | **A theremin** | A violin · A musical saw · A clarinet | [911](https://en.wikipedia.org/wiki/Theremin) |
 
 ### Music 5: one or two teams in the room
 
@@ -731,6 +783,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Who had the first number one in the UK singles chart, in 1952?<br><sub>The song was Here in My Heart. Twenty years later, he played a singer in The Godfather.</sub> | **Al Martino** | Frankie Laine · Perry Como · Nat King Cole | [116](https://en.wikipedia.org/wiki/Here_in_My_Heart) |
 | 👵 Which radio request show had With a Song in My Heart as its signature tune?<br><sub>Two of its presenters, Cliff Michelmore and Jean Metcalfe, met on the show and got married.</sub> | **Family Favourites** | Housewives' Choice · Workers' Playtime · Children's Favourites | [117](https://en.wikipedia.org/wiki/Family_Favourites) |
 | 🧒 In music, what do you call a short pattern that is played over and over again?<br><sub>It comes from the Italian for stubborn.</sub> | **An ostinato** | A cadenza · An arpeggio · A coda | [118](https://en.wikipedia.org/wiki/Ostinato) |
+| [🖼️](media/hurdy-gurdy.webp) What is this instrument called?<br><sub>You turn a handle, and a wheel rubs the strings like a bow that never ends.</sub> | **A hurdy-gurdy** | A psaltery · A zither · A spinet | [907](https://en.wikipedia.org/wiki/Hurdy-gurdy) |
+| [🎵](media/glass-harmonica.mp3) Benjamin Franklin invented this instrument. What is it made of?<br><sub>It is a glass harmonica. You touch the bowls with wet fingers as they turn.</sub> | **Glass bowls** | Silver spoons · Copper pipes · Saw blades | [912](https://en.wikipedia.org/wiki/Glass_harmonica) |
 
 ## Places
 
@@ -753,6 +807,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | What are the blocks of an igloo made of?<br><sub>With only people to warm it, an igloo can be 16 degrees inside when it is minus 45 outside.</sub> | **Snow** | Clay · Wood · Stone | [042](https://en.wikipedia.org/wiki/Igloo) |
 | Where in London does the royal family stand on a balcony to wave to the crowds?<br><sub>The palace has 775 rooms, and 78 of them are bathrooms.</sub> | **Buckingham Palace** | The Tower of London · Westminster Abbey · St Paul's Cathedral | [043](https://en.wikipedia.org/wiki/Buckingham_Palace) |
 | Which country has a Great Wall that goes on for thousands of miles?<br><sub>To hold the bricks together, the builders mixed sticky rice into the mortar.</sub> | **China** | Egypt · Mexico · Russia | [044](https://en.wikipedia.org/wiki/Great_Wall_of_China) |
+| [🖼️](media/golden-gate.webp) Which city is this bridge in?<br><sub>It is the Golden Gate Bridge. Its colour is called international orange.</sub> | **San Francisco** | New York · Sydney · London | [901](https://en.wikipedia.org/wiki/Golden_Gate_Bridge) |
 
 ### Places 2: most adults get it
 
@@ -773,6 +828,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which mountains lie along the border between France and Spain?<br><sub>The tiny country of Andorra is squeezed in between the two.</sub> | **The Pyrenees** | The Alps · The Dolomites · The Carpathians | [052](https://en.wikipedia.org/wiki/Pyrenees) |
 | 👵 Ceylon tea still uses the old name of which country?<br><sub>The country changed its name in 1972. The tea kept the old one.</sub> | **Sri Lanka** | Indonesia · Malaysia · Kenya | [053](https://en.wikipedia.org/wiki/Sri_Lanka) |
 | 🧒 At which London station does a luggage trolley stick out of a wall, for Harry Potter fans?<br><sub>There is no wall between the real platforms 9 and 10. The film used platforms 4 and 5 instead.</sub> | **King's Cross** | Paddington · Euston · Waterloo | [054](https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station) |
+| [🖼️](media/st-basils.webp) In which city would you see this cathedral?<br><sub>It is Saint Basil's, built on the orders of Ivan the Terrible.</sub> | **Moscow** | Istanbul · Prague · Budapest | [902](https://en.wikipedia.org/wiki/Saint_Basil's_Cathedral) |
+| [🖼️](media/moai.webp) Which island is famous for these statues?<br><sub>They are called moai. There are hundreds of them, and nearly all have their backs to the sea.</sub> | **Easter Island** | Crete · Madagascar · Iceland | [903](https://en.wikipedia.org/wiki/Easter_Island) |
+| [🎵](media/france.mp3) Which country's national anthem is this?<br><sub>It is La Marseillaise, from 1792.</sub> | **France** | Belgium · Spain · Switzerland | [908](https://en.wikipedia.org/wiki/La_Marseillaise) |
 
 ### Places 3: a good pub quiz question
 
@@ -794,6 +852,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Which tiny English county vanished into Leicestershire in 1974, and came back in 1997?<br><sub>It has only two towns, Oakham and Uppingham.</sub> | **Rutland** | Huntingdonshire · Westmorland · Middlesex | [060](https://en.wikipedia.org/wiki/Rutland) |
 | 🧒 What is a big, looping bend in a river called?<br><sub>The word comes from the name of a very winding river in Turkey.</sub> | **A meander** | A tributary · A delta · An estuary | [061](https://en.wikipedia.org/wiki/Meander) |
 | 🧒 In which country does the Madrigal family live, in Disney's Encanto?<br><sub>Before they made it, the film-makers went there to meet its cooks, craftspeople and architects.</sub> | **Colombia** | Mexico · Peru · Spain | [062](https://en.wikipedia.org/wiki/Encanto_%28film%29) |
+| [🖼️](media/petra.webp) In which country is this, cut into the rock at Petra?<br><sub>It is called the Monastery, and there are about 800 steps up to it.</sub> | **Jordan** | Egypt · Turkey · Morocco | [904](https://en.wikipedia.org/wiki/Ad_Deir) |
+| [🖼️](media/neuschwanstein.webp) In which country is this fairy-tale castle?<br><sub>It is Neuschwanstein, built for King Ludwig II of Bavaria.</sub> | **Germany** | Austria · Switzerland · France | [905](https://en.wikipedia.org/wiki/Neuschwanstein_Castle) |
+| [🎵](media/germany.mp3) Which country's national anthem is this?<br><sub>Haydn wrote the tune, for an Austrian emperor.</sub> | **Germany** | Austria · Sweden · The Netherlands | [909](https://en.wikipedia.org/wiki/Deutschlandlied) |
 
 ### Places 4: hard
 
@@ -816,6 +877,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Which sea area in the shipping forecast had its name changed to FitzRoy in 2002?<br><sub>FitzRoy was a pioneer of weather forecasts. He was also the captain who took Charles Darwin round the world.</sub> | **Finisterre** | Heligoland · Dogger · Rockall | [069](https://en.wikipedia.org/wiki/Shipping_Forecast) |
 | 🧒 Which country has a red flag with a black, two-headed eagle on it?<br><sub>Its own name for itself, Shqipëri, is often said to mean Land of the Eagles.</sub> | **Albania** | Serbia · Montenegro · Austria | [070](https://en.wikipedia.org/wiki/Flag_of_Albania) |
 | 🧒 In a rainforest, what is the top layer called, where the tallest trees poke out?<br><sub>Eagles, bats, butterflies and some monkeys live up there.</sub> | **Emergent layer** | Canopy layer · Understorey layer · Shrub layer | [071](https://en.wikipedia.org/wiki/Rainforest) |
+| [🖼️](media/atomium.webp) In which city is this giant model of an iron crystal?<br><sub>It is the Atomium, built for the World's Fair of 1958.</sub> | **Brussels** | Berlin · Vienna · Rotterdam | [906](https://en.wikipedia.org/wiki/Atomium) |
+| [🖼️](media/angel-of-the-north.webp) Near which town does this statue stand?<br><sub>It is Antony Gormley's Angel of the North, and its wings are 54 metres across.</sub> | **Gateshead** | Middlesbrough · Doncaster · Rochdale | [907](https://en.wikipedia.org/wiki/Angel_of_the_North) |
+| [🎵](media/italy.mp3) Which country's national anthem is this? | **Italy** | Portugal · Mexico · Argentina | [910](https://en.wikipedia.org/wiki/Il_Canto_degli_Italiani) |
 
 ### Places 5: one or two teams in the room
 
@@ -851,6 +915,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which animal cuts down trees with its teeth to build a dam across a river?<br><sub>There were none left in Britain for hundreds of years, but now they are back.</sub> | **A beaver** | An otter · A badger · A hedgehog | [058](https://en.wikipedia.org/wiki/Beaver) |
 | Which of these birds can't fly?<br><sub>It can really swim, though. A gentoo penguin can reach 22 miles an hour under water.</sub> | **A penguin** | A puffin · A swan · An owl | [059](https://en.wikipedia.org/wiki/Penguin) |
 | What is the red-hot melted rock that pours out of a volcano called?<br><sub>It can be as hot as 1,200 degrees when it comes out.</sub> | **Lava** | Tar · Coal · Quicksand | [060](https://en.wikipedia.org/wiki/Lava) |
+| [🖼️](media/puffin.webp) Which bird is this?<br><sub>Its beak is only so bright in spring and summer.</sub> | **A puffin** | A penguin · A toucan · A pelican | [901](https://en.wikipedia.org/wiki/Atlantic_puffin) |
+| [🎵](media/wolf.mp3) Which animal is this? | **A wolf** | A fox · A seal · An owl | [906](https://en.wikipedia.org/wiki/Wolf) |
 
 ### Science and nature 2: most adults get it
 
@@ -870,6 +936,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | What does a camel keep in its hump?<br><sub>When a camel has used it all up, the hump goes limp and droops.</sub> | **Fat** | Water · Milk · Air | [067](https://en.wikipedia.org/wiki/Camel) |
 | 👵 How many pounds are there in a stone? | **14** | 10 · 12 · 16 | [068](https://en.wikipedia.org/wiki/Stone_%28unit%29) |
 | 🧒 What is the word for an animal that eats both plants and meat?<br><sub>A badger is one. It eats worms and big insects, and plants as well.</sub> | **An omnivore** | A herbivore · A carnivore · An insectivore | [069](https://en.wikipedia.org/wiki/Omnivore) |
+| [🎵](media/kookaburra.mp3) Which animal is this?<br><sub>It is a bird from Australia. The noise tells other birds to keep away.</sub> | **A kookaburra** | A hyena · A chimpanzee · A donkey | [907](https://en.wikipedia.org/wiki/Laughing_kookaburra) |
 
 ### Science and nature 3: a good pub quiz question
 
@@ -890,6 +957,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | What kind of animal is a slow worm?<br><sub>It has no legs, but it can shut its eyes. Snakes can't do that.</sub> | **A lizard** | A snake · A worm · An eel | [072](https://en.wikipedia.org/wiki/Common_slow_worm) |
 | 👵 If it rains on St Swithin's Day, for how many days is it supposed to go on raining?<br><sub>St Swithin asked to be buried outside his cathedral, where the rain would drip on him.</sub> | **40** | 7 · 12 · 100 | [073](https://en.wikipedia.org/wiki/St_Swithin's_Day) |
 | 🧒 What is a shape with seven sides called?<br><sub>The 50p and the 20p are both seven-sided, but their sides are slightly curved.</sub> | **A heptagon** | A hexagon · A nonagon · An octagon | [074](https://en.wikipedia.org/wiki/Heptagon) |
+| [🖼️](media/romanesco.webp) What is this vegetable called?<br><sub>Every little cone is a copy of the whole thing.</sub> | **Romanesco** | Kohlrabi · Samphire · Celeriac | [902](https://en.wikipedia.org/wiki/Romanesco_broccoli) |
+| [🖼️](media/tardigrade.webp) What do people call this tiny creature, seen here through a microscope?<br><sub>Its proper name is a tardigrade, and it has survived a trip into open space.</sub> | **A water bear** | A dust mite · A sea cow · A head louse | [903](https://en.wikipedia.org/wiki/Tardigrade) |
+| [🎵](media/tawny-owl.mp3) Which bird is this?<br><sub>The hoot is mostly the male. The female answers with a sharp kew-wick.</sub> | **A tawny owl** | A barn owl · A cuckoo · A wood pigeon | [908](https://en.wikipedia.org/wiki/Tawny_owl) |
 
 ### Science and nature 4: hard
 
@@ -918,6 +988,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Which garden plant has flat, silvery seed pods that look like coins?<br><sub>It is said to have got its name because you can see right into the pods.</sub> | **Honesty** | Lupin · Wallflower · Foxglove | [078](https://en.wikipedia.org/wiki/Lunaria_annua) |
 | 🧒 Which dinosaur had a big spike on each thumb?<br><sub>When its bones were first studied, the spike was put on its nose by mistake.</sub> | **Iguanodon** | Ankylosaurus · Diplodocus · Triceratops | [079](https://en.wikipedia.org/wiki/Iguanodon) |
 | 🧒 Which of these is a square number and a cube number as well?<br><sub>It is 8 times 8, and it is also 4 times 4 times 4.</sub> | **64** | 27 · 81 · 100 | [080](https://en.wikipedia.org/wiki/64_%28number%29) |
+| [🖼️](media/okapi.webp) Which animal is the closest living relative of this one?<br><sub>It is an okapi, from the forests of the Congo.</sub> | **The giraffe** | The zebra · The horse · The moose | [904](https://en.wikipedia.org/wiki/Okapi) |
+| [🎵](media/howler-monkey.mp3) Which animal is this?<br><sub>Its howl carries a long way, even through thick forest.</sub> | **A howler monkey** | A lion · A walrus · A crocodile | [909](https://en.wikipedia.org/wiki/Howler_monkey) |
 
 ### Science and nature 5: one or two teams in the room
 
@@ -939,6 +1011,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 Only one of these is a prime number. Which?<br><sub>51 is 3 times 17, 57 is 3 times 19, and 91 is 7 times 13.</sub> | **97** | 51 · 57 · 91 | [051](https://en.wikipedia.org/wiki/List_of_prime_numbers) |
 | Who came up with the word dinosaur, in 1842?<br><sub>It means terrible lizard. He also campaigned for what is now London's Natural History Museum.</sub> | **Richard Owen** | Charles Darwin · Gideon Mantell · William Buckland | [081](https://en.wikipedia.org/wiki/Dinosaur) |
 | 👵 Which bird did country people call a yaffle, because of its laughing call?<br><sub>Professor Yaffle, the wooden bookend in Bagpuss, was based on one.</sub> | **The green woodpecker** | The jackdaw · The collared dove · The black-headed gull | [082](https://en.wikipedia.org/wiki/European_green_woodpecker) |
+| [🖼️](media/aye-aye.webp) On which island does this animal live in the wild?<br><sub>It is an aye-aye. It taps on wood, listens for grubs, and hooks them out with one thin finger.</sub> | **Madagascar** | Borneo · Tasmania · Sri Lanka | [905](https://en.wikipedia.org/wiki/Aye-aye) |
 
 ## Screen and radio
 
@@ -961,6 +1034,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Where do the bakers do their baking in The Great British Bake Off?<br><sub>It is meant to look like a village fete.</sub> | **In a big tent** | On a boat · In a school hall · In a supermarket | [046](https://en.wikipedia.org/wiki/The_Great_British_Bake_Off) |
 | What kind of animal goes with Postman Pat to deliver the post?<br><sub>The cat is black and white, and is called Jess.</sub> | **A cat** | A dog · A parrot · A goat | [047](https://en.wikipedia.org/wiki/Postman_Pat) |
 | Who is the baby in The Simpsons?<br><sub>At the start of the programme, she goes through the till at the supermarket by mistake.</sub> | **Maggie** | Lisa · Bart · Marge | [048](https://en.wikipedia.org/wiki/Maggie_Simpson) |
+| [🖼️](media/delorean.webp) Which film turned a car like this into a time machine?<br><sub>It is a DeLorean, and it was built near Belfast.</sub> | **Back to the Future** | Ghostbusters · The Terminator · E.T. | [901](https://en.wikipedia.org/wiki/DMC_DeLorean) |
 
 ### Screen and radio 2: most adults get it
 
@@ -981,6 +1055,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Which puppet shouts Boom! Boom! whenever he has told a joke?<br><sub>His voice was copied from the actor Terry-Thomas.</sub> | **Basil Brush** | Sooty · Lenny the Lion · Orville | [056](https://en.wikipedia.org/wiki/Basil_Brush) |
 | 🧒 What kind of sea creature is SpongeBob's best friend, Patrick?<br><sub>He lives under a rock.</sub> | **A starfish** | A jellyfish · A sea urchin · A squid | [057](https://en.wikipedia.org/wiki/SpongeBob_SquarePants) |
 | 🧒 In PAW Patrol, what is the name of the boy who is in charge of the pups? | **Ryder** | Rocky · Zuma · Tracker | [058](https://en.wikipedia.org/wiki/PAW_Patrol) |
+| [🖼️](media/glenfinnan.webp) Which train crosses this bridge in the Harry Potter films?<br><sub>It is the Glenfinnan Viaduct, in the Scottish Highlands.</sub> | **The Hogwarts Express** | The Orient Express · The Polar Express · The Flying Scotsman | [902](https://en.wikipedia.org/wiki/Glenfinnan_Viaduct) |
+| [🖼️](media/hobbiton.webp) Who lives in this village in the films?<br><sub>It is Hobbiton, built on a sheep farm in New Zealand.</sub> | **Hobbits** | Ewoks · Munchkins · Oompa-Loompas | [903](https://en.wikipedia.org/wiki/Hobbiton_Movie_Set) |
 
 ### Screen and radio 3: a good pub quiz question
 
@@ -999,6 +1075,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In Life on Earth, in 1979, which wild animals played with David Attenborough?<br><sub>What he whispered to the camera about them wasn't in the script.</sub> | **Gorillas** | Orangutans · Lion cubs · Sea lions | [060](https://en.wikipedia.org/wiki/Life_on_Earth_%28TV_series%29) |
 | 👵 On April Fool's Day 1957, what did Panorama show being picked from trees?<br><sub>To grow your own, the BBC said, put a sprig of spaghetti in a tin of tomato sauce.</sub> | **Spaghetti** | Sausages · Doughnuts · Sliced bread | [061](https://en.wikipedia.org/wiki/Spaghetti-tree_hoax) |
 | 🧒 In Phineas and Ferb, what kind of animal is Perry, their pet?<br><sub>He is secretly a spy, called Agent P.</sub> | **A platypus** | A beaver · An otter · A duck | [062](https://en.wikipedia.org/wiki/Phineas_and_Ferb) |
+| [🖼️](media/highclere.webp) Which television series was filmed at this house?<br><sub>It is Highclere Castle, in Hampshire.</sub> | **Downton Abbey** | Brideshead Revisited · Upstairs, Downstairs · To the Manor Born | [904](https://en.wikipedia.org/wiki/Highclere_Castle) |
+| [🖼️](media/portmeirion.webp) Which 1960s television series was filmed in this Welsh village?<br><sub>It is Portmeirion. A giant white balloon chased anyone who tried to get away.</sub> | **The Prisoner** | Z-Cars · Thunderbirds · The Forsyte Saga | [905](https://en.wikipedia.org/wiki/Portmeirion) |
 
 ### Screen and radio 4: hard
 
@@ -1020,6 +1098,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 On Crackerjack, what prize did every runner-up take home?<br><sub>In 1961 the Queen was given some, for Prince Charles and Princess Anne.</sub> | **A pencil** | A yo-yo · A badge · A comic | [065](https://en.wikipedia.org/wiki/Crackerjack_%28TV_series%29) |
 | 👵 In the 1960s comedy Steptoe and Son, what was the name of their horse? | **Hercules** | Dobbin · Captain · Goliath | [066](https://en.wikipedia.org/wiki/List_of_Steptoe_and_Son_episodes) |
 | 🧒 In which Australian city does Bluey live?<br><sub>The people who make the programme work in Brisbane too.</sub> | **Brisbane** | Sydney · Melbourne · Perth | [067](https://en.wikipedia.org/wiki/Bluey_%28character%29) |
+| [🖼️](media/alnwick.webp) This castle was part of Hogwarts in the first Harry Potter films. What is it called?<br><sub>It is in Northumberland, and the Percy family has lived there for 700 years.</sub> | **Alnwick Castle** | Bamburgh Castle · Warwick Castle · Leeds Castle | [906](https://en.wikipedia.org/wiki/Alnwick_Castle) |
 
 ### Screen and radio 5: one or two teams in the room
 
@@ -1036,6 +1115,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In 1925, whose face was in the first clear television picture John Logie Baird sent?<br><sub>The dummy was called Stooky Bill. Its bright paint showed up better than a real face.</sub> | **A ventriloquist's dummy** | His next-door neighbour · King George V · A London policeman | [068](https://en.wikipedia.org/wiki/John_Logie_Baird) |
 | 👵 In 1953, where was the monster at the end of The Quatermass Experiment?<br><sub>Judith Kerr helped to make it. She later wrote the books about Mog the cat.</sub> | **Westminster Abbey** | St Paul's Cathedral · The Tower of London · Buckingham Palace | [069](https://en.wikipedia.org/wiki/The_Quatermass_Experiment) |
 | 🧒 In Avatar: The Last Airbender, what is the name of Aang's flying bison?<br><sub>He was drawn as a cross between a bison and a manatee.</sub> | **Appa** | Momo · Naga · Pabu | [070](https://en.wikipedia.org/wiki/Appa_%28Avatar:_The_Last_Airbender%29) |
+| [🖼️](media/skellig.webp) Luke Skywalker was hiding on this island in Star Wars. Which country is it in?<br><sub>It is Skellig Michael. Monks lived on it for hundreds of years.</sub> | **Ireland** | Norway · Iceland · Scotland | [907](https://en.wikipedia.org/wiki/Skellig_Michael) |
 
 ## Sport and games
 
@@ -1078,6 +1158,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In cricket, which country do England play for the Ashes?<br><sub>It began with a newspaper joke: English cricket had died, and its ashes would go to Australia.</sub> | **Australia** | India · New Zealand · South Africa | [050](https://en.wikipedia.org/wiki/The_Ashes) |
 | 👵 In bingo, which number is called two fat ladies?<br><sub>The number 22 is two little ducks. The players can shout back: quack, quack.</sub> | **88** | 11 · 22 · 77 | [051](https://en.wikipedia.org/wiki/List_of_British_bingo_nicknames) |
 | 🧒 In Mario Kart, which of these can you drop to make the kart behind you spin? | **A banana** | A mushroom · A coin · A star | [052](https://en.wikipedia.org/wiki/Super_Mario_Kart) |
+| [🖼️](media/bobsleigh.webp) Which country does this bobsleigh team come from?<br><sub>The first Jamaican team, in 1988, inspired the film Cool Runnings.</sub> | **Jamaica** | Brazil · South Africa · Ghana | [901](https://en.wikipedia.org/wiki/Jamaica_national_bobsleigh_team) |
 
 ### Sport and games 3: a good pub quiz question
 
@@ -1132,3 +1213,4 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which sport is played with a ball called a sliotar?<br><sub>It has a cork middle and a leather cover, and it is a little bigger than a tennis ball.</sub> | **Hurling** | Lacrosse · Shinty · Pelota | [067](https://en.wikipedia.org/wiki/Sliotar) |
 | 👵 Which British woman won the Olympic long jump in 1964, with a world record?<br><sub>She was the first British woman to win an Olympic gold medal in athletics.</sub> | **Mary Rand** | Ann Packer · Mary Peters · Dorothy Hyman | [068](https://en.wikipedia.org/wiki/Mary_Rand) |
 | 🧒 In the Sonic the Hedgehog games, what is the real name of his friend Tails?<br><sub>Say it quickly. It is a joke about miles per hour.</sub> | **Miles Prower** | Rusty Swift · Felix Brushton · Toby Foxley | [069](https://en.wikipedia.org/wiki/Tails_%28Sonic_the_Hedgehog%29) |
+| [🖼️](media/real-tennis.webp) Which sport is played on this court?<br><sub>Henry VIII loved it, and there is still a court at Hampton Court.</sub> | **Real tennis** | Squash · Fives · Pelota | [902](https://en.wikipedia.org/wiki/Real_tennis) |
