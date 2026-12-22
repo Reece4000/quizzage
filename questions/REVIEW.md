@@ -1,6 +1,6 @@
 # Every question, to skim
 
-428 questions in 11 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+456 questions in 11 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
@@ -312,6 +312,15 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | What did the Vikings sail across the sea in? | **Longships** | Submarines · Steamships · Rafts | [003](https://en.wikipedia.org/wiki/Viking_ships) |
 | What were the kings of ancient Egypt called? | **Pharaohs** | Knights · Emperors · Sultans | [004](https://en.wikipedia.org/wiki/Pharaoh) |
 | What was Florence Nightingale's job?<br><sub>She was known as the Lady with the Lamp.</sub> | **Nurse** | Teacher · Pilot · Painter | [005](https://en.wikipedia.org/wiki/Florence_Nightingale) |
+| What do you call the deep ditch round a castle, often full of water? | **A moat** | A dungeon · A drawbridge · A turret | [060](https://en.wikipedia.org/wiki/Moat) |
+| In ancient Rome, who fought in front of the crowds at the Colosseum?<br><sub>Roman writers say that it was once filled with water for a show, with swimming horses.</sub> | **Gladiators** | Pirates · Samurai · Musketeers | [061](https://en.wikipedia.org/wiki/Colosseum) |
+| In the Stone Age, where did people paint pictures of horses and bison?<br><sub>They left the shapes of their hands there too.</sub> | **On cave walls** | On castle walls · On paper · On glass | [062](https://en.wikipedia.org/wiki/Cave_painting) |
+| What picture is usually on the pirate flag called the Jolly Roger?<br><sub>Some pirates had an hourglass on theirs, to say that time was running out.</sub> | **A skull and crossbones** | A parrot and a sword · A ship and an anchor · A shark and a star | [063](https://en.wikipedia.org/wiki/Jolly_Roger) |
+| What did the Wright brothers build and fly in 1903?<br><sub>Their first flight lasted 12 seconds, and was shorter than the wings of a jumbo jet.</sub> | **An aeroplane** | A helicopter · A space rocket · A hot-air balloon | [064](https://en.wikipedia.org/wiki/Wright_Flyer) |
+| Why did the ancient Egyptians build the pyramids?<br><sub>More than a hundred of them have been found in Egypt.</sub> | **To bury their kings in** | To keep their camels in · To teach children in · To play games in | [065](https://en.wikipedia.org/wiki/Egyptian_pyramids) |
+| What did the Apollo astronauts collect on the Moon and bring home?<br><sub>They brought back 381 kilograms, on six trips. A few museums have a piece that you can touch.</sub> | **Rocks** | Plants · Shells · Bones | [066](https://en.wikipedia.org/wiki/Moon_rock) |
+| Long ago, people wrote with a quill pen. What was it made from?<br><sub>Most came from geese. Swan feathers cost more, and were used for big letters.</sub> | **A feather** | A twig · A bone · A thorn | [067](https://en.wikipedia.org/wiki/Quill) |
+| In the stories, which forest does Robin Hood live in? | **Sherwood Forest** | The New Forest · Epping Forest · The Forest of Dean | [068](https://en.wikipedia.org/wiki/Sherwood_Forest) |
 
 ### History 2: most adults get it
 
@@ -322,6 +331,15 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In which year was the Battle of Hastings? | **1066** | 966 · 1166 · 1266 | [008](https://en.wikipedia.org/wiki/Battle_of_Hastings) |
 | Who built Hadrian's Wall?<br><sub>It was 73 miles long, from one side of the country to the other.</sub> | **The Romans** | The Vikings · The Normans · The Saxons | [009](https://en.wikipedia.org/wiki/Hadrian%27s_Wall) |
 | Who was queen of the United Kingdom from 1837 to 1901?<br><sub>She was 18 when she became queen.</sub> | **Victoria** | Anne · Mary II · Elizabeth I | [010](https://en.wikipedia.org/wiki/Queen_Victoria) |
+| What was Stephenson's Rocket, built in 1829?<br><sub>It won a competition to find an engine for the railway from Liverpool to Manchester.</sub> | **A railway engine** | A hot-air balloon · A racing bicycle · A paddle steamer | [069](https://en.wikipedia.org/wiki/Stephenson%27s_Rocket) |
+| Which city was divided by a wall from 1961 to 1989?<br><sub>The wall opened early by mistake. Nobody had told the man who announced it to wait a day.</sub> | **Berlin** | Vienna · Prague · Warsaw | [070](https://en.wikipedia.org/wiki/Berlin_Wall) |
+| What colour was the world's first sticky postage stamp, sold in Britain from 1840?<br><sub>It was changed to red the next year, because the postmark was hard to see on it.</sub> | **Black** | Red · Blue · Green | [071](https://en.wikipedia.org/wiki/Penny_Black) |
+| Who was the first person to go into space, in 1961?<br><sub>He went once round the Earth. The whole trip took 108 minutes.</sub> | **Yuri Gagarin** | Neil Armstrong · John Glenn · Alan Shepard | [072](https://en.wikipedia.org/wiki/Yuri_Gagarin) |
+| Which ship took the Pilgrims from England to America in 1620?<br><sub>A baby was born on the way across, and was called Oceanus.</sub> | **The Mayflower** | The Golden Hind · The Cutty Sark · The Santa Maria | [073](https://en.wikipedia.org/wiki/Mayflower) |
+| 👵 What came off the ration in February 1953, to the joy of Britain's children?<br><sub>They came off in 1949 too, but there was such a rush on the shops that rationing came back.</sub> | **Sweets** | Bread · Butter · Sugar | [074](https://en.wikipedia.org/wiki/Rationing_in_the_United_Kingdom) |
+| 👵 For which job around the house did people use a mangle?<br><sub>You turned a handle, and two rollers squeezed the water out.</sub> | **Doing the washing** | Beating the carpets · Making the butter · Lighting the fire | [075](https://en.wikipedia.org/wiki/Mangle_%28machine%29) |
+| 🧒 In Victorian schools, what did children write on and then wipe clean?<br><sub>Nearly every school in the world had them then.</sub> | **Slates** | Wax tablets · Papyrus · Parchment | [076](https://en.wikipedia.org/wiki/Slate_%28writing%29) |
+| 🧒 In the Second World War, what were children sent from the cities to the country called?<br><sub>They had labels round their necks. That gave Michael Bond the idea for Paddington Bear's label.</sub> | **Evacuees** | Land girls · Boarders · Wardens | [077](https://en.wikipedia.org/wiki/Paddington_Bear) |
 
 ### History 3: a good pub quiz question
 
@@ -340,6 +358,10 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Whose report led to the closing of so many railway lines in the 1960s? | **Dr Beeching** | Ernest Marples · Barbara Castle · Lord Reith | [031](https://en.wikipedia.org/wiki/Richard_Beeching) |
 | 👵 What does the machine called ERNIE pick?<br><sub>It has done it since 1957.</sub> | **Premium Bond winners** | Lottery balls · Postcodes · Jury members | [032](https://en.wikipedia.org/wiki/Premium_Bonds) |
 | 🧒 When making a mummy, what did the Egyptians pull out through the nose?<br><sub>They left the heart in, because they thought it did the thinking.</sub> | **The brain** | The heart · The tongue · The lungs | [033](https://en.wikipedia.org/wiki/Mummy) |
+| Which country sold Alaska to the United States in 1867?<br><sub>The price was 7.2 million dollars, which is about two cents an acre.</sub> | **Russia** | Canada · Britain · Spain | [078](https://en.wikipedia.org/wiki/Alaska_Purchase) |
+| Which of these is named after a Viking king?<br><sub>He was Harald Bluetooth, King of Denmark. The logo is his initials, in runes.</sub> | **Bluetooth** | Volvo · Nokia · Ikea | [079](https://en.wikipedia.org/wiki/Bluetooth) |
+| 👵 In the Second World War, where did families put an Anderson shelter?<br><sub>It could hold six people. After the war, many were turned into garden sheds.</sub> | **In the garden** | In the attic · Under the stairs · In the kitchen | [080](https://en.wikipedia.org/wiki/Anderson_shelter) |
+| 🧒 Which food did Samuel Pepys bury in a garden to save it from the Great Fire of London?<br><sub>It was Parmesan, from Italy. He wrote about it in his diary.</sub> | **Cheese** | Ham · Honey · Butter | [081](https://en.wikipedia.org/wiki/Samuel_Pepys) |
 
 ### History 4: hard
 
@@ -366,6 +388,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 Which Stone Age village came to light in Orkney after a storm in 1850?<br><sub>The houses have beds and dressers made of stone.</sub> | **Skara Brae** | Sutton Hoo · Star Carr · Maiden Castle | [047](https://en.wikipedia.org/wiki/Skara_Brae) |
 | 🧒 Roman soldiers made a testudo out of their shields. Which animal is it named after? | **A tortoise** | A hedgehog · A crab · A beetle | [048](https://en.wikipedia.org/wiki/Testudo_formation) |
 | 🧒 What did the Maya use as money, as well as to make a drink?<br><sub>Some people made fakes. Chocolate is made from the real ones.</sub> | **Cacao beans** | Coffee beans · Vanilla pods · Dried chillies | [049](https://en.wikipedia.org/wiki/Maya_civilization) |
+| Which Roman emperor's nickname means little boot?<br><sub>His father's soldiers gave it to him when he was a small boy.</sub> | **Caligula** | Nero · Claudius · Augustus | [082](https://en.wikipedia.org/wiki/Caligula) |
+| In 1783, a hot-air balloon took up a sheep, a duck and which other animal?<br><sub>The King and Queen of France watched. The sheep was called Climb-to-the-Sky.</sub> | **A cockerel** | A rabbit · A goat · A piglet | [083](https://en.wikipedia.org/wiki/Montgolfier_brothers) |
+| 🧒 Rich Romans had a hypocaust at home. What was it?<br><sub>Hot air from a fire flowed under the floor, and sometimes through pipes in the walls too.</sub> | **Underfloor heating** | A cold swimming pool · A wine cellar · A private chapel | [084](https://en.wikipedia.org/wiki/Hypocaust) |
 
 ### History 5: one or two teams in the room
 
@@ -386,6 +411,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Britain's first stretch of motorway opened in 1958. Which town did it go round? | **Preston** | Luton · Doncaster · Stafford | [057](https://en.wikipedia.org/wiki/Preston_Bypass) |
 | 🧒 What did the Vikings call the meeting where they made their laws?<br><sub>Iceland's parliament is still called the Althing.</sub> | **A thing** | A saga · A rune · A wyrm | [058](https://en.wikipedia.org/wiki/Thing_%28assembly%29) |
 | 🧒 Mary Anning was 12 when she dug up which sea reptile at Lyme Regis?<br><sub>Her brother Joseph had found its skull.</sub> | **An ichthyosaur** | A plesiosaur · A megalodon · A mosasaur | [059](https://en.wikipedia.org/wiki/Mary_Anning) |
+| How did the Incas keep a record of numbers?<br><sub>The strings were called quipu, and their colours had a meaning too.</sub> | **With knots in string** | With beads in a jar · With ink on bark · With marks on clay | [085](https://en.wikipedia.org/wiki/Quipu) |
+| Which African empire did the very rich king Mansa Musa rule in the 1320s?<br><sub>Some writers say he gave away so much gold in Cairo that gold lost some of its value there.</sub> | **Mali** | Benin · Ethiopia · Zimbabwe | [086](https://en.wikipedia.org/wiki/Mansa_Musa) |
+| What was Cleopatra's first language?<br><sub>She learned Egyptian as well, which nobody else in her family is known to have done.</sub> | **Greek** | Egyptian · Latin · Arabic | [087](https://en.wikipedia.org/wiki/Cleopatra) |
 
 ## Music
 
