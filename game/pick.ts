@@ -70,11 +70,15 @@ export function makesAGame(bank: BankQuestion[], settings: Settings): boolean {
 
 /**
  * Draws every question of a game: none twice, each round rising, categories mixed, and in the
- * ordinary rounds some for the children and some for the grandparents.
+ * ordinary rounds some for the children and some for the grandparents. What a picture or a clip is
+ * about isn't asked again in words, as long as there is something else to ask.
  */
 export function pickRounds(bank: BankQuestion[], settings: Settings, random: Random): Round[] {
   const mixed = Map.groupBy(shuffle(bank, random), mediaOf);
   const left = new Set(mixed.get(undefined));
+  /** The pages that the pictures and clips come from. Two questions from one page are about one thing. */
+  const shown = new Set<string>();
+  const isShown = ({ source }: BankQuestion) => source !== undefined && shown.has(source);
 
   const choose = (question: BankQuestion, used: Map<string, number>, from = left) => {
     from.delete(question);
@@ -84,10 +88,12 @@ export function pickRounds(bank: BankQuestion[], settings: Settings, random: Ran
 
   const take = (level: number, used: Map<string, number>, only?: number[], from = left) => {
     const open = [...from].filter((q) => !only || only.includes(q.difficulty));
-    // The nearest difficulty, if the one wanted has run out. Then one for everyone, because the
-    // rounds have chosen theirs for an age already. Then the category used least so far.
+    // One that no picture or clip is about. Then the nearest difficulty, if the one wanted has run
+    // out. Then one for everyone, because the rounds have chosen theirs for an age already. Then
+    // the category used least so far.
     const [best] = open.toSorted(
       (a, b) =>
+        Number(isShown(a)) - Number(isShown(b)) ||
         Math.abs(a.difficulty - level) - Math.abs(b.difficulty - level) ||
         Number(Boolean(a.for)) - Number(Boolean(b.for)) ||
         (used.get(a.category) ?? 0) - (used.get(b.category) ?? 0),
@@ -106,9 +112,11 @@ export function pickRounds(bank: BankQuestion[], settings: Settings, random: Ran
     }
     const from = new Set(mixed.get(kind));
     const used = new Map<string, number>();
-    return climb(questionsPerMediaRound, roundDifficulties).map((level) =>
-      take(level, used, undefined, from),
-    );
+    return climb(questionsPerMediaRound, roundDifficulties).map((level) => {
+      const question = take(level, used, undefined, from);
+      if (question.source) shown.add(question.source);
+      return question;
+    });
   };
 
   const draw = (levels: number[], used: Map<string, number>, only?: number[]) =>
@@ -129,7 +137,7 @@ export function pickRounds(bank: BankQuestion[], settings: Settings, random: Ran
     for (let turn = 0; turn < each * ages.length; turn++) {
       const age = ages[turn % ages.length];
       const [best] = [...left]
-        .filter((q) => q.for === age && levels.includes(q.difficulty))
+        .filter((q) => q.for === age && levels.includes(q.difficulty) && !isShown(q))
         .toSorted((a, b) => (used.get(a.category) ?? 0) - (used.get(b.category) ?? 0));
       if (!best) continue;
       levels.splice(levels.indexOf(best.difficulty), 1);
@@ -138,7 +146,11 @@ export function pickRounds(bank: BankQuestion[], settings: Settings, random: Ran
     return chosen;
   };
 
-  // Speed rounds choose first, because only they insist on the easy ones.
+  // The pictures and clips come first, so that the other rounds can keep off what they are about.
+  const media = settings.rounds.map(({ kind }) =>
+    kind === 'picture' || kind === 'music' ? drawMedia(kind) : null,
+  );
+  // Then the speed rounds, because only they insist on the easy ones.
   const { speedDifficulties } = settings;
   const speed = settings.rounds.map(({ kind }) =>
     kind === 'speed'
@@ -166,12 +178,14 @@ export function pickRounds(bank: BankQuestion[], settings: Settings, random: Ran
     plan.forAges = takeForAges(each, plan.levels, plan.used);
   }
   const rounds = settings.rounds.map(({ kind }, i) => {
-    if (kind === 'picture' || kind === 'music') return { kind, questions: inOrder(drawMedia(kind)) };
     const { forAges = [], levels = [], used = new Map() } = plans[i] ?? {};
-    return { kind, questions: inOrder(speed[i] ?? [...forAges, ...draw(levels, used)]) };
+    return {
+      kind,
+      questions: inOrder(media[i] ?? speed[i] ?? [...forAges, ...draw(levels, used)]),
+    };
   });
   // What is left over then goes to the speed rounds, a share each.
-  const easy = [...left].filter((q) => speedDifficulties.includes(q.difficulty));
+  const easy = [...left].filter((q) => speedDifficulties.includes(q.difficulty) && !isShown(q));
   const share = Math.floor(easy.length / Math.max(1, speed.filter(Boolean).length));
   return rounds.map(({ kind, questions }) => {
     if (kind !== 'speed') return { kind, questions };
