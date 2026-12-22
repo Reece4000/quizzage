@@ -1,6 +1,6 @@
 # Every question, to skim
 
-632 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+663 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
@@ -752,6 +752,15 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which planet is famous for its big, bright rings?<br><sub>The rings are made of lumps of ice and rock.</sub> | **Saturn** | Mars · Venus · Mercury | [003](https://en.wikipedia.org/wiki/Saturn) |
 | Which is the tallest animal in the world? | **Giraffe** | Elephant · Ostrich · Camel | [004](https://en.wikipedia.org/wiki/Giraffe) |
 | What do bees make from the nectar of flowers?<br><sub>They dance to tell each other where the food is.</sub> | **Honey** | Syrup · Treacle · Jam | [005](https://en.wikipedia.org/wiki/Honey_bee) |
+| Which part of your body pumps the blood all the way round it?<br><sub>Even when you are resting it beats about 72 times a minute, which is over 100,000 times a day.</sub> | **The heart** | The lungs · The brain · The stomach | [052](https://en.wikipedia.org/wiki/Heart) |
+| Which dinosaur had three horns on its head?<br><sub>Its name means three-horned face, and its skull could be about two and a half metres long.</sub> | **Triceratops** | Stegosaurus · Diplodocus · Tyrannosaurus rex | [053](https://en.wikipedia.org/wiki/Triceratops) |
+| Which of these animals curls up and sleeps for most of the winter?<br><sub>Most of them wake up at least once in the winter and move to another nest.</sub> | **The hedgehog** | The fox · The rabbit · The red squirrel | [054](https://en.wikipedia.org/wiki/Hibernation) |
+| Which tree grows from an acorn?<br><sub>Some English oaks are thought to be more than 1,000 years old.</sub> | **An oak** | A pine · A willow · A holly | [055](https://en.wikipedia.org/wiki/Acorn) |
+| What does a thermometer tell you? | **How hot or cold something is** | How heavy something is · How fast something is going · How tall something is | [056](https://en.wikipedia.org/wiki/Thermometer) |
+| Which of these would stick to a magnet?<br><sub>The Earth is like an enormous magnet too, and that is why a compass needle points north.</sub> | **An iron nail** | A wooden spoon · A glass marble · A plastic brick | [057](https://en.wikipedia.org/wiki/Magnet) |
+| Which animal cuts down trees with its teeth to build a dam across a river?<br><sub>There were none left in Britain for hundreds of years, but now they are back.</sub> | **A beaver** | An otter · A badger · A hedgehog | [058](https://en.wikipedia.org/wiki/Beaver) |
+| Which of these birds can't fly?<br><sub>It can really swim, though. A gentoo penguin can reach 22 miles an hour under water.</sub> | **A penguin** | A puffin · A swan · An owl | [059](https://en.wikipedia.org/wiki/Penguin) |
+| What is the red-hot melted rock that pours out of a volcano called?<br><sub>It can be as hot as 1,200 degrees when it comes out.</sub> | **Lava** | Tar · Coal · Quicksand | [060](https://en.wikipedia.org/wiki/Lava) |
 
 ### Science and nature 2: most adults get it
 
@@ -762,6 +771,15 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | How many sides or arms does a snowflake usually have? | **Six** | Five · Seven · Eight | [008](https://en.wikipedia.org/wiki/Snowflake) |
 | Which is the only mammal that can truly fly?<br><sub>The others only glide.</sub> | **Bat** | Flying squirrel · Sugar glider · Flying lemur | [009](https://en.wikipedia.org/wiki/Bat) |
 | Which scientist came up with the equation E = mc²? | **Albert Einstein** | Isaac Newton · Stephen Hawking · Charles Darwin | [010](https://en.wikipedia.org/wiki/Mass%E2%80%93energy_equivalence) |
+| Which tree do conkers come from?<br><sub>Before anyone thought of using conkers, children played the game with snail shells.</sub> | **Horse chestnut** | Sweet chestnut · Sycamore · Beech | [061](https://en.wikipedia.org/wiki/Aesculus_hippocastanum) |
+| Which leaves do people traditionally rub on a nettle sting?<br><sub>No science says that it works. It may just be the rubbing that helps.</sub> | **Dock leaves** | Ivy leaves · Dandelion leaves · Bramble leaves | [062](https://en.wikipedia.org/wiki/Rumex) |
+| What is a badger's home called?<br><sub>The biggest ones have as many as 40 ways in, and 300 metres of tunnels.</sub> | **A sett** | A drey · A holt · A lodge | [063](https://en.wikipedia.org/wiki/Sett) |
+| Which bird lays its eggs in other birds' nests, and leaves them to bring up its chicks?<br><sub>The young one pushes all the other eggs out of the nest.</sub> | **The cuckoo** | The magpie · The robin · The skylark | [064](https://en.wikipedia.org/wiki/Common_cuckoo) |
+| Which medicine did Alexander Fleming discover, thanks to some mould, in 1928?<br><sub>He came back from his holiday, saw the mould in one of his dishes, and said: That's funny.</sub> | **Penicillin** | Aspirin · Insulin · Morphine | [065](https://en.wikipedia.org/wiki/Alexander_Fleming) |
+| Which star is closest to the Earth?<br><sub>Even so, its light takes about eight minutes to reach us.</sub> | **The Sun** | The Pole Star · Sirius · Proxima Centauri | [066](https://spaceplace.nasa.gov/all-about-the-sun/en/) |
+| What does a camel keep in its hump?<br><sub>When a camel has used it all up, the hump goes limp and droops.</sub> | **Fat** | Water · Milk · Air | [067](https://en.wikipedia.org/wiki/Camel) |
+| 👵 How many pounds are there in a stone? | **14** | 10 · 12 · 16 | [068](https://en.wikipedia.org/wiki/Stone_%28unit%29) |
+| 🧒 What is the word for an animal that eats both plants and meat?<br><sub>A badger is one. It eats worms and big insects, and plants as well.</sub> | **An omnivore** | A herbivore · A carnivore · An insectivore | [069](https://en.wikipedia.org/wiki/Omnivore) |
 
 ### Science and nature 3: a good pub quiz question
 
@@ -777,6 +795,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 Which planet is tipped so far over that it spins on its side? | **Uranus** | Saturn · Mars · Mercury | [028](https://en.wikipedia.org/wiki/Uranus) |
 | 🧒 On which planet is Olympus Mons, a volcano more than twice as high as Everest? | **Mars** | Venus · Mercury · Saturn | [029](https://en.wikipedia.org/wiki/Olympus_Mons) |
 | 🧒 Which of these mammals is covered in scales?<br><sub>It rolls up into a ball when it is frightened.</sub> | **Pangolin** | Echidna · Anteater · Porcupine | [030](https://en.wikipedia.org/wiki/Pangolin) |
+| About how many bones does a grown-up have?<br><sub>A new baby has around 270. Some of them join together as we grow.</sub> | **206** | 106 · 306 · 406 | [070](https://en.wikipedia.org/wiki/Human_skeleton) |
+| Which gas makes up most of the air we breathe?<br><sub>It is about 78 per cent of dry air. Oxygen is about 21 per cent.</sub> | **Nitrogen** | Oxygen · Carbon dioxide · Hydrogen | [071](https://en.wikipedia.org/wiki/Atmosphere_of_Earth) |
+| What kind of animal is a slow worm?<br><sub>It has no legs, but it can shut its eyes. Snakes can't do that.</sub> | **A lizard** | A snake · A worm · An eel | [072](https://en.wikipedia.org/wiki/Common_slow_worm) |
+| 👵 If it rains on St Swithin's Day, for how many days is it supposed to go on raining?<br><sub>St Swithin asked to be buried outside his cathedral, where the rain would drip on him.</sub> | **40** | 7 · 12 · 100 | [073](https://en.wikipedia.org/wiki/St_Swithin's_Day) |
+| 🧒 What is a shape with seven sides called?<br><sub>The 50p and the 20p are both seven-sided, but their sides are slightly curved.</sub> | **A heptagon** | A hexagon · A nonagon · An octagon | [074](https://en.wikipedia.org/wiki/Heptagon) |
 
 ### Science and nature 4: hard
 
@@ -799,6 +822,12 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 What can an axolotl do that you can't? | **Grow a new leg** | Change into a frog · Sleep for a year · Walk up walls | [040](https://en.wikipedia.org/wiki/Axolotl) |
 | 🧒 What do you call a triangle whose three sides are all different lengths? | **Scalene** | Isosceles · Equilateral · Rhomboid | [041](https://en.wikipedia.org/wiki/Triangle) |
 | 🧒 How many faces does a triangular prism have?<br><sub>Two triangles at the ends, and three sides.</sub> | **5** | 3 · 4 · 6 | [042](https://en.wikipedia.org/wiki/Triangular_prism) |
+| Which word describes the Moon when it is more than half full, but not quite full?<br><sub>The word comes from the Latin for humped.</sub> | **Gibbous** | Crescent · Eclipsed · Harvest | [075](https://en.wikipedia.org/wiki/Lunar_phase) |
+| What gave a Swiss engineer the idea for Velcro?<br><sub>He looked at one under a microscope, and saw that it was covered in tiny hooks.</sub> | **Burrs stuck to his dog** | Ivy climbing up his house · A spider hanging on a wall · Bristles on a hairbrush | [076](https://en.wikipedia.org/wiki/Hook-and-loop_fastener) |
+| What is your philtrum?<br><sub>The name comes from the Greek for a love charm.</sub> | **The groove above your lip** | The dent in your chin · The skin between your toes · The flap beside your ear | [077](https://en.wikipedia.org/wiki/Philtrum) |
+| 👵 Which garden plant has flat, silvery seed pods that look like coins?<br><sub>It is said to have got its name because you can see right into the pods.</sub> | **Honesty** | Lupin · Wallflower · Foxglove | [078](https://en.wikipedia.org/wiki/Lunaria_annua) |
+| 🧒 Which dinosaur had a big spike on each thumb?<br><sub>When its bones were first studied, the spike was put on its nose by mistake.</sub> | **Iguanodon** | Ankylosaurus · Diplodocus · Triceratops | [079](https://en.wikipedia.org/wiki/Iguanodon) |
+| 🧒 Which of these is a square number and a cube number as well?<br><sub>It is 8 times 8, and it is also 4 times 4 times 4.</sub> | **64** | 27 · 81 · 100 | [080](https://en.wikipedia.org/wiki/64_%28number%29) |
 
 ### Science and nature 5: one or two teams in the room
 
@@ -818,6 +847,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 Which planet takes longer to spin round once than to go round the Sun?<br><sub>One spin takes 243 Earth days, and one trip round the Sun takes 225.</sub> | **Venus** | Mercury · Mars · Neptune | [049](https://en.wikipedia.org/wiki/Venus) |
 | 🧒 What is a baby echidna called?<br><sub>It hatches from an egg, though the echidna is a mammal.</sub> | **A puggle** | A joey · A hoglet · A squab | [050](https://en.wikipedia.org/wiki/Echidna) |
 | 🧒 Only one of these is a prime number. Which?<br><sub>51 is 3 times 17, 57 is 3 times 19, and 91 is 7 times 13.</sub> | **97** | 51 · 57 · 91 | [051](https://en.wikipedia.org/wiki/List_of_prime_numbers) |
+| Who came up with the word dinosaur, in 1842?<br><sub>It means terrible lizard. He also campaigned for what is now London's Natural History Museum.</sub> | **Richard Owen** | Charles Darwin · Gideon Mantell · William Buckland | [081](https://en.wikipedia.org/wiki/Dinosaur) |
+| 👵 Which bird did country people call a yaffle, because of its laughing call?<br><sub>Professor Yaffle, the wooden bookend in Bagpuss, was based on one.</sub> | **The green woodpecker** | The jackdaw · The collared dove · The black-headed gull | [082](https://en.wikipedia.org/wiki/European_green_woodpecker) |
 
 ## Screen and radio
 
