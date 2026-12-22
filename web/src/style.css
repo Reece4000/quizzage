@@ -385,6 +385,14 @@ button:active:not(:disabled) {
   line-height: 1.15;
 }
 
+.set {
+  font-weight: 700;
+}
+
+.arrivals .set {
+  font-size: 1.6rem;
+}
+
 .join header {
   display: grid;
   gap: 0.3rem;
@@ -455,19 +463,17 @@ button:active:not(:disabled) {
   text-align: center;
 }
 
-.people {
+.picks {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
   gap: 0.6rem;
   margin-top: 0.5rem;
 }
 
-.people label {
+.picks label {
   position: relative;
 }
 
-.people input {
+.picks input {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -476,24 +482,55 @@ button:active:not(:disabled) {
   cursor: pointer;
 }
 
-.people span {
+.picks span {
   display: grid;
   place-content: center;
+  height: 100%;
   min-height: 3.6rem;
   border-radius: 0.9rem;
-  font-size: 1.5rem;
   font-weight: 800;
   background: var(--pine);
 }
 
-.people input:checked + span {
+.picks input:checked + span {
   background: var(--cream);
   color: var(--ink);
 }
 
-.people input:focus-visible + span {
+.picks input:focus-visible + span {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
+}
+
+.people {
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+
+.people span {
+  font-size: 1.5rem;
+}
+
+.sets {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Everything, across the top. */
+.sets label:first-child {
+  grid-column: 1 / -1;
+}
+
+.sets span {
+  padding: 0.4rem 0.6rem;
+  line-height: 1.2;
+}
+
+.sets input:disabled {
+  cursor: default;
+}
+
+.sets input:disabled + span {
+  opacity: 0.6;
 }
 
 .jokers {
@@ -721,6 +758,13 @@ button:active:not(:disabled) {
 .host .message > button,
 .host .message > .button {
   width: 100%;
+}
+
+/* On a laptop or a small phone, "New game" matters more than the tree. */
+@media (max-height: 760px) {
+  .host .big-emoji {
+    display: none;
+  }
 }
 
 .host .now {

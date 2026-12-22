@@ -38,7 +38,9 @@ export function parseMessage(data: string): ClientMessage | undefined {
       return isText(m.team, 10) ? { t: 'remove', team: m.team } : undefined;
     case 'create': {
       const name = typeof m.name === 'string' ? cleanName(m.name, MAX_ROOM_NAME) : '';
-      return { t: 'create', ...(name && { name }) };
+      // Not to be left out quietly: that would start a quiz about everything.
+      if (m.set !== undefined && !isText(m.set, 40)) return undefined;
+      return { t: 'create', ...(name && { name }), ...(m.set !== undefined && { set: m.set }) };
     }
     case 'join': {
       const name = typeof m.name === 'string' ? cleanName(m.name) : '';
