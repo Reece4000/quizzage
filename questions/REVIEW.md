@@ -1,6 +1,6 @@
 # Every question, to skim
 
-728 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+745 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
@@ -133,6 +133,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In Home Alone, what is the name of the boy who is left behind?<br><sub>He is eight years old, and has to face two burglars by himself.</sub> | **Kevin** | Buzz · Harry · Fuller | [003](https://en.wikipedia.org/wiki/Home_Alone) |
 | In The Polar Express, how do the children travel to the North Pole?<br><sub>Tom Hanks plays six of the parts, including the conductor.</sub> | **By train** | By sleigh · By ship · By plane | [004](https://en.wikipedia.org/wiki/The_Polar_Express_%28film%29) |
 | What kind of animal is Kermit, who plays Bob Cratchit in The Muppet Christmas Carol?<br><sub>Miss Piggy plays his wife, Emily Cratchit.</sub> | **A frog** | A lizard · A turtle · A crocodile | [005](https://en.wikipedia.org/wiki/The_Muppet_Christmas_Carol) |
+| What kind of animal is Max, who lives with the Grinch?<br><sub>The Grinch disguises him as a reindeer, and makes him pull the sleigh.</sub> | **A dog** | A cat · A goat · A donkey | [026](https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!) |
+| At the end of The Snowman, what has happened to the snowman in the morning?<br><sub>But the boy still has his new scarf, so he knows that it wasn't a dream.</sub> | **He has melted** | He has flown away · He has turned to stone · He has gone indoors | [027](https://en.wikipedia.org/wiki/The_Snowman) |
+| Which friend from Frozen goes looking for Christmas traditions in a short film of his own?<br><sub>He loads what he finds onto a sleigh, and then the sleigh catches fire.</sub> | **Olaf** | Kristoff · Hans · Marshmallow | [028](https://en.wikipedia.org/wiki/Olaf's_Frozen_Adventure) |
+| In the film of Stick Man, who gets stuck in a chimney?<br><sub>Stick Man sets him free, and gets a ride home on the sleigh.</sub> | **Father Christmas** | The Grinch · Jack Frost · Rudolph | [029](https://www.commonsensemedia.org/movie-reviews/stick-man) |
+| What hot drink are the children given on board the Polar Express? | **Hot chocolate** | Tea · Coffee · Hot lemon | [030](https://en.wikipedia.org/wiki/The_Polar_Express_%28film%29) |
 
 ### Christmas films 2: most adults get it
 
@@ -143,6 +148,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Who plays the lead in the 2003 Christmas film Elf?<br><sub>The film was directed by Jon Favreau, who also plays the doctor.</sub> | **Will Ferrell** | Jim Carrey · Ben Stiller · Adam Sandler | [008](https://en.wikipedia.org/wiki/Elf_%28film%29) |
 | In The Nightmare Before Christmas, what is the Pumpkin King called?<br><sub>His singing voice is Danny Elfman, who wrote the film's songs.</sub> | **Jack Skellington** | Oogie Boogie · Doctor Finkelstein · Edward Scissorhands | [009](https://en.wikipedia.org/wiki/The_Nightmare_Before_Christmas) |
 | Who plays the Prime Minister in Love Actually? | **Hugh Grant** | Colin Firth · Alan Rickman · Liam Neeson | [010](https://en.wikipedia.org/wiki/Love_Actually) |
+| What do Kate Winslet and Cameron Diaz swap with each other in The Holiday?<br><sub>The outside of the English cottage was built in a field, just for the film.</sub> | **Homes** | Jobs · Boyfriends · Suitcases | [031](https://en.wikipedia.org/wiki/The_Holiday_%282006_film%29) |
+| Who wears the famous Christmas jumper in Bridget Jones's Diary?<br><sub>Most people think that it has a reindeer on it. It's a moose.</sub> | **Colin Firth** | Hugh Grant · Jude Law · Bill Nighy | [032](https://theweek.com/culture-life/fashion-jewellery/the-unstoppable-rise-of-the-christmas-jumper) |
+| In It's a Wonderful Life, what does it mean every time a bell rings?<br><sub>The film had a new kind of fake snow. Before it, films used cornflakes, which crunched too loudly.</sub> | **An angel gets his wings** | A child has been born · A wish has come true · A sinner is forgiven | [033](https://en.wikipedia.org/wiki/It's_a_Wonderful_Life) |
+| In Love Actually, how does Mark silently tell Juliet that he loves her?<br><sub>In the film's school play, the director's daughter was a lobster.</sub> | **With words on big cards** | With a note in a cracker · With a message in the snow · With a text on her phone | [034](https://en.wikipedia.org/wiki/Love_Actually) |
+| 🧒 In Arthur Christmas, which present for a girl called Gwen gets left behind by mistake?<br><sub>Arthur sets off to deliver it with his grandad, in the old wooden sleigh.</sub> | **A bicycle** | A doll's house · A guitar · A skateboard | [035](https://en.wikipedia.org/wiki/Arthur_Christmas) |
 
 ### Christmas films 3: a good pub quiz question
 
@@ -153,6 +163,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In which city is the 2009 school play comedy Nativity! set?<br><sub>Martin Freeman plays the teacher, Mr Maddens.</sub> | **Coventry** | Birmingham · Leicester · Nottingham | [013](https://en.wikipedia.org/wiki/Nativity!) |
 | Who is the voice of the Grinch in the 2018 cartoon film?<br><sub>Pharrell Williams is the narrator.</sub> | **Benedict Cumberbatch** | Jim Carrey · Sacha Baron Cohen · Daniel Radcliffe | [014](https://en.wikipedia.org/wiki/The_Grinch_%28film%29) |
 | Which Muppet plays Charles Dickens in The Muppet Christmas Carol?<br><sub>Rizzo the Rat helps him to tell the story.</sub> | **Gonzo** | Fozzie Bear · Scooter · Animal | [015](https://en.wikipedia.org/wiki/The_Muppet_Christmas_Carol) |
+| 👵 Who sings and dances alongside Bing Crosby in the 1954 film White Christmas?<br><sub>Fred Astaire had turned the part down, and Donald O'Connor fell ill.</sub> | **Danny Kaye** | Fred Astaire · Donald O'Connor · Gene Kelly | [036](https://en.wikipedia.org/wiki/White_Christmas_%28film%29) |
+| 🧒 In the cartoon film Klaus, what is Jesper's job in the cold northern town?<br><sub>He has to post 6,000 letters in a year, in a town where nobody writes any.</sub> | **Postman** | Teacher · Policeman · Fisherman | [037](https://en.wikipedia.org/wiki/Klaus_%28film%29) |
+| 🧒 In The Snowman and the Snowdog, what does the Snowdog have for ears?<br><sub>They are odd ones. His nose is a satsuma.</sub> | **Socks** | Gloves · Leaves · Slippers | [038](https://channel4.com/press/news/snowman-and-snowdog-press-pack) |
 
 ### Christmas films 4: hard
 
@@ -163,6 +176,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In Elf, which New York department store does the hero end up working in?<br><sub>It was a real shop, which closed in 1987, years before the film.</sub> | **Gimbels** | Macy's · Bloomingdale's · Saks | [018](https://en.wikipedia.org/wiki/Gimbels) |
 | What is the surname of the family in National Lampoon's Christmas Vacation?<br><sub>The dad, Clark, covers the house in 25,000 lights.</sub> | **Griswold** | McCallister · Parker · Calvin | [019](https://en.wikipedia.org/wiki/National_Lampoon%27s_Christmas_Vacation) |
 | Who directed the original Home Alone?<br><sub>He went on to direct the first two Harry Potter films.</sub> | **Chris Columbus** | John Hughes · Steven Spielberg · Ron Howard | [020](https://en.wikipedia.org/wiki/Chris_Columbus_%28filmmaker%29) |
+| 👵 Which future star was the little girl in the 1947 film Miracle on 34th Street?<br><sub>She was eight. As a grown-up, she was Maria in West Side Story.</sub> | **Natalie Wood** | Elizabeth Taylor · Shirley Temple · Hayley Mills | [039](https://en.wikipedia.org/wiki/Natalie_Wood) |
+| 🧒 In the 2018 cartoon film The Grinch, what does he call his very fat reindeer?<br><sub>Fred turns out to have a family, so the Grinch lets him go home with them.</sub> | **Fred** | Gus · Boris · Kevin | [040](https://en.wikipedia.org/wiki/The_Grinch_%28film%29) |
+| 🧒 In the first Nativity! film, what is the name of the very childish classroom assistant?<br><sub>He is the head teacher's nephew, and he was looking for a job.</sub> | **Mr Poppy** | Mr Shakespeare · Mr Maddens · Mr Peterson | [041](https://en.wikipedia.org/wiki/Nativity!_%28film%29) |
 
 ### Christmas films 5: one or two teams in the room
 
@@ -173,6 +189,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Who plays the angel in the 1947 Christmas film The Bishop's Wife?<br><sub>David Niven plays the bishop.</sub> | **Cary Grant** | David Niven · James Stewart · Gregory Peck | [023](https://en.wikipedia.org/wiki/The_Bishop%27s_Wife) |
 | Who stars as a magazine food writer in Christmas in Connecticut, from 1945?<br><sub>Her character's famous recipes really come from a friend who is a chef.</sub> | **Barbara Stanwyck** | Katharine Hepburn · Bette Davis · Rosalind Russell | [024](https://en.wikipedia.org/wiki/Christmas_in_Connecticut) |
 | In which year was the oldest known film of A Christmas Carol made?<br><sub>It was a British silent film called Scrooge, or, Marley's Ghost.</sub> | **1901** | 1888 · 1915 · 1927 | [025](https://en.wikipedia.org/wiki/Scrooge,_or,_Marley%27s_Ghost) |
+| 🧒 In the cartoon film That Christmas, what is Bill's job in the seaside town?<br><sub>It comes from books by Richard Curtis, who made Love Actually too.</sub> | **Lighthouse keeper** | Lifeboat captain · Ice cream seller · Harbour master | [042](https://en.wikipedia.org/wiki/That_Christmas) |
 
 ## Christmas food
 
