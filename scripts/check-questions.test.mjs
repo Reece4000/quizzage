@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { checkQuestions, checkSets, RULES } from './check-questions.mjs';
+import { checkMedia, checkQuestions, checkSets, RULES } from './check-questions.mjs';
 import { renderReview } from './make-review.mjs';
 
 const CHECKER = join(import.meta.dirname, 'check-questions.mjs');
@@ -79,6 +79,57 @@ broken('an empty fact', (q) => (q.fact = ''), /the fact is missing or empty/);
 broken('an age there is no mark for', (q) => (q.for = 'teenagers'), /"for" must be "kids" or "grandparents"/);
 broken('an age left empty', (q) => (q.for = ''), /"for" must be "kids" or "grandparents"/);
 broken('a source that is not an address', (q) => (q.source = 'Wikipedia'), /the source must be a web address/);
+
+// One more at the same difficulty, as a question about a picture isn't counted there.
+const spare = (q, list) => list.push({ ...q, id: 'places-026', question: 'What is a spare question?' });
+broken('a file that isn’t a picture', (q, list) => (spare(q, list), q.picture = 'robin.svg'), /"picture" must be the name of a file/);
+broken('a file somewhere else', (q, list) => (spare(q, list), q.picture = '../robin.jpg'), /"picture" must be the name of a file/);
+broken('a picture for music', (q, list) => (spare(q, list), q.music = 'robin.jpg'), /"music" must be the name of a file/);
+
+test('a question about a picture or a clip is extra: it makes up for no ordinary one', () => {
+  const list = goodList();
+  const more = { ...list[6], id: 'places-026', question: 'What is this?', picture: 'tower.jpg' };
+  assert.deepEqual(problemsIn([...list, more]), []);
+  list[6].music = 'tune.mp3';
+  assert.deepEqual(problemsIn([...list, more]), ['places.json: 4 at difficulty 2; it needs at least 5.']);
+  assert.match(problemsIn([...list, { ...more, music: 'tune.mp3' }])[0], /a picture or music, not both/);
+});
+
+test('the same words can be asked of another picture, and not twice of one', () => {
+  const list = goodList();
+  const ask = (id, picture) => ({ ...list[6], id: `places-0${id}`, question: 'What is this?', picture });
+  assert.deepEqual(problemsIn([...list, ask(26, 'tower.jpg'), ask(27, 'bridge.jpg')]), []);
+  assert.match(problemsIn([...list, ask(26, 'tower.jpg'), ask(27, 'tower.jpg')])[0], /places-027: this repeats/);
+});
+
+test('every picture and clip is there, is small, and says whose it is', () => {
+  const bank = { places: [{ id: 'places-026', picture: 'tower.jpg' }, { id: 'places-027', music: 'tune.mp3' }] };
+  const sizes = { 'tower.jpg': 90_000, 'tune.mp3': 200_000 };
+  const tower = '| tower.jpg | [A tower](https://example.org/tower) | Jane Doe | [CC BY 4.0](https://x.org) | |';
+  const tune = '| tune.mp3 | A tune | Quizzage | Our own | |';
+  const problems = (rows, others = sizes) => checkMedia(bank, others, rows.join('\n'));
+  assert.deepEqual(problems([tower, tune]), []);
+  assert.deepEqual(problems([tower, tune], { 'tune.mp3': 600_000, 'old.jpg': 5 }), [
+    'places-026: media/tower.jpg is missing.',
+    'places-027: media/tune.mp3 is 600 KB; the most is 500.',
+    'media/old.jpg: no question uses it.',
+  ]);
+  assert.deepEqual(problems([tune]), ['places-026: tower.jpg has no row in CREDITS.md.']);
+  const says = (row, what) => assert.match(problems([row, tune])[0], what);
+  says(tower.replace('CC BY 4.0', 'CC BY-NC 4.0'), /"CC BY-NC 4.0" is not a licence we can use/);
+  says(tower.replace('Jane Doe', ''), /doesn’t say who made it/);
+  says(tower.replace('[A tower](https://example.org/tower)', 'A tower'), /needs a link to its page/);
+  assert.match(problems([tower, tune, tower.replace('tower.jpg', 'gone.jpg')])[0], /gone.jpg: no question uses it/);
+});
+
+test('the review page links to the picture or the clip', () => {
+  const list = goodList();
+  assert.ok(!renderReview({ places: list }).includes('🖼️'));
+  list[6].picture = 'tower.jpg';
+  const page = renderReview({ places: list });
+  assert.ok(page.includes('| [🖼️](media/tower.jpg) What is places question 7?'));
+  assert.ok(page.includes('1 are about a picture (🖼️) and 0 about a clip (🎵).'));
+});
 
 test('catches an id from another category', () => {
   const list = goodList();
