@@ -1,5 +1,6 @@
 // Which questions a game uses, and in what order.
 import { type Random, shuffle } from './random.ts';
+import type { QuestionSet } from './sets.ts';
 import type { Settings } from './settings.ts';
 import type { Question, Round } from './types.ts';
 
@@ -31,6 +32,21 @@ export const climb = (count: number, levels: number[]) => {
 };
 
 export class NotEnoughQuestions extends Error {}
+
+/** The questions of a set. */
+export const questionsIn = (bank: BankQuestion[], { categories }: QuestionSet) =>
+  bank.filter(({ category }) => categories.includes(category));
+
+/** Whether these make a whole game. Which ones are drawn makes no difference, so any draw will do. */
+export function makesAGame(bank: BankQuestion[], settings: Settings): boolean {
+  try {
+    pickRounds(bank, settings, () => 0);
+    return true;
+  } catch (error) {
+    if (error instanceof NotEnoughQuestions) return false;
+    throw error;
+  }
+}
 
 /**
  * Draws every question of a game: none twice, each round rising, categories mixed, and in the

@@ -1,5 +1,6 @@
 // Pieces that more than one screen uses.
 import type { ReactNode } from 'react';
+import type { SetLabel } from '../../game/sets.ts';
 import type { Joker } from '../../game/types.ts';
 import type { Clock, TeamLabel, Where } from '../../game/views.ts';
 import { JOKER_WORDS, payTable, ruleOf, signed } from '../../game/words.ts';
@@ -48,6 +49,13 @@ export const TeamName = ({ team }: { team: TeamLabel }) => (
   <span className="team-name">
     <span aria-hidden="true">{team.emoji}</span> <b>{team.name}</b>
   </span>
+);
+
+/** What the questions of this quiz are about. */
+export const SetName = ({ set: { emoji, name } }: { set: SetLabel }) => (
+  <p className="set">
+    <span aria-hidden="true">{emoji}</span> {name}
+  </p>
 );
 
 /** The longest questions are set smaller, so that they and their answers always fit. */
