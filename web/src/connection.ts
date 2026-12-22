@@ -323,6 +323,11 @@ export class Connection {
     this.#send({ t: 'next', step });
   }
 
+  /** This display has the picture or the clip that the question is waiting for. */
+  shown(step: number): void {
+    this.#send({ t: 'shown', step });
+  }
+
   pause(on: boolean): void {
     this.#send({ t: 'pause', on });
   }

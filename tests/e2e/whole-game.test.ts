@@ -1,5 +1,5 @@
-// A whole game, 30 questions and two speed rounds, with a display and five phones. After the space
-// bar starts it, nobody touches the display: it runs the game by itself.
+// A whole game, 30 questions, two speed rounds, a picture round and a music round, with a display and
+// five phones. After the space bar starts it, nobody touches the display: it runs the game by itself.
 import { type Browser, expect, type Page, test, webkit } from '@playwright/test';
 import type { ServerMessage } from '../../game/protocol.ts';
 import { launch, type Launched } from '../launch.ts';
@@ -50,7 +50,7 @@ test('a whole game, run by the display', async ({ browser }) => {
     );
   };
 
-  const party = await Party.start(browser, server.url, { meet });
+  const party = await Party.start(browser, server.url, { meet, extras: true });
   const { display } = party;
   const sprouts = await party.join('The Sprouts', 3);
   const gang = await party.join('Gran’s Gang', 1);
@@ -61,13 +61,15 @@ test('a whole game, run by the display', async ({ browser }) => {
   for (const phone of phones) await expect(party.row(phone.name)).toBeVisible();
 
   await display.keyboard.press('Space');
-  for (let round = 1; round <= 5; round++) {
+  for (const round of ['1', 'picture', 'speed 1', '2', 'music', 'speed 2', '3']) {
     await party.on('intro');
-    if (round % 2 === 0) await speedRound(party, round / 2);
-    else {
-      for (let n = 1; n <= 10; n++) await question(party, phones, (round + 1) / 2, n);
-      if (round < 5) await party.on('scores');
+    if (round.startsWith('speed')) {
+      await speedRound(party, Number(round.slice(6)));
+      continue;
     }
+    const questions = round === 'picture' || round === 'music' ? 6 : 10;
+    for (let n = 1; n <= questions; n++) await question(party, phones, round, n, questions);
+    if (round !== '3') await party.on('scores');
   }
   await party.on('final');
 
@@ -90,7 +92,7 @@ test('a whole game, run by the display', async ({ browser }) => {
   }
   // Nobody asked for a new phase but the clock, once the space bar had started it.
   expect(lines.filter(({ type }) => type === 'next')).toHaveLength(1);
-  expect(lines.filter(({ type, outcome }) => type === 'joker' && outcome === 'played')).toHaveLength(8);
+  expect(lines.filter(({ type, outcome }) => type === 'joker' && outcome === 'played')).toHaveLength(11);
 
   noSecrets(heard, roundsOf(lines));
   expect(new Set(heard.map(({ who }) => who)).size).toBe(6);
@@ -109,16 +111,28 @@ const JOKERS: Record<string, [team: number, joker: string, target?: number][]> =
     [0, 'Thief', 3],
     [3, 'Double'],
   ],
+  'picture.2': [
+    [1, 'Double'],
+    [3, 'Thief', 1],
+  ],
+  'music.4': [[2, '50/50']],
   '3.1': [
     [2, 'Block', 1],
     [1, 'Thief', 2],
   ],
 };
 
-async function question(party: Party, phones: Phone[], round: number, n: number) {
+async function question(
+  party: Party,
+  phones: Phone[],
+  round: string,
+  n: number,
+  questions: number,
+) {
   const { display } = party;
   const key = `${round}.${n}`;
-  const title = display.getByText(`Round ${round} · Question ${n} of 10`);
+  const called = { picture: 'Picture round', music: 'Music round' }[round] ?? `Round ${round}`;
+  const title = display.getByText(`${called} · Question ${n} of ${questions}`);
   await party.on('joker');
   await expect(title).toBeVisible();
   for (const [team, joker, target] of JOKERS[key] ?? []) {
@@ -224,16 +238,23 @@ function noSecrets(heard: Heard[], rounds: ReturnType<typeof roundsOf>) {
     const { round, question: n } = stage.where;
     const { role } = message.view;
     const racing = stage.name === 'speed' || stage.name === 'countdown';
-    const shut = racing || stage.name === 'intro' || stage.name === 'joker';
+    const shut = racing || ['intro', 'joker', 'cue'].includes(stage.name);
     // Those the game had come to by then. A race is run on the phones, each at its own question.
     const open = stage.name === 'speed' && role === 'team' ? Infinity : shut ? n - 1 : n;
-    if (role === 'screen' && (stage.name === 'joker' || stage.name === 'answer')) {
+    if (role === 'screen' && ['joker', 'cue', 'answer'].includes(stage.name)) {
       expect(text, `${who}, ${stage.name}`).not.toMatch(/thief|block|double|fifty/i);
     }
     for (const [r, { questions }] of rounds.entries()) {
-      for (const [i, { text: words }] of questions.entries()) {
+      for (const [i, { text: words, media }] of questions.entries()) {
         const come = r < round - 1 || (r === round - 1 && i < open);
         if (!come) expect(text, `${who}, ${stage.name}`).not.toContain(JSON.stringify(words));
+        if (!media) continue;
+        // Where the picture is: for the display, from the moment it has to load it.
+        const loading = r === round - 1 && i === n - 1 && ['cue', 'answer', 'reveal'].includes(stage.name);
+        if (role !== 'screen' || !loading) expect(text, `${who}, ${stage.name}`).not.toContain(media.key);
+        expect(text, `${who}, ${stage.name}`).not.toContain(media.file);
+        if (role === 'screen' && stage.name === 'reveal') continue;
+        if (media.credit) expect(text, `${who}, ${stage.name}`).not.toContain(media.credit);
       }
     }
     if (stage.name === 'reveal') continue;
@@ -245,6 +266,6 @@ function noSecrets(heard: Heard[], rounds: ReturnType<typeof roundsOf>) {
   }
   // That all of it was looked at, for phones and for the display.
   for (const role of ['team', 'screen']) {
-    for (const stage of ['joker', 'answer', 'reveal', 'speed']) expect(seen).toContain(`${role} ${stage}`);
+    for (const stage of ['joker', 'cue', 'answer', 'reveal', 'speed']) expect(seen).toContain(`${role} ${stage}`);
   }
 }

@@ -55,7 +55,7 @@ test('a question, moment by moment', () => {
   table.send({ type: 'unpaused' });
   assert.deepEqual(display.hear(), ['unpaused']);
   table.next();
-  assert.deepEqual(display.look(), [{ name: 'question-opened' }]);
+  assert.deepEqual(display.look(), [{ name: 'question-opened', clip: false }]);
   table.wrong('a');
   assert.deepEqual(display.hear(), ['team-answered a']);
   table.right('b');
