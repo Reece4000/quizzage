@@ -1,6 +1,6 @@
 # Every question, to skim
 
-775 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+790 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
@@ -336,6 +336,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | What do children hang up on Christmas Eve for Father Christmas to fill? | **A stocking** | A mitten · A bobble hat · A scarf | [003](https://en.wikipedia.org/wiki/Christmas_stocking) |
 | In the Nativity story, what do the wise men follow? | **A star** | A rainbow · A river · A bird | [004](https://en.wikipedia.org/wiki/Star_of_Bethlehem) |
 | In Britain, what is the day after Christmas Day called? | **Boxing Day** | Pancake Day · Bonfire Night · New Year's Eve | [005](https://en.wikipedia.org/wiki/Boxing_Day) |
+| Which bird with a red breast is on lots of Christmas cards?<br><sub>It has been on Christmas cards since Victorian times.</sub> | **A robin** | A blackbird · A penguin · A blue tit | [026](https://en.wikipedia.org/wiki/European_robin) |
+| What do you call the long, sparkly stuff that people wind round a Christmas tree?<br><sub>The first tinsel was made of real silver.</sub> | **Tinsel** | Bunting · Confetti · Velcro | [027](https://en.wikipedia.org/wiki/Tinsel) |
+| What can you usually find in a Christmas cracker, to wear on your head?<br><sub>Funny hats at this time of year may go right back to the Romans.</sub> | **A paper crown** | A woolly hat · A pirate's hat · A curly wig | [028](https://en.wikipedia.org/wiki/Christmas_cracker) |
+| What do people wear for Save the Children's special day every December?<br><sub>The slogan is: Make the world better with a sweater.</sub> | **A Christmas jumper** | A red nose · Odd socks · Their pyjamas | [029](https://en.wikipedia.org/wiki/Christmas_jumper) |
+| At the pantomime, somebody says, Oh no it isn't! What do you shout back?<br><sub>By custom, the good fairy and the villain come on from opposite sides of the stage.</sub> | **Oh yes it is!** | He's behind you! · Bah, humbug! · Hip hip hooray! | [030](https://en.wikipedia.org/wiki/Pantomime) |
 
 ### Christmas traditions 2: most adults get it
 
@@ -346,6 +351,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Feliz Navidad means Merry Christmas in which language? | **Spanish** | Portuguese · Italian · French | [008](https://en.wikipedia.org/wiki/Feliz_Navidad_%28song%29) |
 | What season is it in Australia on Christmas Day? | **Summer** | Autumn · Winter · Spring | [009](https://en.wikipedia.org/wiki/Christmas_in_Australia) |
 | The custom of decorating a Christmas tree came to Britain from which country?<br><sub>A picture of Queen Victoria and Prince Albert with their tree made it a craze.</sub> | **Germany** | Norway · Russia · France | [010](https://en.wikipedia.org/wiki/Christmas_tree) |
+| By tradition, it is unlucky to leave your decorations up after which night?<br><sub>There used to be a cake that night. If you found the bean in it, you were king.</sub> | **Twelfth Night** | New Year's Eve · Burns Night · Boxing Night | [031](https://en.wikipedia.org/wiki/Twelfth_Night_%28holiday%29) |
+| Widow Twankey is a character in which pantomime?<br><sub>She is named after a cheap kind of tea.</sub> | **Aladdin** | Cinderella · Dick Whittington · Jack and the Beanstalk | [032](https://en.wikipedia.org/wiki/Widow_Twankey) |
+| Which Christmas plant from Mexico has bright red leaves that look like petals?<br><sub>The Aztecs grew it, and used it as a medicine.</sub> | **Poinsettia** | Cyclamen · Holly · Geranium | [033](https://en.wikipedia.org/wiki/Poinsettia) |
+| 👵 If you gave the postman a Christmas box in the old days, what did he get?<br><sub>Samuel Pepys mentions the custom in his diary, in 1663.</sub> | **A tip** | A telling-off · An empty crate · A lift home | [034](https://en.wikipedia.org/wiki/Boxing_Day) |
+| 🧒 In the Nativity story, which angel tells Mary that she is going to have a baby? | **Gabriel** | Michael · Raphael · Uriel | [035](https://en.wikipedia.org/wiki/Gabriel) |
 
 ### Christmas traditions 3: a good pub quiz question
 
@@ -356,6 +366,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Tom Smith invented the Christmas cracker in Victorian London. What else did he make?<br><sub>The bang is said to have been inspired by a crackling log fire.</sub> | **Sweets** | Clocks · Candles · Soap | [013](https://www.vam.ac.uk/articles/the-christmas-cracker) |
 | Which king gave the first royal Christmas broadcast, in 1932?<br><sub>He read it on the radio, from Sandringham.</sub> | **George V** | George VI · Edward VII · Edward VIII | [014](https://en.wikipedia.org/wiki/Royal_Christmas_Message) |
 | Who tracks Father Christmas on his journey round the world every Christmas Eve?<br><sub>It has done so every year since 1955.</sub> | **NORAD** | NASA · Interpol · UNESCO | [015](https://en.wikipedia.org/wiki/NORAD_Tracks_Santa) |
+| 👵 In which decade did England's Football League last have a big day of matches on Christmas Day?<br><sub>Teams often played each other on Christmas Day, and then again the day after.</sub> | **The 1950s** | The 1910s · The 1930s · The 1970s | [036](https://www.90min.com/posts/the-last-time-football-was-played-christmas-day-england) |
+| 🧒 At a Christingle service, what does the orange stand for?<br><sub>The candle in it stands for Jesus, the Light of the World.</sub> | **The world** | The Sun · The star · The stable | [037](https://en.wikipedia.org/wiki/Christingle) |
 
 ### Christmas traditions 4: hard
 
@@ -366,6 +378,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which giant straw animal is built each Advent in Gävle, in Sweden?<br><sub>The first one, in 1966, was 13 metres tall.</sub> | **A goat** | A moose · A bear · A horse | [018](https://en.wikipedia.org/wiki/G%C3%A4vle_goat) |
 | The Mari Lwyd goes from house to house in Wales at Christmas. What animal is it?<br><sub>The people with it sing at the door, and those inside sing back.</sub> | **A horse** | A dragon · A ram · A hare | [019](https://en.wikipedia.org/wiki/Mari_Lwyd) |
 | In Ukraine, what is it lucky to find on your Christmas tree?<br><sub>In the story, spiders decorate a poor family's tree overnight.</sub> | **A spider's web** | A ladybird · A fir cone · A feather | [020](https://en.wikipedia.org/wiki/Legend_of_the_Christmas_Spider) |
+| In Caracas, in Venezuela, how did people traditionally go to early church at Christmas time?<br><sub>Children hung a string out of the window, tied to a toe, for the skaters to tug.</sub> | **On roller skates** | On donkeys · In cable cars · On stilts | [038](https://www.latinpost.com/articles/4882/20131217/christmas-latin-christmas-caracas-venezuela-venezuela-misas-de-aguinaldo-roller-skating-on-christmas.htm) |
+| What is gunfire, which British Army officers serve to soldiers in bed on Christmas Day?<br><sub>On Anzac Day, Australian soldiers have it with black coffee instead of tea.</sub> | **Tea with rum** | Cocoa with brandy · Porridge with whisky · Coffee with gin | [039](https://en.wikipedia.org/wiki/Gunfire_%28drink%29) |
+| 👵 In which year was the Queen's Christmas message first shown on television?<br><sub>She read it in the library at Sandringham.</sub> | **1957** | 1952 · 1954 · 1961 | [040](https://en.wikipedia.org/wiki/Royal_Christmas_Message) |
 
 ### Christmas traditions 5: one or two teams in the room
 
