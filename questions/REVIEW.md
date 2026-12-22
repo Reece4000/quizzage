@@ -1,6 +1,6 @@
 # Every question, to skim
 
-691 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+728 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
@@ -986,6 +986,16 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which chess piece looks like a horse's head?<br><sub>It can jump over other pieces.</sub> | **The knight** | The rook · The bishop · The pawn | [003](https://en.wikipedia.org/wiki/Knight_%28chess%29) |
 | In snakes and ladders, what do you do when you land at the foot of a ladder?<br><sub>The game came to Britain from India.</sub> | **Climb up it** | Slide down it · Miss a turn · Go back to the start | [004](https://en.wikipedia.org/wiki/Snakes_and_ladders) |
 | How many rings are on the Olympic flag? | **Five** | Four · Six · Seven | [005](https://en.wikipedia.org/wiki/Olympic_symbols) |
+| How many players does each football team have on the pitch at kick-off? | **11** | 9 · 10 · 12 | [033](https://en.wikipedia.org/wiki/Association_football) |
+| Which card does the referee hold up to send a footballer off?<br><sub>The idea of yellow and red cards came from traffic lights.</sub> | **Red** | Yellow · Green · Blue | [034](https://en.wikipedia.org/wiki/Penalty_card) |
+| In hide-and-seek, what does the seeker do while everyone else is hiding? | **Counts** | Sings · Hops · Claps | [035](https://en.wikipedia.org/wiki/Hide-and-seek) |
+| What do you win for coming third at the Olympics? | **A bronze medal** | A gold medal · A silver medal · A silver cup | [036](https://en.wikipedia.org/wiki/Bronze_medal) |
+| What do people ride in the Tour de France?<br><sub>Whoever is winning the race wears a yellow jersey.</sub> | **Bicycles** | Horses · Motorbikes · Skateboards | [037](https://en.wikipedia.org/wiki/Tour_de_France) |
+| Which of these swimming strokes has the same name as an insect? | **Butterfly** | Front crawl · Backstroke · Breaststroke | [038](https://en.wikipedia.org/wiki/Butterfly_stroke) |
+| In musical chairs, what must you do when the music stops?<br><sub>The game used to be called Going to Jerusalem.</sub> | **Sit down** | Stand very still · Lie down · Turn round | [039](https://en.wikipedia.org/wiki/Musical_chairs) |
+| Which toy goes up and down on a string that you loop round your finger?<br><sub>Children in ancient Greece had them too. You can see them on old Greek vases.</sub> | **A yo-yo** | A kite · A spinning top · A skipping rope | [040](https://en.wikipedia.org/wiki/Yo-yo) |
+| In the video games, what is Mario's brother called?<br><sub>They are twins, but Mario is slightly older.</sub> | **Luigi** | Toad · Yoshi · Bowser | [041](https://en.wikipedia.org/wiki/Luigi_%28character%29) |
+| In rock, paper, scissors, how does paper beat rock?<br><sub>The game began in China.</sub> | **It wraps it up** | It cuts it up · It knocks it over · It hides from it | [042](https://en.wikipedia.org/wiki/Rock_paper_scissors) |
 
 ### Sport and games 2: most adults get it
 
@@ -996,6 +1006,16 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | How many cards are in a full pack, without the jokers? | **52** | 48 · 50 · 54 | [008](https://en.wikipedia.org/wiki/Standard_52-card_deck) |
 | How long is a marathon?<br><sub>In 1908 the race was made longer, so that it could start at Windsor Castle.</sub> | **Just over 26 miles** | Just over 13 miles · Just over 20 miles · Just over 30 miles | [009](https://en.wikipedia.org/wiki/Marathon) |
 | Which of these is not a suspect in Cluedo? | **Captain Blue** | Colonel Mustard · Professor Plum · Miss Scarlett | [010](https://en.wikipedia.org/wiki/Cluedo) |
+| What is it called when a footballer scores three goals in one match?<br><sub>It comes from cricket. In 1858 a bowler took three wickets in a row, and fans bought him a hat.</sub> | **A hat-trick** | A grand slam · A triple crown · A full house | [043](https://en.wikipedia.org/wiki/Hat-trick) |
+| What is the highest score you can get with three darts? | **180** | 150 · 170 · 200 | [044](https://en.wikipedia.org/wiki/Darts) |
+| In snooker, which ball is worth the most points?<br><sub>It was British army officers in India who first played the game.</sub> | **The black** | The pink · The blue · The red | [045](https://en.wikipedia.org/wiki/Snooker) |
+| What does a golfer call a score of one under par on a hole?<br><sub>It goes up in birds: three under par is an albatross.</sub> | **A birdie** | An eagle · A bogey · An albatross | [046](https://en.wikipedia.org/wiki/Par_%28score%29) |
+| In tennis, which word means a score of nothing? | **Love** | Let · Deuce · Fault | [047](https://en.wikipedia.org/wiki/Tennis_scoring_system) |
+| How many players start the match for a rugby union team?<br><sub>There are only 13 in rugby league.</sub> | **15** | 11 · 12 · 18 | [048](https://en.wikipedia.org/wiki/Rugby_union) |
+| In which game do you pull wooden blocks out of a tower, and hope that it stays up?<br><sub>The name comes from the Swahili word for build.</sub> | **Jenga** | Buckaroo · Kerplunk · Mousetrap | [049](https://en.wikipedia.org/wiki/Jenga) |
+| In cricket, which country do England play for the Ashes?<br><sub>It began with a newspaper joke: English cricket had died, and its ashes would go to Australia.</sub> | **Australia** | India · New Zealand · South Africa | [050](https://en.wikipedia.org/wiki/The_Ashes) |
+| 👵 In bingo, which number is called two fat ladies?<br><sub>The number 22 is two little ducks. The players can shout back: quack, quack.</sub> | **88** | 11 · 22 · 77 | [051](https://en.wikipedia.org/wiki/List_of_British_bingo_nicknames) |
+| 🧒 In Mario Kart, which of these can you drop to make the kart behind you spin? | **A banana** | A mushroom · A coin · A star | [052](https://en.wikipedia.org/wiki/Super_Mario_Kart) |
 
 ### Sport and games 3: a good pub quiz question
 
@@ -1009,6 +1029,13 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Who was the first to run a mile in under four minutes, in 1954?<br><sub>It took him 3 minutes 59.4 seconds, in Oxford.</sub> | **Roger Bannister** | Chris Chataway · Gordon Pirie · Sebastian Coe | [016](https://en.wikipedia.org/wiki/Roger_Bannister) |
 | 👵 Which horse won the Grand National three times in the 1970s? | **Red Rum** | Arkle · Shergar · Foinavon | [017](https://en.wikipedia.org/wiki/Red_Rum) |
 | 🧒 Which green monster in Minecraft creeps up on you and explodes?<br><sub>It came from a mistake. Its maker was trying to make a pig.</sub> | **A creeper** | An enderman · A zombie · A slime | [018](https://en.wikipedia.org/wiki/Creeper_%28Minecraft%29) |
+| In which event do athletes use the Fosbury flop?<br><sub>Dick Fosbury went over the bar backwards, and it won him the gold medal in 1968.</sub> | **High jump** | Long jump · Pole vault · Triple jump | [053](https://en.wikipedia.org/wiki/Fosbury_flop) |
+| Which country does the man who invented the Rubik's Cube come from?<br><sub>Ernő Rubik was a professor of architecture.</sub> | **Hungary** | Germany · Japan · Russia | [054](https://en.wikipedia.org/wiki/Rubik's_Cube) |
+| In the first ever game of basketball, what did the players throw the ball into?<br><sub>Nobody had cut the bottoms out, so somebody had to fetch the ball back every time.</sub> | **Peach baskets** | Fishing nets · Milk churns · Coal buckets | [055](https://en.wikipedia.org/wiki/Basketball) |
+| Which of these was a sport at the Olympics until 1920?<br><sub>In 1908 the gold medal went to the City of London Police.</sub> | **Tug of war** | Arm wrestling · Conkers · Darts | [056](https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics) |
+| 👵 In which game do you flick little footballers across a cloth pitch with your finger?<br><sub>It is named after a bird of prey called the hobby. The inventor wanted to call the game Hobby.</sub> | **Subbuteo** | Blow Football · Escalado · Shove Ha'penny | [057](https://en.wikipedia.org/wiki/Subbuteo) |
+| 👵 Which British boxer knocked Cassius Clay down at Wembley in 1963?<br><sub>Clay got up and won. He was later known as Muhammad Ali.</sub> | **Henry Cooper** | Joe Bugner · Brian London · Randolph Turpin | [058](https://en.wikipedia.org/wiki/Henry_Cooper) |
+| 🧒 In Among Us, what do you call the baddie who is hiding among the crew? | **The Impostor** | The Traitor · The Spy · The Alien | [059](https://en.wikipedia.org/wiki/Among_Us) |
 
 ### Sport and games 4: hard
 
@@ -1023,6 +1050,12 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 What does Pikachu turn into when it evolves?<br><sub>Pichu is what it was before.</sub> | **Raichu** | Pichu · Eevee · Jolteon | [025](https://en.wikipedia.org/wiki/Pikachu) |
 | 🧒 What is the money called in Roblox?<br><sub>V-Bucks are the money in Fortnite.</sub> | **Robux** | V-Bucks · Blockcoins · Minecoins | [026](https://en.wikipedia.org/wiki/Roblox) |
 | 🧒 In the Legend of Zelda games, what is the name of the hero you usually play?<br><sub>Zelda is the princess. Epona is his horse.</sub> | **Link** | Zelda · Ganon · Epona | [027](https://en.wikipedia.org/wiki/Link_%28The_Legend_of_Zelda%29) |
+| In ten-pin bowling, what do you call three strikes in a row?<br><sub>Six in a row can be called a wild turkey, and nine a golden turkey.</sub> | **A turkey** | An eagle · A royal flush · A full house | [060](https://en.wikipedia.org/wiki/Strike_%28bowling%29) |
+| Which board game was invented by an American architect called Alfred Butts?<br><sub>He counted the letters in dictionaries and newspapers to work out how many points to give them.</sub> | **Scrabble** | Monopoly · Cluedo · Risk | [061](https://en.wikipedia.org/wiki/Scrabble) |
+| How many dominoes are there in an ordinary set, which goes up to double six? | **28** | 21 · 24 · 36 | [062](https://en.wikipedia.org/wiki/Dominoes) |
+| What did the King of Scotland say that people should practise instead of golf, in 1457?<br><sub>He banned the game. In 1502 James IV took up golf himself, and the ban was dropped.</sub> | **Archery** | Sword fighting · Bagpipes · Horse riding | [063](https://en.wikipedia.org/wiki/Golf) |
+| 👵 Who was riding the Queen Mother's horse, Devon Loch, in the 1956 Grand National?<br><sub>The horse was winning when it suddenly fell. Francis went on to write best-selling thrillers.</sub> | **Dick Francis** | Lester Piggott · Fred Winter · Gordon Richards | [064](https://en.wikipedia.org/wiki/Devon_Loch) |
+| 🧒 In Animal Crossing, who sells you your house?<br><sub>In Japan he is a tanuki, or raccoon dog. Everywhere else he is a raccoon.</sub> | **Tom Nook** | K.K. Slider · Isabelle · Blathers | [065](https://en.wikipedia.org/wiki/Tom_Nook) |
 
 ### Sport and games 5: one or two teams in the room
 
@@ -1033,3 +1066,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | The name Lego comes from two Danish words. What do they mean?<br><sub>The words are leg godt.</sub> | **Play well** | Build high · Little brick · Good house | [030](https://en.wikipedia.org/wiki/Lego) |
 | 👵 The FA Cup final of 1953 is known by the name of which player?<br><sub>Blackpool were 3-1 down and won 4-3. Stan Mortensen scored three of the goals.</sub> | **Stanley Matthews** | Tom Finney · Nat Lofthouse · Billy Wright | [031](https://en.wikipedia.org/wiki/1953_FA_Cup_final) |
 | 🧒 In Minecraft, which block do you use to build a portal to the Nether? | **Obsidian** | Bedrock · Netherite · Redstone | [032](https://en.wikipedia.org/wiki/Minecraft) |
+| Which playing card is known as the Curse of Scotland?<br><sub>It has been called that for 300 years, and nobody is sure why.</sub> | **The nine of diamonds** | The ace of spades · The queen of spades · The six of clubs | [066](https://en.wikipedia.org/wiki/Curse_of_Scotland) |
+| Which sport is played with a ball called a sliotar?<br><sub>It has a cork middle and a leather cover, and it is a little bigger than a tennis ball.</sub> | **Hurling** | Lacrosse · Shinty · Pelota | [067](https://en.wikipedia.org/wiki/Sliotar) |
+| 👵 Which British woman won the Olympic long jump in 1964, with a world record?<br><sub>She was the first British woman to win an Olympic gold medal in athletics.</sub> | **Mary Rand** | Ann Packer · Mary Peters · Dorothy Hyman | [068](https://en.wikipedia.org/wiki/Mary_Rand) |
+| 🧒 In the Sonic the Hedgehog games, what is the real name of his friend Tails?<br><sub>Say it quickly. It is a joke about miles per hour.</sub> | **Miles Prower** | Rusty Swift · Felix Brushton · Toby Foxley | [069](https://en.wikipedia.org/wiki/Tails_%28Sonic_the_Hedgehog%29) |
