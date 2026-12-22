@@ -721,5 +721,114 @@
     "wrong": ["Uruguay", "Bolivia", "Ecuador"],
     "fact": "The back has a yellow lion on it, from the seal of the country's treasury.",
     "source": "https://en.wikipedia.org/wiki/Flag_of_Paraguay"
+  },
+  {
+    "id": "places-901",
+    "category": "places",
+    "difficulty": 1,
+    "question": "Which city is this bridge in?",
+    "picture": "golden-gate.webp",
+    "correct": "San Francisco",
+    "wrong": ["New York", "Sydney", "London"],
+    "fact": "It is the Golden Gate Bridge. Its colour is called international orange.",
+    "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
+  },
+  {
+    "id": "places-902",
+    "category": "places",
+    "difficulty": 2,
+    "question": "In which city would you see this cathedral?",
+    "picture": "st-basils.webp",
+    "correct": "Moscow",
+    "wrong": ["Istanbul", "Prague", "Budapest"],
+    "fact": "It is Saint Basil's, built on the orders of Ivan the Terrible.",
+    "source": "https://en.wikipedia.org/wiki/Saint_Basil's_Cathedral"
+  },
+  {
+    "id": "places-903",
+    "category": "places",
+    "difficulty": 2,
+    "question": "Which island is famous for these statues?",
+    "picture": "moai.webp",
+    "correct": "Easter Island",
+    "wrong": ["Crete", "Madagascar", "Iceland"],
+    "fact": "They are called moai. There are hundreds of them, and nearly all have their backs to the sea.",
+    "source": "https://en.wikipedia.org/wiki/Easter_Island"
+  },
+  {
+    "id": "places-904",
+    "category": "places",
+    "difficulty": 3,
+    "question": "In which country is this, cut into the rock at Petra?",
+    "picture": "petra.webp",
+    "correct": "Jordan",
+    "wrong": ["Egypt", "Turkey", "Morocco"],
+    "fact": "It is called the Monastery, and there are about 800 steps up to it.",
+    "source": "https://en.wikipedia.org/wiki/Ad_Deir"
+  },
+  {
+    "id": "places-905",
+    "category": "places",
+    "difficulty": 3,
+    "question": "In which country is this fairy-tale castle?",
+    "picture": "neuschwanstein.webp",
+    "correct": "Germany",
+    "wrong": ["Austria", "Switzerland", "France"],
+    "fact": "It is Neuschwanstein, built for King Ludwig II of Bavaria.",
+    "source": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle"
+  },
+  {
+    "id": "places-906",
+    "category": "places",
+    "difficulty": 4,
+    "question": "In which city is this giant model of an iron crystal?",
+    "picture": "atomium.webp",
+    "correct": "Brussels",
+    "wrong": ["Berlin", "Vienna", "Rotterdam"],
+    "fact": "It is the Atomium, built for the World's Fair of 1958.",
+    "source": "https://en.wikipedia.org/wiki/Atomium"
+  },
+  {
+    "id": "places-907",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Near which town does this statue stand?",
+    "picture": "angel-of-the-north.webp",
+    "correct": "Gateshead",
+    "wrong": ["Middlesbrough", "Doncaster", "Rochdale"],
+    "fact": "It is Antony Gormley's Angel of the North, and its wings are 54 metres across.",
+    "source": "https://en.wikipedia.org/wiki/Angel_of_the_North"
+  },
+  {
+    "id": "places-908",
+    "category": "places",
+    "difficulty": 2,
+    "question": "Which country's national anthem is this?",
+    "music": "france.mp3",
+    "correct": "France",
+    "wrong": ["Belgium", "Spain", "Switzerland"],
+    "fact": "It is La Marseillaise, from 1792.",
+    "source": "https://en.wikipedia.org/wiki/La_Marseillaise"
+  },
+  {
+    "id": "places-909",
+    "category": "places",
+    "difficulty": 3,
+    "question": "Which country's national anthem is this?",
+    "music": "germany.mp3",
+    "correct": "Germany",
+    "wrong": ["Austria", "Sweden", "The Netherlands"],
+    "fact": "Haydn wrote the tune, for an Austrian emperor.",
+    "source": "https://en.wikipedia.org/wiki/Deutschlandlied"
+  },
+  {
+    "id": "places-910",
+    "category": "places",
+    "difficulty": 4,
+    "question": "Which country's national anthem is this?",
+    "music": "italy.mp3",
+    "correct": "Italy",
+    "wrong": ["Portugal", "Mexico", "Argentina"],
+    "source": "https://en.wikipedia.org/wiki/Il_Canto_degli_Italiani"
   }
 ]

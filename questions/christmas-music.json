@@ -397,5 +397,156 @@
     "for": "grandparents",
     "fact": "It was the first Christmas number one that was about Christmas.",
     "source": "https://en.wikipedia.org/wiki/Christmas_Alphabet"
+  },
+  {
+    "id": "christmas-music-901",
+    "category": "christmas-music",
+    "difficulty": 1,
+    "question": "Which Christmas song is this?",
+    "music": "jingle-bells.mp3",
+    "correct": "Jingle Bells",
+    "wrong": ["Deck the Halls", "Frosty the Snowman", "Winter Wonderland"],
+    "source": "https://en.wikipedia.org/wiki/Jingle_Bells"
+  },
+  {
+    "id": "christmas-music-902",
+    "category": "christmas-music",
+    "difficulty": 1,
+    "question": "What does this song wish you, besides a merry Christmas?",
+    "music": "we-wish-you.mp3",
+    "correct": "A happy New Year",
+    "wrong": ["A good night", "A long life", "Lots of presents"],
+    "fact": "It goes on to ask for figgy pudding, and to say that nobody will leave until they get some.",
+    "source": "https://en.wikipedia.org/wiki/We_Wish_You_a_Merry_Christmas"
+  },
+  {
+    "id": "christmas-music-903",
+    "category": "christmas-music",
+    "difficulty": 1,
+    "question": "Which carol is this?",
+    "music": "silent-night.mp3",
+    "correct": "Silent Night",
+    "wrong": ["Away in a Manger", "The First Noel", "Once in Royal David's City"],
+    "source": "https://en.wikipedia.org/wiki/Silent_Night"
+  },
+  {
+    "id": "christmas-music-904",
+    "category": "christmas-music",
+    "difficulty": 2,
+    "question": "What are you told to deck the halls with, in this song?",
+    "music": "deck-the-halls.mp3",
+    "correct": "Boughs of holly",
+    "wrong": ["Paper chains", "Sprigs of mistletoe", "Strings of lights"],
+    "fact": "The tune is Welsh, and was first a song for the New Year.",
+    "source": "https://en.wikipedia.org/wiki/Deck_the_Halls"
+  },
+  {
+    "id": "christmas-music-905",
+    "category": "christmas-music",
+    "difficulty": 2,
+    "question": "In this carol, what lay round about, deep and crisp and even?",
+    "music": "good-king-wenceslas.mp3",
+    "correct": "The snow",
+    "wrong": ["The frost", "The holly", "The mud"],
+    "source": "https://en.wikipedia.org/wiki/Good_King_Wenceslas"
+  },
+  {
+    "id": "christmas-music-906",
+    "category": "christmas-music",
+    "difficulty": 2,
+    "question": "Which carol is this?",
+    "music": "o-come-all-ye-faithful.mp3",
+    "correct": "O Come, All Ye Faithful",
+    "wrong": ["Joy to the World", "Hark! The Herald", "Good King Wenceslas"],
+    "fact": "Its Latin name is Adeste Fideles.",
+    "source": "https://en.wikipedia.org/wiki/O_Come,_All_Ye_Faithful"
+  },
+  {
+    "id": "christmas-music-907",
+    "category": "christmas-music",
+    "difficulty": 3,
+    "question": "Which carol is this?",
+    "music": "joy-to-the-world.mp3",
+    "correct": "Joy to the World",
+    "wrong": ["O Come, All Ye Faithful", "While Shepherds Watched", "I Saw Three Ships"],
+    "source": "https://en.wikipedia.org/wiki/Joy_to_the_World"
+  },
+  {
+    "id": "christmas-music-908",
+    "category": "christmas-music",
+    "difficulty": 3,
+    "for": "grandparents",
+    "question": "A political song goes to the same tune as this one. Which?",
+    "music": "o-christmas-tree.mp3",
+    "correct": "The Red Flag",
+    "wrong": ["Jerusalem", "Land of Hope and Glory", "The Internationale"],
+    "fact": "The tune is German, and the Labour Party sings The Red Flag to it.",
+    "source": "https://en.wikipedia.org/wiki/The_Red_Flag"
+  },
+  {
+    "id": "christmas-music-909",
+    "category": "christmas-music",
+    "difficulty": 3,
+    "question": "Who were the first to hear the news, in this carol?",
+    "music": "the-first-noel.mp3",
+    "correct": "Poor shepherds",
+    "wrong": ["Three kings", "The innkeepers", "Little children"],
+    "fact": "It is The First Noel, and it may have come from Cornwall.",
+    "source": "https://en.wikipedia.org/wiki/The_First_Noel"
+  },
+  {
+    "id": "christmas-music-910",
+    "category": "christmas-music",
+    "difficulty": 3,
+    "question": "Which word do you sing for the long run of notes in this carol?",
+    "music": "ding-dong-merrily.mp3",
+    "correct": "Gloria",
+    "wrong": ["Hallelujah", "Hosanna", "Noel"],
+    "fact": "It is Ding Dong Merrily on High, and the tune is an old French dance.",
+    "source": "https://en.wikipedia.org/wiki/Ding_Dong_Merrily_on_High"
+  },
+  {
+    "id": "christmas-music-911",
+    "category": "christmas-music",
+    "difficulty": 4,
+    "question": "In A Christmas Carol, a boy sings this through the keyhole to Scrooge. What is it?",
+    "music": "god-rest-ye-merry.mp3",
+    "correct": "God Rest Ye Merry, Gentlemen",
+    "wrong": ["The Holly and the Ivy", "Here We Come A-Wassailing", "The Coventry Carol"],
+    "fact": "Scrooge picks up a ruler, and the boy runs away.",
+    "source": "https://en.wikipedia.org/wiki/God_Rest_Ye_Merry,_Gentlemen"
+  },
+  {
+    "id": "christmas-music-912",
+    "category": "christmas-music",
+    "difficulty": 4,
+    "question": "Which carol is this?",
+    "music": "hark-the-herald.mp3",
+    "correct": "Hark! The Herald Angels Sing",
+    "wrong": ["O Come, All Ye Faithful", "Once in Royal David's City", "See, Amid the Winter's Snow"],
+    "fact": "The words are by Charles Wesley. His first line was Hark, how all the welkin rings.",
+    "source": "https://en.wikipedia.org/wiki/Hark!_The_Herald_Angels_Sing"
+  },
+  {
+    "id": "christmas-music-913",
+    "category": "christmas-music",
+    "difficulty": 4,
+    "question": "In which country was this carol written?",
+    "music": "we-three-kings.mp3",
+    "correct": "The United States",
+    "wrong": ["England", "Germany", "Ireland"],
+    "fact": "We Three Kings was written in 1857, by a clergyman in New York.",
+    "source": "https://en.wikipedia.org/wiki/We_Three_Kings"
+  },
+  {
+    "id": "christmas-music-914",
+    "category": "christmas-music",
+    "difficulty": 5,
+    "question": "This carol began as a Ukrainian song. Which bird was it about?",
+    "music": "carol-of-the-bells.mp3",
+    "correct": "A swallow",
+    "wrong": ["A nightingale", "A robin", "A goose"],
+    "fact": "It is the Carol of the Bells. The swallow flew in to promise a good year.",
+    "source": "https://en.wikipedia.org/wiki/Carol_of_the_Bells"
   }
 ]
