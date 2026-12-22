@@ -1,6 +1,6 @@
 # Every question, to skim
 
-510 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+542 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
@@ -740,6 +740,16 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | What colour are the Minions? | **Yellow** | Green · Purple · Orange | [003](https://en.wikipedia.org/wiki/Minions_%28Despicable_Me%29) |
 | What is the name of Wallace's clever dog?<br><sub>He never says a word.</sub> | **Gromit** | Shaun · Snoopy · Scooby | [004](https://en.wikipedia.org/wiki/Wallace_&_Gromit) |
 | In The Lion King, what is the name of the cub who grows up to be king?<br><sub>Simba means lion in Swahili.</sub> | **Simba** | Mufasa · Scar · Timon | [005](https://en.wikipedia.org/wiki/Simba) |
+| What is the name of Peppa Pig's little brother?<br><sub>They have a baby sister as well, called Evie.</sub> | **George** | Danny · Pedro · Freddy | [039](https://en.wikipedia.org/wiki/Peppa_Pig) |
+| What do the Teletubbies have on their tummies?<br><sub>The rabbits that hop about near them were real ones, called Flemish Giants.</sub> | **A television** | A clock · A mirror · A zip | [040](https://en.wikipedia.org/wiki/Teletubbies) |
+| Who is Scooby-Doo's best friend, who is always hungry too?<br><sub>Scooby got his name from Frank Sinatra singing doo-be-doo-be-doo.</sub> | **Shaggy** | Fred · Velma · Daphne | [041](https://en.wikipedia.org/wiki/Shaggy_Rogers) |
+| In Tom and Jerry, what kind of animal is Jerry?<br><sub>Their cartoons have won seven Oscars.</sub> | **A mouse** | A rabbit · A squirrel · A dog | [042](https://en.wikipedia.org/wiki/Tom_and_Jerry) |
+| In Doctor Who, what does the TARDIS look like from the outside?<br><sub>The letters stand for Time And Relative Dimension In Space.</sub> | **A blue police box** | A red post box · A green garden shed · A black London taxi | [043](https://en.wikipedia.org/wiki/Doctor_Who) |
+| In Hey Duggee, what kind of animal is Duggee?<br><sub>The children in his club are called the Squirrels, but one is a crocodile.</sub> | **A dog** | A bear · A beaver · A badger | [044](https://en.wikipedia.org/wiki/Hey_Duggee) |
+| In PAW Patrol, which pup is the police dog? | **Chase** | Marshall · Skye · Rubble | [045](https://en.wikipedia.org/wiki/PAW_Patrol) |
+| Where do the bakers do their baking in The Great British Bake Off?<br><sub>It is meant to look like a village fete.</sub> | **In a big tent** | On a boat · In a school hall · In a supermarket | [046](https://en.wikipedia.org/wiki/The_Great_British_Bake_Off) |
+| What kind of animal goes with Postman Pat to deliver the post?<br><sub>The cat is black and white, and is called Jess.</sub> | **A cat** | A dog · A parrot · A goat | [047](https://en.wikipedia.org/wiki/Postman_Pat) |
+| Who is the baby in The Simpsons?<br><sub>At the start of the programme, she goes through the till at the supermarket by mistake.</sub> | **Maggie** | Lisa · Bart · Marge | [048](https://en.wikipedia.org/wiki/Maggie_Simpson) |
 
 ### Screen and radio 2: most adults get it
 
@@ -750,6 +760,16 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In which country were the Lord of the Rings films made? | **New Zealand** | Scotland · Iceland · Canada | [008](https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_%28film_series%29) |
 | What does Dorothy follow to find the Wizard of Oz? | **The yellow brick road** | A shooting star · A trail of crumbs · The river | [009](https://en.wikipedia.org/wiki/Yellow_brick_road) |
 | Who played Mary Poppins in the 1964 film?<br><sub>She won an Oscar for it. It was her first film.</sub> | **Julie Andrews** | Audrey Hepburn · Emily Blunt · Angela Lansbury | [010](https://en.wikipedia.org/wiki/Mary_Poppins_%28film%29) |
+| What is the name of the pub in Coronation Street?<br><sub>In the story, it was going to be called The Coronation, but the street took the name.</sub> | **The Rovers Return** | The Queen Vic · The Woolpack · The Nag's Head | [049](https://en.wikipedia.org/wiki/Rovers_Return_Inn) |
+| In which part of London do Del Boy and Rodney live, in Only Fools and Horses?<br><sub>The writer was going to call the programme Readies.</sub> | **Peckham** | Brixton · Hackney · Tooting | [050](https://en.wikipedia.org/wiki/Only_Fools_and_Horses) |
+| In Countdown, how long do the players get before the clock stops?<br><sub>It was the first programme ever shown on Channel 4.</sub> | **30 seconds** | 20 seconds · 45 seconds · 60 seconds | [051](https://en.wikipedia.org/wiki/Countdown_%28game_show%29) |
+| Bagpuss was meant to be ginger. What colour did he turn out, by mistake?<br><sub>Only 13 episodes were ever made.</sub> | **Pink and cream** | Blue and white · Green and yellow · Purple and grey | [052](https://en.wikipedia.org/wiki/Bagpuss) |
+| How do the Clangers talk to each other?<br><sub>They live on green soup, from the Soup Dragon, and blue string pudding.</sub> | **By whistling** | By humming · By clicking · By tapping | [053](https://en.wikipedia.org/wiki/Clangers) |
+| In which city is the detective series Inspector Morse set?<br><sub>Colin Dexter, who wrote the books, can be spotted in nearly every episode.</sub> | **Oxford** | Cambridge · Bath · York | [054](https://en.wikipedia.org/wiki/Inspector_Morse_%28TV_series%29) |
+| In Thunderbirds, who drives Lady Penelope's pink car?<br><sub>Lady Penelope's voice was Sylvia Anderson, who helped to make the series.</sub> | **Parker** | Brains · Virgil · Tin-Tin | [055](https://en.wikipedia.org/wiki/Aloysius_Parker) |
+| 👵 Which puppet shouts Boom! Boom! whenever he has told a joke?<br><sub>His voice was copied from the actor Terry-Thomas.</sub> | **Basil Brush** | Sooty · Lenny the Lion · Orville | [056](https://en.wikipedia.org/wiki/Basil_Brush) |
+| 🧒 What kind of sea creature is SpongeBob's best friend, Patrick?<br><sub>He lives under a rock.</sub> | **A starfish** | A jellyfish · A sea urchin · A squid | [057](https://en.wikipedia.org/wiki/SpongeBob_SquarePants) |
+| 🧒 In PAW Patrol, what is the name of the boy who is in charge of the pups? | **Ryder** | Rocky · Zuma · Tracker | [058](https://en.wikipedia.org/wiki/PAW_Patrol) |
 
 ### Screen and radio 3: a good pub quiz question
 
@@ -764,6 +784,10 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 Which of these was not one of the Goons on the radio? | **Kenneth Williams** | Spike Milligan · Harry Secombe · Peter Sellers | [017](https://en.wikipedia.org/wiki/The_Goon_Show) |
 | 🧒 What is Bluey's little sister called?<br><sub>Chilli is their mum, and Bandit is their dad.</sub> | **Bingo** | Chilli · Muffin · Coco | [018](https://en.wikipedia.org/wiki/Bluey_%28TV_series%29) |
 | 🧒 Who presents Deadly 60, the programme about dangerous animals? | **Steve Backshall** | Chris Packham · Bear Grylls · Gordon Buchanan | [019](https://en.wikipedia.org/wiki/Deadly_%28franchise%29) |
+| On BBC radio, how many pips usually mark the start of the hour?<br><sub>The last one is longer. The new hour begins when it begins.</sub> | **Six** | Three · Four · Eight | [059](https://en.wikipedia.org/wiki/Greenwich_Time_Signal) |
+| In Life on Earth, in 1979, which wild animals played with David Attenborough?<br><sub>What he whispered to the camera about them wasn't in the script.</sub> | **Gorillas** | Orangutans · Lion cubs · Sea lions | [060](https://en.wikipedia.org/wiki/Life_on_Earth_%28TV_series%29) |
+| 👵 On April Fool's Day 1957, what did Panorama show being picked from trees?<br><sub>To grow your own, the BBC said, put a sprig of spaghetti in a tin of tomato sauce.</sub> | **Spaghetti** | Sausages · Doughnuts · Sliced bread | [061](https://en.wikipedia.org/wiki/Spaghetti-tree_hoax) |
+| 🧒 In Phineas and Ferb, what kind of animal is Perry, their pet?<br><sub>He is secretly a spy, called Agent P.</sub> | **A platypus** | A beaver · An otter · A duck | [062](https://en.wikipedia.org/wiki/Phineas_and_Ferb) |
 
 ### Screen and radio 4: hard
 
@@ -780,6 +804,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 🧒 What is Mr Krabs's first name in SpongeBob SquarePants?<br><sub>Sheldon is Plankton's first name.</sub> | **Eugene** | Sheldon · Horace · Squilliam | [028](https://en.wikipedia.org/wiki/Mr._Krabs) |
 | 🧒 In Inside Out 2, which new feeling takes over Riley's mind? | **Anxiety** | Envy · Embarrassment · Boredom | [029](https://en.wikipedia.org/wiki/Inside_Out_2) |
 | 🧒 In Wicked, what is the name of the witch with green skin?<br><sub>Her name comes from the initials of L. Frank Baum, who wrote the first Oz book.</sub> | **Elphaba** | Glinda · Nessarose · Dorothy | [030](https://en.wikipedia.org/wiki/Elphaba) |
+| On I'm Sorry I Haven't a Clue, naming which Tube station wins a very silly game?<br><sub>The real station was shut for six years. The radio team reopened it in 1998.</sub> | **Mornington Crescent** | Elephant and Castle · Cockfosters · Tooting Bec | [063](https://en.wikipedia.org/wiki/Mornington_Crescent_%28game%29) |
+| In the cartoon at the start of Grange Hill, what flew in on a fork?<br><sub>It was drawn to look like a comic.</sub> | **A sausage** | A fried egg · A potato · A fish finger | [064](https://www.ravensbourne.ac.uk/bbc-motion-graphics-archive/grange-hill-1978) |
+| 👵 On Crackerjack, what prize did every runner-up take home?<br><sub>In 1961 the Queen was given some, for Prince Charles and Princess Anne.</sub> | **A pencil** | A yo-yo · A badge · A comic | [065](https://en.wikipedia.org/wiki/Crackerjack_%28TV_series%29) |
+| 👵 In the 1960s comedy Steptoe and Son, what was the name of their horse? | **Hercules** | Dobbin · Captain · Goliath | [066](https://en.wikipedia.org/wiki/List_of_Steptoe_and_Son_episodes) |
+| 🧒 In which Australian city do Bluey and Bingo live?<br><sub>The people who make the programme work in Brisbane too.</sub> | **Brisbane** | Sydney · Melbourne · Perth | [067](https://en.wikipedia.org/wiki/Bluey_%28character%29) |
 
 ### Screen and radio 5: one or two teams in the room
 
@@ -793,6 +822,9 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | 👵 In the radio serial about Mrs Dale, who was she always worried about?<br><sub>He was her husband, a doctor.</sub> | **Jim** | Walter · Reggie · Arthur | [036](https://en.wikipedia.org/wiki/Mrs_Dale's_Diary) |
 | 👵 Peter Brough was a ventriloquist on the radio. What was his dummy called?<br><sub>It was on the radio, so nobody could see whose lips were moving.</sub> | **Archie Andrews** | Lord Charles · Charlie McCarthy · Orville | [037](https://en.wikipedia.org/wiki/Educating_Archie) |
 | 🧒 Who hosts the Horrible Histories programmes on television? | **A talking rat** | A talking skull · A singing knight · A ghostly queen | [038](https://en.wikipedia.org/wiki/Horrible_Histories_%282009_TV_series%29) |
+| In 1925, whose face was in the first clear television picture John Logie Baird sent?<br><sub>The dummy was called Stooky Bill. Its bright paint showed up better than a real face.</sub> | **A ventriloquist's dummy** | His next-door neighbour · King George V · A London policeman | [068](https://en.wikipedia.org/wiki/John_Logie_Baird) |
+| 👵 In 1953, where was the monster at the end of The Quatermass Experiment?<br><sub>Judith Kerr helped to make it. She later wrote The Tiger Who Came to Tea.</sub> | **Westminster Abbey** | St Paul's Cathedral · The Tower of London · Buckingham Palace | [069](https://en.wikipedia.org/wiki/The_Quatermass_Experiment) |
+| 🧒 In Avatar: The Last Airbender, what is the name of Aang's flying bison?<br><sub>He was drawn as a cross between a bison and a manatee.</sub> | **Appa** | Momo · Naga · Pabu | [070](https://en.wikipedia.org/wiki/Appa_%28Avatar:_The_Last_Airbender%29) |
 
 ## Sport and games
 
