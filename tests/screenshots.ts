@@ -151,6 +151,7 @@ try {
   await Promise.all(crowded.map((i) => other.join(`Long Named Team ${i}`, 3)));
   const [first, second, third] = other.phones;
   if (!first || !second || !third) throw new Error('Not enough phones');
+  for (const { name } of other.phones) await other.row(name).waitFor();
   await other.display.keyboard.press('Space');
   for (const [kind, rule] of [
     ['picture', 'Look closely'],
