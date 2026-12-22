@@ -1,6 +1,6 @@
 # Every question, to skim
 
-456 questions in 11 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+510 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
@@ -11,6 +11,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 - [Christmas food](#christmas-food)
 - [Christmas music](#christmas-music)
 - [Christmas traditions](#christmas-traditions)
+- [Films](#films)
 - [History](#history)
 - [Music](#music)
 - [Places](#places)
@@ -300,6 +301,87 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Finland's name for Father Christmas is Joulupukki. What does it mean, word for word? | **Christmas goat** | Winter grandfather · Snow king · Gift bringer | [023](https://en.wikipedia.org/wiki/Joulupukki) |
 | In Catalonia, what do children hit with sticks at Christmas until it poos out sweets?<br><sub>It is called the Tió de Nadal. The children keep it warm under a blanket.</sub> | **A log** | A pumpkin · A straw donkey · A snowman | [024](https://en.wikipedia.org/wiki/Ti%C3%B3_de_Nadal) |
 | The Peter Pan Cup is a Christmas Day race in London's Hyde Park. What is the sport?<br><sub>J. M. Barrie, who wrote Peter Pan, presented the first cup.</sub> | **Swimming** | Rowing · Running · Cycling | [025](https://en.wikipedia.org/wiki/Serpentine_%28lake%29) |
+
+## Films
+
+### Films 1: most seven-year-olds get it
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| What is the name of the friendly snowman in Frozen?<br><sub>He loves warm hugs, and he can't wait for summer.</sub> | **Olaf** | Sven · Hans · Kristoff | [001](https://en.wikipedia.org/wiki/Frozen_%282013_film%29) |
+| What kind of creature is Shrek?<br><sub>His name comes from a Yiddish word meaning fear or fright.</sub> | **An ogre** | A goblin · A dragon · A wizard | [002](https://en.wikipedia.org/wiki/Shrek) |
+| How many eyes does Mike have in Monsters, Inc.?<br><sub>Sulley, his furry best friend, was given 2,320,413 hairs.</sub> | **One** | Two · Three · Five | [003](https://en.wikipedia.org/wiki/Monsters,_Inc.) |
+| In the film Up, what carries the old man's house into the sky?<br><sub>The animators made about 10,000 of them to fly the house.</sub> | **Balloons** | A giant bird · A rocket · A tornado | [004](https://en.wikipedia.org/wiki/Up_%282009_film%29) |
+| In Disney's cartoon The Jungle Book, what kind of animal is Baloo? | **A bear** | A panther · A tiger · An elephant | [005](https://en.wikipedia.org/wiki/The_Jungle_Book_%281967_film%29) |
+| What is the name of the red racing car in the film Cars?<br><sub>He is named after Glenn McQueen, who made cartoons at Pixar.</sub> | **Lightning McQueen** | Doc Hudson · Chick Hicks · Mater | [006](https://en.wikipedia.org/wiki/Cars_%28film%29) |
+| In Inside Out, what colour is the feeling called Sadness? | **Blue** | Red · Green · Yellow | [007](https://en.wikipedia.org/wiki/Inside_Out_%282015_film%29) |
+| What is Scrat always chasing in the Ice Age films?<br><sub>He is part squirrel and part rat, and that is how he got his name.</sub> | **An acorn** | A banana · A butterfly · A snowball | [008](https://en.wikipedia.org/wiki/Ice_Age_%282002_film%29) |
+| In Despicable Me, what does Gru want to steal from the sky?<br><sub>He needs a shrink ray first, to make it small enough to carry.</sub> | **The Moon** | The Sun · A rainbow · A cloud | [009](https://en.wikipedia.org/wiki/Despicable_Me_%28film%29) |
+| In Disney's Beauty and the Beast, what has little Chip been turned into?<br><sub>He was meant to have only one line, but the film makers loved the boy's voice.</sub> | **A teacup** | A candlestick · A clock · A wardrobe | [010](https://en.wikipedia.org/wiki/Beauty_and_the_Beast_%281991_film%29) |
+| In Zootropolis, what kind of animal is the police officer Judy Hopps?<br><sub>In America the film has a different name: Zootopia.</sub> | **A rabbit** | A fox · A sloth · A mouse | [011](https://en.wikipedia.org/wiki/Zootopia) |
+| What does Dumbo learn to do with his enormous ears?<br><sub>He doesn't say a single word in the 1941 cartoon.</sub> | **Fly** | Swim · Juggle · Paint | [012](https://en.wikipedia.org/wiki/Dumbo) |
+| In Star Wars, what is a Jedi's glowing sword called?<br><sub>Its hum was made from the sounds of old film projectors and a television.</sub> | **A lightsaber** | A starblade · A moonsword · A firelance | [013](https://en.wikipedia.org/wiki/Lightsaber) |
+| In Toy Story, what kind of toy animal is Rex?<br><sub>Toy Story was the first full-length film made entirely on computers.</sub> | **A dinosaur** | A dog · A pig · A horse | [014](https://en.wikipedia.org/wiki/Toy_Story) |
+| At the start of Pixar films, what hops along and squashes the letter I?<br><sub>Its name is Luxo Jr. It was the star of a short film in 1986.</sub> | **A lamp** | A frog · A football · A kangaroo | [015](https://en.wikipedia.org/wiki/Luxo_Jr._%28character%29) |
+
+### Films 2: most adults get it
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| Which skyscraper does King Kong climb in the 1933 film?<br><sub>Most of the time, the giant ape was a model less than 50 cm tall.</sub> | **The Empire State Building** | The Chrysler Building · The Woolworth Building · The Flatiron Building | [016](https://en.wikipedia.org/wiki/King_Kong_%281933_film%29) |
+| Which country does Black Panther rule in the Marvel films?<br><sub>Black Panther was the first superhero film to be up for the Best Picture Oscar.</sub> | **Wakanda** | Zamunda · Genovia · Agrabah | [017](https://en.wikipedia.org/wiki/Black_Panther_%28film%29) |
+| Who played Harry in all eight Harry Potter films?<br><sub>When he was ten, he had been the young David Copperfield on the BBC.</sub> | **Daniel Radcliffe** | Rupert Grint · Tom Felton · Freddie Highmore | [018](https://en.wikipedia.org/wiki/Daniel_Radcliffe) |
+| In Jaws, what does the police chief say they need, once he has seen the shark?<br><sub>The film crew nicknamed the mechanical shark Bruce, after the director's lawyer.</sub> | **A bigger boat** | A longer rope · A stronger cage · A faster engine | [019](https://en.wikipedia.org/wiki/Jaws_%28film%29) |
+| Who played both Han Solo and Indiana Jones?<br><sub>Before Star Wars he earned his living as a carpenter.</sub> | **Harrison Ford** | Mark Hamill · Kurt Russell · Mel Gibson | [020](https://en.wikipedia.org/wiki/Harrison_Ford) |
+| Which make of car, with an ejector seat, does James Bond drive in Goldfinger?<br><sub>The model of it was the best-selling toy of 1964.</sub> | **Aston Martin** | Lotus · Jaguar · Rolls-Royce | [021](https://en.wikipedia.org/wiki/Goldfinger_%28film%29) |
+| In Grease, what is the girls' gang called?<br><sub>Olivia Newton-John worried that, at 28, she was too old to play a schoolgirl.</sub> | **The Pink Ladies** | The Plastics · The Heathers · The Jets | [022](https://en.wikipedia.org/wiki/Grease_%28film%29) |
+| In The Sound of Music, what does Maria make play clothes for the children out of? | **Curtains** | Tablecloths · Flour sacks · Old uniforms | [023](https://en.wikipedia.org/wiki/The_Sound_of_Music_%28film%29) |
+| Which star of silent films was the Tramp, with his bowler hat, cane and moustache?<br><sub>He was born in London, and was made Sir Charles in 1975.</sub> | **Charlie Chaplin** | Buster Keaton · Harold Lloyd · Stan Laurel | [024](https://en.wikipedia.org/wiki/The_Tramp) |
+| What does the penguin in The Wrong Trousers put on his head to look like a chicken?<br><sub>His name is Feathers McGraw. The film won an Oscar.</sub> | **A rubber glove** | A tea cosy · A paper crown · A woolly sock | [025](https://en.wikipedia.org/wiki/The_Wrong_Trousers) |
+| What was Disney's first full-length cartoon film, from 1937?<br><sub>Walt Disney was given a special Oscar for it: a big one, and seven little ones.</sub> | **Snow White** | Pinocchio · Bambi · Cinderella | [026](https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_%281937_film%29) |
+| In which film does Bill Murray have to live the same day again and again?<br><sub>The groundhog bit him twice while they were filming, in the same place.</sub> | **Groundhog Day** | Ghostbusters · Lost in Translation · Scrooged | [027](https://en.wikipedia.org/wiki/Groundhog_Day_%28film%29) |
+| In The Great Escape, what does Steve McQueen ride to try to reach Switzerland?<br><sub>A friend of his, Bud Ekins, did the famous jump over the fence.</sub> | **A motorbike** | A horse · A bicycle · A goods train | [028](https://en.wikipedia.org/wiki/The_Great_Escape_%28film%29) |
+| 👵 What kind of race is the most famous scene in Ben-Hur, from 1959?<br><sub>The race lasts nine minutes. The film won eleven Oscars.</sub> | **A chariot race** | A camel race · A rowing race · A running race | [029](https://en.wikipedia.org/wiki/Ben-Hur_%281959_film%29) |
+| 🧒 In The Lion King, what kind of animal is Timon?<br><sub>Pumbaa, his best friend, is a warthog.</sub> | **A meerkat** | A squirrel · A weasel · A lemur | [030](https://en.wikipedia.org/wiki/The_Lion_King) |
+
+### Films 3: a good pub quiz question
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| Who is the voice of Paddington in the films?<br><sub>In Ukraine, his voice was Volodymyr Zelenskyy, who is better known as the president.</sub> | **Ben Whishaw** | Colin Firth · Eddie Redmayne · Hugh Bonneville | [031](https://en.wikipedia.org/wiki/Paddington_%28film%29) |
+| At the end of Hitchcock's North by Northwest, which landmark is the hero chased across? | **Mount Rushmore** | The Statue of Liberty · The Golden Gate Bridge · The Hoover Dam | [032](https://en.wikipedia.org/wiki/North_by_Northwest) |
+| What is the name of the piano player in Casablanca?<br><sub>The actor, Dooley Wilson, was a drummer, and couldn't play the piano.</sub> | **Sam** | Rick · Louis · Victor | [033](https://en.wikipedia.org/wiki/Casablanca_%28film%29) |
+| In Monty Python and the Holy Grail, what makes the sound of the horses' hooves?<br><sub>The joke came from radio, where coconuts were the usual way to make the sound.</sub> | **Coconut shells** | Wooden spoons · Saucepan lids · Tap shoes | [034](https://en.wikipedia.org/wiki/Monty_Python_and_the_Holy_Grail) |
+| In a famous scene from 1923, what is Harold Lloyd hanging from, high above the street?<br><sub>The film is Safety Last! He did some of the climbing himself.</sub> | **A clock** | A bridge · A crane · An aeroplane | [035](https://en.wikipedia.org/wiki/Safety_Last!) |
+| 👵 Who played Eliza Doolittle in the 1964 film of My Fair Lady?<br><sub>Most of Eliza's singing was really done by someone else, Marni Nixon.</sub> | **Audrey Hepburn** | Julie Andrews · Leslie Caron · Grace Kelly | [036](https://en.wikipedia.org/wiki/My_Fair_Lady_%28film%29) |
+| 👵 Which British actress played Scarlett O'Hara in Gone with the Wind?<br><sub>The film makers had interviewed 1,400 unknown women for the part.</sub> | **Vivien Leigh** | Greer Garson · Deborah Kerr · Margaret Lockwood | [037](https://en.wikipedia.org/wiki/Gone_with_the_Wind_%28film%29) |
+| 🧒 In Frozen, what is the name of Anna and Elsa's kingdom?<br><sub>It was based on Norway, and the film makers went there to get ideas.</sub> | **Arendelle** | Corona · DunBroch · Auradon | [038](https://en.wikipedia.org/wiki/Frozen_%282013_film%29) |
+| 🧒 In Finding Dory, how many arms does Hank the octopus have?<br><sub>Pixar said he was the hardest character they had ever had to animate.</sub> | **Seven** | Six · Eight · Nine | [039](https://en.wikipedia.org/wiki/Finding_Dory) |
+
+### Films 4: hard
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| Charlie Chaplin eats his boot in The Gold Rush. What was the boot made of?<br><sub>The scene took three days, and he got through 20 pairs of boots.</sub> | **Liquorice** | Chocolate · Gingerbread · Marzipan | [040](https://silentfilm.org/the-gold-rush/) |
+| Which children's author wrote the script of the Bond film You Only Live Twice?<br><sub>He helped to write the film of Chitty Chitty Bang Bang as well.</sub> | **Roald Dahl** | Michael Bond · C. S. Lewis · Richard Adams | [041](https://en.wikipedia.org/wiki/You_Only_Live_Twice_%28film%29) |
+| In the Japanese cartoon Spirited Away, what do Chihiro's parents turn into?<br><sub>It won an Oscar, for the best animated film.</sub> | **Pigs** | Frogs · Crows · Goats | [042](https://en.wikipedia.org/wiki/Spirited_Away) |
+| Which was the first cartoon to be up for the Oscar for Best Picture? | **Beauty and the Beast** | Snow White · Fantasia · The Lion King | [043](https://en.wikipedia.org/wiki/Beauty_and_the_Beast_%281991_film%29) |
+| 👵 In the 1953 comedy film Genevieve, what is Genevieve?<br><sub>She takes part in the run from London to Brighton. She was called Annie before the film.</sub> | **A car** | A racehorse · A yacht · A steam engine | [044](https://en.wikipedia.org/wiki/Genevieve_%28film%29) |
+| 👵 In Kind Hearts and Coronets, who plays one member of a noble family after another?<br><sub>One of his parts is Lady Agatha, whose balloon is shot down with an arrow.</sub> | **Alec Guinness** | Peter Sellers · Alastair Sim · Terry-Thomas | [045](https://en.wikipedia.org/wiki/Kind_Hearts_and_Coronets) |
+| 🧒 In Lilo & Stitch, what is Stitch's number as an experiment?<br><sub>Lilo adopts him from an animal shelter, because he is pretending to be a dog.</sub> | **626** | 101 · 404 · 747 | [046](https://en.wikipedia.org/wiki/Lilo_%26_Stitch) |
+| 🧒 In the films of How to Train Your Dragon, what kind of dragon is Toothless?<br><sub>He does have teeth. He can hide them when he likes.</sub> | **Night Fury** | Deadly Nadder · Monstrous Nightmare · Gronckle | [047](https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_%282010_film%29) |
+| 🧒 What is the name of the island where Moana lives?<br><sub>There is a real island called Motu Nui. It is a tiny one, near Easter Island.</sub> | **Motunui** | Motufetu · Lalotai · Te Fiti | [048](https://en.wikipedia.org/wiki/Moana_%282016_film%29) |
+
+### Films 5: one or two teams in the room
+
+| Question | Right | Wrong | Id |
+| --- | --- | --- | --- |
+| The code A113 is hidden in most Pixar films. What was A113 to the people who made them?<br><sub>Many of the people who went on to make the films had been students there.</sub> | **A classroom** | A camera · A bus · A parking space | [049](https://en.wikipedia.org/wiki/A113) |
+| Who brought the fighting skeletons to life in Jason and the Argonauts, in 1963?<br><sub>There were seven of them, and that one fight took months to film.</sub> | **Ray Harryhausen** | Willis O'Brien · Gerry Anderson · Stanley Kubrick | [050](https://en.wikipedia.org/wiki/Ray_Harryhausen) |
+| Which film star helped to invent a way to guide torpedoes in the Second World War?<br><sub>She worked it out with George Antheil, a composer.</sub> | **Hedy Lamarr** | Greta Garbo · Rita Hayworth · Ingrid Bergman | [051](https://en.wikipedia.org/wiki/Hedy_Lamarr) |
+| What is the Wilhelm, a sound heard in Star Wars and many other films?<br><sub>It was first recorded for a scene with an alligator.</sub> | **A scream** | A gunshot · A creaky door · A wolf's howl | [052](https://en.wikipedia.org/wiki/Wilhelm_scream) |
+| 👵 In the film Passport to Pimlico, which old dukedom does Pimlico turn out to belong to?<br><sub>The idea came from the war, when Canada made a hospital ward foreign soil for a Dutch princess.</sub> | **Burgundy** | Normandy · Brittany · Savoy | [053](https://en.wikipedia.org/wiki/Passport_to_Pimlico) |
+| 👵 Which was the first of the Carry On films, in 1958?<br><sub>It is about young men doing their National Service.</sub> | **Carry On Sergeant** | Carry On Nurse · Carry On Teacher · Carry On Constable | [054](https://en.wikipedia.org/wiki/Carry_On_Sergeant) |
 
 ## History
 

@@ -1,0 +1,550 @@
+[
+  {
+    "id": "films-001",
+    "category": "films",
+    "difficulty": 1,
+    "question": "What is the name of the friendly snowman in Frozen?",
+    "correct": "Olaf",
+    "wrong": ["Sven", "Hans", "Kristoff"],
+    "fact": "He loves warm hugs, and he can't wait for summer.",
+    "source": "https://en.wikipedia.org/wiki/Frozen_(2013_film)"
+  },
+  {
+    "id": "films-002",
+    "category": "films",
+    "difficulty": 1,
+    "question": "What kind of creature is Shrek?",
+    "correct": "An ogre",
+    "wrong": ["A goblin", "A dragon", "A wizard"],
+    "fact": "His name comes from a Yiddish word meaning fear or fright.",
+    "source": "https://en.wikipedia.org/wiki/Shrek"
+  },
+  {
+    "id": "films-003",
+    "category": "films",
+    "difficulty": 1,
+    "question": "How many eyes does Mike have in Monsters, Inc.?",
+    "correct": "One",
+    "wrong": ["Two", "Three", "Five"],
+    "fact": "Sulley, his furry best friend, was given 2,320,413 hairs.",
+    "source": "https://en.wikipedia.org/wiki/Monsters,_Inc."
+  },
+  {
+    "id": "films-004",
+    "category": "films",
+    "difficulty": 1,
+    "question": "In the film Up, what carries the old man's house into the sky?",
+    "correct": "Balloons",
+    "wrong": ["A giant bird", "A rocket", "A tornado"],
+    "fact": "The animators made about 10,000 of them to fly the house.",
+    "source": "https://en.wikipedia.org/wiki/Up_(2009_film)"
+  },
+  {
+    "id": "films-005",
+    "category": "films",
+    "difficulty": 1,
+    "question": "In Disney's cartoon The Jungle Book, what kind of animal is Baloo?",
+    "correct": "A bear",
+    "wrong": ["A panther", "A tiger", "An elephant"],
+    "source": "https://en.wikipedia.org/wiki/The_Jungle_Book_(1967_film)"
+  },
+  {
+    "id": "films-006",
+    "category": "films",
+    "difficulty": 1,
+    "question": "What is the name of the red racing car in the film Cars?",
+    "correct": "Lightning McQueen",
+    "wrong": ["Doc Hudson", "Chick Hicks", "Mater"],
+    "fact": "He is named after Glenn McQueen, who made cartoons at Pixar.",
+    "source": "https://en.wikipedia.org/wiki/Cars_(film)"
+  },
+  {
+    "id": "films-007",
+    "category": "films",
+    "difficulty": 1,
+    "question": "In Inside Out, what colour is the feeling called Sadness?",
+    "correct": "Blue",
+    "wrong": ["Red", "Green", "Yellow"],
+    "source": "https://en.wikipedia.org/wiki/Inside_Out_(2015_film)"
+  },
+  {
+    "id": "films-008",
+    "category": "films",
+    "difficulty": 1,
+    "question": "What is Scrat always chasing in the Ice Age films?",
+    "correct": "An acorn",
+    "wrong": ["A banana", "A butterfly", "A snowball"],
+    "fact": "He is part squirrel and part rat, and that is how he got his name.",
+    "source": "https://en.wikipedia.org/wiki/Ice_Age_(2002_film)"
+  },
+  {
+    "id": "films-009",
+    "category": "films",
+    "difficulty": 1,
+    "question": "In Despicable Me, what does Gru want to steal from the sky?",
+    "correct": "The Moon",
+    "wrong": ["The Sun", "A rainbow", "A cloud"],
+    "fact": "He needs a shrink ray first, to make it small enough to carry.",
+    "source": "https://en.wikipedia.org/wiki/Despicable_Me_(film)"
+  },
+  {
+    "id": "films-010",
+    "category": "films",
+    "difficulty": 1,
+    "question": "In Disney's Beauty and the Beast, what has little Chip been turned into?",
+    "correct": "A teacup",
+    "wrong": ["A candlestick", "A clock", "A wardrobe"],
+    "fact": "He was meant to have only one line, but the film makers loved the boy's voice.",
+    "source": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)"
+  },
+  {
+    "id": "films-011",
+    "category": "films",
+    "difficulty": 1,
+    "question": "In Zootropolis, what kind of animal is the police officer Judy Hopps?",
+    "correct": "A rabbit",
+    "wrong": ["A fox", "A sloth", "A mouse"],
+    "fact": "In America the film has a different name: Zootopia.",
+    "source": "https://en.wikipedia.org/wiki/Zootopia"
+  },
+  {
+    "id": "films-012",
+    "category": "films",
+    "difficulty": 1,
+    "question": "What does Dumbo learn to do with his enormous ears?",
+    "correct": "Fly",
+    "wrong": ["Swim", "Juggle", "Paint"],
+    "fact": "He doesn't say a single word in the 1941 cartoon.",
+    "source": "https://en.wikipedia.org/wiki/Dumbo"
+  },
+  {
+    "id": "films-013",
+    "category": "films",
+    "difficulty": 1,
+    "question": "In Star Wars, what is a Jedi's glowing sword called?",
+    "correct": "A lightsaber",
+    "wrong": ["A starblade", "A moonsword", "A firelance"],
+    "fact": "Its hum was made from the sounds of old film projectors and a television.",
+    "source": "https://en.wikipedia.org/wiki/Lightsaber"
+  },
+  {
+    "id": "films-014",
+    "category": "films",
+    "difficulty": 1,
+    "question": "In Toy Story, what kind of toy animal is Rex?",
+    "correct": "A dinosaur",
+    "wrong": ["A dog", "A pig", "A horse"],
+    "fact": "Toy Story was the first full-length film made entirely on computers.",
+    "source": "https://en.wikipedia.org/wiki/Toy_Story"
+  },
+  {
+    "id": "films-015",
+    "category": "films",
+    "difficulty": 1,
+    "question": "At the start of Pixar films, what hops along and squashes the letter I?",
+    "correct": "A lamp",
+    "wrong": ["A frog", "A football", "A kangaroo"],
+    "fact": "Its name is Luxo Jr. It was the star of a short film in 1986.",
+    "source": "https://en.wikipedia.org/wiki/Luxo_Jr._(character)"
+  },
+  {
+    "id": "films-016",
+    "category": "films",
+    "difficulty": 2,
+    "question": "Which skyscraper does King Kong climb in the 1933 film?",
+    "correct": "The Empire State Building",
+    "wrong": ["The Chrysler Building", "The Woolworth Building", "The Flatiron Building"],
+    "fact": "Most of the time, the giant ape was a model less than 50 cm tall.",
+    "source": "https://en.wikipedia.org/wiki/King_Kong_(1933_film)"
+  },
+  {
+    "id": "films-017",
+    "category": "films",
+    "difficulty": 2,
+    "question": "Which country does Black Panther rule in the Marvel films?",
+    "correct": "Wakanda",
+    "wrong": ["Zamunda", "Genovia", "Agrabah"],
+    "fact": "Black Panther was the first superhero film to be up for the Best Picture Oscar.",
+    "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+  },
+  {
+    "id": "films-018",
+    "category": "films",
+    "difficulty": 2,
+    "question": "Who played Harry in all eight Harry Potter films?",
+    "correct": "Daniel Radcliffe",
+    "wrong": ["Rupert Grint", "Tom Felton", "Freddie Highmore"],
+    "fact": "When he was ten, he had been the young David Copperfield on the BBC.",
+    "source": "https://en.wikipedia.org/wiki/Daniel_Radcliffe"
+  },
+  {
+    "id": "films-019",
+    "category": "films",
+    "difficulty": 2,
+    "question": "In Jaws, what does the police chief say they need, once he has seen the shark?",
+    "correct": "A bigger boat",
+    "wrong": ["A longer rope", "A stronger cage", "A faster engine"],
+    "fact": "The film crew nicknamed the mechanical shark Bruce, after the director's lawyer.",
+    "source": "https://en.wikipedia.org/wiki/Jaws_(film)"
+  },
+  {
+    "id": "films-020",
+    "category": "films",
+    "difficulty": 2,
+    "question": "Who played both Han Solo and Indiana Jones?",
+    "correct": "Harrison Ford",
+    "wrong": ["Mark Hamill", "Kurt Russell", "Mel Gibson"],
+    "fact": "Before Star Wars he earned his living as a carpenter.",
+    "source": "https://en.wikipedia.org/wiki/Harrison_Ford"
+  },
+  {
+    "id": "films-021",
+    "category": "films",
+    "difficulty": 2,
+    "question": "Which make of car, with an ejector seat, does James Bond drive in Goldfinger?",
+    "correct": "Aston Martin",
+    "wrong": ["Lotus", "Jaguar", "Rolls-Royce"],
+    "fact": "The model of it was the best-selling toy of 1964.",
+    "source": "https://en.wikipedia.org/wiki/Goldfinger_(film)"
+  },
+  {
+    "id": "films-022",
+    "category": "films",
+    "difficulty": 2,
+    "question": "In Grease, what is the girls' gang called?",
+    "correct": "The Pink Ladies",
+    "wrong": ["The Plastics", "The Heathers", "The Jets"],
+    "fact": "Olivia Newton-John worried that, at 28, she was too old to play a schoolgirl.",
+    "source": "https://en.wikipedia.org/wiki/Grease_(film)"
+  },
+  {
+    "id": "films-023",
+    "category": "films",
+    "difficulty": 2,
+    "question": "In The Sound of Music, what does Maria make play clothes for the children out of?",
+    "correct": "Curtains",
+    "wrong": ["Tablecloths", "Flour sacks", "Old uniforms"],
+    "source": "https://en.wikipedia.org/wiki/The_Sound_of_Music_(film)"
+  },
+  {
+    "id": "films-024",
+    "category": "films",
+    "difficulty": 2,
+    "question": "Which star of silent films was the Tramp, with his bowler hat, cane and moustache?",
+    "correct": "Charlie Chaplin",
+    "wrong": ["Buster Keaton", "Harold Lloyd", "Stan Laurel"],
+    "fact": "He was born in London, and was made Sir Charles in 1975.",
+    "source": "https://en.wikipedia.org/wiki/The_Tramp"
+  },
+  {
+    "id": "films-025",
+    "category": "films",
+    "difficulty": 2,
+    "question": "What does the penguin in The Wrong Trousers put on his head to look like a chicken?",
+    "correct": "A rubber glove",
+    "wrong": ["A tea cosy", "A paper crown", "A woolly sock"],
+    "fact": "His name is Feathers McGraw. The film won an Oscar.",
+    "source": "https://en.wikipedia.org/wiki/The_Wrong_Trousers"
+  },
+  {
+    "id": "films-026",
+    "category": "films",
+    "difficulty": 2,
+    "question": "What was Disney's first full-length cartoon film, from 1937?",
+    "correct": "Snow White",
+    "wrong": ["Pinocchio", "Bambi", "Cinderella"],
+    "fact": "Walt Disney was given a special Oscar for it: a big one, and seven little ones.",
+    "source": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)"
+  },
+  {
+    "id": "films-027",
+    "category": "films",
+    "difficulty": 2,
+    "question": "In which film does Bill Murray have to live the same day again and again?",
+    "correct": "Groundhog Day",
+    "wrong": ["Ghostbusters", "Lost in Translation", "Scrooged"],
+    "fact": "The groundhog bit him twice while they were filming, in the same place.",
+    "source": "https://en.wikipedia.org/wiki/Groundhog_Day_(film)"
+  },
+  {
+    "id": "films-028",
+    "category": "films",
+    "difficulty": 2,
+    "question": "In The Great Escape, what does Steve McQueen ride to try to reach Switzerland?",
+    "correct": "A motorbike",
+    "wrong": ["A horse", "A bicycle", "A goods train"],
+    "fact": "A friend of his, Bud Ekins, did the famous jump over the fence.",
+    "source": "https://en.wikipedia.org/wiki/The_Great_Escape_(film)"
+  },
+  {
+    "id": "films-029",
+    "category": "films",
+    "difficulty": 2,
+    "question": "What kind of race is the most famous scene in Ben-Hur, from 1959?",
+    "correct": "A chariot race",
+    "wrong": ["A camel race", "A rowing race", "A running race"],
+    "for": "grandparents",
+    "fact": "The race lasts nine minutes. The film won eleven Oscars.",
+    "source": "https://en.wikipedia.org/wiki/Ben-Hur_(1959_film)"
+  },
+  {
+    "id": "films-030",
+    "category": "films",
+    "difficulty": 2,
+    "question": "In The Lion King, what kind of animal is Timon?",
+    "correct": "A meerkat",
+    "wrong": ["A squirrel", "A weasel", "A lemur"],
+    "for": "kids",
+    "fact": "Pumbaa, his best friend, is a warthog.",
+    "source": "https://en.wikipedia.org/wiki/The_Lion_King"
+  },
+  {
+    "id": "films-031",
+    "category": "films",
+    "difficulty": 3,
+    "question": "Who is the voice of Paddington in the films?",
+    "correct": "Ben Whishaw",
+    "wrong": ["Colin Firth", "Eddie Redmayne", "Hugh Bonneville"],
+    "fact": "In Ukraine, his voice was Volodymyr Zelenskyy, who is better known as the president.",
+    "source": "https://en.wikipedia.org/wiki/Paddington_(film)"
+  },
+  {
+    "id": "films-032",
+    "category": "films",
+    "difficulty": 3,
+    "question": "At the end of Hitchcock's North by Northwest, which landmark is the hero chased across?",
+    "correct": "Mount Rushmore",
+    "wrong": ["The Statue of Liberty", "The Golden Gate Bridge", "The Hoover Dam"],
+    "source": "https://en.wikipedia.org/wiki/North_by_Northwest"
+  },
+  {
+    "id": "films-033",
+    "category": "films",
+    "difficulty": 3,
+    "question": "What is the name of the piano player in Casablanca?",
+    "correct": "Sam",
+    "wrong": ["Rick", "Louis", "Victor"],
+    "fact": "The actor, Dooley Wilson, was a drummer, and couldn't play the piano.",
+    "source": "https://en.wikipedia.org/wiki/Casablanca_(film)"
+  },
+  {
+    "id": "films-034",
+    "category": "films",
+    "difficulty": 3,
+    "question": "In Monty Python and the Holy Grail, what makes the sound of the horses' hooves?",
+    "correct": "Coconut shells",
+    "wrong": ["Wooden spoons", "Saucepan lids", "Tap shoes"],
+    "fact": "The joke came from radio, where coconuts were the usual way to make the sound.",
+    "source": "https://en.wikipedia.org/wiki/Monty_Python_and_the_Holy_Grail"
+  },
+  {
+    "id": "films-035",
+    "category": "films",
+    "difficulty": 3,
+    "question": "In a famous scene from 1923, what is Harold Lloyd hanging from, high above the street?",
+    "correct": "A clock",
+    "wrong": ["A bridge", "A crane", "An aeroplane"],
+    "fact": "The film is Safety Last! He did some of the climbing himself.",
+    "source": "https://en.wikipedia.org/wiki/Safety_Last!"
+  },
+  {
+    "id": "films-036",
+    "category": "films",
+    "difficulty": 3,
+    "question": "Who played Eliza Doolittle in the 1964 film of My Fair Lady?",
+    "correct": "Audrey Hepburn",
+    "wrong": ["Julie Andrews", "Leslie Caron", "Grace Kelly"],
+    "for": "grandparents",
+    "fact": "Most of Eliza's singing was really done by someone else, Marni Nixon.",
+    "source": "https://en.wikipedia.org/wiki/My_Fair_Lady_(film)"
+  },
+  {
+    "id": "films-037",
+    "category": "films",
+    "difficulty": 3,
+    "question": "Which British actress played Scarlett O'Hara in Gone with the Wind?",
+    "correct": "Vivien Leigh",
+    "wrong": ["Greer Garson", "Deborah Kerr", "Margaret Lockwood"],
+    "for": "grandparents",
+    "fact": "The film makers had interviewed 1,400 unknown women for the part.",
+    "source": "https://en.wikipedia.org/wiki/Gone_with_the_Wind_(film)"
+  },
+  {
+    "id": "films-038",
+    "category": "films",
+    "difficulty": 3,
+    "question": "In Frozen, what is the name of Anna and Elsa's kingdom?",
+    "correct": "Arendelle",
+    "wrong": ["Corona", "DunBroch", "Auradon"],
+    "for": "kids",
+    "fact": "It was based on Norway, and the film makers went there to get ideas.",
+    "source": "https://en.wikipedia.org/wiki/Frozen_(2013_film)"
+  },
+  {
+    "id": "films-039",
+    "category": "films",
+    "difficulty": 3,
+    "question": "In Finding Dory, how many arms does Hank the octopus have?",
+    "correct": "Seven",
+    "wrong": ["Six", "Eight", "Nine"],
+    "for": "kids",
+    "fact": "Pixar said he was the hardest character they had ever had to animate.",
+    "source": "https://en.wikipedia.org/wiki/Finding_Dory"
+  },
+  {
+    "id": "films-040",
+    "category": "films",
+    "difficulty": 4,
+    "question": "Charlie Chaplin eats his boot in The Gold Rush. What was the boot made of?",
+    "correct": "Liquorice",
+    "wrong": ["Chocolate", "Gingerbread", "Marzipan"],
+    "fact": "The scene took three days, and he got through 20 pairs of boots.",
+    "source": "https://silentfilm.org/the-gold-rush/"
+  },
+  {
+    "id": "films-041",
+    "category": "films",
+    "difficulty": 4,
+    "question": "Which children's author wrote the script of the Bond film You Only Live Twice?",
+    "correct": "Roald Dahl",
+    "wrong": ["Michael Bond", "C. S. Lewis", "Richard Adams"],
+    "fact": "He helped to write the film of Chitty Chitty Bang Bang as well.",
+    "source": "https://en.wikipedia.org/wiki/You_Only_Live_Twice_(film)"
+  },
+  {
+    "id": "films-042",
+    "category": "films",
+    "difficulty": 4,
+    "question": "In the Japanese cartoon Spirited Away, what do Chihiro's parents turn into?",
+    "correct": "Pigs",
+    "wrong": ["Frogs", "Crows", "Goats"],
+    "fact": "It won an Oscar, for the best animated film.",
+    "source": "https://en.wikipedia.org/wiki/Spirited_Away"
+  },
+  {
+    "id": "films-043",
+    "category": "films",
+    "difficulty": 4,
+    "question": "Which was the first cartoon to be up for the Oscar for Best Picture?",
+    "correct": "Beauty and the Beast",
+    "wrong": ["Snow White", "Fantasia", "The Lion King"],
+    "source": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)"
+  },
+  {
+    "id": "films-044",
+    "category": "films",
+    "difficulty": 4,
+    "question": "In the 1953 comedy film Genevieve, what is Genevieve?",
+    "correct": "A car",
+    "wrong": ["A racehorse", "A yacht", "A steam engine"],
+    "for": "grandparents",
+    "fact": "She takes part in the run from London to Brighton. She was called Annie before the film.",
+    "source": "https://en.wikipedia.org/wiki/Genevieve_(film)"
+  },
+  {
+    "id": "films-045",
+    "category": "films",
+    "difficulty": 4,
+    "question": "In Kind Hearts and Coronets, who plays one member of a noble family after another?",
+    "correct": "Alec Guinness",
+    "wrong": ["Peter Sellers", "Alastair Sim", "Terry-Thomas"],
+    "for": "grandparents",
+    "fact": "One of his parts is Lady Agatha, whose balloon is shot down with an arrow.",
+    "source": "https://en.wikipedia.org/wiki/Kind_Hearts_and_Coronets"
+  },
+  {
+    "id": "films-046",
+    "category": "films",
+    "difficulty": 4,
+    "question": "In Lilo & Stitch, what is Stitch's number as an experiment?",
+    "correct": "626",
+    "wrong": ["101", "404", "747"],
+    "for": "kids",
+    "fact": "Lilo adopts him from an animal shelter, because he is pretending to be a dog.",
+    "source": "https://en.wikipedia.org/wiki/Lilo_%26_Stitch"
+  },
+  {
+    "id": "films-047",
+    "category": "films",
+    "difficulty": 4,
+    "question": "In the films of How to Train Your Dragon, what kind of dragon is Toothless?",
+    "correct": "Night Fury",
+    "wrong": ["Deadly Nadder", "Monstrous Nightmare", "Gronckle"],
+    "for": "kids",
+    "fact": "He does have teeth. He can hide them when he likes.",
+    "source": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(2010_film)"
+  },
+  {
+    "id": "films-048",
+    "category": "films",
+    "difficulty": 4,
+    "question": "What is the name of the island where Moana lives?",
+    "correct": "Motunui",
+    "wrong": ["Motufetu", "Lalotai", "Te Fiti"],
+    "for": "kids",
+    "fact": "There is a real island called Motu Nui. It is a tiny one, near Easter Island.",
+    "source": "https://en.wikipedia.org/wiki/Moana_(2016_film)"
+  },
+  {
+    "id": "films-049",
+    "category": "films",
+    "difficulty": 5,
+    "question": "The code A113 is hidden in most Pixar films. What was A113 to the people who made them?",
+    "correct": "A classroom",
+    "wrong": ["A camera", "A bus", "A parking space"],
+    "fact": "Many of the people who went on to make the films had been students there.",
+    "source": "https://en.wikipedia.org/wiki/A113"
+  },
+  {
+    "id": "films-050",
+    "category": "films",
+    "difficulty": 5,
+    "question": "Who brought the fighting skeletons to life in Jason and the Argonauts, in 1963?",
+    "correct": "Ray Harryhausen",
+    "wrong": ["Willis O'Brien", "Gerry Anderson", "Stanley Kubrick"],
+    "fact": "There were seven of them, and that one fight took months to film.",
+    "source": "https://en.wikipedia.org/wiki/Ray_Harryhausen"
+  },
+  {
+    "id": "films-051",
+    "category": "films",
+    "difficulty": 5,
+    "question": "Which film star helped to invent a way to guide torpedoes in the Second World War?",
+    "correct": "Hedy Lamarr",
+    "wrong": ["Greta Garbo", "Rita Hayworth", "Ingrid Bergman"],
+    "fact": "She worked it out with George Antheil, a composer.",
+    "source": "https://en.wikipedia.org/wiki/Hedy_Lamarr"
+  },
+  {
+    "id": "films-052",
+    "category": "films",
+    "difficulty": 5,
+    "question": "What is the Wilhelm, a sound heard in Star Wars and many other films?",
+    "correct": "A scream",
+    "wrong": ["A gunshot", "A creaky door", "A wolf's howl"],
+    "fact": "It was first recorded for a scene with an alligator.",
+    "source": "https://en.wikipedia.org/wiki/Wilhelm_scream"
+  },
+  {
+    "id": "films-053",
+    "category": "films",
+    "difficulty": 5,
+    "question": "In the film Passport to Pimlico, which old dukedom does Pimlico turn out to belong to?",
+    "correct": "Burgundy",
+    "wrong": ["Normandy", "Brittany", "Savoy"],
+    "for": "grandparents",
+    "fact": "The idea came from the war, when Canada made a hospital ward foreign soil for a Dutch princess.",
+    "source": "https://en.wikipedia.org/wiki/Passport_to_Pimlico"
+  },
+  {
+    "id": "films-054",
+    "category": "films",
+    "difficulty": 5,
+    "question": "Which was the first of the Carry On films, in 1958?",
+    "correct": "Carry On Sergeant",
+    "wrong": ["Carry On Nurse", "Carry On Teacher", "Carry On Constable"],
+    "for": "grandparents",
+    "fact": "It is about young men doing their National Service.",
+    "source": "https://en.wikipedia.org/wiki/Carry_On_Sergeant"
+  }
+]
