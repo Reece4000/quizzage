@@ -1,6 +1,6 @@
 # Every question, to skim
 
-745 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+760 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
@@ -202,6 +202,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which sweet is shaped like a walking stick, with red and white stripes?<br><sub>It usually tastes of peppermint.</sub> | **Candy cane** | Gobstopper · Sherbet lemon · Humbug | [003](https://en.wikipedia.org/wiki/Candy_cane) |
 | In Britain, what is wrapped round the sausage to make a pig in a blanket? | **Bacon** | Pastry · Cabbage · Cheese | [004](https://en.wikipedia.org/wiki/Pigs_in_blankets) |
 | What do many children leave out for the reindeer on Christmas Eve?<br><sub>In one survey, three out of four children said they did.</sub> | **A carrot** | A banana · A sandwich · A boiled egg | [005](https://yougov.com/en-gb/articles/19945-what-food-and-drink-do-children-leave-out-santa) |
+| Which chocolate cake is made to look like a piece of wood at Christmas?<br><sub>It is named after a real log, which people burned on the fire at Christmas.</sub> | **Yule log** | Angel cake · Battenberg · Fairy cake | [026](https://en.wikipedia.org/wiki/Yule_log_%28cake%29) |
+| Under the shiny foil, what are the gold coins in a Christmas stocking usually made of?<br><sub>Children are given them at the Jewish festival of Hanukkah too.</sub> | **Chocolate** | Toffee · Biscuit · Marzipan | [027](https://en.wikipedia.org/wiki/Chocolate_coin) |
+| What usually holds the walls of a gingerbread house together?<br><sub>German bakers began to make them after the story of Hansel and Gretel came out.</sub> | **Icing** | Jam · Butter · Custard | [028](https://en.wikipedia.org/wiki/Gingerbread_house) |
+| A sprig of which plant usually goes on top of a Christmas pudding? | **Holly** | Mistletoe · Ivy · Fir | [029](https://en.wikipedia.org/wiki/Christmas_pudding) |
+| At Christmas dinner in Britain, what do people pour over their roast potatoes? | **Gravy** | Custard · Vinegar · Salad cream | [030](https://en.wikipedia.org/wiki/Christmas_dinner) |
 
 ### Christmas food 2: most adults get it
 
@@ -212,6 +217,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which nut is used to make marzipan? | **Almond** | Hazelnut · Walnut · Cashew | [008](https://en.wikipedia.org/wiki/Marzipan) |
 | Which country does stollen, the Christmas cake, come from?<br><sub>The city of Dresden holds a festival for it every year.</sub> | **Germany** | Denmark · Belgium · Sweden | [009](https://en.wikipedia.org/wiki/Stollen) |
 | What did mince pies once contain that they usually don't now? | **Meat** | Chocolate · Cheese · Potato | [010](https://en.wikipedia.org/wiki/Mince_pie) |
+| At the end of A Christmas Carol, which bird does Scrooge buy for the Cratchit family?<br><sub>Scrooge says that it is twice the size of Tiny Tim.</sub> | **A turkey** | A goose · A duck · A pheasant | [031](https://www.gutenberg.org/files/46/46-h/46-h.htm) |
+| What do you call leftover sprouts, cabbage and potato, all fried up together?<br><sub>It is named after the noise it makes in the pan.</sub> | **Bubble and squeak** | Toad in the hole · Welsh rarebit · Bangers and mash | [032](https://www.bbcgoodfood.com/recipes/bubble-squeak) |
+| Which herb goes with onion in the best-known stuffing for a Christmas roast?<br><sub>Paxo stuffing was thought up by a butcher near Manchester in 1901.</sub> | **Sage** | Mint · Dill · Basil | [033](https://en.wikipedia.org/wiki/Stuffing) |
+| In the film Elf, what does the hero tip all over his spaghetti at dinner?<br><sub>He says that the four main food groups are candy, candy canes, candy corn and syrup.</sub> | **Maple syrup** | Tomato ketchup · Gravy · Hot custard | [034](https://www.dallasobserver.com/food-drink/we-tried-buddy-the-elfs-spaghetti-and-maple-syrup-18163523/) |
+| 👵 Which Christmas chocolates used to have a soldier and a lady in old-fashioned dress on the tin?<br><sub>They were called Major Quality and Miss Sweetly.</sub> | **Quality Street** | Roses · Milk Tray · All Gold | [035](https://en.wikipedia.org/wiki/Quality_Street_%28confectionery%29) |
 
 ### Christmas food 3: a good pub quiz question
 
@@ -222,6 +232,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Food from which fast food chain is a Christmas tradition in Japan?<br><sub>It took off with an advertising campaign in 1974.</sub> | **KFC** | Subway · Wendy's · McDonald's | [013](https://en.wikipedia.org/wiki/KFC_Japan) |
 | Gravlax, a favourite on Christmas tables in Sweden, is which fish?<br><sub>It is cured with salt, sugar and dill.</sub> | **Salmon** | Herring · Cod · Mackerel | [014](https://visitsweden.com/what-to-do/food-drink/recipes/cured-salmon-aka-gravad-lax-recipe) |
 | What do people traditionally make on Stir-up Sunday?<br><sub>It is the last Sunday before Advent.</sub> | **Christmas pudding** | Gingerbread · Mince pies · Cranberry sauce | [015](https://en.wikipedia.org/wiki/Stir-up_Sunday) |
+| The head of which animal was carried in to Christmas feasts, and has its own old carol?<br><sub>The Queen's College in Oxford has a Boar's Head dinner every year.</sub> | **A boar** | A stag · A ram · An ox | [036](https://en.wikipedia.org/wiki/Boar's_Head_Carol) |
+| 👵 Which yellow drink do you mix with lemonade to make a Snowball?<br><sub>It is Dutch, and is made from eggs, sugar and brandy.</sub> | **Advocaat** | Limoncello · Ginger wine · Galliano | [037](https://en.wikipedia.org/wiki/Snowball_%28cocktail%29) |
 
 ### Christmas food 4: hard
 
@@ -232,6 +244,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | How many dishes are traditionally served at a Polish Christmas Eve supper?<br><sub>Many families lay an extra place, in case a guest turns up.</sub> | **Twelve** | Six · Ten · Twenty | [018](https://en.wikipedia.org/wiki/Wigilia) |
 | In the old name plum pudding, what were the plums? | **Raisins** | Cherries · Figs · Apricots | [019](https://en.wikipedia.org/wiki/Christmas_pudding) |
 | Melomakarona are honey-soaked Christmas biscuits from which country?<br><sub>They are dipped in honey syrup, then topped with ground walnuts.</sub> | **Greece** | Italy · Portugal · Malta | [020](https://en.wikipedia.org/wiki/Melomakarono) |
+| In Denmark, what do people hope to find in their rice pudding on Christmas Eve?<br><sub>The prize is often a marzipan pig. Some people hide the almond in their mouth, so that everybody keeps eating.</sub> | **A whole almond** | A silver coin · A gold ring · A dried bean | [038](https://en.wikipedia.org/wiki/Risalamande) |
+| 👵 The Purple One in Quality Street has a hazelnut in it. Which nut did it have to begin with?<br><sub>It was still the shape of a Brazil nut until 2024.</sub> | **A Brazil nut** | An almond · A walnut · A pecan | [039](https://en.wikipedia.org/wiki/Quality_Street_%28confectionery%29) |
 
 ### Christmas food 5: one or two teams in the room
 
@@ -242,6 +256,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | How many desserts end the traditional Christmas supper in Provence?<br><sub>They stand for Jesus and the twelve apostles.</sub> | **Thirteen** | Three · Seven · Twenty | [023](https://en.wikipedia.org/wiki/Thirteen_desserts) |
 | Hallacas, wrapped in plantain leaves, are a Christmas dish from which country? | **Venezuela** | Chile · Argentina · Uruguay | [024](https://en.wikipedia.org/wiki/Hallaca) |
 | Lutefisk, eaten at Christmas in Norway, is dried fish that has been soaked in what?<br><sub>It is soaked in water for days before anyone eats it.</sub> | **Lye** | Vinegar · Sour milk · Beetroot juice | [025](https://en.wikipedia.org/wiki/Lutefisk) |
+| On a trek towards the South Pole in 1902, where had Shackleton hidden a Christmas pudding?<br><sub>He and his friends set light to it with their emergency brandy.</sub> | **In a sock** | Under his hat · In a teapot · In a snow hole | [040](https://thecourier.co.uk/fp/news/perth-kinross/335456/puddings-on-the-edge-of-the-world) |
 
 ## Christmas music
 
