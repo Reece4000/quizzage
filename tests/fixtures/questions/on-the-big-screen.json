@@ -3,156 +3,168 @@
     "id": "fixture-on-the-big-screen-001",
     "category": "on-the-big-screen",
     "difficulty": 1,
-    "question": "What colour is picture 1?",
+    "question": "What colour is picture 1, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Red",
     "wrong": [
-      "Blue",
-      "Green",
-      "Gold"
+      "Blue is not the right answer",
+      "Green is not the right answer",
+      "Gold is not the right answer"
     ],
-    "picture": "colour-red.png"
+    "picture": "colour-red.png",
+    "fact": "This fact goes on for as long as a fact is allowed to, which is a hundred and forty letters and spaces, so it takes up two lines of the scre"
   },
   {
     "id": "fixture-on-the-big-screen-002",
     "category": "on-the-big-screen",
     "difficulty": 2,
-    "question": "What colour is picture 2?",
+    "question": "What colour is picture 2, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Blue",
     "wrong": [
-      "Green",
-      "Gold",
-      "White"
+      "Green is not the right answer",
+      "Gold is not the right answer",
+      "White is not the right answer"
     ],
-    "picture": "colour-blue.png"
+    "picture": "colour-blue.png",
+    "fact": "This fact goes on for as long as a fact is allowed to, which is a hundred and forty letters and spaces, so it takes up two lines of the scre"
   },
   {
     "id": "fixture-on-the-big-screen-003",
     "category": "on-the-big-screen",
     "difficulty": 3,
-    "question": "What colour is picture 3?",
+    "question": "What colour is picture 3, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Green",
     "wrong": [
-      "Gold",
-      "White",
-      "Purple"
+      "Gold is not the right answer",
+      "White is not the right answer",
+      "Purple is not the right answer"
     ],
-    "picture": "colour-green.png"
+    "picture": "colour-green.png",
+    "fact": "This fact goes on for as long as a fact is allowed to, which is a hundred and forty letters and spaces, so it takes up two lines of the scre"
   },
   {
     "id": "fixture-on-the-big-screen-004",
     "category": "on-the-big-screen",
     "difficulty": 4,
-    "question": "What colour is picture 4?",
+    "question": "What colour is picture 4, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Gold",
     "wrong": [
-      "White",
-      "Purple",
-      "Red"
+      "White is not the right answer",
+      "Purple is not the right answer",
+      "Red is not the right answer"
     ],
-    "picture": "colour-gold.png"
+    "picture": "colour-gold.png",
+    "fact": "This fact goes on for as long as a fact is allowed to, which is a hundred and forty letters and spaces, so it takes up two lines of the scre"
   },
   {
     "id": "fixture-on-the-big-screen-005",
     "category": "on-the-big-screen",
     "difficulty": 5,
-    "question": "What colour is picture 5?",
+    "question": "What colour is picture 5, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "White",
     "wrong": [
-      "Purple",
-      "Red",
-      "Blue"
+      "Purple is not the right answer",
+      "Red is not the right answer",
+      "Blue is not the right answer"
     ],
-    "picture": "colour-white.png"
+    "picture": "colour-white.png",
+    "fact": "This fact goes on for as long as a fact is allowed to, which is a hundred and forty letters and spaces, so it takes up two lines of the scre"
   },
   {
     "id": "fixture-on-the-big-screen-006",
     "category": "on-the-big-screen",
     "difficulty": 5,
-    "question": "What colour is picture 6?",
+    "question": "What colour is picture 6, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Purple",
     "wrong": [
-      "Red",
-      "Blue",
-      "Green"
+      "Red is not the right answer",
+      "Blue is not the right answer",
+      "Green is not the right answer"
     ],
-    "picture": "colour-purple.png"
+    "picture": "colour-purple.png",
+    "fact": "This fact goes on for as long as a fact is allowed to, which is a hundred and forty letters and spaces, so it takes up two lines of the scre"
   },
   {
     "id": "fixture-on-the-big-screen-007",
     "category": "on-the-big-screen",
     "difficulty": 1,
-    "question": "How high is note 1?",
+    "question": "How high is note 1, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Low",
     "wrong": [
-      "Middle",
-      "High",
-      "Higher"
+      "Middle is not the right answer",
+      "High is not the right answer",
+      "Higher is not the right answer"
     ],
-    "music": "note-low.mp3"
+    "music": "note-low.mp3",
+    "fact": "This fact goes on for as long as a fact is allowed to, which is a hundred and forty letters and spaces, so it takes up two lines of the scre"
   },
   {
     "id": "fixture-on-the-big-screen-008",
     "category": "on-the-big-screen",
     "difficulty": 2,
-    "question": "How high is note 2?",
+    "question": "How high is note 2, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Middle",
     "wrong": [
-      "High",
-      "Higher",
-      "Highest"
+      "High is not the right answer",
+      "Higher is not the right answer",
+      "Highest is not the right answe"
     ],
-    "music": "note-middle.mp3"
+    "music": "note-middle.mp3",
+    "fact": "This fact goes on for as long as a fact is allowed to, which is a hundred and forty letters and spaces, so it takes up two lines of the scre"
   },
   {
     "id": "fixture-on-the-big-screen-009",
     "category": "on-the-big-screen",
     "difficulty": 3,
-    "question": "How high is note 3?",
+    "question": "How high is note 3, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "High",
     "wrong": [
-      "Higher",
-      "Highest",
-      "Lowest"
+      "Higher is not the right answer",
+      "Highest is not the right answe",
+      "Lowest is not the right answer"
     ],
-    "music": "note-high.mp3"
+    "music": "note-high.mp3",
+    "fact": "This fact goes on for as long as a fact is allowed to, which is a hundred and forty letters and spaces, so it takes up two lines of the scre"
   },
   {
     "id": "fixture-on-the-big-screen-010",
     "category": "on-the-big-screen",
     "difficulty": 4,
-    "question": "How high is note 4?",
+    "question": "How high is note 4, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Higher",
     "wrong": [
-      "Highest",
-      "Lowest",
-      "Low"
+      "Highest is not the right answe",
+      "Lowest is not the right answer",
+      "Low is not the right answer"
     ],
-    "music": "note-higher.mp3"
+    "music": "note-higher.mp3",
+    "fact": "This fact goes on for as long as a fact is allowed to, which is a hundred and forty letters and spaces, so it takes up two lines of the scre"
   },
   {
     "id": "fixture-on-the-big-screen-011",
     "category": "on-the-big-screen",
     "difficulty": 5,
-    "question": "How high is note 5?",
+    "question": "How high is note 5, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Highest",
     "wrong": [
-      "Lowest",
-      "Low",
-      "Middle"
+      "Lowest is not the right answer",
+      "Low is not the right answer",
+      "Middle is not the right answer"
     ],
-    "music": "note-highest.mp3"
+    "music": "note-highest.mp3",
+    "fact": "This fact goes on for as long as a fact is allowed to, which is a hundred and forty letters and spaces, so it takes up two lines of the scre"
   },
   {
     "id": "fixture-on-the-big-screen-012",
     "category": "on-the-big-screen",
     "difficulty": 5,
-    "question": "How high is note 6?",
+    "question": "How high is note 6, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Lowest",
     "wrong": [
-      "Low",
-      "Middle",
-      "High"
+      "Low is not the right answer",
+      "Middle is not the right answer",
+      "High is not the right answer"
     ],
-    "music": "note-lowest.mp3"
+    "music": "note-lowest.mp3",
+    "fact": "This fact goes on for as long as a fact is allowed to, which is a hundred and forty letters and spaces, so it takes up two lines of the scre"
   }
 ]
