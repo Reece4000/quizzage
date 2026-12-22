@@ -670,7 +670,7 @@
     "id": "screen-and-radio-067",
     "category": "screen-and-radio",
     "difficulty": 4,
-    "question": "In which Australian city do Bluey and Bingo live?",
+    "question": "In which Australian city does Bluey live?",
     "correct": "Brisbane",
     "wrong": ["Sydney", "Melbourne", "Perth"],
     "for": "kids",
@@ -695,7 +695,7 @@
     "correct": "Westminster Abbey",
     "wrong": ["St Paul's Cathedral", "The Tower of London", "Buckingham Palace"],
     "for": "grandparents",
-    "fact": "Judith Kerr helped to make it. She later wrote The Tiger Who Came to Tea.",
+    "fact": "Judith Kerr helped to make it. She later wrote the books about Mog the cat.",
     "source": "https://en.wikipedia.org/wiki/The_Quatermass_Experiment"
   },
   {
