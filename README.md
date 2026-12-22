@@ -26,7 +26,7 @@ A Christmas quiz for a room of family or colleagues. The big screen runs the gam
 
 ## The rules
 
-There are three rounds of 10 questions, with a speed round between them. Questions get harder through a round.
+There are three rounds of 10 questions, with a speed round between them. Questions get harder through a round. A picture round comes after the first, and a music round after the second.
 
 | Round | Right answer | Wrong answer |
 |---|---|---|
@@ -49,6 +49,10 @@ Jokers are secret. The big screen shows only that a team is ready, and who playe
 
 **Speed rounds.** Each team races to get 5 right, at its own pace. A wrong answer brings a different question, which can be answered a second later. The five quickest teams win 5, 4, 3, 2 and 1 more jokers.
 
+**The picture round and the music round** have 6 questions each, and score like round 1. The picture or the clip is only on the big screen, and phones have the question and the answers. The clock starts once everyone can see or hear it. A clip plays over and over until the question ends, and the game's own music stops for it.
+
+Both are on unless you switch them off where you set up a quiz. With both off, a game has five rounds instead of seven.
+
 ## The questions
 
 There are 790, in 12 categories: four about Christmas, and the rest on books, films, history, places, science, music, screen and radio, and sport and games. Each is graded from 1, which most seven-year-olds get, to 5, which one or two teams in the room will.
@@ -59,7 +63,7 @@ A quiz is about all of them, or about one of the sets in [questions/sets/sets.js
 
 - [questions/README.md](questions/README.md) says how to change, add or remove one, and how to make a set of your own.
 - [questions/REVIEW.md](questions/REVIEW.md) lists them all with their answers, so reading it spoils the game.
-- [questions/CREDITS.md](questions/CREDITS.md) says which began in the Open Trivia Database, and under what licence.
+- [questions/CREDITS.md](questions/CREDITS.md) says which began in the Open Trivia Database, who made each picture and clip, and under what licence.
 
 ## Put it online
 
@@ -108,4 +112,4 @@ The browser tests need `npx playwright install chromium webkit` once.
 
 - `game/` holds the rules, with no I/O: a game and an event go in, a game comes out. `views.ts` decides what each screen is told, so it's where secrets are kept.
 - `server/` holds the one true state. It stamps each event with a number and the time, writes it to `data/games/CODE.jsonl`, and only then tells anyone. `keep.ts` can copy that log to a second folder, so another server can carry on with the game.
-- `web/` is the phone, the big screen and the remote. `web/src/moments.ts` is the one place on the big screen that hears each moment of a game, for sounds and movement. The sounds are made in `web/src/sound/`, with no files to load, and `web/src/beats.ts` keeps them in step with the pictures.
+- `web/` is the phone, the big screen and the remote. `web/src/moments.ts` is the one place on the big screen that hears each moment of a game, for sounds and movement. The game's own sounds are made in `web/src/sound/`, with no files to load, and `web/src/beats.ts` keeps them in step with the pictures.

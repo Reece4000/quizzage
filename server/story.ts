@@ -64,8 +64,9 @@ function arrivedAt(game: Game): string[] {
   const { phase } = game;
   switch (phase.name) {
     case 'intro': {
-      const kind = game.rounds[phase.round]?.kind === 'speed' ? ', a speed round' : '';
-      return ['', `Round ${phase.round + 1} of ${game.rounds.length}${kind}`];
+      const kind = game.rounds[phase.round]?.kind ?? 'round';
+      const which = kind === 'round' ? '' : `, a ${kind} round`;
+      return ['', `Round ${phase.round + 1} of ${game.rounds.length}${which}`];
     }
     case 'answer':
       return [`Question ${phase.index + 1}: ${questionAt(game, phase.round, phase.index).text}`];

@@ -17,8 +17,15 @@ const width = Number(process.env.TV_WIDTH ?? 0);
 const tv = width ? { width, height: Math.round((width * 9) / 16) } : TV;
 const size = process.env.SMALL ? { width: 320, height: 568 } : PHONE;
 
+const nameOf = (page: Page) => {
+  const { pathname } = new URL(page.url());
+  if (pathname.startsWith('/host')) return 'remote';
+  return pathname.startsWith('/screen') ? 'display' : 'phone';
+};
+
 const server = await launch({
   questionsPerRound: 2,
+  questionsPerMediaRound: 2,
   jokerSeconds: 60,
   answerSeconds: 60,
   introSeconds: 60,
@@ -38,7 +45,8 @@ try {
       who.map(async (each) => {
         const page =
           each === 'display' ? display : typeof each === 'number' ? phones[each]?.page : each;
-        const name = each === 'display' ? each : typeof each === 'number' ? `phone${each}` : 'remote';
+        const name =
+          typeof each === 'number' ? `phone${each}` : each === 'display' ? each : nameOf(each);
         if (page && !(await fits(page))) console.warn(`${what} on ${name} doesn’t fit`);
         const path = `${out}/${`${n}`.padStart(2, '0')}-${what}-${name}.png`;
         return page?.screenshot({ path, animations: 'disabled' });
@@ -135,6 +143,34 @@ try {
   await display.locator('.finale.over').waitFor();
   await b.page.getByRole('heading', { name: 'And the winner' }).waitFor({ state: 'hidden' });
   await take('final', 'display', 0, 1);
+
+  // Another game, for the picture round and the music round.
+  const other = await Party.start(browser, server.url, { tv, extras: true });
+  for (const [i, name] of TEAMS.entries()) await other.join(name, 1 + (i % 3), { viewport: size });
+  const crowded = Array.from({ length: Math.max(0, crowd - TEAMS.length) }, (_, i) => i);
+  await Promise.all(crowded.map((i) => other.join(`Long Named Team ${i}`, 3)));
+  const [first, second, third] = other.phones;
+  if (!first || !second || !third) throw new Error('Not enough phones');
+  await other.display.keyboard.press('Space');
+  for (const [kind, rule] of [
+    ['picture', 'Look closely'],
+    ['music', 'Listen closely'],
+  ] as const) {
+    const heading = other.display.getByRole('heading', { name: rule });
+    while (!(await heading.isVisible())) {
+      await other.display.keyboard.press('ArrowRight');
+      await other.display.waitForTimeout(250);
+    }
+    await take(`${kind}-rule`, other.display, first.page);
+    await other.next('joker');
+    await first.joker('Thief', second.name);
+    await third.joker('Double');
+    await other.next('answer');
+    await take(kind, other.display, first.page);
+    for (const [i, phone] of other.phones.entries()) await phone.answer(i % 3 !== 0);
+    await other.on('reveal');
+    await take(`${kind}-reveal`, other.display, first.page);
+  }
 } finally {
   await browser.close();
   await server.finish();

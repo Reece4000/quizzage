@@ -37,10 +37,36 @@ Copy a whole question, from `{` to `}`, paste it below another, and change every
 - `fact` and `source` can be left out.
 - `for` is for a question that one age finds easier than the rest do. See [For one age](#for-one-age).
 - Most characters: 110 in a question, 30 in an answer, 140 in a fact.
+- `picture` or `music` is for the picture round or the music round. See [With a picture or a clip](#with-a-picture-or-a-clip).
+- Two questions with the same `source` are taken to be about the same thing. When one of them has a picture or a clip, a game won't also ask the other, unless it has run out.
 
 ## Remove one
 
 Delete it, from `{` to `}`, and its comma. Every category needs at least 5 questions at each difficulty, so put another in its place. To do with fewer, lower `atLeastPerDifficulty` at the top of `scripts/check-questions.mjs`.
+
+## With a picture or a clip
+
+Put the file in [media/](media/), and name it in the question, under `question`:
+
+```json
+  "picture": "robin.jpg",
+```
+
+```json
+  "music": "jingle-bells.mp3",
+```
+
+- The question is then only for the picture round or the music round. It doesn't count towards the 5 at each difficulty.
+- A picture is a `.jpg`, `.png` or `.webp` of up to 400 KB. About 1300 pixels wide is plenty for a television.
+- A clip is an `.mp3` of up to 500 KB. Between 10 and 20 seconds is best, and it should start at once. It plays over and over until the question ends.
+- File names are in small letters, with hyphens for spaces. Nobody playing sees them.
+- **It must be free to use**, because this repository is public: public domain, CC0, CC BY or CC BY-SA. Read the licence on the file's own page. For a clip, both the tune and the recording have to be free. A photo of a film, a poster or a chart song never is.
+- Add a line for it to the tables in [CREDITS.md](CREDITS.md), with who made it, its licence and what you changed. The display thanks whoever made it when the answer is shown, if the licence asks for that.
+- A round has 6, so a set needs 6 pictures to have a picture round and 6 clips to have a music round. With fewer, its switch is off and says so.
+
+`node scripts/check-questions.mjs` says if a file is missing, too big, not in CREDITS.md, or not used by any question.
+
+The carols are played by the game's own band, from the notes in [scripts/clips.mjs](../scripts/clips.mjs). To make them again, or a new one, you need [ffmpeg](https://ffmpeg.org): `node scripts/make-clips.mjs ffmpeg jingle-bells`.
 
 ## Sets
 
