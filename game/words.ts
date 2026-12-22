@@ -1,7 +1,7 @@
 // How the rules are said, in words a child gets. Made from the settings, so that tuning the points
 // can't leave the screens saying something that is no longer true.
 import type { RoundPlan, Scoring } from './settings.ts';
-import type { Joker } from './types.ts';
+import type { Joker, MediaKind } from './types.ts';
 
 const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
@@ -25,8 +25,23 @@ export function ruleOf(plan: RoundPlan, questions: number): string {
 
   const last = parts.pop() ?? '';
   const sentence = parts.length > 0 ? `${parts.join(', ')}, and ${last}` : last;
-  return `${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}.`;
+  const scores = `${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}.`;
+  return plan.kind === 'round' ? scores : `${BIG_SCREEN[plan.kind].rule} ${scores}`;
 }
+
+/** Where to look and listen in a picture round and a music round. Phones say it too. */
+export const BIG_SCREEN: Record<MediaKind, { rule: string; now: string; icon: string }> = {
+  picture: {
+    rule: 'Every question has a picture on the big screen.',
+    now: 'Look at the big screen',
+    icon: '👀',
+  },
+  music: {
+    rule: 'Every question has a clip to listen to, from the big screen.',
+    now: 'Listen to the big screen',
+    icon: '👂',
+  },
+};
 
 export const ordinal = (n: number): string => {
   const teen = n % 100 >= 11 && n % 100 <= 13;

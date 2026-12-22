@@ -2,8 +2,10 @@
 // sets they make, from questions/sets/sets.json.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { type BankQuestion, problemWith } from '../game/pick.ts';
+import { creditLine, readCredits } from '../game/credits.ts';
+import { type BankQuestion, mediaOf, problemWith } from '../game/pick.ts';
 import { type QuestionSet, readSets } from '../game/sets.ts';
+import { mediaDir } from './media.ts';
 
 export interface Bank {
   questions: BankQuestion[];
@@ -24,6 +26,7 @@ export function loadQuestions(dir: string): Bank {
     const { sets } = readSets('[]', []);
     return { questions, sets, problems: ['The questions folder is missing'] };
   }
+  const addMedia = mediaFrom(dir);
   for (const file of files.toSorted()) {
     let list: unknown;
     try {
@@ -43,7 +46,9 @@ export function loadQuestions(dir: string): Bank {
       else if (seen.has(question.id)) problems.push(`${file}: "${question.id}" is there twice`);
       else {
         seen.add(question.id);
-        questions.push(question);
+        const whole = addMedia(question);
+        if (typeof whole === 'string') problems.push(`${file}, "${question.id}": ${whole}`);
+        else questions.push(whole);
       }
     }
   }
@@ -59,4 +64,27 @@ function setsFile(dir: string): string {
   } catch {
     return '[]';
   }
+}
+
+/** Puts the credit with a question that has a picture or a clip, or says why it can't be asked. */
+function mediaFrom(dir: string): (question: BankQuestion) => BankQuestion | string {
+  let there = new Set<string>();
+  let page = '';
+  try {
+    there = new Set(readdirSync(mediaDir(dir)));
+    page = readFileSync(join(dir, 'CREDITS.md'), 'utf8');
+  } catch {
+    // A folder of questions without any is fine.
+  }
+  const credits = readCredits(page);
+  return (question) => {
+    const kind = mediaOf(question);
+    const file = kind && question[kind];
+    if (!file) return question;
+    if (!there.has(file)) return `${file} isn’t in the media folder`;
+    const found = credits.get(file);
+    if (!found) return `${file} isn’t in CREDITS.md`;
+    const credit = creditLine(found);
+    return credit ? { ...question, credit } : question;
+  };
 }

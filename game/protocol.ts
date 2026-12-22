@@ -1,6 +1,6 @@
 // What goes over the WebSocket, both ways. Times are the server's, in milliseconds.
 import type { SetLabel } from './sets.ts';
-import type { AnswerOutcome, Joker, JokerOutcome } from './types.ts';
+import type { AnswerOutcome, Joker, JokerOutcome, MediaKind } from './types.ts';
 import type { HostView, ScreenView, TeamView } from './views.ts';
 
 export type View = TeamView | ScreenView | HostView;
@@ -22,6 +22,8 @@ export type ClientMessage =
   | { t: 'answer'; q: string; choice: number; tap: string }
   /** Nothing more to do on this screen. When every team says so, the game moves on. */
   | { t: 'ready'; step: number }
+  /** From the shared display: it has the picture or the clip, or it knows that it won't get it. */
+  | { t: 'shown'; step: number }
   | { t: 'ping'; c: number };
 
 /** What the quiz master chose for a new game. */
@@ -30,12 +32,17 @@ export interface NewGame {
   name?: string;
   /** The id of the set its questions come from, such as "christmas". Left out, it's all of them. */
   set?: string;
+  /** Whether to put in a picture round and a music round. Left out, there is none. */
+  picture?: boolean;
+  music?: boolean;
 }
 
 /** A set to choose from. */
 export interface OfferedSet extends SetLabel {
   /** Whether it has the questions for a whole game. */
   enough: boolean;
+  /** The rounds it can have besides: whether it has enough pictures, and enough clips. */
+  extras: MediaKind[];
 }
 
 export interface OpenGame {

@@ -10,6 +10,7 @@ import { type Config, networkAddresses } from './config.ts';
 import { KeyCheck, serve } from './connection.ts';
 import { type Handler, serveFiles } from './files.ts';
 import { Keeper } from './keep.ts';
+import { isMedia, serveMedia } from './media.ts';
 import { clock, send } from './room.ts';
 import { Rooms } from './rooms.ts';
 
@@ -76,6 +77,7 @@ export async function startServer(config: Config): Promise<Running> {
   const rooms = new Rooms(config, gamesDir, house, keeper);
 
   http.on('request', (request, response) => {
+    if (isMedia(request.url)) return serveMedia(request, response, rooms, config.questionsDir);
     if (request.url !== '/status') return handler(request, response);
     // For whoever wants to update the server: not in the middle of a game.
     response.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });

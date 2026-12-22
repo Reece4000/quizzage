@@ -14,7 +14,8 @@ export type Moment =
   | { name: 'jokers-opened' }
   /** It has picked a joker or kept them, or it has seen enough. Nobody else knows which. */
   | { name: 'team-ready'; team: LiveTeam }
-  | { name: 'question-opened' }
+  /** `clip`: it's a tune, which has the room to itself. */
+  | { name: 'question-opened'; clip: boolean }
   /** In a speed round, for each question it gets right. */
   | { name: 'team-answered'; team: LiveTeam }
   | { name: 'team-finished'; team: LiveTeam }
@@ -78,7 +79,7 @@ function arriving(stage: RoomStage, teams: LiveTeam[]): Moment[] {
     case 'joker':
       return [{ name: 'jokers-opened' }];
     case 'answer':
-      return [{ name: 'question-opened' }];
+      return [{ name: 'question-opened', clip: stage.media?.kind === 'music' }];
     case 'speed':
       return [{ name: 'race-started' }];
     case 'reveal': {

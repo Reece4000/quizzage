@@ -76,6 +76,8 @@ export function step(game: Game, event: GameEvent): Step {
       return ready(game, event);
     case 'removed':
       return removed(game, event);
+    case 'shown':
+      return shown(game, event);
     case 'paused':
       return paused(game, event);
     case 'unpaused':
@@ -104,6 +106,8 @@ export function secondsFor(name: TimedPhase['name'], settings: Game['settings'])
       return settings.countdownSeconds;
     case 'joker':
       return settings.jokerSeconds;
+    case 'cue':
+      return settings.cueSeconds;
     case 'answer':
       return settings.answerSeconds;
     case 'reveal':
@@ -194,6 +198,8 @@ function next(game: Game, at: number): Game {
     case 'countdown':
       return startSpeedRound(game, phase.round, at);
     case 'joker':
+      return openQuestion(game, phase, at);
+    case 'cue':
       return openAnswers(game, phase, at);
     case 'answer':
       return reveal(game, phase, at);
@@ -267,6 +273,7 @@ const isLastRound = (game: Game, round: number) => round + 1 >= game.rounds.leng
 // A question ----------------------------------------------------------------------------------
 
 type JokerPhase = Extract<Phase, { name: 'joker' }>;
+type CuePhase = Extract<Phase, { name: 'cue' }>;
 type AnswerPhase = Extract<Phase, { name: 'answer' }>;
 type SpeedPhase = Extract<Phase, { name: 'speed' }>;
 
@@ -275,7 +282,7 @@ function startQuestion(before: Game, round: number, index: number, at: number): 
   const phase: JokerPhase = timed(game, { name: 'joker', round, index, plays: [], ready: [] }, at);
   // No countdown for nothing: once every joker is spent, go straight to the question.
   const open = enter(game, phase);
-  return allDone(open) ? openAnswers(game, phase, at) : open;
+  return allDone(open) ? openQuestion(game, phase, at) : open;
 }
 
 function jokerPlayed(game: Game, event: Of<'joker'>): Step {
@@ -321,7 +328,26 @@ function jokerPlayed(game: Game, event: Of<'joker'>): Step {
   return changed(onceDone(after, event.at), event, 'played');
 }
 
-function openAnswers(game: Game, { round, index, plays }: JokerPhase, at: number): Game {
+/** Speed counts, so nobody's clock runs while the display is still loading what they are to see. */
+function openQuestion(game: Game, phase: JokerPhase, at: number): Game {
+  const { round, index, plays } = phase;
+  if (!questionAt(game, round, index).media) return openAnswers(game, phase, at);
+  return enter(game, timed(game, { name: 'cue', round, index, plays }, at));
+}
+
+function shown(game: Game, event: Of<'shown'>): Step {
+  const { phase } = game;
+  if (phase.name !== 'cue' || event.step !== game.step || game.pausedAt !== null) {
+    return same(game, 'ignored');
+  }
+  return changed(openAnswers(game, phase, event.at), event);
+}
+
+function openAnswers(
+  game: Game,
+  { round, index, plays }: JokerPhase | CuePhase,
+  at: number,
+): Game {
   const phase: AnswerPhase = timed(game, { name: 'answer', round, index, plays, answers: [] }, at);
   const open = enter(game, phase);
   // Every team blocked: there is nobody to wait for.
@@ -374,7 +400,7 @@ function compareToNow(game: Game, team: string, q: string): 'now' | 'past' | 'ne
   if (!match) return 'never';
   const [round, index] = [Number(match[1]), Number(match[2])];
   const asked = game.rounds[round];
-  if (!asked || (asked.kind === 'round' && !asked.questions[index])) return 'never';
+  if (!asked || (asked.kind !== 'speed' && !asked.questions[index])) return 'never';
   const { phase } = game;
   if (phase.name === 'lobby') return 'never';
   if (phase.name === 'final') return 'past';
@@ -385,7 +411,7 @@ function compareToNow(game: Game, team: string, q: string): 'now' | 'past' | 'ne
   if (phase.name === 'scores' || phase.name === 'speedResults') return 'past';
   const current = phase.name === 'speed' ? (phase.runs[team]?.index ?? 0) : phase.index;
   if (index < current) return 'past';
-  if (index > current || phase.name === 'joker') return 'never';
+  if (index > current || phase.name === 'joker' || phase.name === 'cue') return 'never';
   return phase.name === 'reveal' ? 'past' : 'now';
 }
 
@@ -393,7 +419,7 @@ function reveal(game: Game, phase: AnswerPhase, at: number): Game {
   const { round, index, plays, answers } = phase;
   const { correct } = questionAt(game, round, index);
   const plan = game.settings.rounds[round];
-  if (plan?.kind !== 'round') throw new Error(`Round ${round} has no scoring`);
+  if (!plan || plan.kind === 'speed') throw new Error(`Round ${round} has no scoring`);
   const { settings } = game;
   const results = scoreQuestion(game.teams, plays, answers, correct, plan.scoring, settings);
   const teams = game.teams.map((team) => ({
@@ -491,6 +517,8 @@ function phaseWithout(phase: Phase, id: string): Phase {
       return { ...phase, ready: still };
     case 'joker':
       return { ...phase, plays: phase.plays.filter(other), ready: still };
+    case 'cue':
+      return { ...phase, plays: phase.plays.filter(other) };
     case 'answer':
       return {
         ...phase,

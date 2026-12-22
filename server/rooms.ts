@@ -2,7 +2,7 @@
 import { createHash, randomInt } from 'node:crypto';
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { makesAGame, pickRounds, questionsIn } from '../game/pick.ts';
+import { hasRound, makesAGame, pickRounds, questionsIn } from '../game/pick.ts';
 import {
   CODE,
   CODE_LETTERS,
@@ -11,7 +11,8 @@ import {
   type OpenGame,
 } from '../game/protocol.ts';
 import { EVERYTHING } from '../game/sets.ts';
-import type { Game } from '../game/types.ts';
+import { withMediaRounds } from '../game/settings.ts';
+import { type Game, MEDIA } from '../game/types.ts';
 import { madeUpName } from '../game/words.ts';
 import type { Config } from './config.ts';
 import type { Keeper } from './keep.ts';
@@ -93,20 +94,25 @@ export class Rooms {
 
   /** The sets a new game can be made from. */
   sets(): OfferedSet[] {
+    const { settings } = this.#config;
     const { questions, sets } = this.#bank();
     return sets.map((set) => {
       const { id, name, emoji } = set;
-      const enough = makesAGame(questionsIn(questions, set), this.#config.settings);
-      return { id, name, emoji, enough };
+      const own = questionsIn(questions, set);
+      const extras = MEDIA.filter((kind) => hasRound(own, kind, settings));
+      return { id, name, emoji, enough: makesAGame(own, settings), extras };
     });
   }
 
   /** Draws the questions and opens a new game. Throws when it can't be made from that set. */
   create(asked: NewGame = {}): Room {
-    const { settings } = this.#config;
     const { questions, sets } = this.#bank();
     const chosen = sets.find(({ id }) => id === (asked.set ?? EVERYTHING.id));
     if (!chosen) throw new NoSuchSet(`There is no set called ${asked.set}`);
+    const settings = withMediaRounds(
+      this.#config.settings,
+      MEDIA.filter((kind) => asked[kind]),
+    );
     const random = () => randomInt(2 ** 32) / 2 ** 32;
     const rounds = pickRounds(questionsIn(questions, chosen), settings, random);
     const name = asked.name ?? madeUpName(random);
