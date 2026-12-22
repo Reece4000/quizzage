@@ -51,7 +51,7 @@ Jokers are secret. The big screen shows only that a team is ready, and who playe
 
 ## The questions
 
-There are 390, in 11 categories: four about Christmas, and the rest on books, history, places, science, music, screen and radio, and sport and games. Each is graded from 1, which most seven-year-olds get, to 5, which one or two teams in the room will.
+There are 790, in 12 categories: four about Christmas, and the rest on books, films, history, places, science, music, screen and radio, and sport and games. Each is graded from 1, which most seven-year-olds get, to 5, which one or two teams in the room will.
 
 Some give one age the edge. Children get their own books, games and school work, and whoever remembers the 1950s and 1960s gets old money and the radio. Every round of 10 has at least one for each age. The last has two, and starts harder.
 
