@@ -76,6 +76,8 @@ async function at(round: 'picture' | 'music', on: Browser) {
   });
   const phone = await party.join('Aces');
   const { display } = party;
+  // Space does nothing until the display has heard of a team.
+  await expect(party.row('Aces')).toBeVisible();
   await display.keyboard.press('Space');
   await party.on('intro');
   const called = { picture: 'Look closely', music: 'Listen closely' }[round];
