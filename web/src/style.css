@@ -1488,13 +1488,15 @@ dialog .danger {
   grid-template-areas: 'kicker kicker clock' 'question question clock' 'picture answers answers';
   /* The answers say how low the picture may get, and it takes all the room there is above that. */
   grid-template-rows: auto auto minmax(min-content, 1fr);
-  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto;
+  /* The answers have the clock's column as well as their own. */
+  grid-template-columns: minmax(0, 2.8fr) minmax(0, 1fr) auto;
   gap: 0.6rem 1.4rem;
 }
 
 .screen.on-reveal .stage:has(> .picture) {
   grid-template-areas: 'question question question' 'picture answers answers';
   grid-template-rows: auto minmax(min-content, 1fr);
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto;
 }
 
 .screen .stage:has(> .picture) {
