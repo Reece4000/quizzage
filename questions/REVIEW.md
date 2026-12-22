@@ -1,6 +1,6 @@
 # Every question, to skim
 
-760 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
+775 questions in 12 categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.
 
 🧒 marks one that the children may find easier than the adults do, and 👵 one that the grandparents may.
 
@@ -269,6 +269,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | In The Twelve Days of Christmas, which bird is in the pear tree? | **A partridge** | A robin · A turtle dove · An owl | [003](https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_%28song%29) |
 | Which song begins with dashing through the snow? | **Jingle Bells** | Let It Snow · Sleigh Ride · White Christmas | [004](https://en.wikipedia.org/wiki/Jingle_Bells) |
 | In Away in a Manger, what is the baby Jesus asleep on? | **Hay** | Wool · Leaves · Feathers | [005](https://en.wikipedia.org/wiki/Away_in_a_Manger) |
+| Which Christmas song goes, Fa la la la la, la la la la?<br><sub>The tune came from Wales, more than 400 years ago.</sub> | **Deck the Halls** | Silent Night · We Three Kings · Away in a Manger | [026](https://en.wikipedia.org/wiki/Deck_the_Halls) |
+| Which carol has the words, All is calm, all is bright?<br><sub>It was written to be sung to a guitar, on Christmas Eve in 1818.</sub> | **Silent Night** | Jingle Bells · The First Noel · The Holly and the Ivy | [027](https://en.wikipedia.org/wiki/Silent_Night) |
+| In the carol Little Donkey, who is the donkey carrying to Bethlehem?<br><sub>It sounds like an old carol, but it was written in 1959.</sub> | **Mary** | A king · A shepherd · An angel | [028](https://en.wikipedia.org/wiki/Little_Donkey) |
+| In We Wish You a Merry Christmas, what do the singers ask somebody to bring them?<br><sub>In spite of its name, it didn't always have figs in it.</sub> | **Figgy pudding** | Hot chocolate · Mince pies · Roast turkey | [029](https://en.wikipedia.org/wiki/We_Wish_You_a_Merry_Christmas) |
+| In the carol The Holly and the Ivy, which of the trees in the wood bears the crown? | **The holly** | The ivy · The oak · The fir | [030](https://en.wikipedia.org/wiki/The_Holly_and_the_Ivy) |
 
 ### Christmas music 2: most adults get it
 
@@ -279,6 +284,11 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Which band had the 1973 Christmas number one, Merry Xmas Everybody?<br><sub>It was recorded in New York, in the late summer.</sub> | **Slade** | Wizzard · Mud · T. Rex | [008](https://en.wikipedia.org/wiki/Merry_Xmas_Everybody) |
 | Good King Wenceslas looked out on the feast of which saint?<br><sub>St Stephen's Day is 26 December.</sub> | **Stephen** | Nicholas · Andrew · Patrick | [009](https://en.wikipedia.org/wiki/Good_King_Wenceslas) |
 | Which film gave us the song Walking in the Air?<br><sub>A choirboy, Peter Auty, sang it in the film. Aled Jones had the hit.</sub> | **The Snowman** | The Polar Express · The Grinch · The Snow Queen | [010](https://en.wikipedia.org/wiki/Walking_in_the_Air) |
+| In the song, what does Frosty have for a nose?<br><sub>The coal is for his eyes.</sub> | **A button** | A carrot · A cherry · A lump of coal | [031](https://en.wikipedia.org/wiki/Snowman) |
+| What did the pop stars who sang Do They Know It's Christmas? in 1984 call themselves?<br><sub>They recorded it on 25 November, only a month before Christmas Day.</sub> | **Band Aid** | Live Aid · Comic Relief · USA for Africa | [032](https://en.wikipedia.org/wiki/Do_They_Know_It%27s_Christmas%3F) |
+| Which ballet begins at a party on Christmas Eve?<br><sub>When it opened in 1892, it wasn't a success.</sub> | **The Nutcracker** | Swan Lake · Giselle · Coppélia | [033](https://en.wikipedia.org/wiki/The_Nutcracker) |
+| Who had the Christmas number one in 1988 with Mistletoe and Wine?<br><sub>The song came from a musical of The Little Match Girl.</sub> | **Cliff Richard** | Shakin' Stevens · Paul McCartney · Chris Rea | [034](https://en.wikipedia.org/wiki/Mistletoe_and_Wine) |
+| 🧒 What food did LadBaby sing about in their Christmas number ones?<br><sub>They had five Christmas number ones in a row. The Beatles had four altogether.</sub> | **Sausage rolls** | Mince pies · Fish and chips · Brussels sprouts | [035](https://en.wikipedia.org/wiki/LadBaby) |
 
 ### Christmas music 3: a good pub quiz question
 
@@ -289,6 +299,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Who sang the original Rockin' Around the Christmas Tree?<br><sub>She was only 13 when she recorded it, in 1958.</sub> | **Brenda Lee** | Connie Francis · Patsy Cline · Dusty Springfield | [013](https://en.wikipedia.org/wiki/Rockin%27_Around_the_Christmas_Tree) |
 | Who wrote the song White Christmas?<br><sub>Bing Crosby's version has sold about 50 million copies.</sub> | **Irving Berlin** | Cole Porter · George Gershwin · Bing Crosby | [014](https://en.wikipedia.org/wiki/White_Christmas_%28song%29) |
 | In which country was Silent Night first sung, in 1818?<br><sub>It was first sung in the village church at Oberndorf, near Salzburg.</sub> | **Austria** | Germany · Switzerland · Norway | [015](https://en.wikipedia.org/wiki/Silent_Night) |
+| 👵 Who took Mary's Boy Child to number one at Christmas in 1957?<br><sub>Boney M. took it back to number one at Christmas in 1978.</sub> | **Harry Belafonte** | Nat King Cole · Johnny Mathis · Perry Como | [036](https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones) |
+| 🧒 Sparkle and Shine is a song from which Christmas film?<br><sub>The film was later made into a musical for the stage.</sub> | **Nativity!** | Arthur Christmas · The Grinch · The Polar Express | [037](https://en.wikipedia.org/wiki/Nativity!_The_Musical) |
 
 ### Christmas music 4: hard
 
@@ -299,6 +311,8 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | Who composed Walking in the Air? | **Howard Blake** | Mike Batt · John Rutter · Andrew Lloyd Webber | [018](https://en.wikipedia.org/wiki/Walking_in_the_Air) |
 | Which composer's music became the usual tune for Hark! The Herald Angels Sing?<br><sub>It comes from a piece he wrote to celebrate the invention of printing.</sub> | **Mendelssohn** | Schubert · Haydn · Beethoven | [019](https://en.wikipedia.org/wiki/Hark!_The_Herald_Angels_Sing) |
 | Have Yourself a Merry Little Christmas was first sung in which film?<br><sub>Judy Garland sang it, in 1944, after asking for happier words.</sub> | **Meet Me in St. Louis** | It's a Wonderful Life · Miracle on 34th Street · The Wizard of Oz | [020](https://en.wikipedia.org/wiki/Have_Yourself_a_Merry_Little_Christmas) |
+| In 1965, two astronauts played Jingle Bells in space. One had bells. What did the other play?<br><sub>First they reported something odd, flying low from north to south.</sub> | **A harmonica** | A ukulele · A tin whistle · A kazoo | [038](https://en.wikipedia.org/wiki/Jingle_Bells) |
+| 👵 Which singing sisters had a British hit with Little Drummer Boy in 1959?<br><sub>Babs and Teddie were twins. Joy had the same birthday, three years earlier.</sub> | **The Beverley Sisters** | The Andrews Sisters · The McGuire Sisters · The Kaye Sisters | [039](https://en.wikipedia.org/wiki/The_Little_Drummer_Boy) |
 
 ### Christmas music 5: one or two teams in the room
 
@@ -309,6 +323,7 @@ Don't edit this page: `node scripts/make-review.mjs` makes it from the question 
 | When it was first published in 1857, what was Jingle Bells called?<br><sub>It was written by James Lord Pierpont, an American organist.</sub> | **One Horse Open Sleigh** | Over the Fields We Go · The Sleighing Song · Bells Across the Snow | [023](https://en.wikipedia.org/wiki/Jingle_Bells) |
 | The tune of Good King Wenceslas began as a medieval song about what?<br><sub>Its Latin name means: the blooming time is here.</sub> | **Spring** | Harvest · Sailing · Hunting | [024](https://en.wikipedia.org/wiki/Good_King_Wenceslas) |
 | Which cathedral held the first Nine Lessons and Carols, on Christmas Eve 1880?<br><sub>The cathedral was still being built, so it was held in a temporary wooden building.</sub> | **Truro** | Canterbury · Exeter · Winchester | [025](https://en.wikipedia.org/wiki/Nine_Lessons_and_Carols) |
+| 👵 Who had the Christmas number one in 1955, with Christmas Alphabet?<br><sub>It was the first Christmas number one that was about Christmas.</sub> | **Dickie Valentine** | Frankie Vaughan · David Whitfield · Ronnie Hilton | [040](https://en.wikipedia.org/wiki/Christmas_Alphabet) |
 
 ## Christmas traditions
 
