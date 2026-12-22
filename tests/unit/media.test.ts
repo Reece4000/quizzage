@@ -47,6 +47,28 @@ test('a game without them never asks about a picture or a clip, however many the
   assert.ok(!makesAGame(onlyMedia, DEFAULT_SETTINGS));
 });
 
+test('what a picture or a clip is about is not asked again in words', () => {
+  // Every picture and clip is about the same thing as some ordinary question.
+  const pageOf = (id: string) => `https://example.org/${id.replace(/^\D+/, '')}`;
+  const about = bankWithMedia(6).map((q) => ({ ...q, source: pageOf(q.id) }));
+  const pages = new Map(about.map(({ id, source }) => [id, source]));
+  for (let seed = 0; seed < 30; seed++) {
+    const rounds = pickRounds(about, everything, seeded(seed));
+    const ofKind = (extra: boolean) =>
+      rounds
+        .flatMap(({ questions }) => questions)
+        .filter(({ media }) => Boolean(media) === extra)
+        .map(({ id }) => pages.get(id) ?? '');
+    const shown = new Set(ofKind(true));
+    assert.deepEqual(ofKind(false).filter((page) => shown.has(page)), []);
+  }
+});
+
+test('but it is, rather than have no game', () => {
+  const same = bankWithMedia(6).map((q) => ({ ...q, source: 'https://example.org/the-same' }));
+  assert.ok(makesAGame(same, everything));
+});
+
 test('with too few there is no round, and asking for one says so', () => {
   assert.ok(hasRound(bankWithMedia(6), 'music', DEFAULT_SETTINGS));
   assert.ok(!hasRound(bankWithMedia(5), 'music', DEFAULT_SETTINGS));
