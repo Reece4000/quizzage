@@ -1349,6 +1349,17 @@
     "id": "music-916",
     "category": "music",
     "difficulty": 4,
+    "question": "Which opera begins with this music?",
+    "music": "carmen.mp3",
+    "correct": "Carmen",
+    "wrong": ["Aida", "The Magic Flute", "Madame Butterfly"],
+    "fact": "Bizet died three months after its first night, and never knew how famous it would be.",
+    "source": "https://en.wikipedia.org/wiki/Georges_Bizet"
+  },
+  {
+    "id": "music-917",
+    "category": "music",
+    "difficulty": 4,
     "question": "Which instrument is this?",
     "music": "theremin.mp3",
     "correct": "A theremin",
@@ -1357,7 +1368,7 @@
     "source": "https://en.wikipedia.org/wiki/Theremin"
   },
   {
-    "id": "music-917",
+    "id": "music-918",
     "category": "music",
     "difficulty": 5,
     "question": "Benjamin Franklin invented this instrument. What is it made of?",
