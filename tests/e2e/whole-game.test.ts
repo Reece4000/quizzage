@@ -219,16 +219,28 @@ async function speedRound(party: Party, number: number) {
   }
 }
 
+const MEDIA_IS_OUT = new Set(['cue', 'answer', 'reveal']);
+
 /**
  * In anything that was sent: no question before it opens, no right answer before the reveal, and no
  * word to the display about a joker until then either.
  */
 function noSecrets(heard: Heard[], rounds: ReturnType<typeof roundsOf>) {
   const seen = new Set<string>();
+  // Thousands of messages, each searched for every question: far too many for an expect() each.
+  const leaks = new Set<string>();
   for (const { who, text, message } of heard) {
+    const where = message.t === 'view' ? `${who}, ${message.view.stage.name}` : `${who}, ${message.t}`;
+    const hidden = (secret: string | undefined) => {
+      if (secret && text.includes(secret)) leaks.add(`${where}: ${secret}`);
+    };
+    const never = (pattern: RegExp) => {
+      const [found] = pattern.exec(text) ?? [];
+      if (found) leaks.add(`${where}: ${found}`);
+    };
     if (message.t !== 'view') {
       for (const { questions } of rounds) {
-        for (const { text: words } of questions) expect(text, who).not.toContain(words);
+        for (const { text: words } of questions) hidden(words);
       }
       continue;
     }
@@ -242,28 +254,26 @@ function noSecrets(heard: Heard[], rounds: ReturnType<typeof roundsOf>) {
     // Those the game had come to by then. A race is run on the phones, each at its own question.
     const open = stage.name === 'speed' && role === 'team' ? Infinity : shut ? n - 1 : n;
     if (role === 'screen' && ['joker', 'cue', 'answer'].includes(stage.name)) {
-      expect(text, `${who}, ${stage.name}`).not.toMatch(/thief|block|double|fifty/i);
+      never(/thief|block|double|fifty/i);
     }
     for (const [r, { questions }] of rounds.entries()) {
       for (const [i, { text: words, media }] of questions.entries()) {
         const come = r < round - 1 || (r === round - 1 && i < open);
-        if (!come) expect(text, `${who}, ${stage.name}`).not.toContain(JSON.stringify(words));
+        if (!come) hidden(JSON.stringify(words));
         if (!media) continue;
         // Where the picture is: for the display, from the moment it has to load it.
-        const loading = r === round - 1 && i === n - 1 && ['cue', 'answer', 'reveal'].includes(stage.name);
-        if (role !== 'screen' || !loading) expect(text, `${who}, ${stage.name}`).not.toContain(media.key);
-        expect(text, `${who}, ${stage.name}`).not.toContain(media.file);
-        if (role === 'screen' && stage.name === 'reveal') continue;
-        if (media.credit) expect(text, `${who}, ${stage.name}`).not.toContain(media.credit);
+        const loading = r === round - 1 && i === n - 1 && MEDIA_IS_OUT.has(stage.name);
+        if (role !== 'screen' || !loading) hidden(media.key);
+        hidden(media.file);
+        if (role !== 'screen' || stage.name !== 'reveal') hidden(media.credit);
       }
     }
     if (stage.name === 'reveal') continue;
     const asked = rounds[round - 1]?.questions ?? [];
-    expect(text, `${who}, ${stage.name}`).not.toMatch(/"(correct|fact|difficulty|earned)":|"right":(true|false)/);
-    for (const { fact } of asked.slice(racing ? 0 : n - 1, racing ? undefined : n)) {
-      if (fact) expect(text, `${who}, ${stage.name}`).not.toContain(fact);
-    }
+    never(/"(correct|fact|difficulty|earned)":|"right":(true|false)/);
+    for (const { fact } of asked.slice(racing ? 0 : n - 1, racing ? undefined : n)) hidden(fact);
   }
+  expect([...leaks]).toEqual([]);
   // That all of it was looked at, for phones and for the display.
   for (const role of ['team', 'screen']) {
     for (const stage of ['joker', 'cue', 'answer', 'reveal', 'speed']) expect(seen).toContain(`${role} ${stage}`);
