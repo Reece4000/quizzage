@@ -381,5 +381,332 @@
     "wrong": ["A talking skull", "A singing knight", "A ghostly queen"],
     "for": "kids",
     "source": "https://en.wikipedia.org/wiki/Horrible_Histories_(2009_TV_series)"
+  },
+  {
+    "id": "screen-and-radio-039",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "What is the name of Peppa Pig's little brother?",
+    "correct": "George",
+    "wrong": ["Danny", "Pedro", "Freddy"],
+    "fact": "They have a baby sister as well, called Evie.",
+    "source": "https://en.wikipedia.org/wiki/Peppa_Pig"
+  },
+  {
+    "id": "screen-and-radio-040",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "What do the Teletubbies have on their tummies?",
+    "correct": "A television",
+    "wrong": ["A clock", "A mirror", "A zip"],
+    "fact": "The rabbits that hop about near them were real ones, called Flemish Giants.",
+    "source": "https://en.wikipedia.org/wiki/Teletubbies"
+  },
+  {
+    "id": "screen-and-radio-041",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "Who is Scooby-Doo's best friend, who is always hungry too?",
+    "correct": "Shaggy",
+    "wrong": ["Fred", "Velma", "Daphne"],
+    "fact": "Scooby got his name from Frank Sinatra singing doo-be-doo-be-doo.",
+    "source": "https://en.wikipedia.org/wiki/Shaggy_Rogers"
+  },
+  {
+    "id": "screen-and-radio-042",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "In Tom and Jerry, what kind of animal is Jerry?",
+    "correct": "A mouse",
+    "wrong": ["A rabbit", "A squirrel", "A dog"],
+    "fact": "Their cartoons have won seven Oscars.",
+    "source": "https://en.wikipedia.org/wiki/Tom_and_Jerry"
+  },
+  {
+    "id": "screen-and-radio-043",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "In Doctor Who, what does the TARDIS look like from the outside?",
+    "correct": "A blue police box",
+    "wrong": ["A red post box", "A green garden shed", "A black London taxi"],
+    "fact": "The letters stand for Time And Relative Dimension In Space.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Who"
+  },
+  {
+    "id": "screen-and-radio-044",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "In Hey Duggee, what kind of animal is Duggee?",
+    "correct": "A dog",
+    "wrong": ["A bear", "A beaver", "A badger"],
+    "fact": "The children in his club are called the Squirrels, but one is a crocodile.",
+    "source": "https://en.wikipedia.org/wiki/Hey_Duggee"
+  },
+  {
+    "id": "screen-and-radio-045",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "In PAW Patrol, which pup is the police dog?",
+    "correct": "Chase",
+    "wrong": ["Marshall", "Skye", "Rubble"],
+    "source": "https://en.wikipedia.org/wiki/PAW_Patrol"
+  },
+  {
+    "id": "screen-and-radio-046",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "Where do the bakers do their baking in The Great British Bake Off?",
+    "correct": "In a big tent",
+    "wrong": ["On a boat", "In a school hall", "In a supermarket"],
+    "fact": "It is meant to look like a village fete.",
+    "source": "https://en.wikipedia.org/wiki/The_Great_British_Bake_Off"
+  },
+  {
+    "id": "screen-and-radio-047",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "What kind of animal goes with Postman Pat to deliver the post?",
+    "correct": "A cat",
+    "wrong": ["A dog", "A parrot", "A goat"],
+    "fact": "The cat is black and white, and is called Jess.",
+    "source": "https://en.wikipedia.org/wiki/Postman_Pat"
+  },
+  {
+    "id": "screen-and-radio-048",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "Who is the baby in The Simpsons?",
+    "correct": "Maggie",
+    "wrong": ["Lisa", "Bart", "Marge"],
+    "fact": "At the start of the programme, she goes through the till at the supermarket by mistake.",
+    "source": "https://en.wikipedia.org/wiki/Maggie_Simpson"
+  },
+  {
+    "id": "screen-and-radio-049",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "What is the name of the pub in Coronation Street?",
+    "correct": "The Rovers Return",
+    "wrong": ["The Queen Vic", "The Woolpack", "The Nag's Head"],
+    "fact": "In the story, it was going to be called The Coronation, but the street took the name.",
+    "source": "https://en.wikipedia.org/wiki/Rovers_Return_Inn"
+  },
+  {
+    "id": "screen-and-radio-050",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "In which part of London do Del Boy and Rodney live, in Only Fools and Horses?",
+    "correct": "Peckham",
+    "wrong": ["Brixton", "Hackney", "Tooting"],
+    "fact": "The writer was going to call the programme Readies.",
+    "source": "https://en.wikipedia.org/wiki/Only_Fools_and_Horses"
+  },
+  {
+    "id": "screen-and-radio-051",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "In Countdown, how long do the players get before the clock stops?",
+    "correct": "30 seconds",
+    "wrong": ["20 seconds", "45 seconds", "60 seconds"],
+    "fact": "It was the first programme ever shown on Channel 4.",
+    "source": "https://en.wikipedia.org/wiki/Countdown_(game_show)"
+  },
+  {
+    "id": "screen-and-radio-052",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "Bagpuss was meant to be ginger. What colour did he turn out, by mistake?",
+    "correct": "Pink and cream",
+    "wrong": ["Blue and white", "Green and yellow", "Purple and grey"],
+    "fact": "Only 13 episodes were ever made.",
+    "source": "https://en.wikipedia.org/wiki/Bagpuss"
+  },
+  {
+    "id": "screen-and-radio-053",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "How do the Clangers talk to each other?",
+    "correct": "By whistling",
+    "wrong": ["By humming", "By clicking", "By tapping"],
+    "fact": "They live on green soup, from the Soup Dragon, and blue string pudding.",
+    "source": "https://en.wikipedia.org/wiki/Clangers"
+  },
+  {
+    "id": "screen-and-radio-054",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "In which city is the detective series Inspector Morse set?",
+    "correct": "Oxford",
+    "wrong": ["Cambridge", "Bath", "York"],
+    "fact": "Colin Dexter, who wrote the books, can be spotted in nearly every episode.",
+    "source": "https://en.wikipedia.org/wiki/Inspector_Morse_(TV_series)"
+  },
+  {
+    "id": "screen-and-radio-055",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "In Thunderbirds, who drives Lady Penelope's pink car?",
+    "correct": "Parker",
+    "wrong": ["Brains", "Virgil", "Tin-Tin"],
+    "fact": "Lady Penelope's voice was Sylvia Anderson, who helped to make the series.",
+    "source": "https://en.wikipedia.org/wiki/Aloysius_Parker"
+  },
+  {
+    "id": "screen-and-radio-056",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "Which puppet shouts Boom! Boom! whenever he has told a joke?",
+    "correct": "Basil Brush",
+    "wrong": ["Sooty", "Lenny the Lion", "Orville"],
+    "for": "grandparents",
+    "fact": "His voice was copied from the actor Terry-Thomas.",
+    "source": "https://en.wikipedia.org/wiki/Basil_Brush"
+  },
+  {
+    "id": "screen-and-radio-057",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "What kind of sea creature is SpongeBob's best friend, Patrick?",
+    "correct": "A starfish",
+    "wrong": ["A jellyfish", "A sea urchin", "A squid"],
+    "for": "kids",
+    "fact": "He lives under a rock.",
+    "source": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants"
+  },
+  {
+    "id": "screen-and-radio-058",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "In PAW Patrol, what is the name of the boy who is in charge of the pups?",
+    "correct": "Ryder",
+    "wrong": ["Rocky", "Zuma", "Tracker"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/PAW_Patrol"
+  },
+  {
+    "id": "screen-and-radio-059",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "On BBC radio, how many pips usually mark the start of the hour?",
+    "correct": "Six",
+    "wrong": ["Three", "Four", "Eight"],
+    "fact": "The last one is longer. The new hour begins when it begins.",
+    "source": "https://en.wikipedia.org/wiki/Greenwich_Time_Signal"
+  },
+  {
+    "id": "screen-and-radio-060",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "In Life on Earth, in 1979, which wild animals played with David Attenborough?",
+    "correct": "Gorillas",
+    "wrong": ["Orangutans", "Lion cubs", "Sea lions"],
+    "fact": "What he whispered to the camera about them wasn't in the script.",
+    "source": "https://en.wikipedia.org/wiki/Life_on_Earth_(TV_series)"
+  },
+  {
+    "id": "screen-and-radio-061",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "On April Fool's Day 1957, what did Panorama show being picked from trees?",
+    "correct": "Spaghetti",
+    "wrong": ["Sausages", "Doughnuts", "Sliced bread"],
+    "for": "grandparents",
+    "fact": "To grow your own, the BBC said, put a sprig of spaghetti in a tin of tomato sauce.",
+    "source": "https://en.wikipedia.org/wiki/Spaghetti-tree_hoax"
+  },
+  {
+    "id": "screen-and-radio-062",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "In Phineas and Ferb, what kind of animal is Perry, their pet?",
+    "correct": "A platypus",
+    "wrong": ["A beaver", "An otter", "A duck"],
+    "for": "kids",
+    "fact": "He is secretly a spy, called Agent P.",
+    "source": "https://en.wikipedia.org/wiki/Phineas_and_Ferb"
+  },
+  {
+    "id": "screen-and-radio-063",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "On I'm Sorry I Haven't a Clue, naming which Tube station wins a very silly game?",
+    "correct": "Mornington Crescent",
+    "wrong": ["Elephant and Castle", "Cockfosters", "Tooting Bec"],
+    "fact": "The real station was shut for six years. The radio team reopened it in 1998.",
+    "source": "https://en.wikipedia.org/wiki/Mornington_Crescent_(game)"
+  },
+  {
+    "id": "screen-and-radio-064",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "In the cartoon at the start of Grange Hill, what flew in on a fork?",
+    "correct": "A sausage",
+    "wrong": ["A fried egg", "A potato", "A fish finger"],
+    "fact": "It was drawn to look like a comic.",
+    "source": "https://www.ravensbourne.ac.uk/bbc-motion-graphics-archive/grange-hill-1978"
+  },
+  {
+    "id": "screen-and-radio-065",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "On Crackerjack, what prize did every runner-up take home?",
+    "correct": "A pencil",
+    "wrong": ["A yo-yo", "A badge", "A comic"],
+    "for": "grandparents",
+    "fact": "In 1961 the Queen was given some, for Prince Charles and Princess Anne.",
+    "source": "https://en.wikipedia.org/wiki/Crackerjack_(TV_series)"
+  },
+  {
+    "id": "screen-and-radio-066",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "In the 1960s comedy Steptoe and Son, what was the name of their horse?",
+    "correct": "Hercules",
+    "wrong": ["Dobbin", "Captain", "Goliath"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/List_of_Steptoe_and_Son_episodes"
+  },
+  {
+    "id": "screen-and-radio-067",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "In which Australian city do Bluey and Bingo live?",
+    "correct": "Brisbane",
+    "wrong": ["Sydney", "Melbourne", "Perth"],
+    "for": "kids",
+    "fact": "The people who make the programme work in Brisbane too.",
+    "source": "https://en.wikipedia.org/wiki/Bluey_(character)"
+  },
+  {
+    "id": "screen-and-radio-068",
+    "category": "screen-and-radio",
+    "difficulty": 5,
+    "question": "In 1925, whose face was in the first clear television picture John Logie Baird sent?",
+    "correct": "A ventriloquist's dummy",
+    "wrong": ["His next-door neighbour", "King George V", "A London policeman"],
+    "fact": "The dummy was called Stooky Bill. Its bright paint showed up better than a real face.",
+    "source": "https://en.wikipedia.org/wiki/John_Logie_Baird"
+  },
+  {
+    "id": "screen-and-radio-069",
+    "category": "screen-and-radio",
+    "difficulty": 5,
+    "question": "In 1953, where was the monster at the end of The Quatermass Experiment?",
+    "correct": "Westminster Abbey",
+    "wrong": ["St Paul's Cathedral", "The Tower of London", "Buckingham Palace"],
+    "for": "grandparents",
+    "fact": "Judith Kerr helped to make it. She later wrote The Tiger Who Came to Tea.",
+    "source": "https://en.wikipedia.org/wiki/The_Quatermass_Experiment"
+  },
+  {
+    "id": "screen-and-radio-070",
+    "category": "screen-and-radio",
+    "difficulty": 5,
+    "question": "In Avatar: The Last Airbender, what is the name of Aang's flying bison?",
+    "correct": "Appa",
+    "wrong": ["Momo", "Naga", "Pabu"],
+    "for": "kids",
+    "fact": "He was drawn as a cross between a bison and a manatee.",
+    "source": "https://en.wikipedia.org/wiki/Appa_(Avatar:_The_Last_Airbender)"
   }
 ]
