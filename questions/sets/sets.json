@@ -1,0 +1,26 @@
+[
+  {
+    "id": "christmas",
+    "name": "Christmas",
+    "emoji": "🎄",
+    "categories": ["christmas-films", "christmas-food", "christmas-music", "christmas-traditions"]
+  },
+  {
+    "id": "film-and-tv",
+    "name": "Film and TV",
+    "emoji": "🎬",
+    "categories": ["screen-and-radio", "christmas-films"]
+  },
+  {
+    "id": "music",
+    "name": "Music",
+    "emoji": "🎸",
+    "categories": ["music", "christmas-music"]
+  },
+  {
+    "id": "general-knowledge",
+    "name": "General knowledge",
+    "emoji": "🧠",
+    "categories": ["books-and-stories", "history", "places", "science-and-nature", "sport-and-games"]
+  }
+]

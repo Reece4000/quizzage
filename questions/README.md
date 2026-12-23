@@ -42,6 +42,27 @@ Copy a whole question, from `{` to `}`, paste it below another, and change every
 
 Delete it, from `{` to `}`, and its comma. Every category needs at least 5 questions at each difficulty, so put another in its place. To do with fewer, lower `atLeastPerDifficulty` at the top of `scripts/check-questions.mjs`.
 
+## Sets
+
+Whoever sets up a quiz chooses what it's about. **Everything** is always there and has every category. The other sets are in [sets/sets.json](sets/sets.json), and each is a name for some of the categories:
+
+```json
+{
+  "id": "film-and-tv",
+  "name": "Film and TV",
+  "emoji": "🎬",
+  "categories": ["screen-and-radio", "christmas-films"]
+}
+```
+
+- **To add one**, copy a whole set, from `{` to `}`, paste it below another with a comma between them, and change every line. Reload the page where a quiz is set up, and it's there to choose. They're listed in the order of the file.
+- **To change one**, edit its lines. To remove one, delete it and its comma.
+- `id` is in small letters, with hyphens for spaces, and no two are the same. `name` has 24 characters at most.
+- `categories` are the names of the question files, without `.json`. A category can be in any number of sets.
+- A set needs enough for a whole game: 40 questions, with at least 10 of them at difficulty 1 or 2 for the speed rounds. One with fewer is listed, but can't be chosen. With only just enough, two games will share most of their questions.
+
+`node scripts/check-questions.mjs` checks the sets too, and lists how many questions each has at each difficulty.
+
 ## Difficulty
 
 | | |
@@ -76,4 +97,4 @@ The last round starts at difficulty 2 and has two of each. The other rounds of 1
 
 ## A new category
 
-Add a file named in small letters with hyphens, such as `sport-and-games.json`, with 5 questions at each difficulty. The category in each question is the file name without `.json`.
+Add a file named in small letters with hyphens, such as `sport-and-games.json`, with 5 questions at each difficulty. The category in each question is the file name without `.json`. It's in Everything at once. Add it to any other [set](#sets) it belongs in.

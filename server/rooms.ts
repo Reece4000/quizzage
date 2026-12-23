@@ -2,18 +2,28 @@
 import { createHash, randomInt } from 'node:crypto';
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { pickRounds } from '../game/pick.ts';
-import { CODE, CODE_LETTERS, type OpenGame } from '../game/protocol.ts';
+import { makesAGame, pickRounds, questionsIn } from '../game/pick.ts';
+import {
+  CODE,
+  CODE_LETTERS,
+  type NewGame,
+  type OfferedSet,
+  type OpenGame,
+} from '../game/protocol.ts';
+import { EVERYTHING } from '../game/sets.ts';
 import type { Game } from '../game/types.ts';
 import { madeUpName } from '../game/words.ts';
 import type { Config } from './config.ts';
 import type { Keeper } from './keep.ts';
 import { type ReadLog, readLog, rebuild } from './log.ts';
-import { loadQuestions } from './questions.ts';
+import { type Bank, loadQuestions } from './questions.ts';
 import { clock, type House, Room } from './room.ts';
 
 /** A game nobody has touched for this long stays on disk, but isn't picked up again. */
 const PICK_UP_WITHIN_MS = 12 * 60 * 60 * 1000;
+
+/** The set was in the file when the page was opened, and isn't any more. */
+export class NoSuchSet extends Error {}
 
 export const hashOf = (secret: string) => createHash('sha256').update(secret).digest('base64url');
 
@@ -74,21 +84,46 @@ export class Rooms {
     return coming;
   }
 
-  /** Draws the questions and opens a new game. Throws when there aren't enough questions. */
-  create(called?: string): Room {
-    const { questionsDir, settings } = this.#config;
-    // Read afresh each time, so a question changed in its file is in the next game.
-    const { questions, problems } = loadQuestions(questionsDir);
-    for (const problem of problems) console.warn(`Question left out: ${problem}`);
+  /** Read afresh each time, so a question or a set changed in its file is in the next game. */
+  #bank(): Bank {
+    const bank = loadQuestions(this.#config.questionsDir);
+    for (const problem of bank.problems) console.warn(`Left out: ${problem}`);
+    return bank;
+  }
+
+  /** The sets a new game can be made from. */
+  sets(): OfferedSet[] {
+    const { questions, sets } = this.#bank();
+    return sets.map((set) => {
+      const { id, name, emoji } = set;
+      const enough = makesAGame(questionsIn(questions, set), this.#config.settings);
+      return { id, name, emoji, enough };
+    });
+  }
+
+  /** Draws the questions and opens a new game. Throws when it can't be made from that set. */
+  create(asked: NewGame = {}): Room {
+    const { settings } = this.#config;
+    const { questions, sets } = this.#bank();
+    const chosen = sets.find(({ id }) => id === (asked.set ?? EVERYTHING.id));
+    if (!chosen) throw new NoSuchSet(`There is no set called ${asked.set}`);
     const random = () => randomInt(2 ** 32) / 2 ** 32;
-    const rounds = pickRounds(questions, settings, random);
-    const name = called ?? madeUpName(random);
+    const rounds = pickRounds(questionsIn(questions, chosen), settings, random);
+    const name = asked.name ?? madeUpName(random);
+    const { categories: _, ...set } = chosen;
     for (;;) {
       const letters = Array.from({ length: 4 }, () => CODE_LETTERS[randomInt(CODE_LETTERS.length)]);
       const code = letters.join('');
       try {
         const stamp = { type: 'created', seq: 1, at: clock() } as const;
-        const event = { ...stamp, code, name, settings, rounds };
+        const event = {
+          ...stamp,
+          code,
+          name,
+          ...(set.id !== EVERYTHING.id && { set }),
+          settings,
+          rounds,
+        };
         const room = Room.create(this.path(code), event, this.#house);
         this.#rooms.set(code, room);
         return room;

@@ -5,6 +5,7 @@ import { JOKERS, type Joker, type JokerOutcome } from '../../game/types.ts';
 import type { Clock, OpenQuestion, TeamStage, TeamView } from '../../game/views.ts';
 import { JOKER_WORDS, ordinal, score, signed } from '../../game/words.ts';
 import { finalWait, REVEAL } from './beats.ts';
+import type { Snapshot } from './connection.ts';
 import { useAwake, useConnection, useGame, useTimeLeft } from './game.tsx';
 import {
   Countdown,
@@ -14,6 +15,7 @@ import {
   OfflineNote,
   QuestionText,
   RoundRule,
+  SetName,
   Shape,
   TeamName,
 } from './parts.tsx';
@@ -28,7 +30,7 @@ export function Phone() {
   useEffect(() => {
     if (screen) scrollTo(0, 0);
   }, [screen]);
-  if (who) return <Join maxTeamSize={who.maxTeamSize} room={who.room} />;
+  if (who) return <Join {...who} />;
   if (view?.role !== 'team') {
     return (
       <main className="phone">
@@ -169,7 +171,7 @@ const buzz = (...pattern: number[]) => {
 
 // Joining -------------------------------------------------------------------------------------
 
-function Join({ maxTeamSize, room }: { maxTeamSize: number; room: string }) {
+function Join({ maxTeamSize, room, set }: NonNullable<Snapshot['who']>) {
   const connection = useConnection();
   const { problem } = useGame();
   const [name, setName] = useState('');
@@ -190,6 +192,7 @@ function Join({ maxTeamSize, room }: { maxTeamSize: number; room: string }) {
         <header>
           <p>Join the quiz</p>
           {room && <h1 className="room">{room}</h1>}
+          {set && <SetName set={set} />}
         </header>
         <label>
           Your team’s name
@@ -205,7 +208,7 @@ function Join({ maxTeamSize, room }: { maxTeamSize: number; room: string }) {
         </label>
         <fieldset>
           <legend>How many of you are on this phone?</legend>
-          <div className="people">
+          <div className="picks people">
             {Array.from({ length: maxTeamSize }, (_, i) => i + 1).map((count) => (
               <label key={count}>
                 <input

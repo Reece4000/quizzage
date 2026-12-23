@@ -1,10 +1,13 @@
-// Checks the question bank. Exits 1 and names the question if anything is wrong.
+// Checks the question bank and the sets. Exits 1 and names what is wrong, if anything is.
 //
 //   node scripts/check-questions.mjs            checks questions/
 //   node scripts/check-questions.mjs <folder>   checks another folder
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { makesAGame, questionsIn } from '../game/pick.ts';
+import { readSets } from '../game/sets.ts';
+import { DEFAULT_SETTINGS } from '../game/settings.ts';
 import { renderReview } from './make-review.mjs';
 
 // Change these here and nowhere else.
@@ -129,36 +132,63 @@ export function checkQuestions(files, rules = RULES) {
   return { problems, bank };
 }
 
-/** Reads a folder and checks everything in it, the review page too. */
+/**
+ * Every category a set names must exist, and every set must have enough for a whole game.
+ * @param {string} text  what is in sets/sets.json
+ */
+export function checkSets(text, bank) {
+  const { sets, problems } = readSets(text, Object.keys(bank));
+  const all = Object.values(bank).flat();
+  for (const set of sets) {
+    const own = questionsIn(all, set);
+    if (!makesAGame(own, DEFAULT_SETTINGS)) {
+      problems.push(`${set.id}: its ${own.length} questions are too few for a whole game, or too few of them are easy.`);
+    }
+  }
+  return { sets, problems: problems.map((problem) => `sets/sets.json, ${problem}`) };
+}
+
+/** Reads a folder and checks everything in it, the sets and the review page too. */
 export function checkFolder(folder) {
   const names = readdirSync(folder).filter((name) => name.endsWith('.json')).sort();
   const files = Object.fromEntries(names.map((name) => [name, readFileSync(join(folder, name), 'utf8')]));
   const { problems, bank } = checkQuestions(files);
+  let sets = [];
 
-  // A broken file can't be turned into a page, so only compare when the questions are right.
+  // A broken file can't be turned into a page or a game, so only look when the questions are right.
   if (problems.length === 0) {
     const page = join(folder, 'REVIEW.md');
     const now = existsSync(page) ? readFileSync(page, 'utf8').replaceAll('\r\n', '\n') : null;
     if (now !== renderReview(bank)) {
       problems.push(`REVIEW.md is ${now === null ? 'missing' : 'out of date'}. Run: node scripts/make-review.mjs`);
     }
+    const setsFile = join(folder, 'sets', 'sets.json');
+    if (existsSync(setsFile)) {
+      const checked = checkSets(readFileSync(setsFile, 'utf8'), bank);
+      sets = checked.sets;
+      problems.push(...checked.problems);
+    }
   }
-  return { problems, bank };
+  return { problems, bank, sets };
 }
 
 if (import.meta.main) {
   const folder = process.argv[2] ?? join(import.meta.dirname, '..', 'questions');
-  const { problems, bank } = checkFolder(folder);
+  const { problems, bank, sets } = checkFolder(folder);
   const total = Object.values(bank).flat().length;
   if (problems.length > 0) {
     console.error(problems.join('\n'));
     console.error(`\n${problems.length} ${problems.length === 1 ? 'problem' : 'problems'} in ${relative('.', folder) || '.'}`);
     process.exitCode = 1;
   } else {
-    for (const [category, list] of Object.entries(bank)) {
+    const line = (name, list) => {
       const spread = DIFFICULTIES.map((d) => list.filter((q) => q.difficulty === d).length).join(' ');
-      console.log(`${category.padEnd(22)} ${String(list.length).padStart(3)}   by difficulty: ${spread}`);
-    }
+      console.log(`${name.padEnd(22)} ${String(list.length).padStart(3)}   by difficulty: ${spread}`);
+    };
+    for (const [category, list] of Object.entries(bank)) line(category, list);
+    if (sets.length > 0) console.log('\nThe sets:');
+    for (const set of sets) line(set.id, questionsIn(Object.values(bank).flat(), set));
+    console.log();
     const forAge = AGES.map((age) => `${Object.values(bank).flat().filter((q) => q.for === age).length} for ${age}`);
     console.log(`${'marked for an age'.padEnd(22)} ${forAge.join(', ')}`);
     console.log(`All ${total} questions are fine, and REVIEW.md is up to date.`);

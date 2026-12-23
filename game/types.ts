@@ -1,5 +1,6 @@
 // The shapes the rules work on. Nothing in game/ does any I/O: no clock, no randomness of its
 // own, no files. The server stamps events with a time and a number, and the rules do the rest.
+import type { SetLabel } from './sets.ts';
 import type { RoundKind, Settings } from './settings.ts';
 
 export const JOKERS = ['fifty', 'double', 'thief', 'block'] as const;
@@ -131,6 +132,8 @@ export interface Game {
   code: string;
   /** What people call this quiz. Empty in a log from before quizzes had names. */
   name: string;
+  /** The set its questions came from. null when they came from all of them. */
+  set: SetLabel | null;
   createdAt: number;
   settings: Settings;
   rounds: Round[];
@@ -158,6 +161,7 @@ export interface CreatedEvent extends Stamp {
   type: 'created';
   code: string;
   name?: string;
+  set?: SetLabel;
   settings: Settings;
   rounds: Round[];
 }

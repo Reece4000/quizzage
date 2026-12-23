@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import {
   appendFileSync,
+  cpSync,
   existsSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   renameSync,
   rmSync,
@@ -18,7 +20,7 @@ import { after, test, type TestContext } from 'node:test';
 import type { ClientMessage } from '../../game/protocol.ts';
 import { settingsWith } from '../../game/settings.ts';
 import type { CreatedEvent } from '../../game/types.ts';
-import type { ScreenView } from '../../game/views.ts';
+import type { HostView, ScreenView } from '../../game/views.ts';
 import { type Config, networkAddresses, readConfig } from '../../server/config.ts';
 import { readLog, rebuild } from '../../server/log.ts';
 import { Keeper } from '../../server/keep.ts';
@@ -309,6 +311,62 @@ test('without enough questions, the quiz master is told', async (t) => {
   assert.ok(reply.t === 'problem' && /enough questions/.test(reply.text));
 });
 
+test('a quiz about a set has only its questions, and everyone is told which set', async (t) => {
+  const using = config({ questionsPerRound: 5 });
+  const { url } = await running(t, using);
+  const host = await TestClient.open<HostView>(url, { t: 'hello', role: 'host', key: KEY });
+  const home = await host.next((m) => m.t === 'home');
+  assert.deepEqual(home.t === 'home' && home.sets, [
+    { id: 'everything', name: 'Everything', emoji: '🎁', enough: true },
+    { id: 'christmas', name: 'Christmas', emoji: '🎄', enough: true },
+    { id: 'winter', name: 'Winter', emoji: '⛄', enough: false },
+  ]);
+
+  const refusal = async (set: string) => {
+    host.send({ t: 'create', set });
+    const reply = await host.next(() => true);
+    return reply.t === 'problem' ? reply.text : reply.t;
+  };
+  assert.match(await refusal('winter'), /enough questions/);
+  assert.match(await refusal('easter'), /isn’t there any more/);
+  assert.deepEqual(readdirSync(join(using.dataDir, 'games')), [], 'and no game was started');
+
+  host.send({ t: 'create', name: 'The Jolly Robin', set: 'christmas' });
+  const { code, name, set } = await host.until(() => true);
+  const christmas = { id: 'christmas', name: 'Christmas', emoji: '🎄' };
+  assert.deepEqual([name, set], ['The Jolly Robin', christmas]);
+  const token = 'token-of-Tinsel-'.padEnd(24, 'x');
+  const phone = await TestClient.open(url, { t: 'hello', role: 'team', code, token });
+  const who = await phone.next((m) => m.t === 'who');
+  assert.deepEqual(who.t === 'who' && who.set, christmas);
+
+  const { lines } = readLog(logOf(using, code));
+  assert.deepEqual(rebuild(lines).set, christmas);
+  const asked = (lines[0] as CreatedEvent).rounds.flatMap((round) => round.questions);
+  assert.ok(asked.length > 25);
+  for (const { id, category } of asked) assert.ok(['christmas', 'winter'].includes(category), id);
+});
+
+test('a set added to the file by hand is there on the next visit', async (t) => {
+  const questionsDir = join(mkdtempSync(join(scratch, 'sets-')), 'questions');
+  cpSync(join(fixtures, 'questions'), questionsDir, { recursive: true });
+  const { url } = await running(t, config({}, { questionsDir }));
+  const offered = async () => {
+    const host = await TestClient.open(url, { t: 'hello', role: 'host', key: KEY });
+    const home = await host.next((m) => m.t === 'home');
+    return home.t === 'home' ? home.sets.map(({ id, enough }) => `${id} ${enough}`) : [];
+  };
+  assert.deepEqual(await offered(), ['everything true', 'christmas false', 'winter false']);
+  const all = ['christmas', 'winter', 'everything-else'];
+  const mine = [{ id: 'mine', name: 'Mine', emoji: '⭐', categories: all }];
+  writeFileSync(join(questionsDir, 'sets', 'sets.json'), JSON.stringify(mine));
+  assert.deepEqual(await offered(), ['everything true', 'mine true']);
+  // Without the file there is only Everything, and that's not a mistake.
+  t.mock.method(console, 'warn', () => assert.fail('nothing is wrong'));
+  rmSync(join(questionsDir, 'sets'), { recursive: true });
+  assert.deepEqual(await offered(), ['everything true']);
+});
+
 test('the pages: the app for its own addresses, and nothing else', async (t) => {
   const { url } = await running(t, config());
   for (const path of ['/', '/host', '/screen/BCDF', '/BCDF']) {
@@ -385,6 +443,8 @@ test('only messages in the right shape get through', () => {
     { t: 'remove', team: 't2' },
     { t: 'hello', role: 'screen', code: 'BCDF' },
     { t: 'hello', role: 'screen', key: 'k' },
+    { t: 'create' },
+    { t: 'create', name: 'The Jolly Robin', set: 'christmas' },
   ];
   for (const message of good) assert.deepEqual(parse(message), message);
   for (const message of [
@@ -399,6 +459,7 @@ test('only messages in the right shape get through', () => {
     { t: 'next' },
     { t: 'pause', on: 1 },
     { t: 'remove' },
+    { t: 'create', set: 7 },
   ]) {
     assert.equal(parse(message), undefined, JSON.stringify(message));
   }
