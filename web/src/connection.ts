@@ -1,6 +1,15 @@
 // The line to the server. It holds the last view the server sent, keeps a clock in step with the
 // server's, and comes back by itself after a lock screen, a reload or a gap in the Wi-Fi.
-import type { ClientMessage, OpenGame, Refusal, ServerMessage, View } from '../../game/protocol.ts';
+import type {
+  ClientMessage,
+  NewGame,
+  OfferedSet,
+  OpenGame,
+  Refusal,
+  ServerMessage,
+  View,
+} from '../../game/protocol.ts';
+import type { SetLabel } from '../../game/sets.ts';
 import type { Joker, JokerOutcome } from '../../game/types.ts';
 
 /** An answer that was tapped here. It shows at once, and is confirmed when the server has it. */
@@ -23,9 +32,11 @@ export interface Snapshot {
   online: boolean;
   view: View | null;
   /** The game wants to know who this is. */
-  who: { maxTeamSize: number; room: string } | null;
+  who: { maxTeamSize: number; room: string; set: SetLabel | null } | null;
   /** The quiz master's list of games to carry on with. */
   games: OpenGame[] | null;
+  /** The sets of questions a new game can have. */
+  sets: OfferedSet[];
   refused: Refusal | null;
   problem: string | null;
   tap: Tap | null;
@@ -39,6 +50,7 @@ const NOTHING: Snapshot = {
   view: null,
   who: null,
   games: null,
+  sets: [],
   refused: null,
   problem: null,
   tap: null,
@@ -238,7 +250,7 @@ export class Connection {
         break;
       case 'home':
         this.#tries = 0;
-        this.#set({ online: true, games: message.games });
+        this.#set({ online: true, games: message.games, sets: message.sets });
         break;
       case 'created':
         // On the display or on the remote, whichever this is.
@@ -302,9 +314,9 @@ export class Connection {
     this.#send({ t: 'ready', step });
   }
 
-  create(name: string): void {
+  create(asked: NewGame): void {
     this.#set({ problem: null });
-    this.#send({ t: 'create', ...(name && { name }) });
+    this.#send({ t: 'create', ...asked });
   }
 
   next(step: number): void {

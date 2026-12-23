@@ -45,6 +45,7 @@ export function createGame(event: CreatedEvent): Game {
   return {
     code: event.code,
     name: event.name ?? '',
+    set: event.set ?? null,
     createdAt: event.at,
     // A log from before a setting was added has no value for it.
     settings: { ...DEFAULT_SETTINGS, ...event.settings },

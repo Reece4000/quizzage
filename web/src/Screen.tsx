@@ -27,6 +27,7 @@ import {
   OfflineNote,
   roundTitle,
   RoundRule,
+  SetName,
   Shape,
   TeamName,
 } from './parts.tsx';
@@ -375,6 +376,7 @@ function Lobby({ view, onRemove }: { view: ScreenView; onRemove: OnRemove }) {
       </div>
       <div className="arrivals">
         {view.name && <p className="room">{view.name}</p>}
+        {view.set && <SetName set={view.set} />}
         <h1>Scan to play</h1>
         <p className="lead">One phone for each team of 1 to 3 people.</p>
         {runs && <Start key={view.step} view={view} />}

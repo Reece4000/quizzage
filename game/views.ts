@@ -8,6 +8,7 @@
 import { blockOn, canPlay, hasFifty, isTaken } from './jokers.ts';
 import { questionAt, secondsFor, waitedFor } from './engine.ts';
 import { standings } from './scoring.ts';
+import type { SetLabel } from './sets.ts';
 import type { RoundPlan } from './settings.ts';
 import {
   type Game,
@@ -185,6 +186,8 @@ interface RoomView {
   code: string;
   /** What this quiz is called. Phones see it too, so people know they're in the right room. */
   name: string;
+  /** Which questions it's about. null when it's about everything. */
+  set: SetLabel | null;
   joinUrl: string;
   /** Sent back with "next", so a double tap can't skip a screen. */
   step: number;
@@ -469,6 +472,7 @@ const liveTeams = (game: Game, here: ReadonlySet<string>): LiveTeam[] =>
 const roomView = (game: Game, joinUrl: string, here: ReadonlySet<string>): RoomView => ({
   code: game.code,
   name: game.name,
+  set: game.set,
   joinUrl,
   step: game.step,
   clock: clockOf(game),

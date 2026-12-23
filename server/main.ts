@@ -20,7 +20,7 @@ try {
   ${config.publicUrl ? `Phones join at ${url}` : 'Phones must be on the same Wi-Fi as this computer.'}
   ${questions.length} questions, from ${config.questionsDir}
 `);
-  for (const problem of problems) console.warn(`  Question left out: ${problem}`);
+  for (const problem of problems) console.warn(`  Left out: ${problem}`);
   const others = networkAddresses().slice(1);
   if (!config.publicUrl && others.length > 0) {
     console.log(`  If phones can't open the QR code, set QUIZZAGE_URL. This computer is also at:`);

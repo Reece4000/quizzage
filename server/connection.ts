@@ -2,11 +2,11 @@
 import { timingSafeEqual } from 'node:crypto';
 import type { WebSocket } from 'ws';
 import { NotEnoughQuestions } from '../game/pick.ts';
-import type { ClientMessage, Refusal } from '../game/protocol.ts';
+import type { ClientMessage, NewGame, Refusal } from '../game/protocol.ts';
 import type { AnswerOutcome, JokerOutcome } from '../game/types.ts';
 import { parseMessage } from './messages.ts';
 import { clock, type Room, type Seat, send } from './room.ts';
-import { hashOf, type Rooms } from './rooms.ts';
+import { hashOf, NoSuchSet, type Rooms } from './rooms.ts';
 
 /** More than any person taps. Past it a connection is cut off. */
 const MAX_MESSAGES_PER_SECOND = 40;
@@ -69,7 +69,9 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
       if (verdict !== 'ok') return refuse(verdict);
       hasKey = true;
       if (m.role === 'screen') asks = { role: 'screen', runs: true };
-      if (m.code === undefined) return send(socket, { t: 'home', games: await rooms.open() });
+      if (m.code === undefined) {
+        return send(socket, { t: 'home', games: await rooms.open(), sets: rooms.sets() });
+      }
     }
     const found = await rooms.find(m.code ?? '');
     // It may have hung up while the game was being picked up.
@@ -82,7 +84,8 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
     if (team) return enter(found, { role: 'team', team: team.id });
     waiting = tokenHash;
     room = found;
-    return send(socket, { t: 'who', maxTeamSize: found.game.settings.maxTeamSize, room: found.game.name });
+    const { settings, name, set } = found.game;
+    return send(socket, { t: 'who', maxTeamSize: settings.maxTeamSize, room: name, set });
   };
 
   const join = (m: Extract<ClientMessage, { t: 'join' }>) => {
@@ -99,15 +102,20 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
     if (team) enter(room, { role: 'team', team: team.id });
   };
 
-  const create = (as: Seat, name: string | undefined) => {
+  const create = (as: Seat, asked: NewGame) => {
     try {
-      const made = rooms.create(name);
+      const made = rooms.create(asked);
       send(socket, { t: 'created', code: made.game.code });
       enter(made, as);
     } catch (error) {
+      if (error instanceof NoSuchSet) {
+        const text = 'That set of questions isn’t there any more. Reload the page to see the others.';
+        return send(socket, { t: 'problem', text });
+      }
       if (!(error instanceof NotEnoughQuestions)) throw error;
       send(socket, { t: 'problem', text: `${error.message}. Add some to the questions folder.` });
     }
+    return undefined;
   };
 
   const handle = (m: ClientMessage) => {
@@ -123,7 +131,7 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
       case 'join':
         return join(m);
       case 'create':
-        return hasKey ? create(asks, m.name) : undefined;
+        return hasKey ? create(asks, m) : undefined;
       case 'next':
         if (hasKey && room) room.apply({ type: 'next', step: m.step });
         return undefined;
