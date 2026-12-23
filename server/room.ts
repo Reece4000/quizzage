@@ -28,6 +28,8 @@ interface Client {
   seat: Seat;
   /** The last view it was sent, so it only hears about what changes for it. */
   sent: string;
+  /** A display that has the picture or the clip of this step of the game, or knows it never will. */
+  shown?: number;
 }
 
 /** Views go out at most this often, so a burst of taps is answered first and shown together. */
@@ -98,6 +100,8 @@ export class Room {
       if (at !== before.step) this.#log.sync();
       if (body.type === 'removed') this.#showOut(body.team);
       this.#flushSoon();
+      // What came in during the pause, or before it, counts now.
+      if (body.type === 'unpaused') this.#openOnceShown();
     }
     return result;
   }
@@ -121,6 +125,30 @@ export class Room {
     }, Math.max(left, 1));
   }
 
+  // Pictures and clips --------------------------------------------------------------------------
+
+  /** The displays the room is looking at: those that run the game, or any there is without one. */
+  #leading(): Client[] {
+    const displays = [...this.#clients].filter(({ seat }) => seat.role === 'screen');
+    const running = displays.filter(({ seat }) => seat.role === 'screen' && seat.runs);
+    return running.length > 0 ? running : displays;
+  }
+
+  /** A display has the picture or the clip of this step of the game. */
+  shown(socket: WebSocket, at: number): void {
+    for (const client of this.#clients) if (client.socket === socket) client.shown = at;
+    this.#openOnceShown();
+  }
+
+  /** The question opens when every display has it, so that it's fair wherever people look. */
+  #openOnceShown(): void {
+    const { phase, step: now, pausedAt } = this.#game;
+    if (phase.name !== 'cue' || pausedAt !== null) return;
+    const leading = this.#leading();
+    if (leading.length === 0 || leading.some((client) => client.shown !== now)) return;
+    this.apply({ type: 'shown', step: now });
+  }
+
   // Who is here --------------------------------------------------------------------------------
 
   add(socket: WebSocket, seat: Seat): () => void {
@@ -132,6 +160,8 @@ export class Room {
     return () => {
       if (this.#clients.delete(client) && seat.role === 'team') this.#leaving(seat.team);
       this.#flushSoon();
+      // The others may have been waiting for this display only.
+      if (seat.role === 'screen') this.#openOnceShown();
     };
   }
 
@@ -164,13 +194,14 @@ export class Room {
     }
   }
 
-  #view(seat: Seat, here: ReadonlySet<string>): View {
+  #view({ seat }: Client, here: ReadonlySet<string>, leading: Client[]): View {
     const url = this.#house.joinUrl(this.#game.code);
+    const leads = leading.some(({ seat: other }) => other === seat);
     switch (seat.role) {
       case 'team':
         return teamView(this.#game, seat.team);
       case 'screen':
-        return screenView(this.#game, url, here, seat.runs);
+        return screenView(this.#game, url, here, seat.runs, leads);
       case 'host':
         return hostView(this.#game, url, here);
     }
@@ -188,13 +219,14 @@ export class Room {
     const out: [Client, string][] = [];
     const here = new Set(this.#justLeft.keys());
     for (const { seat } of this.#clients) if (seat.role === 'team') here.add(seat.team);
+    const leading = this.#leading();
     for (const client of clients) {
       if (client.socket.readyState !== client.socket.OPEN) continue;
       if (client.socket.bufferedAmount > MAX_WAITING_BYTES) {
         this.#flushSoon();
         continue;
       }
-      const view = JSON.stringify(this.#view(client.seat, here));
+      const view = JSON.stringify(this.#view(client, here, leading));
       if (view !== client.sent) out.push([client, view]);
     }
     const { seq } = this.#game;

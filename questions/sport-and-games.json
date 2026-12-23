@@ -687,5 +687,27 @@
     "for": "kids",
     "fact": "Say it quickly. It is a joke about miles per hour.",
     "source": "https://en.wikipedia.org/wiki/Tails_(Sonic_the_Hedgehog)"
+  },
+  {
+    "id": "sport-and-games-901",
+    "category": "sport-and-games",
+    "difficulty": 2,
+    "question": "Which country does this bobsleigh team come from?",
+    "picture": "bobsleigh.webp",
+    "correct": "Jamaica",
+    "wrong": ["Brazil", "South Africa", "Ghana"],
+    "fact": "The first Jamaican team, in 1988, inspired the film Cool Runnings.",
+    "source": "https://en.wikipedia.org/wiki/Jamaica_national_bobsleigh_team"
+  },
+  {
+    "id": "sport-and-games-902",
+    "category": "sport-and-games",
+    "difficulty": 5,
+    "question": "Which sport is played on this court?",
+    "picture": "real-tennis.webp",
+    "correct": "Real tennis",
+    "wrong": ["Squash", "Fives", "Pelota"],
+    "fact": "Henry VIII loved it, and there is still a court at Hampton Court.",
+    "source": "https://en.wikipedia.org/wiki/Real_tennis"
   }
 ]

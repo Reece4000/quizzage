@@ -3,9 +3,10 @@
 //   node scripts/check-questions.mjs            checks questions/
 //   node scripts/check-questions.mjs <folder>   checks another folder
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { makesAGame, questionsIn } from '../game/pick.ts';
+import { LICENCES, readCredits } from '../game/credits.ts';
+import { makesAGame, MEDIA_FILE, questionsIn } from '../game/pick.ts';
 import { readSets } from '../game/sets.ts';
 import { DEFAULT_SETTINGS } from '../game/settings.ts';
 import { renderReview } from './make-review.mjs';
@@ -16,11 +17,16 @@ export const RULES = {
   maxQuestion: 110, // characters, so it reads on a TV in a few seconds
   maxAnswer: 30,
   maxFact: 140,
+  // Every display downloads these in the middle of a game, and every copy of the repository keeps them.
+  maxBytes: { picture: 400_000, music: 500_000 },
 };
 
 const DIFFICULTIES = [1, 2, 3, 4, 5];
 const REQUIRED = ['id', 'category', 'difficulty', 'question', 'correct', 'wrong'];
-const OPTIONAL = ['for', 'fact', 'source'];
+const MEDIA = ['picture', 'music'];
+const OPTIONAL = ['for', 'fact', 'source', ...MEDIA];
+/** Such a question is only asked in its own round, so it makes up for no ordinary one. */
+const hasMedia = (q) => MEDIA.some((kind) => q?.[kind] !== undefined);
 const AGES = ['kids', 'grandparents'];
 
 // "The Beatles?" and "the beatles" count as the same.
@@ -92,7 +98,8 @@ export function checkQuestions(files, rules = RULES) {
       if (!DIFFICULTIES.includes(q.difficulty)) problem('the difficulty must be 1, 2, 3, 4 or 5, without quotes.');
 
       if (textIsFine(q.question, 'the question', rules.maxQuestion)) {
-        const key = sameAs(q.question);
+        // "Which bird is this?" can be asked of many pictures, but only once of each.
+        const key = [sameAs(q.question), q.picture ?? q.music ?? ''].join(' / ');
         if (questionSeen.has(key)) problem(`this repeats the question in ${questionSeen.get(key)}. "${q.question}"`);
         else questionSeen.set(key, name);
       }
@@ -120,10 +127,17 @@ export function checkQuestions(files, rules = RULES) {
       if ('source' in q && !(typeof q.source === 'string' && /^https?:\/\/\S+$/.test(q.source) && URL.canParse(q.source))) {
         problem('the source must be a web address, starting with https://.');
       }
+      for (const kind of MEDIA) {
+        if (kind in q && !(typeof q[kind] === 'string' && MEDIA_FILE[kind].test(q[kind]))) {
+          const like = kind === 'music' ? 'silent-night.mp3' : 'robin.jpg';
+          problem(`"${kind}" must be the name of a file in media/, in small letters, such as ${like}.`);
+        }
+      }
+      if (MEDIA.every((kind) => kind in q)) problem('it can have a picture or music, not both.');
     });
 
     for (const difficulty of DIFFICULTIES) {
-      const count = list.filter((q) => q?.difficulty === difficulty).length;
+      const count = list.filter((q) => q?.difficulty === difficulty && !hasMedia(q)).length;
       if (count < rules.atLeastPerDifficulty) {
         problems.push(`${file}: ${count} at difficulty ${difficulty}; it needs at least ${rules.atLeastPerDifficulty}.`);
       }
@@ -148,6 +162,43 @@ export function checkSets(text, bank) {
   return { sets, problems: problems.map((problem) => `sets/sets.json, ${problem}`) };
 }
 
+/**
+ * Every picture and clip must be there, be small, and have a row in CREDITS.md that says whose it is.
+ * @param {Record<string, number>} sizes  each file in media/, and its size in bytes
+ * @param {string} credits  what is in CREDITS.md
+ */
+export function checkMedia(bank, sizes, credits, rules = RULES) {
+  const problems = [];
+  const credited = readCredits(credits);
+  const used = new Set();
+  for (const q of Object.values(bank).flat()) {
+    for (const kind of MEDIA) {
+      const file = q[kind];
+      if (file === undefined) continue;
+      used.add(file);
+      const size = sizes[file];
+      const most = rules.maxBytes[kind];
+      if (size === undefined) problems.push(`${q.id}: media/${file} is missing.`);
+      else if (size > most) {
+        problems.push(`${q.id}: media/${file} is ${Math.ceil(size / 1000)} KB; the most is ${most / 1000}.`);
+      }
+      const credit = credited.get(file);
+      if (!credit) problems.push(`${q.id}: ${file} has no row in CREDITS.md.`);
+    }
+  }
+  for (const { file, page, by, licence } of credited.values()) {
+    const problem = (what) => problems.push(`CREDITS.md, ${file}: ${what}`);
+    if (!used.has(file)) problem('no question uses it.');
+    if (!by) problem('it doesn’t say who made it.');
+    if (!LICENCES.test(licence)) problem(`"${licence}" is not a licence we can use.`);
+    else if (licence !== 'Our own' && !page.startsWith('https://')) problem('it needs a link to its page.');
+  }
+  for (const file of Object.keys(sizes)) {
+    if (!used.has(file)) problems.push(`media/${file}: no question uses it.`);
+  }
+  return problems;
+}
+
 /** Reads a folder and checks everything in it, the sets and the review page too. */
 export function checkFolder(folder) {
   const names = readdirSync(folder).filter((name) => name.endsWith('.json')).sort();
@@ -168,6 +219,11 @@ export function checkFolder(folder) {
       sets = checked.sets;
       problems.push(...checked.problems);
     }
+    const media = join(folder, 'media');
+    const kept = existsSync(media) ? readdirSync(media).filter((name) => !name.startsWith('.')) : [];
+    const sizes = Object.fromEntries(kept.map((name) => [name, statSync(join(media, name)).size]));
+    const credits = join(folder, 'CREDITS.md');
+    problems.push(...checkMedia(bank, sizes, existsSync(credits) ? readFileSync(credits, 'utf8') : ''));
   }
   return { problems, bank, sets };
 }
@@ -182,8 +238,11 @@ if (import.meta.main) {
     process.exitCode = 1;
   } else {
     const line = (name, list) => {
-      const spread = DIFFICULTIES.map((d) => list.filter((q) => q.difficulty === d).length).join(' ');
-      console.log(`${name.padEnd(22)} ${String(list.length).padStart(3)}   by difficulty: ${spread}`);
+      const plain = list.filter((q) => !hasMedia(q));
+      const spread = DIFFICULTIES.map((d) => plain.filter((q) => q.difficulty === d).length).join(' ');
+      const [pictures, clips] = MEDIA.map((kind) => list.filter((q) => q[kind]).length);
+      const more = pictures + clips > 0 ? `   and ${pictures} with a picture, ${clips} with music` : '';
+      console.log(`${name.padEnd(22)} ${String(plain.length).padStart(3)}   by difficulty: ${spread}${more}`);
     };
     for (const [category, list] of Object.entries(bank)) line(category, list);
     if (sets.length > 0) console.log('\nThe sets:');

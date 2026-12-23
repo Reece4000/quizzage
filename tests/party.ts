@@ -19,6 +19,45 @@ export function rightAnswer(question: string): string {
 export const PHONE = { width: 390, height: 844 };
 export const TV = { width: 1920, height: 1080 };
 
+/**
+ * Keeps every page of a browser window off the speakers. Someone may be working beside a test, and
+ * Safari's engine plays out loud even without a window. The sounds are still made, as far as a volume
+ * of 0. A test that opens a display must call this before it opens the page.
+ */
+export async function silence(context: BrowserContext) {
+  await context.addInitScript(() => {
+    const real = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, 'destination');
+    const ends = new WeakMap<BaseAudioContext, GainNode>();
+    Object.defineProperty(BaseAudioContext.prototype, 'destination', {
+      configurable: true,
+      get(this: BaseAudioContext) {
+        const speakers = real?.get?.call(this) as AudioNode;
+        // One that only writes to a file is heard by nobody.
+        if (this instanceof OfflineAudioContext) return speakers;
+        let end = ends.get(this);
+        if (!end) {
+          end = this.createGain();
+          end.gain.value = 0;
+          end.connect(speakers);
+          ends.set(this, end);
+        }
+        return end;
+      },
+    });
+  });
+}
+
+/** Stops a test before it makes a noise, if `silence` didn't take. Nothing is played to find out. */
+async function mustBeSilent(page: Page) {
+  const silent = await page.evaluate(() => {
+    const ctx = new AudioContext();
+    const { destination } = ctx;
+    void ctx.close();
+    return destination instanceof GainNode && destination.gain.value === 0;
+  });
+  if (!silent) throw new Error('This display would play out loud');
+}
+
 export class Phone {
   readonly name: string;
   readonly page: Page;
@@ -114,16 +153,24 @@ export class Party {
     this.#meet = meet;
   }
 
-  /** Opens the display with the link the server prints, and starts a new game on it. */
+  /**
+   * Opens the display with the link the server prints, and starts a new game on it. `extras`: with a
+   * picture round and a music round.
+   */
   static async start(
     browser: Browser,
     url: string,
-    { tv = TV, meet = (_page: Page, _who: string) => {} } = {},
+    { tv = TV, meet = (_page: Page, _who: string) => {}, extras = false } = {},
   ): Promise<Party> {
     const context = await browser.newContext({ viewport: tv });
+    await silence(context);
     const display = await context.newPage();
     meet(display, 'display');
     await display.goto(`${url}/screen#key=${KEY}`);
+    await mustBeSilent(display);
+    for (const name of ['Picture round', 'Music round']) {
+      await display.getByRole('switch', { name }).setChecked(extras);
+    }
     await display.getByRole('button', { name: 'New game' }).click();
     await display.waitForURL(/\/screen\/[A-Z]{4}$/);
     await display.getByRole('heading', { name: 'Scan to play' }).waitFor();

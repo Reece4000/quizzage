@@ -391,5 +391,59 @@
     "wrong": ["Under his hat", "In a teapot", "In a snow hole"],
     "fact": "He and his friends set light to it with their emergency brandy.",
     "source": "https://thecourier.co.uk/fp/news/perth-kinross/335456/puddings-on-the-edge-of-the-world"
+  },
+  {
+    "id": "christmas-food-901",
+    "category": "christmas-food",
+    "difficulty": 1,
+    "question": "What is this sweet called?",
+    "picture": "candy-cane.webp",
+    "correct": "A candy cane",
+    "wrong": ["A sherbet dip", "A gobstopper", "A toffee apple"],
+    "source": "https://en.wikipedia.org/wiki/Candy_cane"
+  },
+  {
+    "id": "christmas-food-902",
+    "category": "christmas-food",
+    "difficulty": 1,
+    "question": "Which vegetable is this?",
+    "picture": "brussels-sprouts.webp",
+    "correct": "Brussels sprouts",
+    "wrong": ["Peas", "Broccoli", "Lettuces"],
+    "fact": "They grow up the side of one tall, thick stalk, dozens at a time.",
+    "source": "https://en.wikipedia.org/wiki/Brussels_sprout"
+  },
+  {
+    "id": "christmas-food-903",
+    "category": "christmas-food",
+    "difficulty": 2,
+    "question": "Which country does this Christmas cake come from?",
+    "picture": "panettone.webp",
+    "correct": "Italy",
+    "wrong": ["France", "Spain", "Germany"],
+    "fact": "It is a panettone, from Milan.",
+    "source": "https://en.wikipedia.org/wiki/Panettone"
+  },
+  {
+    "id": "christmas-food-904",
+    "category": "christmas-food",
+    "difficulty": 2,
+    "question": "What is this Christmas cake called?",
+    "picture": "yule-log.webp",
+    "correct": "A yule log",
+    "wrong": ["A Battenberg", "A Dundee cake", "A Black Forest gateau"],
+    "fact": "In France it is a bûche de Noël, and that means a Christmas log.",
+    "source": "https://en.wikipedia.org/wiki/Yule_log_(cake)"
+  },
+  {
+    "id": "christmas-food-905",
+    "category": "christmas-food",
+    "difficulty": 3,
+    "question": "Which country does this Christmas cake come from?",
+    "picture": "stollen.webp",
+    "correct": "Germany",
+    "wrong": ["Denmark", "Poland", "Hungary"],
+    "fact": "It is a stollen. Every December, Dresden parades a giant one through the streets.",
+    "source": "https://en.wikipedia.org/wiki/Stollen"
   }
 ]

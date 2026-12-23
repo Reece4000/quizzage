@@ -2,7 +2,7 @@
 import { type Random, shuffle } from './random.ts';
 import type { QuestionSet } from './sets.ts';
 import type { Settings } from './settings.ts';
-import type { Question, Round } from './types.ts';
+import { MEDIA, type Media, type MediaKind, type Question, type Round } from './types.ts';
 
 /** Who may find a question easier than the rest of the room does. */
 export const AGES = ['kids', 'grandparents'] as const;
@@ -20,7 +20,27 @@ export interface BankQuestion {
   source?: string;
   /** Left out when it is for everyone. */
   for?: Age;
+  /** A file in questions/media/, for the picture round. */
+  picture?: string;
+  /** A file in questions/media/, for the music round. */
+  music?: string;
+  /** What to thank its maker with. It's in CREDITS.md, and put here when the bank is read. */
+  credit?: string;
 }
+
+/** Whether it's for the picture round or the music round. It then isn't for any other. */
+export const mediaOf = (question: BankQuestion): MediaKind | undefined =>
+  MEDIA.find((kind) => question[kind] !== undefined);
+
+/** Small letters, so that a file is found on every computer, and nothing that leads elsewhere. */
+export const MEDIA_FILE: Record<MediaKind, RegExp> = {
+  picture: /^[a-z0-9-]+\.(jpg|png|webp)$/,
+  music: /^[a-z0-9-]+\.mp3$/,
+};
+
+/** Whether there are enough for a picture round, or a music round. */
+export const hasRound = (bank: BankQuestion[], kind: MediaKind, settings: Settings) =>
+  bank.filter((question) => mediaOf(question) === kind).length >= settings.questionsPerMediaRound;
 
 /** Spreads the levels over a round, in order: 10 questions over 1 to 5 is 1 1 2 2 3 3 4 4 5 5. */
 export const climb = (count: number, levels: number[]) => {
@@ -50,23 +70,30 @@ export function makesAGame(bank: BankQuestion[], settings: Settings): boolean {
 
 /**
  * Draws every question of a game: none twice, each round rising, categories mixed, and in the
- * ordinary rounds some for the children and some for the grandparents.
+ * ordinary rounds some for the children and some for the grandparents. What a picture or a clip is
+ * about isn't asked again in words, as long as there is something else to ask.
  */
 export function pickRounds(bank: BankQuestion[], settings: Settings, random: Random): Round[] {
-  const left = new Set(shuffle(bank, random));
+  const mixed = Map.groupBy(shuffle(bank, random), mediaOf);
+  const left = new Set(mixed.get(undefined));
+  /** The pages that the pictures and clips come from. Two questions from one page are about one thing. */
+  const shown = new Set<string>();
+  const isShown = ({ source }: BankQuestion) => source !== undefined && shown.has(source);
 
-  const choose = (question: BankQuestion, used: Map<string, number>) => {
-    left.delete(question);
+  const choose = (question: BankQuestion, used: Map<string, number>, from = left) => {
+    from.delete(question);
     used.set(question.category, (used.get(question.category) ?? 0) + 1);
     return question;
   };
 
-  const take = (level: number, used: Map<string, number>, only?: number[]) => {
-    const open = [...left].filter((q) => !only || only.includes(q.difficulty));
-    // The nearest difficulty, if the one wanted has run out. Then one for everyone, because the
-    // rounds have chosen theirs for an age already. Then the category used least so far.
+  const take = (level: number, used: Map<string, number>, only?: number[], from = left) => {
+    const open = [...from].filter((q) => !only || only.includes(q.difficulty));
+    // One that no picture or clip is about. Then the nearest difficulty, if the one wanted has run
+    // out. Then one for everyone, because the rounds have chosen theirs for an age already. Then
+    // the category used least so far.
     const [best] = open.toSorted(
       (a, b) =>
+        Number(isShown(a)) - Number(isShown(b)) ||
         Math.abs(a.difficulty - level) - Math.abs(b.difficulty - level) ||
         Number(Boolean(a.for)) - Number(Boolean(b.for)) ||
         (used.get(a.category) ?? 0) - (used.get(b.category) ?? 0),
@@ -75,7 +102,21 @@ export function pickRounds(bank: BankQuestion[], settings: Settings, random: Ran
       const which = only ? ` of difficulty ${only.join(' or ')}` : '';
       throw new NotEnoughQuestions(`There aren't enough questions${which} for a whole game`);
     }
-    return choose(best, used);
+    return choose(best, used, from);
+  };
+
+  const drawMedia = (kind: MediaKind) => {
+    const { questionsPerMediaRound, roundDifficulties } = settings;
+    if (!hasRound(bank, kind, settings)) {
+      throw new NotEnoughQuestions(`There aren't enough questions for a ${kind} round`);
+    }
+    const from = new Set(mixed.get(kind));
+    const used = new Map<string, number>();
+    return climb(questionsPerMediaRound, roundDifficulties).map((level) => {
+      const question = take(level, used, undefined, from);
+      if (question.source) shown.add(question.source);
+      return question;
+    });
   };
 
   const draw = (levels: number[], used: Map<string, number>, only?: number[]) =>
@@ -96,7 +137,7 @@ export function pickRounds(bank: BankQuestion[], settings: Settings, random: Ran
     for (let turn = 0; turn < each * ages.length; turn++) {
       const age = ages[turn % ages.length];
       const [best] = [...left]
-        .filter((q) => q.for === age && levels.includes(q.difficulty))
+        .filter((q) => q.for === age && levels.includes(q.difficulty) && !isShown(q))
         .toSorted((a, b) => (used.get(a.category) ?? 0) - (used.get(b.category) ?? 0));
       if (!best) continue;
       levels.splice(levels.indexOf(best.difficulty), 1);
@@ -105,7 +146,11 @@ export function pickRounds(bank: BankQuestion[], settings: Settings, random: Ran
     return chosen;
   };
 
-  // Speed rounds choose first, because only they insist on the easy ones.
+  // The pictures and clips come first, so that the other rounds can keep off what they are about.
+  const media = settings.rounds.map(({ kind }) =>
+    kind === 'picture' || kind === 'music' ? drawMedia(kind) : null,
+  );
+  // Then the speed rounds, because only they insist on the easy ones.
   const { speedDifficulties } = settings;
   const speed = settings.rounds.map(({ kind }) =>
     kind === 'speed'
@@ -127,17 +172,20 @@ export function pickRounds(bank: BankQuestion[], settings: Settings, random: Ran
     forAges: [] as BankQuestion[],
   }));
   for (const [i, plan] of [...plans.entries()].toReversed()) {
-    if (speed[i]) continue;
+    if (settings.rounds[i]?.kind !== 'round') continue;
     const { forEachAgeInLastRound, forEachAgeInOtherRounds } = settings;
     const each = i === lastRound ? forEachAgeInLastRound : forEachAgeInOtherRounds;
     plan.forAges = takeForAges(each, plan.levels, plan.used);
   }
   const rounds = settings.rounds.map(({ kind }, i) => {
     const { forAges = [], levels = [], used = new Map() } = plans[i] ?? {};
-    return { kind, questions: inOrder(speed[i] ?? [...forAges, ...draw(levels, used)]) };
+    return {
+      kind,
+      questions: inOrder(media[i] ?? speed[i] ?? [...forAges, ...draw(levels, used)]),
+    };
   });
   // What is left over then goes to the speed rounds, a share each.
-  const easy = [...left].filter((q) => speedDifficulties.includes(q.difficulty));
+  const easy = [...left].filter((q) => speedDifficulties.includes(q.difficulty) && !isShown(q));
   const share = Math.floor(easy.length / Math.max(1, speed.filter(Boolean).length));
   return rounds.map(({ kind, questions }) => {
     if (kind !== 'speed') return { kind, questions };
@@ -165,7 +213,21 @@ function deal(from: BankQuestion, random: Random): Question {
     correct,
     removes,
     ...(from.fact && { fact: from.fact }),
+    ...mediaFor(from, random),
   };
+}
+
+function mediaFor(from: BankQuestion, random: Random): { media?: Media } {
+  const kind = mediaOf(from);
+  const file = kind && from[kind];
+  if (!file) return {};
+  // As hard to guess as the random numbers it's made from: 128 bits of them.
+  const key = Array.from({ length: 4 }, () =>
+    Math.floor(random() * 2 ** 32)
+      .toString(16)
+      .padStart(8, '0'),
+  ).join('');
+  return { media: { kind, file, key, ...(from.credit && { credit: from.credit }) } };
 }
 
 const text = (value: unknown) => typeof value === 'string' && value.trim() !== '';
@@ -191,6 +253,13 @@ export function problemWith(value: unknown): string | undefined {
   }
   if (q.for !== undefined && !AGES.some((age) => age === q.for)) {
     return `"for" must be ${AGES.map((age) => `"${age}"`).join(' or ')}, or left out`;
+  }
+  if (q.picture !== undefined && q.music !== undefined) return 'it has both "picture" and "music"';
+  for (const kind of MEDIA) {
+    const file = q[kind];
+    if (file !== undefined && !(typeof file === 'string' && MEDIA_FILE[kind].test(file))) {
+      return `"${kind}" must be the name of a file, such as ${kind === 'music' ? 'tune.mp3' : 'robin.jpg'}`;
+    }
   }
   return undefined;
 }

@@ -823,5 +823,103 @@
     "for": "grandparents",
     "fact": "Professor Yaffle, the wooden bookend in Bagpuss, was based on one.",
     "source": "https://en.wikipedia.org/wiki/European_green_woodpecker"
+  },
+  {
+    "id": "science-and-nature-901",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "Which bird is this?",
+    "picture": "puffin.webp",
+    "correct": "A puffin",
+    "wrong": ["A penguin", "A toucan", "A pelican"],
+    "fact": "Its beak is only so bright in spring and summer.",
+    "source": "https://en.wikipedia.org/wiki/Atlantic_puffin"
+  },
+  {
+    "id": "science-and-nature-902",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "What is this vegetable called?",
+    "picture": "romanesco.webp",
+    "correct": "Romanesco",
+    "wrong": ["Kohlrabi", "Samphire", "Celeriac"],
+    "fact": "Every little cone is a copy of the whole thing.",
+    "source": "https://en.wikipedia.org/wiki/Romanesco_broccoli"
+  },
+  {
+    "id": "science-and-nature-903",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "What do people call this tiny creature, seen here through a microscope?",
+    "picture": "tardigrade.webp",
+    "correct": "A water bear",
+    "wrong": ["A dust mite", "A sea cow", "A head louse"],
+    "fact": "Its proper name is a tardigrade, and it has survived a trip into open space.",
+    "source": "https://en.wikipedia.org/wiki/Tardigrade"
+  },
+  {
+    "id": "science-and-nature-904",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "Which animal is the closest living relative of this one?",
+    "picture": "okapi.webp",
+    "correct": "The giraffe",
+    "wrong": ["The zebra", "The horse", "The moose"],
+    "fact": "It is an okapi, from the forests of the Congo.",
+    "source": "https://en.wikipedia.org/wiki/Okapi"
+  },
+  {
+    "id": "science-and-nature-905",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "On which island does this animal live in the wild?",
+    "picture": "aye-aye.webp",
+    "correct": "Madagascar",
+    "wrong": ["Borneo", "Tasmania", "Sri Lanka"],
+    "fact": "It is an aye-aye. It taps on wood, listens for grubs, and hooks them out with one thin finger.",
+    "source": "https://en.wikipedia.org/wiki/Aye-aye"
+  },
+  {
+    "id": "science-and-nature-906",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "Which animal is this?",
+    "music": "wolf.mp3",
+    "correct": "A wolf",
+    "wrong": ["A fox", "A seal", "An owl"],
+    "source": "https://en.wikipedia.org/wiki/Wolf"
+  },
+  {
+    "id": "science-and-nature-907",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "Which animal is this?",
+    "music": "kookaburra.mp3",
+    "correct": "A kookaburra",
+    "wrong": ["A hyena", "A chimpanzee", "A donkey"],
+    "fact": "It is a bird from Australia. The noise tells other birds to keep away.",
+    "source": "https://en.wikipedia.org/wiki/Laughing_kookaburra"
+  },
+  {
+    "id": "science-and-nature-908",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "Which bird is this?",
+    "music": "tawny-owl.mp3",
+    "correct": "A tawny owl",
+    "wrong": ["A barn owl", "A cuckoo", "A wood pigeon"],
+    "fact": "The hoot is mostly the male. The female answers with a sharp kew-wick.",
+    "source": "https://en.wikipedia.org/wiki/Tawny_owl"
+  },
+  {
+    "id": "science-and-nature-909",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "Which animal is this?",
+    "music": "howler-monkey.mp3",
+    "correct": "A howler monkey",
+    "wrong": ["A lion", "A walrus", "A crocodile"],
+    "fact": "Its howl carries a long way, even through thick forest.",
+    "source": "https://en.wikipedia.org/wiki/Howler_monkey"
   }
 ]

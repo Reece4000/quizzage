@@ -1,6 +1,6 @@
 // Every number a game runs on. To tune one after a try-out, change it here, or for one run with
 // QUIZZAGE_SETTINGS (see the README).
-import type { Joker } from './types.ts';
+import type { Joker, MediaKind } from './types.ts';
 
 /**
  * How one round scores an answer. The order is the one in which answers reached the server, counted
@@ -16,7 +16,8 @@ export interface Scoring {
 }
 
 export type RoundPlan =
-  | { kind: 'round'; name: string; scoring: Scoring }
+  /** A picture round or a music round is played and scored like any other. */
+  | { kind: 'round' | MediaKind; name: string; scoring: Scoring }
   /** Pays in jokers: the quickest team gets the first number, and so on. After the last, 0. */
   | { kind: 'speed'; name: string; jokers: number[] };
 
@@ -25,7 +26,11 @@ export type RoundKind = RoundPlan['kind'];
 export interface Settings {
   /** The rounds of a game, in order, each with its own scoring. */
   rounds: RoundPlan[];
+  /** The rounds a quiz can have besides, and which ordinary round each comes after, from 1. */
+  mediaRounds: Record<MediaKind, { after: number; name: string; scoring: Scoring }>;
   questionsPerRound: number;
+  /** In a picture round or a music round. */
+  questionsPerMediaRound: number;
   /** How many a team has to get right to finish a speed round. */
   questionsPerSpeedRound: number;
   /** A round climbs through these, the same number of questions at each. */
@@ -55,6 +60,8 @@ export interface Settings {
   maxTeamSize: number;
   maxTeams: number;
   jokerSeconds: number;
+  /** The longest the game waits for the display to load a picture or a clip. Mostly it's no time. */
+  cueSeconds: number;
   answerSeconds: number;
   /** The game moves on by itself. How long it stays on the rule of a round ... */
   introSeconds: number;
@@ -84,7 +91,12 @@ export const DEFAULT_SETTINGS: Settings = {
     { kind: 'speed', name: 'Win more jokers', jokers: SPEED_JOKERS },
     { kind: 'round', name: 'Fastest takes all', scoring: ROUND_3 },
   ],
+  mediaRounds: {
+    picture: { after: 1, name: 'Look closely', scoring: ROUND_1 },
+    music: { after: 2, name: 'Listen closely', scoring: ROUND_1 },
+  },
   questionsPerRound: 10,
+  questionsPerMediaRound: 6,
   questionsPerSpeedRound: 5,
   roundDifficulties: [1, 2, 3, 4, 5],
   lastRoundDifficulties: [2, 3, 4, 5],
@@ -99,6 +111,7 @@ export const DEFAULT_SETTINGS: Settings = {
   maxTeamSize: 3,
   maxTeams: 60,
   jokerSeconds: 10,
+  cueSeconds: 8,
   answerSeconds: 20,
   introSeconds: 8,
   countdownSeconds: 3,
@@ -139,11 +152,14 @@ const isSpeedRound = shape({
   name: isText,
   jokers: listOf(isHowMany),
 });
+const isMediaRound = shape({ after: isCount, name: isText, scoring: isScoring });
 const isDifficulty: Check = (value) => isCount(value) && Number(value) <= 5;
 
 const CHECKS: Record<keyof Settings, Check> = {
   rounds: listOf((value) => isRound(value) || isSpeedRound(value), 1),
+  mediaRounds: shape({ picture: isMediaRound, music: isMediaRound }),
   questionsPerRound: isCount,
+  questionsPerMediaRound: isCount,
   questionsPerSpeedRound: isCount,
   roundDifficulties: listOf(isDifficulty, 1),
   lastRoundDifficulties: listOf(isDifficulty, 1),
@@ -163,6 +179,7 @@ const CHECKS: Record<keyof Settings, Check> = {
   maxTeamSize: isCount,
   maxTeams: isCount,
   jokerSeconds: isPositive,
+  cueSeconds: isCount,
   answerSeconds: isCount,
   introSeconds: isCount,
   countdownSeconds: isCount,
@@ -183,4 +200,22 @@ export function settingsWith(overrides: unknown): Settings {
     if (!check(value)) throw new Error(`"${name}" can't be ${JSON.stringify(value)}`);
   }
   return { ...DEFAULT_SETTINGS, ...overrides };
+}
+
+/** The same settings with a picture round, a music round or both put in among the rounds. */
+export function withMediaRounds(settings: Settings, kinds: readonly MediaKind[]): Settings {
+  let ordinary = 0;
+  const rounds = settings.rounds.flatMap((plan): RoundPlan[] => {
+    if (plan.kind !== 'round') return [plan];
+    ordinary += 1;
+    const here = kinds.filter((kind) => settings.mediaRounds[kind].after === ordinary);
+    return [
+      plan,
+      ...here.map((kind) => {
+        const { name, scoring } = settings.mediaRounds[kind];
+        return { kind, name, scoring };
+      }),
+    ];
+  });
+  return { ...settings, rounds };
 }

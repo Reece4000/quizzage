@@ -154,6 +154,9 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
           room.apply({ type: 'ready', team: seat.team, step: m.step });
         }
         return undefined;
+      case 'shown':
+        room?.shown(socket, m.step);
+        return undefined;
       case 'joker': {
         if (!room || seat?.role !== 'team') return undefined;
         const { t: type, ...play } = m;

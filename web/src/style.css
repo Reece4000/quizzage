@@ -511,7 +511,8 @@ button:active:not(:disabled) {
   font-size: 1.5rem;
 }
 
-.sets {
+.sets,
+.extras {
   grid-template-columns: 1fr 1fr;
 }
 
@@ -520,16 +521,19 @@ button:active:not(:disabled) {
   grid-column: 1 / -1;
 }
 
-.sets span {
+.sets span,
+.extras span {
   padding: 0.4rem 0.6rem;
   line-height: 1.2;
 }
 
-.sets input:disabled {
+.sets input:disabled,
+.extras input:disabled {
   cursor: default;
 }
 
-.sets input:disabled + span {
+.sets input:disabled + span,
+.extras input:disabled + span {
   opacity: 0.6;
 }
 
@@ -1388,6 +1392,43 @@ dialog .danger {
   font-size: 1.2rem;
 }
 
+/* Something to look at while a clip plays: bars that dance, though not to the tune. */
+.music {
+  flex: none;
+  height: 5.6rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.music i {
+  width: 0.7rem;
+  height: calc(1.2rem + 3.2rem * abs(sin(var(--i) * 0.9)));
+  border-radius: 0.5rem;
+  background: var(--gold);
+}
+
+.on-its-way {
+  margin: auto;
+  font-size: 2.6rem;
+  font-weight: 700;
+  animation: late 0.8s both;
+}
+
+.cant-hear {
+  position: fixed;
+  z-index: 4;
+  inset: auto 0 4.2rem;
+  width: fit-content;
+  margin: auto;
+  padding: 0.8rem 2rem;
+  border-radius: 3rem;
+  font-size: 1.8rem;
+  font-weight: 800;
+  box-shadow: 0 0.6rem 2rem #000a;
+}
+
 /* A full room's scoreboard is wide, so the question beside it gets smaller. */
 .screen:has(.scoreboard:is(.dense, .packed)) {
   .question {
@@ -1435,6 +1476,146 @@ dialog .danger {
 
   .fact {
     font-size: 1rem;
+  }
+}
+
+/*
+ * A picture beside its answers, as big as it can be: everyone has to see it from across the room. The
+ * clock is beside the question, and at the reveal the rest goes below, as small as can still be read.
+ */
+.screen .stage:has(> .picture) {
+  display: grid;
+  grid-template-areas: 'kicker kicker clock' 'question question clock' 'picture answers answers';
+  /* The answers say how low the picture may get, and it takes all the room there is above that. */
+  grid-template-rows: auto auto minmax(min-content, 1fr);
+  /* The answers have the clock's column as well as their own. */
+  grid-template-columns: minmax(0, 2.8fr) minmax(0, 1fr) auto;
+  gap: 0.6rem 1.4rem;
+}
+
+.screen.on-reveal .stage:has(> .picture) {
+  grid-template-areas: 'question question question' 'picture answers answers';
+  grid-template-rows: auto minmax(min-content, 1fr);
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto;
+}
+
+.screen .stage:has(> .picture) {
+  > * {
+    grid-column: 1 / -1;
+    min-height: auto;
+  }
+
+  > .question {
+    grid-area: question;
+    margin-block: 0;
+    font-size: 2.2rem;
+  }
+
+  > .question.long {
+    font-size: 1.6rem;
+  }
+
+  > .picture {
+    grid-area: picture;
+    position: relative;
+    display: grid;
+    place-content: center;
+  }
+
+  > .answers {
+    grid-area: answers;
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 0.6rem;
+  }
+
+  .answers .answer {
+    font-size: 1.3rem;
+    padding: 0.5rem 0.9rem;
+  }
+
+  .answers .shape {
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  > .fact {
+    font-size: 1.05rem;
+  }
+}
+
+.screen.on-reveal .stage:has(> .picture) {
+  > .question {
+    font-size: 1.6rem;
+  }
+
+  > .question.long {
+    font-size: 1.3rem;
+  }
+
+  > .answers {
+    gap: 0.4rem;
+  }
+
+  .answers .answer {
+    font-size: 1rem;
+    padding: 0.25rem 0.7rem;
+  }
+
+  .answers .shape {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+}
+
+.screen:not(.on-reveal) .stage:has(> .picture) {
+  > .top {
+    display: contents;
+  }
+
+  .kicker {
+    grid-area: kicker;
+  }
+
+  .countdown {
+    grid-area: clock;
+    align-self: center;
+  }
+}
+
+/* Out of the flow, so that a tall picture can't push anything off the screen. */
+.picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.picture.missing {
+  border-radius: 1.4rem;
+  background: var(--pine);
+}
+
+.credit {
+  font-size: 0.8rem;
+  color: var(--soft);
+}
+
+/* Beside a clip there is room for the question in full, and less for the rest. */
+.screen.on-answer .stage:has(> .music) {
+  > .question {
+    font-size: 2.5rem;
+  }
+
+  > .question.long {
+    font-size: 1.9rem;
+  }
+
+  .answers .answer {
+    font-size: 1.5rem;
+    padding-block: 0.6rem;
   }
 }
 

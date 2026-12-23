@@ -1,5 +1,5 @@
 // Plays every sound and every tune into a file that nobody hears, and measures it: that it makes a
-// noise, that it isn't so loud that it crackles, and that it ends.
+// noise, that it isn't so loud that it crackles, that it doesn't boom, and that it ends.
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { build } from 'vite';
@@ -14,6 +14,8 @@ interface Measured {
   peak: number;
   /** How loud it is on the whole, in the loudest tenth of a second. */
   loud: number;
+  /** How much of it is below 150 Hz, where it booms: from 0 to 1. */
+  boom: number;
   /** When it was last heard, in seconds. */
   until: number;
 }
@@ -32,14 +34,36 @@ test('every sound can be heard, and none is too loud', async ({ page }) => {
 
   const measured = await page.evaluate(async (): Promise<Measured[]> => {
     const RATE = 44_100;
+    /** Of all of it, or of what is below so many Hz. */
+    const energy = async (sound: AudioBuffer, below?: number) => {
+      const ctx = new OfflineAudioContext(1, sound.length, RATE);
+      const source = ctx.createBufferSource();
+      source.buffer = sound;
+      let last: AudioNode = source;
+      if (below) {
+        for (const q of [-5.3, 2.3]) {
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = below;
+          // In decibels. Together these two are flat up to the frequency, and steep above it.
+          filter.Q.value = q;
+          last = last.connect(filter);
+        }
+      }
+      last.connect(ctx.destination);
+      source.start();
+      const data = (await ctx.startRendering()).getChannelData(0);
+      return data.reduce((sum, value) => sum + value * value, 0);
+    };
     const measure = async (
       name: string,
       seconds: number,
       play: (desk: Synth.Desk) => void,
     ): Promise<Measured> => {
       const ctx = new OfflineAudioContext(2, seconds * RATE, RATE);
-      play(band.deskFor(ctx, ctx.destination));
+      play(band.deskFor(ctx, band.lighten(ctx, ctx.destination)));
       const heard = await ctx.startRendering();
+      const boom = (await energy(heard, 150)) / (await energy(heard));
       const sides = [heard.getChannelData(0), heard.getChannelData(1)];
       let [peak, loud, until] = [0, 0, 0];
       const part = RATE / 10;
@@ -55,7 +79,7 @@ test('every sound can be heard, and none is too loud', async ({ page }) => {
           if (level > 0.002) until = (from + part) / RATE;
         }
       }
-      return { name, peak, loud, until };
+      return { name, peak, loud, boom, until };
     };
     const all: Measured[] = [];
     for (const [name, effect] of Object.entries(band.EFFECTS)) {
@@ -89,10 +113,11 @@ test('every sound can be heard, and none is too loud', async ({ page }) => {
       ...Object.fromEntries(Object.entries(rest).map(([key, value]) => [key, value.toFixed(3)])),
     })),
   );
-  for (const { name, peak, loud, until } of measured) {
+  for (const { name, peak, loud, boom, until } of measured) {
     const tune = name.startsWith('tune');
     expect.soft(peak, `${name} crackles`).toBeLessThan(1);
     expect.soft(loud, `${name} is too quiet`).toBeGreaterThan(tune ? 0.015 : 0.03);
+    if (tune) expect.soft(boom, `${name} is mostly bass`).toBeLessThan(0.35);
     if (!tune) expect.soft(until, `${name} goes on for too long`).toBeLessThan(5);
   }
 });
