@@ -51,7 +51,7 @@ Whoever sets up a quiz chooses what it's about. **Everything** is always there a
   "id": "film-and-tv",
   "name": "Film and TV",
   "emoji": "🎬",
-  "categories": ["screen-and-radio", "christmas-films"]
+  "categories": ["films", "screen-and-radio", "christmas-films"]
 }
 ```
 
