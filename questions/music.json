@@ -279,5 +279,907 @@
     "wrong": ["A gong", "A whistle", "A raspberry"],
     "for": "grandparents",
     "source": "https://en.wikipedia.org/wiki/Juke_Box_Jury"
+  },
+  {
+    "id": "music-029",
+    "category": "music",
+    "difficulty": 1,
+    "question": "Which instrument has a long row of black and white keys?",
+    "correct": "A piano",
+    "wrong": ["A guitar", "A trumpet", "A drum"],
+    "fact": "When you press a key, a little hammer inside hits the strings.",
+    "source": "https://en.wikipedia.org/wiki/Piano"
+  },
+  {
+    "id": "music-030",
+    "category": "music",
+    "difficulty": 1,
+    "question": "Which of these do you hold under your chin to play?",
+    "correct": "A violin",
+    "wrong": ["A flute", "A harp", "A drum"],
+    "fact": "The bow is strung with horsehair.",
+    "source": "https://en.wikipedia.org/wiki/Violin"
+  },
+  {
+    "id": "music-031",
+    "category": "music",
+    "difficulty": 1,
+    "question": "In Scotland, what might you hear a piper in a kilt playing?",
+    "correct": "The bagpipes",
+    "wrong": ["The accordion", "The tuba", "The banjo"],
+    "fact": "People were playing them in Scotland about 600 years ago.",
+    "source": "https://en.wikipedia.org/wiki/Great_Highland_bagpipe"
+  },
+  {
+    "id": "music-032",
+    "category": "music",
+    "difficulty": 1,
+    "question": "Which of these do you shake to make music?",
+    "correct": "Maracas",
+    "wrong": ["Bagpipes", "Bongos", "Trumpets"],
+    "source": "https://en.wikipedia.org/wiki/Maraca"
+  },
+  {
+    "id": "music-033",
+    "category": "music",
+    "difficulty": 1,
+    "question": "Which of these instruments is named after its shape?",
+    "correct": "The triangle",
+    "wrong": ["The recorder", "The tambourine", "The drum"],
+    "fact": "On a modern one, one of the corners is left open.",
+    "source": "https://en.wikipedia.org/wiki/Triangle_(musical_instrument)"
+  },
+  {
+    "id": "music-034",
+    "category": "music",
+    "difficulty": 1,
+    "question": "Which instrument is a pair of round metal plates that you crash together?",
+    "correct": "Cymbals",
+    "wrong": ["Castanets", "Bongos", "Maracas"],
+    "source": "https://en.wikipedia.org/wiki/Cymbal"
+  },
+  {
+    "id": "music-035",
+    "category": "music",
+    "difficulty": 1,
+    "question": "What is a ballet dancer's sticking-out skirt called?",
+    "correct": "A tutu",
+    "wrong": ["A kilt", "A sari", "A poncho"],
+    "source": "https://en.wikipedia.org/wiki/Tutu_(clothing)"
+  },
+  {
+    "id": "music-036",
+    "category": "music",
+    "difficulty": 1,
+    "question": "What do you call a big group of people who sing together?",
+    "correct": "A choir",
+    "wrong": ["An orchestra", "A circus", "A crew"],
+    "source": "https://en.wikipedia.org/wiki/Choir"
+  },
+  {
+    "id": "music-037",
+    "category": "music",
+    "difficulty": 1,
+    "question": "What do you keep shut while you hum a tune?",
+    "correct": "Your mouth",
+    "wrong": ["Your eyes", "Your ears", "Your hands"],
+    "fact": "The sound comes out through your nose. Try humming while you hold it.",
+    "source": "https://en.wikipedia.org/wiki/Humming"
+  },
+  {
+    "id": "music-038",
+    "category": "music",
+    "difficulty": 1,
+    "question": "How many bags of wool does Baa Baa Black Sheep have?",
+    "correct": "Three",
+    "wrong": ["One", "Two", "Ten"],
+    "fact": "The words have hardly changed since about 1744.",
+    "source": "https://en.wikipedia.org/wiki/Baa,_Baa,_Black_Sheep"
+  },
+  {
+    "id": "music-039",
+    "category": "music",
+    "difficulty": 1,
+    "question": "In Hey Diddle Diddle, who jumps over the moon?",
+    "correct": "The cow",
+    "wrong": ["The cat", "The dish", "The little dog"],
+    "source": "https://en.wikipedia.org/wiki/Hey_Diddle_Diddle"
+  },
+  {
+    "id": "music-040",
+    "category": "music",
+    "difficulty": 1,
+    "question": "What does Polly put on in the nursery rhyme?",
+    "correct": "The kettle",
+    "wrong": ["Her coat", "Her hat", "The radio"],
+    "fact": "Sukey takes it off again, once everyone has gone home.",
+    "source": "https://en.wikipedia.org/wiki/Polly_Put_the_Kettle_On"
+  },
+  {
+    "id": "music-041",
+    "category": "music",
+    "difficulty": 1,
+    "question": "In The Wheels on the Bus, what goes swish, swish, swish?",
+    "correct": "The wipers",
+    "wrong": ["The wheels", "The doors", "The horn"],
+    "source": "https://en.wikipedia.org/wiki/The_Wheels_on_the_Bus"
+  },
+  {
+    "id": "music-042",
+    "category": "music",
+    "difficulty": 1,
+    "question": "How many men does the Grand Old Duke of York have?",
+    "correct": "Ten thousand",
+    "wrong": ["One hundred", "Two thousand", "One million"],
+    "source": "https://en.wikipedia.org/wiki/The_Grand_Old_Duke_of_York"
+  },
+  {
+    "id": "music-043",
+    "category": "music",
+    "difficulty": 1,
+    "question": "If you're happy and you know it, what does the song usually ask for first?",
+    "correct": "Clap your hands",
+    "wrong": ["Stamp your feet", "Touch your toes", "Nod your head"],
+    "source": "https://en.wikipedia.org/wiki/If_You're_Happy_and_You_Know_It"
+  },
+  {
+    "id": "music-044",
+    "category": "music",
+    "difficulty": 1,
+    "question": "In the song, what comes straight after head, shoulders and knees?",
+    "correct": "Toes",
+    "wrong": ["Elbows", "Fingers", "Tummy"],
+    "source": "https://en.wikipedia.org/wiki/Head,_Shoulders,_Knees_and_Toes"
+  },
+  {
+    "id": "music-045",
+    "category": "music",
+    "difficulty": 1,
+    "question": "In the song, where do you gently row, row, row your boat?",
+    "correct": "Down the stream",
+    "wrong": ["Across the sea", "Round the lake", "Under the bridge"],
+    "source": "https://en.wikipedia.org/wiki/Row,_Row,_Row_Your_Boat"
+  },
+  {
+    "id": "music-046",
+    "category": "music",
+    "difficulty": 1,
+    "question": "In which dance do you put your left leg in, then your left leg out?",
+    "correct": "The Hokey Cokey",
+    "wrong": ["The conga", "The waltz", "The twist"],
+    "fact": "In America they call it the Hokey Pokey.",
+    "source": "https://en.wikipedia.org/wiki/Hokey_Cokey"
+  },
+  {
+    "id": "music-047",
+    "category": "music",
+    "difficulty": 1,
+    "question": "In which Disney film does Baloo sing The Bare Necessities?",
+    "correct": "The Jungle Book",
+    "wrong": ["Robin Hood", "Brother Bear", "Bambi"],
+    "fact": "The song was written for an earlier plan for the film, and it was the only one they kept.",
+    "source": "https://en.wikipedia.org/wiki/The_Bare_Necessities"
+  },
+  {
+    "id": "music-048",
+    "category": "music",
+    "difficulty": 1,
+    "question": "In The Little Mermaid, what kind of animal sings Under the Sea?",
+    "correct": "A crab",
+    "wrong": ["A seahorse", "An octopus", "A dolphin"],
+    "fact": "It won the Oscar for best song.",
+    "source": "https://en.wikipedia.org/wiki/Under_the_Sea"
+  },
+  {
+    "id": "music-049",
+    "category": "music",
+    "difficulty": 1,
+    "question": "Which film has the song Supercalifragilisticexpialidocious?",
+    "correct": "Mary Poppins",
+    "wrong": ["Matilda", "Peter Pan", "Chitty Chitty Bang Bang"],
+    "source": "https://en.wikipedia.org/wiki/Supercalifragilisticexpialidocious"
+  },
+  {
+    "id": "music-050",
+    "category": "music",
+    "difficulty": 1,
+    "question": "In a Disney film, who sings How Far I'll Go?",
+    "correct": "Moana",
+    "wrong": ["Elsa", "Rapunzel", "Merida"],
+    "source": "https://en.wikipedia.org/wiki/How_Far_I'll_Go"
+  },
+  {
+    "id": "music-051",
+    "category": "music",
+    "difficulty": 1,
+    "question": "Who lives in a pineapple under the sea, in a TV theme song?",
+    "correct": "SpongeBob SquarePants",
+    "wrong": ["Fireman Sam", "Peppa Pig", "Captain Barnacles"],
+    "source": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants_theme_song"
+  },
+  {
+    "id": "music-052",
+    "category": "music",
+    "difficulty": 1,
+    "question": "Which singer's fans are called Swifties?",
+    "correct": "Taylor Swift",
+    "wrong": ["Adele", "Dua Lipa", "Harry Styles"],
+    "source": "https://en.wikipedia.org/wiki/Swifties"
+  },
+  {
+    "id": "music-053",
+    "category": "music",
+    "difficulty": 1,
+    "question": "In the song, what kind of animal is Nellie, who packs her trunk and leaves the circus?",
+    "correct": "An elephant",
+    "wrong": ["A lion", "A monkey", "A horse"],
+    "fact": "The beat is about the right speed for giving heart massage, so it helps to teach first aid.",
+    "source": "https://en.wikipedia.org/wiki/Nellie_the_Elephant"
+  },
+  {
+    "id": "music-054",
+    "category": "music",
+    "difficulty": 2,
+    "question": "How many lines are there in a normal music stave?",
+    "correct": "Five",
+    "wrong": ["Four", "Six", "Seven"],
+    "fact": "Books of Gregorian chant still use four.",
+    "source": "https://en.wikipedia.org/wiki/Staff_(music)"
+  },
+  {
+    "id": "music-055",
+    "category": "music",
+    "difficulty": 2,
+    "question": "What does a crescendo tell musicians to do?",
+    "correct": "Get louder",
+    "wrong": ["Get faster", "Get quieter", "Get slower"],
+    "fact": "The sign for it is two lines that start together and open out.",
+    "source": "https://en.wikipedia.org/wiki/Dynamics_(music)"
+  },
+  {
+    "id": "music-056",
+    "category": "music",
+    "difficulty": 2,
+    "question": "What do you call the brass instrument with a long slide that moves in and out?",
+    "correct": "The trombone",
+    "wrong": ["The trumpet", "The tuba", "The French horn"],
+    "fact": "Until the early 1700s, people in England called it a sackbut.",
+    "source": "https://en.wikipedia.org/wiki/Trombone"
+  },
+  {
+    "id": "music-057",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Who wrote the music for the ballet Swan Lake?",
+    "correct": "Tchaikovsky",
+    "wrong": ["Stravinsky", "Prokofiev", "Mozart"],
+    "fact": "It was a flop at first. Now it is one of the best-loved ballets of all.",
+    "source": "https://en.wikipedia.org/wiki/Swan_Lake"
+  },
+  {
+    "id": "music-058",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Which ballroom dance has three beats in every bar?",
+    "correct": "The waltz",
+    "wrong": ["The foxtrot", "The tango", "The quickstep"],
+    "fact": "Its name comes from the German for rolling or turning.",
+    "source": "https://en.wikipedia.org/wiki/Waltz"
+  },
+  {
+    "id": "music-059",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Flamenco music and dancing come from which country?",
+    "correct": "Spain",
+    "wrong": ["Portugal", "Mexico", "Italy"],
+    "source": "https://en.wikipedia.org/wiki/Flamenco"
+  },
+  {
+    "id": "music-060",
+    "category": "music",
+    "difficulty": 2,
+    "question": "On which Caribbean island did reggae begin?",
+    "correct": "Jamaica",
+    "wrong": ["Cuba", "Barbados", "Trinidad"],
+    "fact": "The name caught on after a 1968 song by Toots and the Maytals, called Do the Reggay.",
+    "source": "https://en.wikipedia.org/wiki/Reggae"
+  },
+  {
+    "id": "music-061",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Graceland was the home of which singer?",
+    "correct": "Elvis Presley",
+    "wrong": ["Frank Sinatra", "Johnny Cash", "Buddy Holly"],
+    "fact": "One of the rooms is called the Jungle Room. He had it turned into a recording studio.",
+    "source": "https://en.wikipedia.org/wiki/Graceland"
+  },
+  {
+    "id": "music-062",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Which Spice Girl wore a Union Jack dress at the 1997 Brit Awards?",
+    "correct": "Ginger Spice",
+    "wrong": ["Scary Spice", "Baby Spice", "Sporty Spice"],
+    "fact": "Her sister had stitched a Union Jack tea towel on to a plain black dress.",
+    "source": "https://en.wikipedia.org/wiki/Union_Jack_dress"
+  },
+  {
+    "id": "music-063",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Who turned himself into Ziggy Stardust, a rock star from space?",
+    "correct": "David Bowie",
+    "wrong": ["Marc Bolan", "Elton John", "Bryan Ferry"],
+    "source": "https://en.wikipedia.org/wiki/Ziggy_Stardust_(character)"
+  },
+  {
+    "id": "music-064",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Who wrote the music for the stage musical The Phantom of the Opera?",
+    "correct": "Andrew Lloyd Webber",
+    "wrong": ["Stephen Sondheim", "Richard Rodgers", "Leonard Bernstein"],
+    "fact": "Sarah Brightman, his wife at the time, was the first to play Christine.",
+    "source": "https://en.wikipedia.org/wiki/The_Phantom_of_the_Opera_(1986_musical)"
+  },
+  {
+    "id": "music-065",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Which Shakespeare play is West Side Story based on?",
+    "correct": "Romeo and Juliet",
+    "wrong": ["Twelfth Night", "Julius Caesar", "Much Ado About Nothing"],
+    "fact": "The first draft was called East Side Story.",
+    "source": "https://en.wikipedia.org/wiki/West_Side_Story"
+  },
+  {
+    "id": "music-066",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Which composer went on writing music after he lost most of his hearing?",
+    "correct": "Beethoven",
+    "wrong": ["Mozart", "Bach", "Vivaldi"],
+    "fact": "After his Ninth Symphony was first played, a singer turned him round to see the audience clapping.",
+    "source": "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven"
+  },
+  {
+    "id": "music-067",
+    "category": "music",
+    "difficulty": 2,
+    "question": "In the nursery rhyme, where did Doctor Foster go in a shower of rain?",
+    "correct": "Gloucester",
+    "wrong": ["Leicester", "Worcester", "Doncaster"],
+    "fact": "One idea is that he was really King Edward I, who is said to have fallen off his horse into a puddle there.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Foster_(nursery_rhyme)"
+  },
+  {
+    "id": "music-068",
+    "category": "music",
+    "difficulty": 2,
+    "question": "What does the song Frère Jacques ask Brother Jacques?",
+    "correct": "Are you sleeping?",
+    "wrong": ["Are you hungry?", "Are you dancing?", "Are you coming?"],
+    "fact": "It is time for him to ring the bells for morning prayers.",
+    "source": "https://en.wikipedia.org/wiki/Frère_Jacques"
+  },
+  {
+    "id": "music-069",
+    "category": "music",
+    "difficulty": 2,
+    "question": "In the old song Scarborough Fair, which herb comes after parsley, sage and rosemary?",
+    "correct": "Thyme",
+    "wrong": ["Mint", "Basil", "Dill"],
+    "fact": "There was a real fair at Scarborough. It lasted for 45 days.",
+    "source": "https://en.wikipedia.org/wiki/Scarborough_Fair_(ballad)"
+  },
+  {
+    "id": "music-070",
+    "category": "music",
+    "difficulty": 2,
+    "question": "How many miles would the Proclaimers walk, before walking as many again?",
+    "correct": "500",
+    "wrong": ["50", "100", "300"],
+    "fact": "They are identical twins, Craig and Charlie Reid.",
+    "source": "https://en.wikipedia.org/wiki/I'm_Gonna_Be_(500_Miles)"
+  },
+  {
+    "id": "music-071",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Which London stadium held the Live Aid concert in 1985?",
+    "correct": "Wembley",
+    "wrong": ["Twickenham", "White City", "Crystal Palace"],
+    "fact": "Phil Collins played there, then flew to America and played at the concert in Philadelphia on the same day.",
+    "source": "https://en.wikipedia.org/wiki/Live_Aid"
+  },
+  {
+    "id": "music-072",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Land of My Fathers is the national anthem of which country?",
+    "correct": "Wales",
+    "wrong": ["Scotland", "Ireland", "New Zealand"],
+    "fact": "The crowd sang it before a rugby match in 1905, as their answer to New Zealand's haka.",
+    "source": "https://en.wikipedia.org/wiki/Hen_Wlad_Fy_Nhadau"
+  },
+  {
+    "id": "music-073",
+    "category": "music",
+    "difficulty": 2,
+    "question": "In the old song Daisy Bell, how many people is the bicycle built for?",
+    "correct": "Two",
+    "wrong": ["One", "Three", "Four"],
+    "fact": "In the early 1960s, it was the first song ever sung by a computer.",
+    "source": "https://en.wikipedia.org/wiki/Daisy_Bell"
+  },
+  {
+    "id": "music-074",
+    "category": "music",
+    "difficulty": 2,
+    "question": "In the First World War song, which Irish place is it a long way to?",
+    "correct": "Tipperary",
+    "wrong": ["Killarney", "Limerick", "Donegal"],
+    "fact": "Signs in the town say, You've come a long way.",
+    "source": "https://en.wikipedia.org/wiki/It%27s_a_Long_Way_to_Tipperary"
+  },
+  {
+    "id": "music-075",
+    "category": "music",
+    "difficulty": 2,
+    "question": "What dance did Chubby Checker make famous in 1960?",
+    "correct": "The twist",
+    "wrong": ["The jive", "The mambo", "The Charleston"],
+    "for": "grandparents",
+    "fact": "His stage name was a joke about another singer, Fats Domino.",
+    "source": "https://en.wikipedia.org/wiki/Twist_(dance)"
+  },
+  {
+    "id": "music-076",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Who had a number one in the 1950s with Rock Around the Clock?",
+    "correct": "Bill Haley",
+    "wrong": ["Buddy Holly", "Little Richard", "Eddie Cochran"],
+    "for": "grandparents",
+    "fact": "It took off after it was used in a film, Blackboard Jungle.",
+    "source": "https://en.wikipedia.org/wiki/Rock_Around_the_Clock"
+  },
+  {
+    "id": "music-077",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Which singer named five of his albums after maths signs, such as plus and divide?",
+    "correct": "Ed Sheeran",
+    "wrong": ["Harry Styles", "Lewis Capaldi", "George Ezra"],
+    "for": "kids",
+    "fact": "Multiply, equals and subtract were the other three.",
+    "source": "https://en.wikipedia.org/wiki/Ed_Sheeran"
+  },
+  {
+    "id": "music-078",
+    "category": "music",
+    "difficulty": 2,
+    "question": "What does the K stand for in K-pop?",
+    "correct": "Korean",
+    "wrong": ["Kids", "King", "Karaoke"],
+    "for": "kids",
+    "fact": "A K-pop song, Gangnam Style, was the first YouTube video to be watched a billion times.",
+    "source": "https://en.wikipedia.org/wiki/K-pop"
+  },
+  {
+    "id": "music-079",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Which actor sings Steve's Lava Chicken in A Minecraft Movie?",
+    "correct": "Jack Black",
+    "wrong": ["Jason Momoa", "Chris Pratt", "Dwayne Johnson"],
+    "for": "kids",
+    "fact": "The song is only 34 seconds long.",
+    "source": "https://en.wikipedia.org/wiki/Steve%27s_Lava_Chicken"
+  },
+  {
+    "id": "music-080",
+    "category": "music",
+    "difficulty": 2,
+    "question": "Which song from KPop Demon Hunters got to number one in the UK in 2025?",
+    "correct": "Golden",
+    "wrong": ["Soda Pop", "Your Idol", "Takedown"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Golden_(Huntrix_song)"
+  },
+  {
+    "id": "music-081",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Which of these is a woodwind instrument, although it is usually made of brass?",
+    "correct": "The saxophone",
+    "wrong": ["The cornet", "The trombone", "The euphonium"],
+    "fact": "It is named after the Belgian who invented it, Adolphe Sax.",
+    "source": "https://en.wikipedia.org/wiki/Saxophone"
+  },
+  {
+    "id": "music-082",
+    "category": "music",
+    "difficulty": 3,
+    "question": "What is the barber's name in the opera The Barber of Seville?",
+    "correct": "Figaro",
+    "wrong": ["Rigoletto", "Papageno", "Escamillo"],
+    "fact": "The first night was a disaster. The audience hissed all the way through.",
+    "source": "https://en.wikipedia.org/wiki/The_Barber_of_Seville"
+  },
+  {
+    "id": "music-083",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Kate Bush's first hit, in 1978, has the same name as which novel?",
+    "correct": "Wuthering Heights",
+    "wrong": ["Great Expectations", "Jane Eyre", "Rebecca"],
+    "fact": "She wrote it in one evening, when she was 18.",
+    "source": "https://en.wikipedia.org/wiki/Wuthering_Heights_(Kate_Bush_song)"
+  },
+  {
+    "id": "music-084",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Who wrote I Will Always Love You, a huge hit for Whitney Houston?",
+    "correct": "Dolly Parton",
+    "wrong": ["Carole King", "Diana Ross", "Stevie Nicks"],
+    "fact": "She wrote it to say goodbye to Porter Wagoner, the singer she had been working with.",
+    "source": "https://en.wikipedia.org/wiki/I_Will_Always_Love_You"
+  },
+  {
+    "id": "music-085",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Which music did Torvill and Dean skate to for their perfect scores at the 1984 Olympics?",
+    "correct": "Boléro",
+    "wrong": ["Clair de Lune", "The Blue Danube", "Carmen"],
+    "fact": "It lasts more than 17 minutes. They had to cut it down to about four.",
+    "source": "https://en.wikipedia.org/wiki/Torvill_and_Dean"
+  },
+  {
+    "id": "music-086",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Which of these countries has a national anthem with no official words?",
+    "correct": "Spain",
+    "wrong": ["Portugal", "Italy", "Poland"],
+    "fact": "New words were once chosen in a competition. They were dropped five days later.",
+    "source": "https://en.wikipedia.org/wiki/Marcha_Real"
+  },
+  {
+    "id": "music-087",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Common People was a hit for which Britpop band?",
+    "correct": "Pulp",
+    "wrong": ["Blur", "Suede", "Supergrass"],
+    "fact": "It was inspired by a Greek art student that Jarvis Cocker met at college.",
+    "source": "https://en.wikipedia.org/wiki/Common_People_(song)"
+  },
+  {
+    "id": "music-088",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Which hymn is traditionally sung just before the FA Cup Final?",
+    "correct": "Abide with Me",
+    "wrong": ["Jerusalem", "Amazing Grace", "Lord of All Hopefulness"],
+    "fact": "It was first officially sung there in 1927, when Cardiff City played Arsenal.",
+    "source": "https://en.wikipedia.org/wiki/Abide_with_Me"
+  },
+  {
+    "id": "music-089",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Which giant inflatable animal got loose over London when Pink Floyd were making an album cover?",
+    "correct": "A pig",
+    "wrong": ["A whale", "An elephant", "A sheep"],
+    "fact": "Flights at Heathrow were cancelled. It came down in Kent, where it scared a farmer's cows.",
+    "source": "https://en.wikipedia.org/wiki/Animals_(Pink_Floyd_album)"
+  },
+  {
+    "id": "music-090",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Where did the pop station Radio Caroline broadcast from in the 1960s?",
+    "correct": "A ship",
+    "wrong": ["A lighthouse", "A castle", "A caravan"],
+    "for": "grandparents",
+    "fact": "It is said to be named after Caroline Kennedy, the American president's little girl.",
+    "source": "https://en.wikipedia.org/wiki/Radio_Caroline"
+  },
+  {
+    "id": "music-091",
+    "category": "music",
+    "difficulty": 3,
+    "question": "What did Lonnie Donegan sing about leaving on the bedpost overnight?",
+    "correct": "Chewing gum",
+    "wrong": ["False teeth", "A flat cap", "Wet socks"],
+    "for": "grandparents",
+    "fact": "He was called the King of Skiffle.",
+    "source": "https://en.wikipedia.org/wiki/Does_Your_Chewing_Gum_Lose_Its_Flavour"
+  },
+  {
+    "id": "music-092",
+    "category": "music",
+    "difficulty": 3,
+    "question": "Which instrument did Acker Bilk play on Stranger on the Shore?",
+    "correct": "The clarinet",
+    "wrong": ["The trumpet", "The trombone", "The saxophone"],
+    "for": "grandparents",
+    "fact": "The crew of Apollo 10 took a tape of it on their mission to the Moon.",
+    "source": "https://en.wikipedia.org/wiki/Stranger_on_the_Shore"
+  },
+  {
+    "id": "music-093",
+    "category": "music",
+    "difficulty": 3,
+    "question": "At school, what are the coloured plastic tubes that you hit to play different notes called?",
+    "correct": "Boomwhackers",
+    "wrong": ["Chime bars", "Kazoos", "Whirly tubes"],
+    "for": "kids",
+    "fact": "Their inventor got the idea while he was cutting up cardboard tubes for recycling.",
+    "source": "https://en.wikipedia.org/wiki/Boomwhacker"
+  },
+  {
+    "id": "music-094",
+    "category": "music",
+    "difficulty": 3,
+    "question": "In Encanto, which of the family sings Surface Pressure?",
+    "correct": "Luisa",
+    "wrong": ["Isabela", "Mirabel", "Dolores"],
+    "for": "kids",
+    "fact": "Her magic gift is being super strong.",
+    "source": "https://en.wikipedia.org/wiki/Surface_Pressure"
+  },
+  {
+    "id": "music-095",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Which electronic instrument do you play without touching it?",
+    "correct": "The theremin",
+    "wrong": ["The stylophone", "The Mellotron", "The Hammond organ"],
+    "fact": "You move your hands in the air near its two aerials.",
+    "source": "https://en.wikipedia.org/wiki/Theremin"
+  },
+  {
+    "id": "music-096",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Liverpool fans sing You'll Never Walk Alone. Which musical does it come from?",
+    "correct": "Carousel",
+    "wrong": ["Oklahoma!", "South Pacific", "My Fair Lady"],
+    "fact": "They took it up after Gerry and the Pacemakers had a number one with it in 1963.",
+    "source": "https://en.wikipedia.org/wiki/You'll_Never_Walk_Alone"
+  },
+  {
+    "id": "music-097",
+    "category": "music",
+    "difficulty": 4,
+    "question": "In August 1995, which Blur single beat Oasis in the race to number one?",
+    "correct": "Country House",
+    "wrong": ["Parklife", "Girls & Boys", "Beetlebum"],
+    "fact": "Both bands put out a single on the same day. The Oasis one was Roll with It.",
+    "source": "https://en.wikipedia.org/wiki/Country_House_(Blur_song)"
+  },
+  {
+    "id": "music-098",
+    "category": "music",
+    "difficulty": 4,
+    "question": "MTV began in America in 1981. Whose music video did it show first?",
+    "correct": "The Buggles",
+    "wrong": ["Duran Duran", "The Human League", "Talking Heads"],
+    "fact": "The song was Video Killed the Radio Star.",
+    "source": "https://en.wikipedia.org/wiki/Video_Killed_the_Radio_Star"
+  },
+  {
+    "id": "music-099",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Brian May made his famous guitar at home. What did the wood for its neck come from?",
+    "correct": "A fireplace",
+    "wrong": ["A piano", "A church door", "A cricket bat"],
+    "fact": "His father helped him. The dots on the neck are made from pearl buttons.",
+    "source": "https://en.wikipedia.org/wiki/Red_Special"
+  },
+  {
+    "id": "music-100",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Which sporting competition's anthem is based on Handel's Zadok the Priest?",
+    "correct": "The Champions League",
+    "wrong": ["The Six Nations", "The Ryder Cup", "The Olympic Games"],
+    "fact": "The original has been sung at every British coronation since 1727.",
+    "source": "https://en.wikipedia.org/wiki/UEFA_Champions_League_Anthem"
+  },
+  {
+    "id": "music-101",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Celine Dion won Eurovision in 1988. Which country was she singing for?",
+    "correct": "Switzerland",
+    "wrong": ["France", "Belgium", "Luxembourg"],
+    "fact": "She is Canadian, and she sang in French.",
+    "source": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1988"
+  },
+  {
+    "id": "music-102",
+    "category": "music",
+    "difficulty": 4,
+    "question": "At the end of Haydn's Farewell Symphony, what do the players do?",
+    "correct": "Leave one by one",
+    "wrong": ["Shake hands", "Wave to the audience", "Hum the last tune"],
+    "fact": "It was a hint to the prince they worked for that they all wanted to go home.",
+    "source": "https://en.wikipedia.org/wiki/Symphony_No._45_(Haydn)"
+  },
+  {
+    "id": "music-103",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Which 1980s group is named after a character in the film Barbarella?",
+    "correct": "Duran Duran",
+    "wrong": ["Spandau Ballet", "Bananarama", "Kajagoogoo"],
+    "fact": "He is Dr Durand Durand, a missing scientist.",
+    "source": "https://en.wikipedia.org/wiki/Duran_Duran"
+  },
+  {
+    "id": "music-104",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Leroy Anderson wrote a piece for a full orchestra and which machine?",
+    "correct": "A typewriter",
+    "wrong": ["A sewing machine", "A vacuum cleaner", "A lawnmower"],
+    "fact": "The News Quiz on Radio 4 took it as its theme tune.",
+    "source": "https://en.wikipedia.org/wiki/The_Typewriter"
+  },
+  {
+    "id": "music-105",
+    "category": "music",
+    "difficulty": 4,
+    "question": "What was Cilla Black's part-time job at the Cavern Club in Liverpool?",
+    "correct": "Looking after the coats",
+    "wrong": ["Washing the glasses", "Selling the tickets", "Sweeping the stage"],
+    "for": "grandparents",
+    "fact": "Her real name was Priscilla White.",
+    "source": "https://en.wikipedia.org/wiki/Cilla_Black"
+  },
+  {
+    "id": "music-106",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Wakey Wakey! Which bandleader opened his show by shouting that?",
+    "correct": "Billy Cotton",
+    "wrong": ["Joe Loss", "Ted Heath", "Victor Silvester"],
+    "for": "grandparents",
+    "fact": "He was also a racing driver, and played football for Brentford.",
+    "source": "https://en.wikipedia.org/wiki/Billy_Cotton"
+  },
+  {
+    "id": "music-107",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Which radio programme has the tune By the Sleepy Lagoon as its theme?",
+    "correct": "Desert Island Discs",
+    "wrong": ["The Archers", "In Town Tonight", "Music While You Work"],
+    "for": "grandparents",
+    "fact": "The lagoon was really the sea at Selsey in Sussex, on a warm summer evening.",
+    "source": "https://en.wikipedia.org/wiki/By_the_Sleepy_Lagoon"
+  },
+  {
+    "id": "music-108",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Which note lasts for as long as four crotchets?",
+    "correct": "A semibreve",
+    "wrong": ["A minim", "A quaver", "A semiquaver"],
+    "for": "kids",
+    "fact": "Americans just call it a whole note.",
+    "source": "https://en.wikipedia.org/wiki/Whole_note"
+  },
+  {
+    "id": "music-109",
+    "category": "music",
+    "difficulty": 4,
+    "question": "Which number does Taylor Swift think of as lucky?",
+    "correct": "13",
+    "wrong": ["7", "22", "99"],
+    "for": "kids",
+    "fact": "Her birthday is on 13 December.",
+    "source": "https://en.wikipedia.org/wiki/13_(number)"
+  },
+  {
+    "id": "music-110",
+    "category": "music",
+    "difficulty": 4,
+    "question": "What is the name of the giant crab who sings Shiny in Moana?",
+    "correct": "Tamatoa",
+    "wrong": ["Maui", "Heihei", "Te Kā"],
+    "for": "kids",
+    "fact": "The song was partly inspired by David Bowie.",
+    "source": "https://en.wikipedia.org/wiki/Shiny_(Moana_song)"
+  },
+  {
+    "id": "music-111",
+    "category": "music",
+    "difficulty": 5,
+    "question": "In which city was the Marseillaise, the French national anthem, written?",
+    "correct": "Strasbourg",
+    "wrong": ["Marseille", "Paris", "Lyon"],
+    "fact": "Volunteers from Marseille sang it as they marched to Paris, and the name stuck.",
+    "source": "https://en.wikipedia.org/wiki/La_Marseillaise"
+  },
+  {
+    "id": "music-112",
+    "category": "music",
+    "difficulty": 5,
+    "question": "Erik Satie called one of his piano works Three Pieces in the Shape of a what?",
+    "correct": "A pear",
+    "wrong": ["A snail", "A teapot", "A hat"],
+    "fact": "There are really seven pieces in it, not three.",
+    "source": "https://en.wikipedia.org/wiki/Trois_morceaux_en_forme_de_poire"
+  },
+  {
+    "id": "music-113",
+    "category": "music",
+    "difficulty": 5,
+    "question": "There was already a Swedish company called Abba when the group chose its name. What did it make?",
+    "correct": "Tinned fish",
+    "wrong": ["Matches", "Bicycles", "Chocolate"],
+    "source": "https://en.wikipedia.org/wiki/ABBA"
+  },
+  {
+    "id": "music-114",
+    "category": "music",
+    "difficulty": 5,
+    "question": "Mozart had a pet bird that could sing one of his own tunes. What kind was it?",
+    "correct": "A starling",
+    "wrong": ["A canary", "A parrot", "A nightingale"],
+    "fact": "When it died, he gave it a funeral, a gravestone and a poem.",
+    "source": "https://en.wikipedia.org/wiki/Mozart%27s_starling"
+  },
+  {
+    "id": "music-115",
+    "category": "music",
+    "difficulty": 5,
+    "question": "The tune of Happy Birthday to You began as a different song. What was it called?",
+    "correct": "Good Morning to All",
+    "wrong": ["Time to Go Home", "Come and Play with Me", "Welcome to Our School"],
+    "fact": "Two sisters wanted a song that would be easy for young children to sing.",
+    "source": "https://en.wikipedia.org/wiki/Happy_Birthday_to_You"
+  },
+  {
+    "id": "music-116",
+    "category": "music",
+    "difficulty": 5,
+    "question": "Who had the first number one in the UK singles chart, in 1952?",
+    "correct": "Al Martino",
+    "wrong": ["Frankie Laine", "Perry Como", "Nat King Cole"],
+    "for": "grandparents",
+    "fact": "The song was Here in My Heart. Twenty years later, he played a singer in The Godfather.",
+    "source": "https://en.wikipedia.org/wiki/Here_in_My_Heart"
+  },
+  {
+    "id": "music-117",
+    "category": "music",
+    "difficulty": 5,
+    "question": "Which radio request show had With a Song in My Heart as its signature tune?",
+    "correct": "Family Favourites",
+    "wrong": ["Housewives' Choice", "Workers' Playtime", "Children's Favourites"],
+    "for": "grandparents",
+    "fact": "Two of its presenters, Cliff Michelmore and Jean Metcalfe, met on the show and got married.",
+    "source": "https://en.wikipedia.org/wiki/Family_Favourites"
+  },
+  {
+    "id": "music-118",
+    "category": "music",
+    "difficulty": 5,
+    "question": "In music, what do you call a short pattern that is played over and over again?",
+    "correct": "An ostinato",
+    "wrong": ["A cadenza", "An arpeggio", "A coda"],
+    "for": "kids",
+    "fact": "It comes from the Italian for stubborn.",
+    "source": "https://en.wikipedia.org/wiki/Ostinato"
   }
 ]

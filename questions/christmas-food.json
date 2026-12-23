@@ -240,5 +240,156 @@
     "wrong": ["Vinegar", "Sour milk", "Beetroot juice"],
     "fact": "It is soaked in water for days before anyone eats it.",
     "source": "https://en.wikipedia.org/wiki/Lutefisk"
+  },
+  {
+    "id": "christmas-food-026",
+    "category": "christmas-food",
+    "difficulty": 1,
+    "question": "Which chocolate cake is made to look like a piece of wood at Christmas?",
+    "correct": "Yule log",
+    "wrong": ["Angel cake", "Battenberg", "Fairy cake"],
+    "fact": "It is named after a real log, which people burned on the fire at Christmas.",
+    "source": "https://en.wikipedia.org/wiki/Yule_log_(cake)"
+  },
+  {
+    "id": "christmas-food-027",
+    "category": "christmas-food",
+    "difficulty": 1,
+    "question": "Under the shiny foil, what are the gold coins in a Christmas stocking usually made of?",
+    "correct": "Chocolate",
+    "wrong": ["Toffee", "Biscuit", "Marzipan"],
+    "fact": "Children are given them at the Jewish festival of Hanukkah too.",
+    "source": "https://en.wikipedia.org/wiki/Chocolate_coin"
+  },
+  {
+    "id": "christmas-food-028",
+    "category": "christmas-food",
+    "difficulty": 1,
+    "question": "What usually holds the walls of a gingerbread house together?",
+    "correct": "Icing",
+    "wrong": ["Jam", "Butter", "Custard"],
+    "fact": "German bakers began to make them after the story of Hansel and Gretel came out.",
+    "source": "https://en.wikipedia.org/wiki/Gingerbread_house"
+  },
+  {
+    "id": "christmas-food-029",
+    "category": "christmas-food",
+    "difficulty": 1,
+    "question": "A sprig of which plant usually goes on top of a Christmas pudding?",
+    "correct": "Holly",
+    "wrong": ["Mistletoe", "Ivy", "Fir"],
+    "source": "https://en.wikipedia.org/wiki/Christmas_pudding"
+  },
+  {
+    "id": "christmas-food-030",
+    "category": "christmas-food",
+    "difficulty": 1,
+    "question": "At Christmas dinner in Britain, what do people pour over their roast potatoes?",
+    "correct": "Gravy",
+    "wrong": ["Custard", "Vinegar", "Salad cream"],
+    "source": "https://en.wikipedia.org/wiki/Christmas_dinner"
+  },
+  {
+    "id": "christmas-food-031",
+    "category": "christmas-food",
+    "difficulty": 2,
+    "question": "At the end of A Christmas Carol, which bird does Scrooge buy for the Cratchit family?",
+    "correct": "A turkey",
+    "wrong": ["A goose", "A duck", "A pheasant"],
+    "fact": "Scrooge says that it is twice the size of Tiny Tim.",
+    "source": "https://www.gutenberg.org/files/46/46-h/46-h.htm"
+  },
+  {
+    "id": "christmas-food-032",
+    "category": "christmas-food",
+    "difficulty": 2,
+    "question": "What do you call leftover sprouts, cabbage and potato, all fried up together?",
+    "correct": "Bubble and squeak",
+    "wrong": ["Toad in the hole", "Welsh rarebit", "Bangers and mash"],
+    "fact": "It is named after the noise it makes in the pan.",
+    "source": "https://www.bbcgoodfood.com/recipes/bubble-squeak"
+  },
+  {
+    "id": "christmas-food-033",
+    "category": "christmas-food",
+    "difficulty": 2,
+    "question": "Which herb goes with onion in the best-known stuffing for a Christmas roast?",
+    "correct": "Sage",
+    "wrong": ["Mint", "Dill", "Basil"],
+    "fact": "Paxo stuffing was thought up by a butcher near Manchester in 1901.",
+    "source": "https://en.wikipedia.org/wiki/Stuffing"
+  },
+  {
+    "id": "christmas-food-034",
+    "category": "christmas-food",
+    "difficulty": 2,
+    "question": "In the film Elf, what does the hero tip all over his spaghetti at dinner?",
+    "correct": "Maple syrup",
+    "wrong": ["Tomato ketchup", "Gravy", "Hot custard"],
+    "fact": "He says that the four main food groups are candy, candy canes, candy corn and syrup.",
+    "source": "https://www.dallasobserver.com/food-drink/we-tried-buddy-the-elfs-spaghetti-and-maple-syrup-18163523/"
+  },
+  {
+    "id": "christmas-food-035",
+    "category": "christmas-food",
+    "difficulty": 2,
+    "question": "Which Christmas chocolates used to have a soldier and a lady in old-fashioned dress on the tin?",
+    "correct": "Quality Street",
+    "wrong": ["Roses", "Milk Tray", "All Gold"],
+    "for": "grandparents",
+    "fact": "They were called Major Quality and Miss Sweetly.",
+    "source": "https://en.wikipedia.org/wiki/Quality_Street_(confectionery)"
+  },
+  {
+    "id": "christmas-food-036",
+    "category": "christmas-food",
+    "difficulty": 3,
+    "question": "The head of which animal was carried in to Christmas feasts, and has its own old carol?",
+    "correct": "A boar",
+    "wrong": ["A stag", "A ram", "An ox"],
+    "fact": "The Queen's College in Oxford has a Boar's Head dinner every year.",
+    "source": "https://en.wikipedia.org/wiki/Boar's_Head_Carol"
+  },
+  {
+    "id": "christmas-food-037",
+    "category": "christmas-food",
+    "difficulty": 3,
+    "question": "Which yellow drink do you mix with lemonade to make a Snowball?",
+    "correct": "Advocaat",
+    "wrong": ["Limoncello", "Ginger wine", "Galliano"],
+    "for": "grandparents",
+    "fact": "It is Dutch, and is made from eggs, sugar and brandy.",
+    "source": "https://en.wikipedia.org/wiki/Snowball_(cocktail)"
+  },
+  {
+    "id": "christmas-food-038",
+    "category": "christmas-food",
+    "difficulty": 4,
+    "question": "In Denmark, what do people hope to find in their rice pudding on Christmas Eve?",
+    "correct": "A whole almond",
+    "wrong": ["A silver coin", "A gold ring", "A dried bean"],
+    "fact": "The prize is often a marzipan pig. Some people hide the almond in their mouth, so that everybody keeps eating.",
+    "source": "https://en.wikipedia.org/wiki/Risalamande"
+  },
+  {
+    "id": "christmas-food-039",
+    "category": "christmas-food",
+    "difficulty": 4,
+    "question": "The Purple One in Quality Street has a hazelnut in it. Which nut did it have to begin with?",
+    "correct": "A Brazil nut",
+    "wrong": ["An almond", "A walnut", "A pecan"],
+    "for": "grandparents",
+    "fact": "It was still the shape of a Brazil nut until 2024.",
+    "source": "https://en.wikipedia.org/wiki/Quality_Street_(confectionery)"
+  },
+  {
+    "id": "christmas-food-040",
+    "category": "christmas-food",
+    "difficulty": 5,
+    "question": "On a trek towards the South Pole in 1902, where had Shackleton hidden a Christmas pudding?",
+    "correct": "In a sock",
+    "wrong": ["Under his hat", "In a teapot", "In a snow hole"],
+    "fact": "He and his friends set light to it with their emergency brandy.",
+    "source": "https://thecourier.co.uk/fp/news/perth-kinross/335456/puddings-on-the-edge-of-the-world"
   }
 ]

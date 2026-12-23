@@ -245,5 +245,182 @@
     "wrong": ["1888", "1915", "1927"],
     "fact": "It was a British silent film called Scrooge, or, Marley's Ghost.",
     "source": "https://en.wikipedia.org/wiki/Scrooge,_or,_Marley%27s_Ghost"
+  },
+  {
+    "id": "christmas-films-026",
+    "category": "christmas-films",
+    "difficulty": 1,
+    "question": "What kind of animal is Max, who lives with the Grinch?",
+    "correct": "A dog",
+    "wrong": ["A cat", "A goat", "A donkey"],
+    "fact": "The Grinch disguises him as a reindeer, and makes him pull the sleigh.",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!"
+  },
+  {
+    "id": "christmas-films-027",
+    "category": "christmas-films",
+    "difficulty": 1,
+    "question": "At the end of The Snowman, what has happened to the snowman in the morning?",
+    "correct": "He has melted",
+    "wrong": ["He has flown away", "He has turned to stone", "He has gone indoors"],
+    "fact": "But the boy still has his new scarf, so he knows that it wasn't a dream.",
+    "source": "https://en.wikipedia.org/wiki/The_Snowman"
+  },
+  {
+    "id": "christmas-films-028",
+    "category": "christmas-films",
+    "difficulty": 1,
+    "question": "Which friend from Frozen goes looking for Christmas traditions in a short film of his own?",
+    "correct": "Olaf",
+    "wrong": ["Kristoff", "Hans", "Marshmallow"],
+    "fact": "He loads what he finds onto a sleigh, and then the sleigh catches fire.",
+    "source": "https://en.wikipedia.org/wiki/Olaf's_Frozen_Adventure"
+  },
+  {
+    "id": "christmas-films-029",
+    "category": "christmas-films",
+    "difficulty": 1,
+    "question": "In the film of Stick Man, who gets stuck in a chimney?",
+    "correct": "Father Christmas",
+    "wrong": ["The Grinch", "Jack Frost", "Rudolph"],
+    "fact": "Stick Man sets him free, and gets a ride home on the sleigh.",
+    "source": "https://www.commonsensemedia.org/movie-reviews/stick-man"
+  },
+  {
+    "id": "christmas-films-030",
+    "category": "christmas-films",
+    "difficulty": 1,
+    "question": "What hot drink are the children given on board the Polar Express?",
+    "correct": "Hot chocolate",
+    "wrong": ["Tea", "Coffee", "Hot lemon"],
+    "source": "https://en.wikipedia.org/wiki/The_Polar_Express_(film)"
+  },
+  {
+    "id": "christmas-films-031",
+    "category": "christmas-films",
+    "difficulty": 2,
+    "question": "What do Kate Winslet and Cameron Diaz swap with each other in The Holiday?",
+    "correct": "Homes",
+    "wrong": ["Jobs", "Boyfriends", "Suitcases"],
+    "fact": "The outside of the English cottage was built in a field, just for the film.",
+    "source": "https://en.wikipedia.org/wiki/The_Holiday_(2006_film)"
+  },
+  {
+    "id": "christmas-films-032",
+    "category": "christmas-films",
+    "difficulty": 2,
+    "question": "Who wears the famous Christmas jumper in Bridget Jones's Diary?",
+    "correct": "Colin Firth",
+    "wrong": ["Hugh Grant", "Jude Law", "Bill Nighy"],
+    "fact": "Most people think that it has a reindeer on it. It's a moose.",
+    "source": "https://theweek.com/culture-life/fashion-jewellery/the-unstoppable-rise-of-the-christmas-jumper"
+  },
+  {
+    "id": "christmas-films-033",
+    "category": "christmas-films",
+    "difficulty": 2,
+    "question": "In It's a Wonderful Life, what does it mean every time a bell rings?",
+    "correct": "An angel gets his wings",
+    "wrong": ["A child has been born", "A wish has come true", "A sinner is forgiven"],
+    "fact": "The film had a new kind of fake snow. Before it, films used cornflakes, which crunched too loudly.",
+    "source": "https://en.wikipedia.org/wiki/It's_a_Wonderful_Life"
+  },
+  {
+    "id": "christmas-films-034",
+    "category": "christmas-films",
+    "difficulty": 2,
+    "question": "In Love Actually, how does Mark silently tell Juliet that he loves her?",
+    "correct": "With words on big cards",
+    "wrong": ["With a note in a cracker", "With a message in the snow", "With a text on her phone"],
+    "fact": "In the film's school play, the director's daughter was a lobster.",
+    "source": "https://en.wikipedia.org/wiki/Love_Actually"
+  },
+  {
+    "id": "christmas-films-035",
+    "category": "christmas-films",
+    "difficulty": 2,
+    "question": "In Arthur Christmas, which present for a girl called Gwen gets left behind by mistake?",
+    "correct": "A bicycle",
+    "wrong": ["A doll's house", "A guitar", "A skateboard"],
+    "for": "kids",
+    "fact": "Arthur sets off to deliver it with his grandad, in the old wooden sleigh.",
+    "source": "https://en.wikipedia.org/wiki/Arthur_Christmas"
+  },
+  {
+    "id": "christmas-films-036",
+    "category": "christmas-films",
+    "difficulty": 3,
+    "question": "Who sings and dances alongside Bing Crosby in the 1954 film White Christmas?",
+    "correct": "Danny Kaye",
+    "wrong": ["Fred Astaire", "Donald O'Connor", "Gene Kelly"],
+    "for": "grandparents",
+    "fact": "Fred Astaire had turned the part down, and Donald O'Connor fell ill.",
+    "source": "https://en.wikipedia.org/wiki/White_Christmas_(film)"
+  },
+  {
+    "id": "christmas-films-037",
+    "category": "christmas-films",
+    "difficulty": 3,
+    "question": "In the cartoon film Klaus, what is Jesper's job in the cold northern town?",
+    "correct": "Postman",
+    "wrong": ["Teacher", "Policeman", "Fisherman"],
+    "for": "kids",
+    "fact": "He has to post 6,000 letters in a year, in a town where nobody writes any.",
+    "source": "https://en.wikipedia.org/wiki/Klaus_(film)"
+  },
+  {
+    "id": "christmas-films-038",
+    "category": "christmas-films",
+    "difficulty": 3,
+    "question": "In The Snowman and the Snowdog, what does the Snowdog have for ears?",
+    "correct": "Socks",
+    "wrong": ["Gloves", "Leaves", "Slippers"],
+    "for": "kids",
+    "fact": "They are odd ones. His nose is a satsuma.",
+    "source": "https://channel4.com/press/news/snowman-and-snowdog-press-pack"
+  },
+  {
+    "id": "christmas-films-039",
+    "category": "christmas-films",
+    "difficulty": 4,
+    "question": "Which future star was the little girl in the 1947 film Miracle on 34th Street?",
+    "correct": "Natalie Wood",
+    "wrong": ["Elizabeth Taylor", "Shirley Temple", "Hayley Mills"],
+    "for": "grandparents",
+    "fact": "She was eight. As a grown-up, she was Maria in West Side Story.",
+    "source": "https://en.wikipedia.org/wiki/Natalie_Wood"
+  },
+  {
+    "id": "christmas-films-040",
+    "category": "christmas-films",
+    "difficulty": 4,
+    "question": "In the 2018 cartoon film The Grinch, what does he call his very fat reindeer?",
+    "correct": "Fred",
+    "wrong": ["Gus", "Boris", "Kevin"],
+    "for": "kids",
+    "fact": "Fred turns out to have a family, so the Grinch lets him go home with them.",
+    "source": "https://en.wikipedia.org/wiki/The_Grinch_(film)"
+  },
+  {
+    "id": "christmas-films-041",
+    "category": "christmas-films",
+    "difficulty": 4,
+    "question": "In the first Nativity! film, what is the name of the very childish classroom assistant?",
+    "correct": "Mr Poppy",
+    "wrong": ["Mr Shakespeare", "Mr Maddens", "Mr Peterson"],
+    "for": "kids",
+    "fact": "He is the head teacher's nephew, and he was looking for a job.",
+    "source": "https://en.wikipedia.org/wiki/Nativity!_(film)"
+  },
+  {
+    "id": "christmas-films-042",
+    "category": "christmas-films",
+    "difficulty": 5,
+    "question": "In the cartoon film That Christmas, what is Bill's job in the seaside town?",
+    "correct": "Lighthouse keeper",
+    "wrong": ["Lifeboat captain", "Ice cream seller", "Harbour master"],
+    "for": "kids",
+    "fact": "It comes from books by Richard Curtis, who made Love Actually too.",
+    "source": "https://en.wikipedia.org/wiki/That_Christmas"
   }
 ]
