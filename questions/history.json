@@ -596,5 +596,290 @@
     "for": "kids",
     "fact": "Her brother Joseph had found its skull.",
     "source": "https://en.wikipedia.org/wiki/Mary_Anning"
+  },
+  {
+    "id": "history-060",
+    "category": "history",
+    "difficulty": 1,
+    "question": "What do you call the deep ditch round a castle, often full of water?",
+    "correct": "A moat",
+    "wrong": ["A dungeon", "A drawbridge", "A turret"],
+    "source": "https://en.wikipedia.org/wiki/Moat"
+  },
+  {
+    "id": "history-061",
+    "category": "history",
+    "difficulty": 1,
+    "question": "In ancient Rome, who fought in front of the crowds at the Colosseum?",
+    "correct": "Gladiators",
+    "wrong": ["Pirates", "Samurai", "Musketeers"],
+    "fact": "Roman writers say that it was once filled with water for a show, with swimming horses.",
+    "source": "https://en.wikipedia.org/wiki/Colosseum"
+  },
+  {
+    "id": "history-062",
+    "category": "history",
+    "difficulty": 1,
+    "question": "In the Stone Age, where did people paint pictures of horses and bison?",
+    "correct": "On cave walls",
+    "wrong": ["On castle walls", "On paper", "On glass"],
+    "fact": "They left the shapes of their hands there too.",
+    "source": "https://en.wikipedia.org/wiki/Cave_painting"
+  },
+  {
+    "id": "history-063",
+    "category": "history",
+    "difficulty": 1,
+    "question": "What picture is usually on the pirate flag called the Jolly Roger?",
+    "correct": "A skull and crossbones",
+    "wrong": ["A parrot and a sword", "A ship and an anchor", "A shark and a star"],
+    "fact": "Some pirates had an hourglass on theirs, to say that time was running out.",
+    "source": "https://en.wikipedia.org/wiki/Jolly_Roger"
+  },
+  {
+    "id": "history-064",
+    "category": "history",
+    "difficulty": 1,
+    "question": "What did the Wright brothers build and fly in 1903?",
+    "correct": "An aeroplane",
+    "wrong": ["A helicopter", "A space rocket", "A hot-air balloon"],
+    "fact": "Their first flight lasted 12 seconds, and was shorter than the wings of a jumbo jet.",
+    "source": "https://en.wikipedia.org/wiki/Wright_Flyer"
+  },
+  {
+    "id": "history-065",
+    "category": "history",
+    "difficulty": 1,
+    "question": "Thousands of years ago, what were the great pyramids built for?",
+    "correct": "Burying kings in",
+    "wrong": ["Keeping camels in", "Teaching children in", "Playing games in"],
+    "fact": "More than a hundred of them have been found.",
+    "source": "https://en.wikipedia.org/wiki/Egyptian_pyramids"
+  },
+  {
+    "id": "history-066",
+    "category": "history",
+    "difficulty": 1,
+    "question": "What did the Apollo astronauts collect on the Moon and bring home?",
+    "correct": "Rocks",
+    "wrong": ["Plants", "Shells", "Bones"],
+    "fact": "They brought back 381 kilograms, on six trips. A few museums have a piece that you can touch.",
+    "source": "https://en.wikipedia.org/wiki/Moon_rock"
+  },
+  {
+    "id": "history-067",
+    "category": "history",
+    "difficulty": 1,
+    "question": "Long ago, people wrote with a quill pen. What was it made from?",
+    "correct": "A feather",
+    "wrong": ["A twig", "A bone", "A thorn"],
+    "fact": "Most came from geese. Swan feathers cost more, and were used for big letters.",
+    "source": "https://en.wikipedia.org/wiki/Quill"
+  },
+  {
+    "id": "history-068",
+    "category": "history",
+    "difficulty": 1,
+    "question": "In the stories, which forest does Robin Hood live in?",
+    "correct": "Sherwood Forest",
+    "wrong": ["The New Forest", "Epping Forest", "The Forest of Dean"],
+    "source": "https://en.wikipedia.org/wiki/Sherwood_Forest"
+  },
+  {
+    "id": "history-069",
+    "category": "history",
+    "difficulty": 2,
+    "question": "What was Stephenson's Rocket, built in 1829?",
+    "correct": "A railway engine",
+    "wrong": ["A hot-air balloon", "A racing bicycle", "A paddle steamer"],
+    "fact": "It won a competition to find an engine for the railway from Liverpool to Manchester.",
+    "source": "https://en.wikipedia.org/wiki/Stephenson%27s_Rocket"
+  },
+  {
+    "id": "history-070",
+    "category": "history",
+    "difficulty": 2,
+    "question": "Which city was divided by a wall from 1961 to 1989?",
+    "correct": "Berlin",
+    "wrong": ["Vienna", "Prague", "Warsaw"],
+    "fact": "The wall opened early by mistake. Nobody had told the man who announced it to wait a day.",
+    "source": "https://en.wikipedia.org/wiki/Berlin_Wall"
+  },
+  {
+    "id": "history-071",
+    "category": "history",
+    "difficulty": 2,
+    "question": "What colour was the world's first sticky postage stamp, sold in Britain from 1840?",
+    "correct": "Black",
+    "wrong": ["Red", "Blue", "Green"],
+    "fact": "It was changed to red the next year, because the postmark was hard to see on it.",
+    "source": "https://en.wikipedia.org/wiki/Penny_Black"
+  },
+  {
+    "id": "history-072",
+    "category": "history",
+    "difficulty": 2,
+    "question": "Who was the first person to go into space, in 1961?",
+    "correct": "Yuri Gagarin",
+    "wrong": ["Neil Armstrong", "John Glenn", "Alan Shepard"],
+    "fact": "He went once round the Earth. The whole trip took 108 minutes.",
+    "source": "https://en.wikipedia.org/wiki/Yuri_Gagarin"
+  },
+  {
+    "id": "history-073",
+    "category": "history",
+    "difficulty": 2,
+    "question": "Which ship took the Pilgrims from England to America in 1620?",
+    "correct": "The Mayflower",
+    "wrong": ["The Golden Hind", "The Cutty Sark", "The Santa Maria"],
+    "fact": "A baby was born on the way across, and was called Oceanus.",
+    "source": "https://en.wikipedia.org/wiki/Mayflower"
+  },
+  {
+    "id": "history-074",
+    "category": "history",
+    "difficulty": 2,
+    "question": "What came off the ration in February 1953, to the joy of Britain's children?",
+    "correct": "Sweets",
+    "wrong": ["Bread", "Butter", "Sugar"],
+    "for": "grandparents",
+    "fact": "They came off in 1949 too, but there was such a rush on the shops that rationing came back.",
+    "source": "https://en.wikipedia.org/wiki/Rationing_in_the_United_Kingdom"
+  },
+  {
+    "id": "history-075",
+    "category": "history",
+    "difficulty": 2,
+    "question": "For which job around the house did people use a mangle?",
+    "correct": "Doing the washing",
+    "wrong": ["Beating the carpets", "Making the butter", "Lighting the fire"],
+    "for": "grandparents",
+    "fact": "You turned a handle, and two rollers squeezed the water out.",
+    "source": "https://en.wikipedia.org/wiki/Mangle_(machine)"
+  },
+  {
+    "id": "history-076",
+    "category": "history",
+    "difficulty": 2,
+    "question": "In Victorian schools, what did children write on and then wipe clean?",
+    "correct": "Slates",
+    "wrong": ["Wax tablets", "Papyrus", "Parchment"],
+    "for": "kids",
+    "fact": "Nearly every school in the world had them then.",
+    "source": "https://en.wikipedia.org/wiki/Slate_(writing)"
+  },
+  {
+    "id": "history-077",
+    "category": "history",
+    "difficulty": 2,
+    "question": "In the Second World War, what were children sent from the cities to the country called?",
+    "correct": "Evacuees",
+    "wrong": ["Land girls", "Boarders", "Wardens"],
+    "for": "kids",
+    "fact": "They had labels round their necks. That gave Michael Bond the idea for Paddington Bear's label.",
+    "source": "https://en.wikipedia.org/wiki/Paddington_Bear"
+  },
+  {
+    "id": "history-078",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Which country sold Alaska to the United States in 1867?",
+    "correct": "Russia",
+    "wrong": ["Canada", "Britain", "Spain"],
+    "fact": "The price was 7.2 million dollars, which is about two cents an acre.",
+    "source": "https://en.wikipedia.org/wiki/Alaska_Purchase"
+  },
+  {
+    "id": "history-079",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Which of these is named after a Viking king?",
+    "correct": "Bluetooth",
+    "wrong": ["Volvo", "Nokia", "Ikea"],
+    "fact": "He was Harald Bluetooth, King of Denmark. The logo is his initials, in runes.",
+    "source": "https://en.wikipedia.org/wiki/Bluetooth"
+  },
+  {
+    "id": "history-080",
+    "category": "history",
+    "difficulty": 3,
+    "question": "In the Second World War, where did families put an Anderson shelter?",
+    "correct": "In the garden",
+    "wrong": ["In the attic", "Under the stairs", "In the kitchen"],
+    "for": "grandparents",
+    "fact": "It could hold six people. After the war, many were turned into garden sheds.",
+    "source": "https://en.wikipedia.org/wiki/Anderson_shelter"
+  },
+  {
+    "id": "history-081",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Which food did Samuel Pepys bury in a garden to save it from the Great Fire of London?",
+    "correct": "Cheese",
+    "wrong": ["Ham", "Honey", "Butter"],
+    "for": "kids",
+    "fact": "It was Parmesan, from Italy. He wrote about it in his diary.",
+    "source": "https://en.wikipedia.org/wiki/Samuel_Pepys"
+  },
+  {
+    "id": "history-082",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Which Roman emperor's nickname means little boot?",
+    "correct": "Caligula",
+    "wrong": ["Nero", "Claudius", "Augustus"],
+    "fact": "His father's soldiers gave it to him when he was a small boy.",
+    "source": "https://en.wikipedia.org/wiki/Caligula"
+  },
+  {
+    "id": "history-083",
+    "category": "history",
+    "difficulty": 4,
+    "question": "In 1783, a hot-air balloon took up a sheep, a duck and which other animal?",
+    "correct": "A cockerel",
+    "wrong": ["A rabbit", "A goat", "A piglet"],
+    "fact": "The King and Queen of France watched. The sheep was called Climb-to-the-Sky.",
+    "source": "https://en.wikipedia.org/wiki/Montgolfier_brothers"
+  },
+  {
+    "id": "history-084",
+    "category": "history",
+    "difficulty": 4,
+    "question": "Rich Romans had a hypocaust at home. What was it?",
+    "correct": "Underfloor heating",
+    "wrong": ["A cold swimming pool", "A wine cellar", "A private chapel"],
+    "for": "kids",
+    "fact": "Hot air from a fire flowed under the floor, and sometimes through pipes in the walls too.",
+    "source": "https://en.wikipedia.org/wiki/Hypocaust"
+  },
+  {
+    "id": "history-085",
+    "category": "history",
+    "difficulty": 5,
+    "question": "How did the Incas keep a record of numbers?",
+    "correct": "With knots in string",
+    "wrong": ["With beads in a jar", "With ink on bark", "With marks on clay"],
+    "fact": "The strings were called quipu, and their colours had a meaning too.",
+    "source": "https://en.wikipedia.org/wiki/Quipu"
+  },
+  {
+    "id": "history-086",
+    "category": "history",
+    "difficulty": 5,
+    "question": "Which African empire did the very rich king Mansa Musa rule in the 1320s?",
+    "correct": "Mali",
+    "wrong": ["Benin", "Ethiopia", "Zimbabwe"],
+    "fact": "Some writers say he gave away so much gold in Cairo that gold lost some of its value there.",
+    "source": "https://en.wikipedia.org/wiki/Mansa_Musa"
+  },
+  {
+    "id": "history-087",
+    "category": "history",
+    "difficulty": 5,
+    "question": "What was Cleopatra's first language?",
+    "correct": "Greek",
+    "wrong": ["Egyptian", "Latin", "Arabic"],
+    "fact": "She learned Egyptian as well, which nobody else in her family is known to have done.",
+    "source": "https://en.wikipedia.org/wiki/Cleopatra"
   }
 ]

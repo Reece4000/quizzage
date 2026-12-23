@@ -239,5 +239,159 @@
     "wrong": ["Rowing", "Running", "Cycling"],
     "fact": "J. M. Barrie, who wrote Peter Pan, presented the first cup.",
     "source": "https://en.wikipedia.org/wiki/Serpentine_(lake)"
+  },
+  {
+    "id": "christmas-traditions-026",
+    "category": "christmas-traditions",
+    "difficulty": 1,
+    "question": "Which bird with a red breast is on lots of Christmas cards?",
+    "correct": "A robin",
+    "wrong": ["A blackbird", "A penguin", "A blue tit"],
+    "fact": "It has been on Christmas cards since Victorian times.",
+    "source": "https://en.wikipedia.org/wiki/European_robin"
+  },
+  {
+    "id": "christmas-traditions-027",
+    "category": "christmas-traditions",
+    "difficulty": 1,
+    "question": "What do you call the long, sparkly stuff that people wind round a Christmas tree?",
+    "correct": "Tinsel",
+    "wrong": ["Bunting", "Confetti", "Velcro"],
+    "fact": "The first tinsel was made of real silver.",
+    "source": "https://en.wikipedia.org/wiki/Tinsel"
+  },
+  {
+    "id": "christmas-traditions-028",
+    "category": "christmas-traditions",
+    "difficulty": 1,
+    "question": "What can you usually find in a Christmas cracker, to wear on your head?",
+    "correct": "A paper crown",
+    "wrong": ["A woolly hat", "A pirate's hat", "A curly wig"],
+    "fact": "Funny hats at this time of year may go right back to the Romans.",
+    "source": "https://en.wikipedia.org/wiki/Christmas_cracker"
+  },
+  {
+    "id": "christmas-traditions-029",
+    "category": "christmas-traditions",
+    "difficulty": 1,
+    "question": "What do people wear for Save the Children's special day every December?",
+    "correct": "A Christmas jumper",
+    "wrong": ["A red nose", "Odd socks", "Their pyjamas"],
+    "fact": "The slogan is: Make the world better with a sweater.",
+    "source": "https://en.wikipedia.org/wiki/Christmas_jumper"
+  },
+  {
+    "id": "christmas-traditions-030",
+    "category": "christmas-traditions",
+    "difficulty": 1,
+    "question": "At the pantomime, somebody says, Oh no it isn't! What do you shout back?",
+    "correct": "Oh yes it is!",
+    "wrong": ["He's behind you!", "Bah, humbug!", "Hip hip hooray!"],
+    "fact": "By custom, the good fairy and the villain come on from opposite sides of the stage.",
+    "source": "https://en.wikipedia.org/wiki/Pantomime"
+  },
+  {
+    "id": "christmas-traditions-031",
+    "category": "christmas-traditions",
+    "difficulty": 2,
+    "question": "By tradition, it is unlucky to leave your decorations up after which night?",
+    "correct": "Twelfth Night",
+    "wrong": ["New Year's Eve", "Burns Night", "Boxing Night"],
+    "fact": "There used to be a cake that night. If you found the bean in it, you were king.",
+    "source": "https://en.wikipedia.org/wiki/Twelfth_Night_(holiday)"
+  },
+  {
+    "id": "christmas-traditions-032",
+    "category": "christmas-traditions",
+    "difficulty": 2,
+    "question": "Widow Twankey is a character in which pantomime?",
+    "correct": "Aladdin",
+    "wrong": ["Cinderella", "Dick Whittington", "Jack and the Beanstalk"],
+    "fact": "She is named after a cheap kind of tea.",
+    "source": "https://en.wikipedia.org/wiki/Widow_Twankey"
+  },
+  {
+    "id": "christmas-traditions-033",
+    "category": "christmas-traditions",
+    "difficulty": 2,
+    "question": "Which Christmas plant from Mexico has bright red leaves that look like petals?",
+    "correct": "Poinsettia",
+    "wrong": ["Cyclamen", "Holly", "Geranium"],
+    "fact": "The Aztecs grew it, and used it as a medicine.",
+    "source": "https://en.wikipedia.org/wiki/Poinsettia"
+  },
+  {
+    "id": "christmas-traditions-034",
+    "category": "christmas-traditions",
+    "difficulty": 2,
+    "question": "If you gave the postman a Christmas box in the old days, what did he get?",
+    "correct": "A tip",
+    "wrong": ["A telling-off", "An empty crate", "A lift home"],
+    "for": "grandparents",
+    "fact": "Samuel Pepys mentions the custom in his diary, in 1663.",
+    "source": "https://en.wikipedia.org/wiki/Boxing_Day"
+  },
+  {
+    "id": "christmas-traditions-035",
+    "category": "christmas-traditions",
+    "difficulty": 2,
+    "question": "In the Nativity story, which angel tells Mary that she is going to have a baby?",
+    "correct": "Gabriel",
+    "wrong": ["Michael", "Raphael", "Uriel"],
+    "for": "kids",
+    "source": "https://en.wikipedia.org/wiki/Gabriel"
+  },
+  {
+    "id": "christmas-traditions-036",
+    "category": "christmas-traditions",
+    "difficulty": 3,
+    "question": "In which decade did England's Football League last have a big day of matches on Christmas Day?",
+    "correct": "The 1950s",
+    "wrong": ["The 1910s", "The 1930s", "The 1970s"],
+    "for": "grandparents",
+    "fact": "Teams often played each other on Christmas Day, and then again the day after.",
+    "source": "https://www.90min.com/posts/the-last-time-football-was-played-christmas-day-england"
+  },
+  {
+    "id": "christmas-traditions-037",
+    "category": "christmas-traditions",
+    "difficulty": 3,
+    "question": "At a Christingle service, what does the orange stand for?",
+    "correct": "The world",
+    "wrong": ["The Sun", "The star", "The stable"],
+    "for": "kids",
+    "fact": "The candle in it stands for Jesus, the Light of the World.",
+    "source": "https://en.wikipedia.org/wiki/Christingle"
+  },
+  {
+    "id": "christmas-traditions-038",
+    "category": "christmas-traditions",
+    "difficulty": 4,
+    "question": "In Caracas, in Venezuela, how did people traditionally go to early church at Christmas time?",
+    "correct": "On roller skates",
+    "wrong": ["On donkeys", "In cable cars", "On stilts"],
+    "fact": "Children hung a string out of the window, tied to a toe, for the skaters to tug.",
+    "source": "https://www.latinpost.com/articles/4882/20131217/christmas-latin-christmas-caracas-venezuela-venezuela-misas-de-aguinaldo-roller-skating-on-christmas.htm"
+  },
+  {
+    "id": "christmas-traditions-039",
+    "category": "christmas-traditions",
+    "difficulty": 4,
+    "question": "What is gunfire, which British Army officers serve to soldiers in bed on Christmas Day?",
+    "correct": "Tea with rum",
+    "wrong": ["Cocoa with brandy", "Porridge with whisky", "Coffee with gin"],
+    "fact": "On Anzac Day, Australian soldiers have it with black coffee instead of tea.",
+    "source": "https://en.wikipedia.org/wiki/Gunfire_(drink)"
+  },
+  {
+    "id": "christmas-traditions-040",
+    "category": "christmas-traditions",
+    "difficulty": 4,
+    "question": "In which year was the Queen's Christmas message first shown on television?",
+    "correct": "1957",
+    "wrong": ["1952", "1954", "1961"],
+    "for": "grandparents",
+    "fact": "She read it in the library at Sandringham.",
+    "source": "https://en.wikipedia.org/wiki/Royal_Christmas_Message"
   }
 ]

@@ -507,5 +507,321 @@
     "for": "kids",
     "fact": "51 is 3 times 17, 57 is 3 times 19, and 91 is 7 times 13.",
     "source": "https://en.wikipedia.org/wiki/List_of_prime_numbers"
+  },
+  {
+    "id": "science-and-nature-052",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "Which part of your body pumps the blood all the way round it?",
+    "correct": "The heart",
+    "wrong": ["The lungs", "The brain", "The stomach"],
+    "fact": "Even when you are resting it beats about 72 times a minute, which is over 100,000 times a day.",
+    "source": "https://en.wikipedia.org/wiki/Heart"
+  },
+  {
+    "id": "science-and-nature-053",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "Which dinosaur had three horns on its head?",
+    "correct": "Triceratops",
+    "wrong": ["Stegosaurus", "Diplodocus", "Tyrannosaurus rex"],
+    "fact": "Its name means three-horned face, and its skull could be about two and a half metres long.",
+    "source": "https://en.wikipedia.org/wiki/Triceratops"
+  },
+  {
+    "id": "science-and-nature-054",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "Which of these animals curls up and sleeps for most of the winter?",
+    "correct": "The hedgehog",
+    "wrong": ["The fox", "The rabbit", "The red squirrel"],
+    "fact": "Most of them wake up at least once in the winter and move to another nest.",
+    "source": "https://en.wikipedia.org/wiki/Hibernation"
+  },
+  {
+    "id": "science-and-nature-055",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "Which tree grows from an acorn?",
+    "correct": "An oak",
+    "wrong": ["A pine", "A willow", "A holly"],
+    "fact": "Some English oaks are thought to be more than 1,000 years old.",
+    "source": "https://en.wikipedia.org/wiki/Acorn"
+  },
+  {
+    "id": "science-and-nature-056",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "What does a thermometer tell you?",
+    "correct": "How hot or cold something is",
+    "wrong": ["How heavy something is", "How fast something is going", "How tall something is"],
+    "source": "https://en.wikipedia.org/wiki/Thermometer"
+  },
+  {
+    "id": "science-and-nature-057",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "Which of these would stick to a magnet?",
+    "correct": "An iron nail",
+    "wrong": ["A wooden spoon", "A glass marble", "A plastic brick"],
+    "fact": "The Earth is like an enormous magnet too, and that is why a compass needle points north.",
+    "source": "https://en.wikipedia.org/wiki/Magnet"
+  },
+  {
+    "id": "science-and-nature-058",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "Which animal cuts down trees with its teeth to build a dam across a river?",
+    "correct": "A beaver",
+    "wrong": ["An otter", "A badger", "A hedgehog"],
+    "fact": "There were none left in Britain for hundreds of years, but now they are back.",
+    "source": "https://en.wikipedia.org/wiki/Beaver"
+  },
+  {
+    "id": "science-and-nature-059",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "Which of these birds can't fly?",
+    "correct": "A penguin",
+    "wrong": ["A puffin", "A swan", "An owl"],
+    "fact": "It can really swim, though. A gentoo penguin can reach 22 miles an hour under water.",
+    "source": "https://en.wikipedia.org/wiki/Penguin"
+  },
+  {
+    "id": "science-and-nature-060",
+    "category": "science-and-nature",
+    "difficulty": 1,
+    "question": "What is the red-hot melted rock that pours out of a volcano called?",
+    "correct": "Lava",
+    "wrong": ["Tar", "Coal", "Quicksand"],
+    "fact": "It can be as hot as 1,200 degrees when it comes out.",
+    "source": "https://en.wikipedia.org/wiki/Lava"
+  },
+  {
+    "id": "science-and-nature-061",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "Which tree do conkers come from?",
+    "correct": "Horse chestnut",
+    "wrong": ["Sweet chestnut", "Sycamore", "Beech"],
+    "fact": "Before anyone thought of using conkers, children played the game with snail shells.",
+    "source": "https://en.wikipedia.org/wiki/Aesculus_hippocastanum"
+  },
+  {
+    "id": "science-and-nature-062",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "Which leaves do people traditionally rub on a nettle sting?",
+    "correct": "Dock leaves",
+    "wrong": ["Ivy leaves", "Dandelion leaves", "Bramble leaves"],
+    "fact": "No science says that it works. It may just be the rubbing that helps.",
+    "source": "https://en.wikipedia.org/wiki/Rumex"
+  },
+  {
+    "id": "science-and-nature-063",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "What is a badger's home called?",
+    "correct": "A sett",
+    "wrong": ["A drey", "A holt", "A lodge"],
+    "fact": "The biggest ones have as many as 40 ways in, and 300 metres of tunnels.",
+    "source": "https://en.wikipedia.org/wiki/Sett"
+  },
+  {
+    "id": "science-and-nature-064",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "Which bird lays its eggs in other birds' nests, and leaves them to bring up its chicks?",
+    "correct": "The cuckoo",
+    "wrong": ["The magpie", "The robin", "The skylark"],
+    "fact": "The young one pushes all the other eggs out of the nest.",
+    "source": "https://en.wikipedia.org/wiki/Common_cuckoo"
+  },
+  {
+    "id": "science-and-nature-065",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "Which medicine did Alexander Fleming discover, thanks to some mould, in 1928?",
+    "correct": "Penicillin",
+    "wrong": ["Aspirin", "Insulin", "Morphine"],
+    "fact": "He came back from his holiday, saw the mould in one of his dishes, and said: That's funny.",
+    "source": "https://en.wikipedia.org/wiki/Alexander_Fleming"
+  },
+  {
+    "id": "science-and-nature-066",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "Which star is closest to the Earth?",
+    "correct": "The Sun",
+    "wrong": ["The Pole Star", "Sirius", "Proxima Centauri"],
+    "fact": "Even so, its light takes about eight minutes to reach us.",
+    "source": "https://spaceplace.nasa.gov/all-about-the-sun/en/"
+  },
+  {
+    "id": "science-and-nature-067",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "What does a camel keep in its hump?",
+    "correct": "Fat",
+    "wrong": ["Water", "Milk", "Air"],
+    "fact": "When a camel has used it all up, the hump goes limp and droops.",
+    "source": "https://en.wikipedia.org/wiki/Camel"
+  },
+  {
+    "id": "science-and-nature-068",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "How many pounds are there in a stone?",
+    "correct": "14",
+    "wrong": ["10", "12", "16"],
+    "for": "grandparents",
+    "source": "https://en.wikipedia.org/wiki/Stone_(unit)"
+  },
+  {
+    "id": "science-and-nature-069",
+    "category": "science-and-nature",
+    "difficulty": 2,
+    "question": "What is the word for an animal that eats both plants and meat?",
+    "correct": "An omnivore",
+    "wrong": ["A herbivore", "A carnivore", "An insectivore"],
+    "for": "kids",
+    "fact": "A badger is one. It eats worms and big insects, and plants as well.",
+    "source": "https://en.wikipedia.org/wiki/Omnivore"
+  },
+  {
+    "id": "science-and-nature-070",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "About how many bones does a grown-up have?",
+    "correct": "206",
+    "wrong": ["106", "306", "406"],
+    "fact": "A new baby has around 270. Some of them join together as we grow.",
+    "source": "https://en.wikipedia.org/wiki/Human_skeleton"
+  },
+  {
+    "id": "science-and-nature-071",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "Which gas makes up most of the air we breathe?",
+    "correct": "Nitrogen",
+    "wrong": ["Oxygen", "Carbon dioxide", "Hydrogen"],
+    "fact": "It is about 78 per cent of dry air. Oxygen is about 21 per cent.",
+    "source": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth"
+  },
+  {
+    "id": "science-and-nature-072",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "What kind of animal is a slow worm?",
+    "correct": "A lizard",
+    "wrong": ["A snake", "A worm", "An eel"],
+    "fact": "It has no legs, but it can shut its eyes. Snakes can't do that.",
+    "source": "https://en.wikipedia.org/wiki/Common_slow_worm"
+  },
+  {
+    "id": "science-and-nature-073",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "If it rains on St Swithin's Day, for how many days is it supposed to go on raining?",
+    "correct": "40",
+    "wrong": ["7", "12", "100"],
+    "for": "grandparents",
+    "fact": "St Swithin asked to be buried outside his cathedral, where the rain would drip on him.",
+    "source": "https://en.wikipedia.org/wiki/St_Swithin's_Day"
+  },
+  {
+    "id": "science-and-nature-074",
+    "category": "science-and-nature",
+    "difficulty": 3,
+    "question": "What is a shape with seven sides called?",
+    "correct": "A heptagon",
+    "wrong": ["A hexagon", "A nonagon", "An octagon"],
+    "for": "kids",
+    "fact": "The 50p and the 20p are both seven-sided, but their sides are slightly curved.",
+    "source": "https://en.wikipedia.org/wiki/Heptagon"
+  },
+  {
+    "id": "science-and-nature-075",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "Which word describes the Moon when it is more than half full, but not quite full?",
+    "correct": "Gibbous",
+    "wrong": ["Crescent", "Eclipsed", "Harvest"],
+    "fact": "The word comes from the Latin for humped.",
+    "source": "https://en.wikipedia.org/wiki/Lunar_phase"
+  },
+  {
+    "id": "science-and-nature-076",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "What gave a Swiss engineer the idea for Velcro?",
+    "correct": "Burrs stuck to his dog",
+    "wrong": ["Ivy climbing up his house", "A spider hanging on a wall", "Bristles on a hairbrush"],
+    "fact": "He looked at one under a microscope, and saw that it was covered in tiny hooks.",
+    "source": "https://en.wikipedia.org/wiki/Hook-and-loop_fastener"
+  },
+  {
+    "id": "science-and-nature-077",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "What is your philtrum?",
+    "correct": "The groove above your lip",
+    "wrong": ["The dent in your chin", "The skin between your toes", "The flap beside your ear"],
+    "fact": "The name comes from the Greek for a love charm.",
+    "source": "https://en.wikipedia.org/wiki/Philtrum"
+  },
+  {
+    "id": "science-and-nature-078",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "Which garden plant has flat, silvery seed pods that look like coins?",
+    "correct": "Honesty",
+    "wrong": ["Lupin", "Wallflower", "Foxglove"],
+    "for": "grandparents",
+    "fact": "It is said to have got its name because you can see right into the pods.",
+    "source": "https://en.wikipedia.org/wiki/Lunaria_annua"
+  },
+  {
+    "id": "science-and-nature-079",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "Which dinosaur had a big spike on each thumb?",
+    "correct": "Iguanodon",
+    "wrong": ["Ankylosaurus", "Diplodocus", "Triceratops"],
+    "for": "kids",
+    "fact": "When its bones were first studied, the spike was put on its nose by mistake.",
+    "source": "https://en.wikipedia.org/wiki/Iguanodon"
+  },
+  {
+    "id": "science-and-nature-080",
+    "category": "science-and-nature",
+    "difficulty": 4,
+    "question": "Which of these is a square number and a cube number as well?",
+    "correct": "64",
+    "wrong": ["27", "81", "100"],
+    "for": "kids",
+    "fact": "It is 8 times 8, and it is also 4 times 4 times 4.",
+    "source": "https://en.wikipedia.org/wiki/64_(number)"
+  },
+  {
+    "id": "science-and-nature-081",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "Who came up with the word dinosaur, in 1842?",
+    "correct": "Richard Owen",
+    "wrong": ["Charles Darwin", "Gideon Mantell", "William Buckland"],
+    "fact": "It means terrible lizard. He also campaigned for what is now London's Natural History Museum.",
+    "source": "https://en.wikipedia.org/wiki/Dinosaur"
+  },
+  {
+    "id": "science-and-nature-082",
+    "category": "science-and-nature",
+    "difficulty": 5,
+    "question": "Which bird did country people call a yaffle, because of its laughing call?",
+    "correct": "The green woodpecker",
+    "wrong": ["The jackdaw", "The collared dove", "The black-headed gull"],
+    "for": "grandparents",
+    "fact": "Professor Yaffle, the wooden bookend in Bagpuss, was based on one.",
+    "source": "https://en.wikipedia.org/wiki/European_green_woodpecker"
   }
 ]

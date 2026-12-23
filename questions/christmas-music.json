@@ -243,5 +243,159 @@
     "wrong": ["Canterbury", "Exeter", "Winchester"],
     "fact": "The cathedral was still being built, so it was held in a temporary wooden building.",
     "source": "https://en.wikipedia.org/wiki/Nine_Lessons_and_Carols"
+  },
+  {
+    "id": "christmas-music-026",
+    "category": "christmas-music",
+    "difficulty": 1,
+    "question": "Which Christmas song goes, Fa la la la la, la la la la?",
+    "correct": "Deck the Halls",
+    "wrong": ["Silent Night", "We Three Kings", "Away in a Manger"],
+    "fact": "The tune came from Wales, more than 400 years ago.",
+    "source": "https://en.wikipedia.org/wiki/Deck_the_Halls"
+  },
+  {
+    "id": "christmas-music-027",
+    "category": "christmas-music",
+    "difficulty": 1,
+    "question": "Which carol has the words, All is calm, all is bright?",
+    "correct": "Silent Night",
+    "wrong": ["Jingle Bells", "The First Noel", "The Holly and the Ivy"],
+    "fact": "It was written to be sung to a guitar, on Christmas Eve in 1818.",
+    "source": "https://en.wikipedia.org/wiki/Silent_Night"
+  },
+  {
+    "id": "christmas-music-028",
+    "category": "christmas-music",
+    "difficulty": 1,
+    "question": "In the carol Little Donkey, who is the donkey carrying to Bethlehem?",
+    "correct": "Mary",
+    "wrong": ["A king", "A shepherd", "An angel"],
+    "fact": "It sounds like an old carol, but it was written in 1959.",
+    "source": "https://en.wikipedia.org/wiki/Little_Donkey"
+  },
+  {
+    "id": "christmas-music-029",
+    "category": "christmas-music",
+    "difficulty": 1,
+    "question": "In We Wish You a Merry Christmas, what do the singers ask somebody to bring them?",
+    "correct": "Figgy pudding",
+    "wrong": ["Hot chocolate", "Mince pies", "Roast turkey"],
+    "fact": "In spite of its name, it didn't always have figs in it.",
+    "source": "https://en.wikipedia.org/wiki/We_Wish_You_a_Merry_Christmas"
+  },
+  {
+    "id": "christmas-music-030",
+    "category": "christmas-music",
+    "difficulty": 1,
+    "question": "In the carol The Holly and the Ivy, which of the trees in the wood bears the crown?",
+    "correct": "The holly",
+    "wrong": ["The ivy", "The oak", "The fir"],
+    "source": "https://en.wikipedia.org/wiki/The_Holly_and_the_Ivy"
+  },
+  {
+    "id": "christmas-music-031",
+    "category": "christmas-music",
+    "difficulty": 2,
+    "question": "In the song, what does Frosty have for a nose?",
+    "correct": "A button",
+    "wrong": ["A carrot", "A cherry", "A lump of coal"],
+    "fact": "The coal is for his eyes.",
+    "source": "https://en.wikipedia.org/wiki/Snowman"
+  },
+  {
+    "id": "christmas-music-032",
+    "category": "christmas-music",
+    "difficulty": 2,
+    "question": "What did the pop stars who sang Do They Know It's Christmas? in 1984 call themselves?",
+    "correct": "Band Aid",
+    "wrong": ["Live Aid", "Comic Relief", "USA for Africa"],
+    "fact": "They recorded it on 25 November, only a month before Christmas Day.",
+    "source": "https://en.wikipedia.org/wiki/Do_They_Know_It%27s_Christmas%3F"
+  },
+  {
+    "id": "christmas-music-033",
+    "category": "christmas-music",
+    "difficulty": 2,
+    "question": "Which ballet begins at a party on Christmas Eve?",
+    "correct": "The Nutcracker",
+    "wrong": ["Swan Lake", "Giselle", "Coppélia"],
+    "fact": "When it opened in 1892, it wasn't a success.",
+    "source": "https://en.wikipedia.org/wiki/The_Nutcracker"
+  },
+  {
+    "id": "christmas-music-034",
+    "category": "christmas-music",
+    "difficulty": 2,
+    "question": "Who had the Christmas number one in 1988 with Mistletoe and Wine?",
+    "correct": "Cliff Richard",
+    "wrong": ["Shakin' Stevens", "Paul McCartney", "Chris Rea"],
+    "fact": "The song came from a musical of The Little Match Girl.",
+    "source": "https://en.wikipedia.org/wiki/Mistletoe_and_Wine"
+  },
+  {
+    "id": "christmas-music-035",
+    "category": "christmas-music",
+    "difficulty": 2,
+    "question": "What food did LadBaby sing about in their Christmas number ones?",
+    "correct": "Sausage rolls",
+    "wrong": ["Mince pies", "Fish and chips", "Brussels sprouts"],
+    "for": "kids",
+    "fact": "They had five Christmas number ones in a row. The Beatles had four altogether.",
+    "source": "https://en.wikipedia.org/wiki/LadBaby"
+  },
+  {
+    "id": "christmas-music-036",
+    "category": "christmas-music",
+    "difficulty": 3,
+    "question": "Who took Mary's Boy Child to number one at Christmas in 1957?",
+    "correct": "Harry Belafonte",
+    "wrong": ["Nat King Cole", "Johnny Mathis", "Perry Como"],
+    "for": "grandparents",
+    "fact": "Boney M. took it back to number one at Christmas in 1978.",
+    "source": "https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones"
+  },
+  {
+    "id": "christmas-music-037",
+    "category": "christmas-music",
+    "difficulty": 3,
+    "question": "Sparkle and Shine is a song from which Christmas film?",
+    "correct": "Nativity!",
+    "wrong": ["Arthur Christmas", "The Grinch", "The Polar Express"],
+    "for": "kids",
+    "fact": "The film was later made into a musical for the stage.",
+    "source": "https://en.wikipedia.org/wiki/Nativity!_The_Musical"
+  },
+  {
+    "id": "christmas-music-038",
+    "category": "christmas-music",
+    "difficulty": 4,
+    "question": "In 1965, two astronauts played Jingle Bells in space. One had bells. What did the other play?",
+    "correct": "A harmonica",
+    "wrong": ["A ukulele", "A tin whistle", "A kazoo"],
+    "fact": "First they reported something odd, flying low from north to south.",
+    "source": "https://en.wikipedia.org/wiki/Jingle_Bells"
+  },
+  {
+    "id": "christmas-music-039",
+    "category": "christmas-music",
+    "difficulty": 4,
+    "question": "Which singing sisters had a British hit with Little Drummer Boy in 1959?",
+    "correct": "The Beverley Sisters",
+    "wrong": ["The Andrews Sisters", "The McGuire Sisters", "The Kaye Sisters"],
+    "for": "grandparents",
+    "fact": "Babs and Teddie were twins. Joy had the same birthday, three years earlier.",
+    "source": "https://en.wikipedia.org/wiki/The_Little_Drummer_Boy"
+  },
+  {
+    "id": "christmas-music-040",
+    "category": "christmas-music",
+    "difficulty": 5,
+    "question": "Who had the Christmas number one in 1955, with Christmas Alphabet?",
+    "correct": "Dickie Valentine",
+    "wrong": ["Frankie Vaughan", "David Whitfield", "Ronnie Hilton"],
+    "for": "grandparents",
+    "fact": "It was the first Christmas number one that was about Christmas.",
+    "source": "https://en.wikipedia.org/wiki/Christmas_Alphabet"
   }
 ]
