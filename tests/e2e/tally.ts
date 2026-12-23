@@ -7,6 +7,7 @@ interface Question {
   correct: number;
   choices: string[];
   fact?: string;
+  media?: { kind: string; file: string; key: string; credit?: string };
 }
 
 export interface Line {
@@ -20,7 +21,7 @@ export interface Line {
   choice?: number;
   joker?: string;
   target?: string;
-  rounds?: { kind: 'round' | 'speed'; questions: Question[] }[];
+  rounds?: { kind: 'round' | 'speed' | 'picture' | 'music'; questions: Question[] }[];
 }
 
 const PAY = [
@@ -46,11 +47,12 @@ export function tally(lines: Line[]) {
     scores.set(team, 0);
   }
   const rounds = roundsOf(lines);
-  let scoring = 0;
+  let ordinary = 0;
   for (const [r, round] of rounds.entries()) {
     if (round.kind === 'speed') continue;
-    const pay = PAY[scoring];
-    scoring += 1;
+    // A picture round and a music round score as the first round does.
+    const pay = PAY[round.kind === 'round' ? ordinary : 0];
+    if (round.kind === 'round') ordinary += 1;
     for (const [i, question] of round.questions.entries()) {
       const here = lines.filter((line) => line.q === `${r}.${i}`);
       const plays = here.filter((line) => line.type === 'joker' && line.outcome === 'played');

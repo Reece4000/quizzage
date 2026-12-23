@@ -8,6 +8,20 @@ export type Joker = (typeof JOKERS)[number];
 /** How many of each joker. */
 export type Hand = Record<Joker, number>;
 
+/** What a question can have besides words. Both are for the shared display alone. */
+export const MEDIA = ['picture', 'music'] as const;
+export type MediaKind = (typeof MEDIA)[number];
+
+export interface Media {
+  kind: MediaKind;
+  /** Its name in questions/media/. It may say what the answer is, so it never leaves the server. */
+  file: string;
+  /** What the display asks for instead: made up for this one game, so it says nothing. */
+  key: string;
+  /** Who made it and under what licence, if the licence wants that said. */
+  credit?: string;
+}
+
 /** One question as a game uses it: answers already shuffled. Never sent to anyone as it is. */
 export interface Question {
   id: string;
@@ -20,6 +34,7 @@ export interface Question {
   /** The two wrong answers a 50/50 takes away. */
   removes: number[];
   fact?: string;
+  media?: Media;
 }
 
 export interface Round {
@@ -110,6 +125,8 @@ export type TimedPhase =
   /** 3, 2, 1, before a speed round. */
   | ({ name: 'countdown' } & OnRound & Timed)
   | ({ name: 'joker' } & OnQuestion & Waits & Timed)
+  /** The display is getting hold of a picture or a clip. The question opens when it has it. */
+  | ({ name: 'cue' } & OnQuestion & Timed)
   | ({ name: 'answer'; answers: Answer[] } & OnQuestion & Timed)
   | ({ name: 'reveal'; answers: Answer[]; results: Record<string, TeamResult> } & OnQuestion &
       Waits &
@@ -175,6 +192,8 @@ export type EventBody =
   /** The team doesn't need the rest of this phase: no joker this time, or it has read enough. */
   | { type: 'ready'; team: string; step: number }
   | { type: 'removed'; team: string }
+  /** The shared display has the picture or the clip, and the room can see or hear it from now. */
+  | { type: 'shown'; step: number }
   | { type: 'paused' }
   | { type: 'unpaused' }
   /** The server came back after a restart. */

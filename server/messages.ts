@@ -32,6 +32,8 @@ export function parseMessage(data: string): ClientMessage | undefined {
       return isWhole(m.step) ? { t: 'next', step: m.step } : undefined;
     case 'ready':
       return isWhole(m.step) ? { t: 'ready', step: m.step } : undefined;
+    case 'shown':
+      return isWhole(m.step) ? { t: 'shown', step: m.step } : undefined;
     case 'pause':
       return typeof m.on === 'boolean' ? { t: 'pause', on: m.on } : undefined;
     case 'remove':
@@ -40,7 +42,13 @@ export function parseMessage(data: string): ClientMessage | undefined {
       const name = typeof m.name === 'string' ? cleanName(m.name, MAX_ROOM_NAME) : '';
       // Not to be left out quietly: that would start a quiz about everything.
       if (m.set !== undefined && !isText(m.set, 40)) return undefined;
-      return { t: 'create', ...(name && { name }), ...(m.set !== undefined && { set: m.set }) };
+      return {
+        t: 'create',
+        ...(name && { name }),
+        ...(m.set !== undefined && { set: m.set }),
+        ...(m.picture === true && { picture: true }),
+        ...(m.music === true && { music: true }),
+      };
     }
     case 'join': {
       const name = typeof m.name === 'string' ? cleanName(m.name) : '';

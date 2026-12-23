@@ -2,6 +2,7 @@
 import { type FormEvent, useState } from 'react';
 import { MAX_ROOM_NAME, type OfferedSet } from '../../game/protocol.ts';
 import { EVERYTHING } from '../../game/sets.ts';
+import { MEDIA, type MediaKind } from '../../game/types.ts';
 import { madeUpName } from '../../game/words.ts';
 import { useConnection, useGame } from './game.tsx';
 import { Message, OfflineNote } from './parts.tsx';
@@ -12,11 +13,14 @@ export function Home({ at }: { at: 'screen' | 'host' }) {
   const connection = useConnection();
   const [name, setName] = useState(() => madeUpName(Math.random));
   const [picked, setPicked] = useState(EVERYTHING.id);
+  const [wanted, setWanted] = useState<Record<MediaKind, boolean>>({ picture: true, music: true });
   // The file of sets may have changed since the page was opened.
   const set = sets.some(({ id, enough }) => id === picked && enough) ? picked : EVERYTHING.id;
+  const extras = sets.find(({ id }) => id === set)?.extras ?? [];
+  const on = (kind: MediaKind) => wanted[kind] && extras.includes(kind);
   const create = (event: FormEvent) => {
     event.preventDefault();
-    connection.create({ name: name.trim(), set });
+    connection.create({ name: name.trim(), set, picture: on('picture'), music: on('music') });
   };
   return (
     <main className="host">
@@ -37,6 +41,27 @@ export function Home({ at }: { at: 'screen' | 'host' }) {
               />
             </label>
             <PickSet sets={sets} chosen={set} onPick={setPicked} />
+            <fieldset>
+              <legend>Extra rounds</legend>
+              <div className="picks extras">
+                {MEDIA.map((kind) => (
+                  <label key={kind}>
+                    <input
+                      type="checkbox"
+                      role="switch"
+                      checked={on(kind)}
+                      aria-checked={on(kind)}
+                      disabled={!extras.includes(kind)}
+                      onChange={() => setWanted({ ...wanted, [kind]: !wanted[kind] })}
+                    />
+                    <span>
+                      {EXTRAS[kind].name}
+                      {!extras.includes(kind) && <small>{EXTRAS[kind].tooFew}</small>}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <button type="submit" className="main">
               New game
             </button>
@@ -70,6 +95,11 @@ export function Home({ at }: { at: 'screen' | 'host' }) {
     </main>
   );
 }
+
+const EXTRAS: Record<MediaKind, { name: string; tooFew: string }> = {
+  picture: { name: '🖼️ Picture round', tooFew: 'Too few pictures in this set' },
+  music: { name: '🎵 Music round', tooFew: 'Too few clips in this set' },
+};
 
 function PickSet({
   sets,

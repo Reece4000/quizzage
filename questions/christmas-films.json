@@ -422,5 +422,60 @@
     "for": "kids",
     "fact": "It comes from books by Richard Curtis, who made Love Actually too.",
     "source": "https://en.wikipedia.org/wiki/That_Christmas"
+  },
+  {
+    "id": "christmas-films-901",
+    "category": "christmas-films",
+    "difficulty": 2,
+    "question": "Which Christmas film made this man famous when he was ten?",
+    "picture": "culkin.webp",
+    "correct": "Home Alone",
+    "wrong": ["Elf", "The Santa Clause", "Jingle All the Way"],
+    "fact": "He is Macaulay Culkin, who was Kevin. The film came out in 1990.",
+    "source": "https://en.wikipedia.org/wiki/Macaulay_Culkin"
+  },
+  {
+    "id": "christmas-films-902",
+    "category": "christmas-films",
+    "difficulty": 3,
+    "question": "In which Christmas film does a boy stay at this New York hotel by himself?",
+    "picture": "plaza-hotel.webp",
+    "correct": "Home Alone 2",
+    "wrong": ["Miracle on 34th Street", "Scrooged", "Elf"],
+    "fact": "It is the Plaza Hotel, on the edge of Central Park.",
+    "source": "https://en.wikipedia.org/wiki/Plaza_Hotel"
+  },
+  {
+    "id": "christmas-films-903",
+    "category": "christmas-films",
+    "difficulty": 4,
+    "question": "Which film takes place in this Los Angeles tower on Christmas Eve?",
+    "picture": "fox-plaza.webp",
+    "correct": "Die Hard",
+    "wrong": ["Lethal Weapon", "Gremlins", "Batman Returns"],
+    "fact": "It is Fox Plaza, which plays the Nakatomi Plaza. It was still being built when they filmed there.",
+    "source": "https://en.wikipedia.org/wiki/Die_Hard"
+  },
+  {
+    "id": "christmas-films-904",
+    "category": "christmas-films",
+    "difficulty": 5,
+    "question": "Which American Christmas film was shot at this house in Cleveland, Ohio?",
+    "picture": "christmas-story-house.webp",
+    "correct": "A Christmas Story",
+    "wrong": ["Deck the Halls", "Christmas with the Kranks", "The Family Stone"],
+    "fact": "A fan of the film bought the house, and opened it as a museum in 2006.",
+    "source": "https://en.wikipedia.org/wiki/A_Christmas_Story_House"
+  },
+  {
+    "id": "christmas-films-905",
+    "category": "christmas-films",
+    "difficulty": 3,
+    "question": "In which film set at Christmas do thieves open a vault to this tune?",
+    "music": "ode-to-joy.mp3",
+    "correct": "Die Hard",
+    "wrong": ["Home Alone", "Lethal Weapon", "Batman Returns"],
+    "fact": "It is Ode to Joy, from Beethoven's Ninth Symphony.",
+    "source": "https://en.wikipedia.org/wiki/Die_Hard"
   }
 ]

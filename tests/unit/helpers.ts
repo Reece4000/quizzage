@@ -8,6 +8,7 @@ import {
   type RoundPlan,
   type Scoring,
   type Settings,
+  withMediaRounds,
 } from '../../game/settings.ts';
 import {
   type CreatedEvent,
@@ -15,6 +16,7 @@ import {
   type Game,
   type GameEvent,
   type Joker,
+  MEDIA,
   type Phase,
   type Question,
   questionKey,
@@ -73,6 +75,21 @@ export const hand = (fifty: number, double: number, thief: number, block: number
   block,
 });
 
+/** A bank with this many pictures and as many clips in it too, over all the difficulties. */
+export const bankWithMedia = (each = 15): BankQuestion[] => [
+  ...bank(),
+  ...bank(Math.ceil(each / 5), ['pictures'])
+    .slice(0, each)
+    .map((q) => ({ ...q, picture: `${q.id}-file.jpg`, credit: `Maker of ${q.id}, CC BY 4.0` })),
+  ...bank(Math.ceil(each / 5), ['clips'])
+    .slice(0, each)
+    .map((q) => ({ ...q, music: `${q.id}-file.mp3`, credit: `Maker of ${q.id}, CC BY 4.0` })),
+];
+
+/** The settings of a game with a picture round and a music round. */
+export const allRounds = (settings: Partial<Settings> = {}): Settings =>
+  withMediaRounds({ ...DEFAULT_SETTINGS, rounds: rounds(FLAT), ...settings }, MEDIA);
+
 export class Table {
   game: Game;
   at = 1_000_000;
@@ -86,7 +103,7 @@ export class Table {
       at: this.at,
       code: 'TEST',
       settings: all,
-      rounds: pickRounds(bank(), all, seeded(seed)),
+      rounds: pickRounds(bankWithMedia(), all, seeded(seed)),
     };
     this.log.push(created);
     this.game = createGame(created);

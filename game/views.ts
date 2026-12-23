@@ -4,7 +4,10 @@
 // - no word of who played which joker before the reveal, except to a team that is blocked. A team
 //   that knew it was being stolen from would get the question wrong on purpose;
 // - no right answer before the reveal, not even to the display that runs the game, as whoever
-//   started it there may be playing too.
+//   started it there may be playing too;
+// - no picture or clip to a phone or the remote, ever, and none to a display before its question
+//   opens. Its address is made up for the game and says nothing, and until the reveal neither does
+//   anything beside it: who made it can give away what it is.
 import { blockOn, canPlay, hasFifty, isTaken } from './jokers.ts';
 import { questionAt, secondsFor, waitedFor } from './engine.ts';
 import { standings } from './scoring.ts';
@@ -14,6 +17,8 @@ import {
   type Game,
   type Hand,
   type Joker,
+  type Media,
+  type MediaKind,
   type Phase,
   type Play,
   questionKey,
@@ -79,6 +84,13 @@ export interface OpenQuestion {
   choices: string[];
 }
 
+/** A picture or a clip, for the shared display to load. */
+export interface ShownMedia {
+  kind: MediaKind;
+  /** Its address on this server. See server/media.ts. */
+  src: string;
+}
+
 export interface ShownAnswer {
   team: TeamLabel;
   choice: number;
@@ -104,6 +116,7 @@ export type TeamStage =
       canPlay: boolean;
       targets: Record<'thief' | 'block', Target[]>;
     }
+  | { name: 'cue'; where: Where }
   | {
       name: 'answer';
       where: Where;
@@ -161,11 +174,16 @@ export type RoomStage =
   | { name: 'intro'; where: Where }
   | { name: 'countdown'; where: Where }
   | { name: 'joker'; where: Where }
-  | { name: 'answer'; where: Where; question: OpenQuestion }
+  /** The question opens as soon as the display says it has this. Without it, it only waits. */
+  | { name: 'cue'; where: Where; media: ShownMedia | null }
+  | { name: 'answer'; where: Where; question: OpenQuestion; media: ShownMedia | null }
   | {
       name: 'reveal';
       where: Where;
       question: OpenQuestion;
+      media: ShownMedia | null;
+      /** Who made the picture or the clip, if its licence wants that said. */
+      credit: string | null;
       correct: number;
       fact: string | null;
       plays: ShownPlay[];
@@ -235,6 +253,21 @@ function whereIs(game: Game, round: number, index = 0): Where {
 function openQuestion(game: Game, round: number, index: number): OpenQuestion {
   const { text, category, choices } = questionAt(game, round, index);
   return { q: questionKey(round, index), text, category, choices };
+}
+
+export const mediaAddress = (code: string, key: string) => `/media/${code}/${key}`;
+
+function shownMedia(game: Game, round: number, index: number): ShownMedia | null {
+  const { media } = questionAt(game, round, index);
+  return media ? { kind: media.kind, src: mediaAddress(game.code, media.key) } : null;
+}
+
+/** What a display may load from this address now: the question it belongs to has to be open. */
+export function openMedia(game: Game, key: string): Media | null {
+  const { phase } = game;
+  if (phase.name !== 'cue' && phase.name !== 'answer' && phase.name !== 'reveal') return null;
+  const { media } = questionAt(game, phase.round, phase.index);
+  return media?.key === key ? media : null;
 }
 
 const placeOf = (game: Game, team: Team) =>
@@ -308,6 +341,8 @@ function teamStage(game: Game, phase: Phase, team: Team): TeamStage {
         targets: { thief: targets('thief'), block: targets('block') },
       };
     }
+    case 'cue':
+      return { name: 'cue', where: whereIs(game, phase.round, phase.index) };
     case 'answer': {
       const { round, index, plays, answers } = phase;
       return {
@@ -383,7 +418,8 @@ function teamStage(game: Game, phase: Phase, team: Team): TeamStage {
   }
 }
 
-function roomStage(game: Game): RoomStage {
+/** `media`: whether this screen gets the picture or the clip, and whether it gets it early. */
+function roomStage(game: Game, media: 'early' | 'open' | 'never'): RoomStage {
   const { phase } = game;
   switch (phase.name) {
     case 'lobby':
@@ -396,19 +432,28 @@ function roomStage(game: Game): RoomStage {
       return { name: phase.name, where: whereIs(game, phase.round) };
     case 'joker':
       return { name: 'joker', where: whereIs(game, phase.round, phase.index) };
+    case 'cue':
+      return {
+        name: 'cue',
+        where: whereIs(game, phase.round, phase.index),
+        media: media === 'early' ? shownMedia(game, phase.round, phase.index) : null,
+      };
     case 'answer':
       return {
         name: 'answer',
         where: whereIs(game, phase.round, phase.index),
         question: openQuestion(game, phase.round, phase.index),
+        media: media === 'never' ? null : shownMedia(game, phase.round, phase.index),
       };
     case 'reveal': {
       const { round, index, plays, answers, results } = phase;
-      const { correct, fact } = questionAt(game, round, index);
+      const { correct, fact, media: made } = questionAt(game, round, index);
       return {
         name: 'reveal',
         where: whereIs(game, round, index),
         question: openQuestion(game, round, index),
+        media: media === 'never' ? null : shownMedia(game, round, index),
+        credit: made?.credit ?? null,
         correct,
         fact: fact ?? null,
         plays: shownPlays(game, plays).map((play) =>
@@ -469,26 +514,40 @@ const liveTeams = (game: Game, here: ReadonlySet<string>): LiveTeam[] =>
   });
 
 /** `here` holds the ids of the teams whose phones are connected now. */
-const roomView = (game: Game, joinUrl: string, here: ReadonlySet<string>): RoomView => ({
+const roomView = (
+  game: Game,
+  joinUrl: string,
+  here: ReadonlySet<string>,
+  media: Parameters<typeof roomStage>[1],
+): RoomView => ({
   code: game.code,
   name: game.name,
   set: game.set,
   joinUrl,
   step: game.step,
   clock: clockOf(game),
-  stage: roomStage(game),
+  stage: roomStage(game, media),
   teams: liveTeams(game, here),
 });
 
+/**
+ * `leads`: this is a display the room is looking at, so a question with a picture or a clip waits for
+ * it. Anyone with the code can open another to watch, and that one gets nothing early.
+ */
 export const screenView = (
   game: Game,
   joinUrl: string,
   here: ReadonlySet<string>,
   runs: boolean,
-): ScreenView => ({ role: 'screen', runs, ...roomView(game, joinUrl, here) });
+  leads = runs,
+): ScreenView => ({
+  role: 'screen',
+  runs,
+  ...roomView(game, joinUrl, here, leads ? 'early' : 'open'),
+});
 
 export const hostView = (
   game: Game,
   joinUrl: string,
   here: ReadonlySet<string>,
-): HostView => ({ role: 'host', ...roomView(game, joinUrl, here) });
+): HostView => ({ role: 'host', ...roomView(game, joinUrl, here, 'never') });

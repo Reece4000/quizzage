@@ -534,6 +534,32 @@
     }
   }
 
+  .on-answer .picture img {
+    animation: develop 0.35s ease-out both;
+  }
+
+  @keyframes develop {
+    from {
+      transform: scale(0.94);
+      opacity: 0.4;
+    }
+  }
+
+  .music i {
+    animation: dance calc(0.7s + 0.5s * abs(cos(var(--i) * 1.7))) calc(var(--i) * -0.23s) infinite
+      alternate ease-in-out;
+  }
+
+  @keyframes dance {
+    to {
+      transform: scaleY(0.25);
+    }
+  }
+
+  .cant-hear {
+    animation: breathe 1.6s infinite ease-in-out;
+  }
+
   /* A question lands word by word, and its answers fly in from the sides. */
 
   .screen .word {

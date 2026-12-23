@@ -393,5 +393,93 @@
     "for": "grandparents",
     "fact": "She read it in the library at Sandringham.",
     "source": "https://en.wikipedia.org/wiki/Royal_Christmas_Message"
+  },
+  {
+    "id": "christmas-traditions-901",
+    "category": "christmas-traditions",
+    "difficulty": 1,
+    "question": "Which animal is this?",
+    "picture": "reindeer.webp",
+    "correct": "A reindeer",
+    "wrong": ["A moose", "A fallow deer", "A mountain goat"],
+    "fact": "Reindeer are the only deer whose females grow antlers too.",
+    "source": "https://en.wikipedia.org/wiki/Reindeer"
+  },
+  {
+    "id": "christmas-traditions-902",
+    "category": "christmas-traditions",
+    "difficulty": 1,
+    "question": "Which prickly Christmas plant is this?",
+    "picture": "holly.webp",
+    "correct": "Holly",
+    "wrong": ["Ivy", "Mistletoe", "A thistle"],
+    "fact": "Only the female trees have berries.",
+    "source": "https://en.wikipedia.org/wiki/Ilex_aquifolium"
+  },
+  {
+    "id": "christmas-traditions-903",
+    "category": "christmas-traditions",
+    "difficulty": 2,
+    "question": "Which Christmas plant is this?",
+    "picture": "poinsettia.webp",
+    "correct": "A poinsettia",
+    "wrong": ["An amaryllis", "A cyclamen", "A Christmas cactus"],
+    "fact": "The red parts are leaves. The flowers are the little yellow dots in the middle.",
+    "source": "https://en.wikipedia.org/wiki/Poinsettia"
+  },
+  {
+    "id": "christmas-traditions-904",
+    "category": "christmas-traditions",
+    "difficulty": 3,
+    "question": "A Swedish town builds this straw goat every Advent. What do vandals often do to it?",
+    "picture": "gavle-goat.webp",
+    "correct": "Burn it down",
+    "wrong": ["Steal its horns", "Paint it pink", "Push it into the river"],
+    "fact": "The first one, in 1966, was burnt down on New Year's Eve.",
+    "source": "https://en.wikipedia.org/wiki/G%C3%A4vle_goat"
+  },
+  {
+    "id": "christmas-traditions-905",
+    "category": "christmas-traditions",
+    "difficulty": 3,
+    "question": "What makes this German Christmas decoration turn round?",
+    "picture": "christmas-pyramid.webp",
+    "correct": "The heat of its candles",
+    "wrong": ["Clockwork", "A music box", "A magnet"],
+    "fact": "It is a Christmas pyramid. Warm air rises from the candles and pushes the paddles on top.",
+    "source": "https://en.wikipedia.org/wiki/Christmas_pyramid"
+  },
+  {
+    "id": "christmas-traditions-906",
+    "category": "christmas-traditions",
+    "difficulty": 4,
+    "question": "This tree flowers in December. Which country calls it its Christmas tree?",
+    "picture": "pohutukawa.webp",
+    "correct": "New Zealand",
+    "wrong": ["South Africa", "Argentina", "Australia"],
+    "fact": "It is the pōhutukawa, and its red flowers are out in time for a summer Christmas.",
+    "source": "https://en.wikipedia.org/wiki/P%C5%8Dhutukawa"
+  },
+  {
+    "id": "christmas-traditions-907",
+    "category": "christmas-traditions",
+    "difficulty": 5,
+    "question": "Thomas Nast drew this Santa in 1881. Which symbol did he also make famous?",
+    "picture": "nast-santa.webp",
+    "correct": "The Republican elephant",
+    "wrong": ["The Michelin Man", "The dove of peace", "The Olympic rings"],
+    "fact": "He was a cartoonist, and the Santa we all picture today began with his drawings.",
+    "source": "https://en.wikipedia.org/wiki/Thomas_Nast"
+  },
+  {
+    "id": "christmas-traditions-908",
+    "category": "christmas-traditions",
+    "difficulty": 1,
+    "question": "When do people link arms and sing this?",
+    "music": "auld-lang-syne.mp3",
+    "correct": "At New Year",
+    "wrong": ["On Bonfire Night", "At Easter", "On Pancake Day"],
+    "fact": "It is Auld Lang Syne, and Robert Burns wrote it down.",
+    "source": "https://en.wikipedia.org/wiki/Auld_Lang_Syne"
   }
 ]

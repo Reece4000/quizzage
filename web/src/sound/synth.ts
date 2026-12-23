@@ -36,6 +36,16 @@ function hallOf(ctx: BaseAudioContext): AudioBuffer {
   return buffer;
 }
 
+/** Takes the boom out: everything the game plays goes through this, and low notes come out softer. */
+export function lighten(ctx: BaseAudioContext, out: AudioNode): AudioNode {
+  const shelf = ctx.createBiquadFilter();
+  shelf.type = 'lowshelf';
+  shelf.frequency.value = 220;
+  shelf.gain.value = -10;
+  shelf.connect(out);
+  return shelf;
+}
+
 export function deskFor(ctx: BaseAudioContext, out: AudioNode): Desk {
   // Many teams can tap at once. This keeps a pile of sounds from turning into a crackle.
   const limiter = ctx.createDynamicsCompressor();

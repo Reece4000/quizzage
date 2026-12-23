@@ -881,5 +881,82 @@
     "wrong": ["Egyptian", "Latin", "Arabic"],
     "fact": "She learned Egyptian as well, which nobody else in her family is known to have done.",
     "source": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "id": "history-901",
+    "category": "history",
+    "difficulty": 2,
+    "question": "Who is on this stamp, the first in the world?",
+    "picture": "penny-black.webp",
+    "correct": "Queen Victoria",
+    "wrong": ["Queen Anne", "Queen Mary", "Florence Nightingale"],
+    "fact": "It is the Penny Black, from 1840.",
+    "source": "https://en.wikipedia.org/wiki/Penny_Black"
+  },
+  {
+    "id": "history-902",
+    "category": "history",
+    "difficulty": 2,
+    "question": "In which country was this army of clay soldiers found?",
+    "picture": "terracotta-army.webp",
+    "correct": "China",
+    "wrong": ["Mongolia", "India", "Vietnam"],
+    "fact": "Farmers who were digging a well found it in 1974.",
+    "source": "https://en.wikipedia.org/wiki/Terracotta_Army"
+  },
+  {
+    "id": "history-903",
+    "category": "history",
+    "difficulty": 3,
+    "question": "What did the Germans use this machine for in the war?",
+    "picture": "enigma.webp",
+    "correct": "Writing in secret code",
+    "wrong": ["Forging banknotes", "Listening for aeroplanes", "Working out wages"],
+    "fact": "It is an Enigma machine. Bletchley Park read many of its messages.",
+    "source": "https://en.wikipedia.org/wiki/Enigma_machine"
+  },
+  {
+    "id": "history-904",
+    "category": "history",
+    "difficulty": 3,
+    "question": "Who painted this?",
+    "picture": "the-scream.webp",
+    "correct": "Edvard Munch",
+    "wrong": ["Vincent van Gogh", "Salvador Dalí", "Gustav Klimt"],
+    "fact": "It is The Scream, from 1893. He painted it more than once.",
+    "source": "https://en.wikipedia.org/wiki/The_Scream"
+  },
+  {
+    "id": "history-905",
+    "category": "history",
+    "difficulty": 4,
+    "question": "This is a copy of a helmet from the ship burial at Sutton Hoo. Which county is that in?",
+    "picture": "sutton-hoo.webp",
+    "correct": "Suffolk",
+    "wrong": ["Kent", "Northumberland", "Lincolnshire"],
+    "fact": "The real one was found in 1939, in hundreds of pieces.",
+    "source": "https://en.wikipedia.org/wiki/Sutton_Hoo"
+  },
+  {
+    "id": "history-906",
+    "category": "history",
+    "difficulty": 5,
+    "question": "These chess pieces were found on the Isle of Lewis. What are most of them made of?",
+    "picture": "lewis-chessmen.webp",
+    "correct": "Walrus ivory",
+    "wrong": ["Reindeer antler", "Boxwood", "Marble"],
+    "fact": "They are from the 12th century, and were probably carved in Norway.",
+    "source": "https://en.wikipedia.org/wiki/Lewis_chessmen"
+  },
+  {
+    "id": "history-907",
+    "category": "history",
+    "difficulty": 2,
+    "question": "You often heard this at home in the 1990s. What were you waiting for?",
+    "music": "dial-up.mp3",
+    "correct": "The internet",
+    "wrong": ["The television to warm up", "A video to rewind", "A taxi"],
+    "fact": "It is a modem, calling another computer over the telephone.",
+    "source": "https://en.wikipedia.org/wiki/Dial-up_Internet_access"
   }
 ]

@@ -708,5 +708,160 @@
     "for": "kids",
     "fact": "He was drawn as a cross between a bison and a manatee.",
     "source": "https://en.wikipedia.org/wiki/Appa_(Avatar:_The_Last_Airbender)"
+  },
+  {
+    "id": "screen-and-radio-901",
+    "category": "screen-and-radio",
+    "difficulty": 1,
+    "question": "Which film turned a car like this into a time machine?",
+    "picture": "delorean.webp",
+    "correct": "Back to the Future",
+    "wrong": ["Ghostbusters", "The Terminator", "E.T."],
+    "fact": "It is a DeLorean, and it was built near Belfast.",
+    "source": "https://en.wikipedia.org/wiki/DMC_DeLorean"
+  },
+  {
+    "id": "screen-and-radio-902",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "Which train crosses this bridge in the Harry Potter films?",
+    "picture": "glenfinnan.webp",
+    "correct": "The Hogwarts Express",
+    "wrong": ["The Orient Express", "The Polar Express", "The Flying Scotsman"],
+    "fact": "It is the Glenfinnan Viaduct, in the Scottish Highlands.",
+    "source": "https://en.wikipedia.org/wiki/Glenfinnan_Viaduct"
+  },
+  {
+    "id": "screen-and-radio-903",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "Who lives in this village in the films?",
+    "picture": "hobbiton.webp",
+    "correct": "Hobbits",
+    "wrong": ["Ewoks", "Munchkins", "Oompa-Loompas"],
+    "fact": "It is Hobbiton, built on a sheep farm in New Zealand.",
+    "source": "https://en.wikipedia.org/wiki/Hobbiton_Movie_Set"
+  },
+  {
+    "id": "screen-and-radio-904",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "Which television series was filmed at this house?",
+    "picture": "highclere.webp",
+    "correct": "Downton Abbey",
+    "wrong": ["Brideshead Revisited", "Upstairs, Downstairs", "To the Manor Born"],
+    "fact": "It is Highclere Castle, in Hampshire.",
+    "source": "https://en.wikipedia.org/wiki/Highclere_Castle"
+  },
+  {
+    "id": "screen-and-radio-905",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "Which 1960s television series was filmed in this Welsh village?",
+    "picture": "portmeirion.webp",
+    "correct": "The Prisoner",
+    "wrong": ["Z-Cars", "Thunderbirds", "The Forsyte Saga"],
+    "fact": "It is Portmeirion. A giant white balloon chased anyone who tried to get away.",
+    "source": "https://en.wikipedia.org/wiki/Portmeirion"
+  },
+  {
+    "id": "screen-and-radio-906",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "This castle was part of Hogwarts in the first Harry Potter films. What is it called?",
+    "picture": "alnwick.webp",
+    "correct": "Alnwick Castle",
+    "wrong": ["Bamburgh Castle", "Warwick Castle", "Leeds Castle"],
+    "fact": "It is in Northumberland, and the Percy family has lived there for 700 years.",
+    "source": "https://en.wikipedia.org/wiki/Alnwick_Castle"
+  },
+  {
+    "id": "screen-and-radio-907",
+    "category": "screen-and-radio",
+    "difficulty": 5,
+    "question": "Luke Skywalker was hiding on this island in Star Wars. Which country is it in?",
+    "picture": "skellig.webp",
+    "correct": "Ireland",
+    "wrong": ["Norway", "Iceland", "Scotland"],
+    "fact": "It is Skellig Michael. Monks lived on it for hundreds of years.",
+    "source": "https://en.wikipedia.org/wiki/Skellig_Michael"
+  },
+  {
+    "id": "screen-and-radio-908",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "Which film about space begins with this music?",
+    "music": "sunrise.mp3",
+    "correct": "2001: A Space Odyssey",
+    "wrong": ["Star Wars", "Alien", "Apollo 13"],
+    "fact": "It is Also sprach Zarathustra, by Richard Strauss.",
+    "source": "https://en.wikipedia.org/wiki/Also_sprach_Zarathustra"
+  },
+  {
+    "id": "screen-and-radio-909",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "for": "grandparents",
+    "question": "Which masked cowboy rode to this on television?",
+    "music": "william-tell.mp3",
+    "correct": "The Lone Ranger",
+    "wrong": ["Zorro", "The Milky Bar Kid", "Roy Rogers"],
+    "fact": "It is the end of Rossini's William Tell Overture.",
+    "source": "https://en.wikipedia.org/wiki/William_Tell_Overture"
+  },
+  {
+    "id": "screen-and-radio-910",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "Which cartoon enemies won an Oscar for a fight over a piano and this music?",
+    "music": "rhapsody.mp3",
+    "correct": "Tom and Jerry",
+    "wrong": ["Sylvester and Tweety", "Itchy and Scratchy", "Danger Mouse and Penfold"],
+    "fact": "It is Liszt's Hungarian Rhapsody No. 2, in The Cat Concerto of 1947.",
+    "source": "https://en.wikipedia.org/wiki/The_Cat_Concerto"
+  },
+  {
+    "id": "screen-and-radio-911",
+    "category": "screen-and-radio",
+    "difficulty": 2,
+    "question": "Which television comedy began with this march, and a giant foot?",
+    "music": "liberty-bell.mp3",
+    "correct": "Monty Python's Flying Circus",
+    "wrong": ["Dad's Army", "The Goodies", "Fawlty Towers"],
+    "fact": "It is The Liberty Bell, by John Philip Sousa, from 1893.",
+    "source": "https://en.wikipedia.org/wiki/The_Liberty_Bell_(march)"
+  },
+  {
+    "id": "screen-and-radio-912",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "In which war film do helicopters attack to this music?",
+    "music": "valkyries.mp3",
+    "correct": "Apocalypse Now",
+    "wrong": ["Platoon", "Where Eagles Dare", "The Deer Hunter"],
+    "fact": "It is Wagner's Ride of the Valkyries.",
+    "source": "https://en.wikipedia.org/wiki/Ride_of_the_Valkyries"
+  },
+  {
+    "id": "screen-and-radio-913",
+    "category": "screen-and-radio",
+    "difficulty": 3,
+    "question": "Which 1973 film with Paul Newman and Robert Redford made this old tune a hit again?",
+    "music": "entertainer.mp3",
+    "correct": "The Sting",
+    "wrong": ["Butch Cassidy", "Cabaret", "Chinatown"],
+    "fact": "It is The Entertainer, by Scott Joplin, from 1902.",
+    "source": "https://en.wikipedia.org/wiki/The_Entertainer_(rag)"
+  },
+  {
+    "id": "screen-and-radio-914",
+    "category": "screen-and-radio",
+    "difficulty": 4,
+    "question": "Which Disney film begins with this piece by Bach?",
+    "music": "toccata.mp3",
+    "correct": "Fantasia",
+    "wrong": ["Dumbo", "Bambi", "Sleeping Beauty"],
+    "fact": "It is the Toccata and Fugue in D minor. The film has it played by an orchestra.",
+    "source": "https://en.wikipedia.org/wiki/Fantasia_(1940_film)"
   }
 ]
