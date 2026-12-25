@@ -7,44 +7,43 @@ import type { AnswerOutcome, JokerOutcome } from '../game/types.ts';
 import { parseMessage } from './messages.ts';
 import { clock, type Room, type Seat, send } from './room.ts';
 import { hashOf, NoSuchSet, type Rooms } from './rooms.ts';
+import { Tries } from './tries.ts';
 
 /** More than any person taps. Past it a connection is cut off. */
 const MAX_MESSAGES_PER_SECOND = 40;
 const MAX_WRONG_KEYS = 10;
-const WRONG_KEYS_FORGOTTEN_MS = 60_000;
 /** A connection that hasn't said who it is by now isn't one of ours. */
 const SAY_HELLO_WITHIN_MS = 10_000;
 
 /** Guessing the quiz master's key gets nowhere: a few tries a minute from one address. */
 export class KeyCheck {
   readonly #hash: Buffer;
-  readonly #wrong = new Map<string, number>();
+  readonly #wrong = new Tries(MAX_WRONG_KEYS);
 
   constructor(key: string) {
     this.#hash = Buffer.from(hashOf(key));
   }
 
   try(key: string, address: string): 'ok' | 'wrong-key' | 'too-many-tries' {
-    const wrong = this.#wrong.get(address) ?? 0;
-    if (wrong >= MAX_WRONG_KEYS) return 'too-many-tries';
+    if (this.#wrong.spent(address)) return 'too-many-tries';
     if (timingSafeEqual(this.#hash, Buffer.from(hashOf(key)))) return 'ok';
-    this.#wrong.set(address, wrong + 1);
-    if (wrong === 0) {
-      setTimeout(() => this.#wrong.delete(address), WRONG_KEYS_FORGOTTEN_MS).unref();
-    }
+    this.#wrong.count(address);
     return 'wrong-key';
   }
 }
 
-export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: KeyCheck): void {
+/** Who may run games: whoever has the key, or, with Google sign-in, whoever is signed in. */
+export type Entry = { keys: KeyCheck } | { signedIn: boolean };
+
+export function serve(socket: WebSocket, address: string, rooms: Rooms, entry: Entry): void {
   let room: Room | undefined;
   let seat: Seat | undefined;
   /** The hash of the secret of a phone that has said hello and has still to join. */
   let waiting: string | undefined;
-  /** Where someone with the key sits down in a game they start. */
+  /** Where the quiz master sits down in a game they start. */
   let asks: Seat = { role: 'host' };
   let leave = () => {};
-  let hasKey = false;
+  let mayRun = false;
   let greeted = false;
   let second = 0;
   let count = 0;
@@ -61,13 +60,21 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
     leave = into.add(socket, as);
   };
 
+  /** With Google sign-in a key is worth nothing, whoever sends one. */
+  const check = (key: string | undefined): 'ok' | Refusal => {
+    if ('signedIn' in entry) return entry.signedIn ? 'ok' : 'sign-in';
+    return key === undefined ? 'sign-in' : entry.keys.try(key, address);
+  };
+
   const hello = async (m: Extract<ClientMessage, { t: 'hello' }>) => {
     if (greeted) return;
     greeted = true;
-    if (m.role !== 'team' && m.key !== undefined) {
-      const verdict = keys.try(m.key, address);
-      if (verdict !== 'ok') return refuse(verdict);
-      hasKey = true;
+    if (m.role !== 'team') {
+      const verdict = check(m.key);
+      mayRun = verdict === 'ok';
+      // Anyone may watch a game on a display. A wrong password still gets to hear that it's wrong.
+      const watches = verdict === 'sign-in' && m.role === 'screen' && m.code !== undefined;
+      if (verdict !== 'ok' && !watches) return refuse(verdict);
       if (m.role === 'screen') asks = { role: 'screen', runs: true };
       if (m.code === undefined) {
         return send(socket, { t: 'home', games: await rooms.open(), sets: rooms.sets() });
@@ -77,8 +84,9 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
     // It may have hung up while the game was being picked up.
     if (socket.readyState !== socket.OPEN) return;
     if (!found) return refuse('no-game');
-    if (m.role === 'host') return enter(found, { role: 'host' });
-    if (m.role === 'screen') return enter(found, { role: 'screen', runs: hasKey });
+    if (m.role !== 'team') {
+      return enter(found, m.role === 'host' ? { role: 'host' } : { role: 'screen', runs: mayRun });
+    }
     const tokenHash = hashOf(m.token);
     const team = found.game.teams.find((t) => t.tokenHash === tokenHash);
     if (team) return enter(found, { role: 'team', team: team.id });
@@ -131,15 +139,15 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
       case 'join':
         return join(m);
       case 'create':
-        return hasKey ? create(asks, m) : undefined;
+        return mayRun ? create(asks, m) : undefined;
       case 'next':
-        if (hasKey && room) room.apply({ type: 'next', step: m.step });
+        if (mayRun && room) room.apply({ type: 'next', step: m.step });
         return undefined;
       case 'pause':
-        if (hasKey && room) room.apply({ type: m.on ? 'paused' : 'unpaused' });
+        if (mayRun && room) room.apply({ type: m.on ? 'paused' : 'unpaused' });
         return undefined;
       case 'remove':
-        if (hasKey && room) room.apply({ type: 'removed', team: m.team });
+        if (mayRun && room) room.apply({ type: 'removed', team: m.team });
         return undefined;
       case 'answer': {
         if (!room || seat?.role !== 'team') return undefined;
@@ -187,7 +195,7 @@ export function serve(socket: WebSocket, address: string, rooms: Rooms, keys: Ke
     }
   });
   const silent = setTimeout(() => {
-    if (!room && !hasKey) socket.close(4002, 'no hello');
+    if (!room && !mayRun) socket.close(4002, 'no hello');
   }, SAY_HELLO_WITHIN_MS);
   socket.on('close', () => {
     clearTimeout(silent);
