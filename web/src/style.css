@@ -115,6 +115,25 @@ button:active:not(:disabled) {
   opacity: 0.5;
 }
 
+/* White, with its logo in its own colours, as Google asks. */
+.google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 4rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: left;
+  background: #fff;
+  color: #1f1f1f;
+}
+
+.google svg {
+  flex: none;
+  width: 1.7rem;
+}
+
 .quiet {
   background: transparent;
   border: 2px solid var(--moss);
@@ -391,6 +410,11 @@ button:active:not(:disabled) {
 
 .arrivals .set {
   font-size: 1.6rem;
+}
+
+/* An email address is one long word. */
+.join [role='alert'] {
+  overflow-wrap: anywhere;
 }
 
 .join header {

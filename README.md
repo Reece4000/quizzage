@@ -6,7 +6,7 @@ A Christmas quiz for a room of family or colleagues. The big screen runs the gam
 
 ## Play it
 
-1. On the laptop or TV that everyone can see, open quizzage and press **Run a quiz**. Sign in with your password. Only you need one.
+1. On the laptop or TV that everyone can see, open quizzage and press **Run a quiz**. Sign in, with your password or with Google. Only you need to.
 2. Give the quiz a name, or keep the one it made up. Choose what the questions are about: everything, or a set such as Christmas, or Film and TV. Then press **New game**.
 3. Teams scan the code, see the name of the quiz, type a name of their own and say how many they are.
 4. Press the **space bar** to start. From there the game runs itself.
@@ -75,6 +75,22 @@ Phones can then be on any network, so scanning the code is all it takes to join.
 - **If it's behind a proxy**, set `QUIZZAGE_PROXIES`, so that a stranger guessing passwords can't lock you out.
 - **Before you update it**, look at `/status`. `{"inUse":0}` means that nobody is playing.
 
+### Sign in with Google
+
+Instead of a password, the quiz master can sign in with Google. Only the accounts you list get in, and teams still need nothing but the code.
+
+1. In the [Google Cloud console](https://console.cloud.google.com/auth/overview), set up the consent screen: any name, and **External** as the audience. It can stay in **Testing**. Quizzage asks Google only for an email address, and for that nobody has to be on Google's list of test users.
+2. Under **Clients**, create one of the type **Web application**. Its authorised redirect URI is your address with `/auth/callback` behind it, such as `https://quiz.example/auth/callback`.
+3. Start quizzage with these, and with `QUIZZAGE_URL`:
+   - **`QUIZZAGE_GOOGLE_CLIENT_ID`** and **`QUIZZAGE_GOOGLE_CLIENT_SECRET`** are what Google gave you.
+   - **`QUIZZAGE_GOOGLE_EMAILS`** is who may run a quiz, such as `you@example.com, someone.else@example.com`.
+
+The password then no longer works, and `/host` and `/sounds` ask for Google too. If something is missing, or nobody is on the list, quizzage says so and doesn't start.
+
+You stay signed in until you haven't used it for 30 days, or for 180 days at most, also when the server restarts. **Sign out** is under the list of games. To sign everyone out, make a new client secret. Taking an address off the list and restarting shuts out that account.
+
+To try it on your own computer, make a second client for `http://localhost:2512/auth/callback`, and set `QUIZZAGE_URL=http://localhost:2512`.
+
 ## Run it on your own computer
 
 You need [Node](https://nodejs.org) 24.2 or newer, and everyone on the same Wi-Fi.
@@ -111,5 +127,5 @@ To change things:
 The browser tests need `npx playwright install chromium webkit` once.
 
 - `game/` holds the rules, with no I/O: a game and an event go in, a game comes out. `views.ts` decides what each screen is told, so it's where secrets are kept.
-- `server/` holds the one true state. It stamps each event with a number and the time, writes it to `data/games/CODE.jsonl`, and only then tells anyone. `keep.ts` can copy that log to a second folder, so another server can carry on with the game.
+- `server/` holds the one true state. It stamps each event with a number and the time, writes it to `data/games/CODE.jsonl`, and only then tells anyone. `keep.ts` can copy that log to a second folder, so another server can carry on with the game. `sign-in.ts` is Google sign-in. `tests/google.ts` is a pretend Google to test it with.
 - `web/` is the phone, the big screen and the remote. `web/src/moments.ts` is the one place on the big screen that hears each moment of a game, for sounds and movement. The game's own sounds are made in `web/src/sound/`, with no files to load, and `web/src/beats.ts` keeps them in step with the pictures.

@@ -8,17 +8,19 @@ import { WebSocketServer } from 'ws';
 import { CODE_LETTERS } from '../game/protocol.ts';
 import { type Config, networkAddresses } from './config.ts';
 import { KeyCheck, serve } from './connection.ts';
-import { type Handler, serveFiles } from './files.ts';
+import { type Handler, pathOf, serveFiles } from './files.ts';
 import { Keeper } from './keep.ts';
 import { isMedia, serveMedia } from './media.ts';
 import { clock, send } from './room.ts';
 import { Rooms } from './rooms.ts';
+import { GoogleSignIn, isForQuizMaster, sendStatus } from './sign-in.ts';
 
 export interface Running {
   port: number;
   /** Where phones can reach it, as the QR code says. */
   url: string;
-  hostKey: string;
+  /** Undefined where the quiz master signs in with Google. */
+  hostKey: string | undefined;
   close: () => Promise<void>;
 }
 
@@ -56,7 +58,7 @@ export async function startServer(config: Config): Promise<Running> {
     const vite = await createVite({
       server: { middlewareMode: true, hmr: { server: http }, allowedHosts: true },
     });
-    handler = vite.middlewares;
+    handler = (request, response) => vite.middlewares(request, response);
     closeDev = () => vite.close();
   } else {
     handler = serveFiles(config.pagesDir);
@@ -68,8 +70,10 @@ export async function startServer(config: Config): Promise<Running> {
   let port = config.port;
   // Looked up each time it's needed, as a laptop may change networks while this runs.
   const url = () => config.publicUrl ?? `http://${networkAddresses()[0] ?? 'localhost'}:${port}`;
-  const hostKey = config.hostKey ?? keptKey(config.dataDir);
-  const keys = new KeyCheck(hostKey);
+  const google = config.google && new GoogleSignIn(config.google, url());
+  // With Google there is no key at all, or it would be a second way in.
+  const hostKey = google ? undefined : (config.hostKey ?? keptKey(config.dataDir));
+  const keys = hostKey === undefined ? undefined : new KeyCheck(hostKey);
   const house = {
     joinUrl: (code: string) => `${url()}/${code}`,
     changed: (code: string) => keeper?.changed(`${code}.jsonl`),
@@ -78,10 +82,19 @@ export async function startServer(config: Config): Promise<Running> {
 
   http.on('request', (request, response) => {
     if (isMedia(request.url)) return serveMedia(request, response, rooms, config.questionsDir);
-    if (request.url !== '/status') return handler(request, response);
-    // For whoever wants to update the server: not in the middle of a game.
-    response.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
-    return response.end(JSON.stringify({ inUse: rooms.inUse() }));
+    if (request.url === '/status') {
+      // For whoever wants to update the server: not in the middle of a game.
+      response.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+      return response.end(JSON.stringify({ inUse: rooms.inUse() }));
+    }
+    if (!google) {
+      if (pathOf(request) !== '/auth/status') return handler(request, response);
+      return sendStatus(response, { google: null, signedIn: false, problem: null });
+    }
+    if (google.handle(request, response, callerOf(request, config.proxies))) return undefined;
+    const locked = isForQuizMaster(pathOf(request)) && !google.isSignedIn(request);
+    // The page itself then asks them to sign in.
+    return handler(request, response, locked ? 401 : 200);
   });
 
   await new Promise<void>((resolve, reject) => {
@@ -96,8 +109,9 @@ export async function startServer(config: Config): Promise<Running> {
       if (!config.dev) socket.destroy();
       return;
     }
+    const entry = keys ? { keys } : { signedIn: google?.mayRun(request) ?? false };
     sockets.handleUpgrade(request, socket, head, (ws) => {
-      serve(ws, callerOf(request, config.proxies), rooms, keys);
+      serve(ws, callerOf(request, config.proxies), rooms, entry);
       const opened = clock();
       let alive = true;
       ws.on('pong', () => (alive = true));

@@ -25,8 +25,13 @@ export class TestClient<V extends View = View> {
     });
   }
 
-  static async open<V extends View>(url: string, hello: ClientMessage): Promise<TestClient<V>> {
-    const client = new TestClient<V>(new WebSocket(`${url.replace('http', 'ws')}/ws`));
+  /** `headers`: what a browser sends by itself, such as its cookies. */
+  static async open<V extends View>(
+    url: string,
+    hello: ClientMessage,
+    headers: Record<string, string> = {},
+  ): Promise<TestClient<V>> {
+    const client = new TestClient<V>(new WebSocket(`${url.replace('http', 'ws')}/ws`, { headers }));
     await once(client.socket, 'open');
     client.send(hello);
     return client;
