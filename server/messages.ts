@@ -64,12 +64,8 @@ export function parseMessage(data: string): ClientMessage | undefined {
 function parseHello(m: Record<string, unknown>): ClientMessage | undefined {
   const code = typeof m.code === 'string' && CODE.test(m.code) ? m.code : undefined;
   const key = isText(m.key, 200) ? m.key : undefined;
-  if (m.role === 'host') {
-    return key ? { t: 'hello', role: 'host', key, ...(code && { code }) } : undefined;
-  }
-  if (m.role === 'screen') {
-    if (!key && !code) return undefined;
-    return { t: 'hello', role: 'screen', ...(key && { key }), ...(code && { code }) };
+  if (m.role === 'host' || m.role === 'screen') {
+    return { t: 'hello', role: m.role, ...(key && { key }), ...(code && { code }) };
   }
   if (!code) return undefined;
   if (m.role === 'team' && typeof m.token === 'string' && /^[\w-]{20,64}$/.test(m.token)) {

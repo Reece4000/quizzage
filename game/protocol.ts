@@ -9,11 +9,11 @@ export type ClientMessage =
   /** Always first on a connection. A phone makes up its own secret, so that joining twice by
    * accident, on a bad connection, is still one team. */
   | { t: 'hello'; role: 'team'; code: string; token: string }
-  /** The shared display. With the key it runs the game, without it it watches. */
-  | { t: 'hello'; role: 'screen'; key?: string; code?: string }
-  | { t: 'hello'; role: 'host'; key: string; code?: string }
+  /** The shared display and the remote. With the key, or signed in with Google, they run the game.
+   * Without, a display may watch one. */
+  | { t: 'hello'; role: 'screen' | 'host'; key?: string; code?: string }
   | { t: 'join'; name: string; people: number }
-  /** These four are for whoever holds the key. */
+  /** These four are for the quiz master. */
   | { t: 'next'; step: number }
   | { t: 'pause'; on: boolean }
   | { t: 'remove'; team: string }
@@ -54,11 +54,33 @@ export interface OpenGame {
 
 export type Refusal =
   | 'no-game'
+  /** Only the quiz master may do this, and nobody is signed in. */
+  | 'sign-in'
   | 'wrong-key'
   | 'too-many-tries'
   | 'removed'
   /** Nothing has happened for hours, and a page left open shouldn't keep the server up. */
   | 'asleep';
+
+/** What went wrong the last time someone tried to sign in with Google. */
+export type SignInProblem =
+  | 'not-allowed'
+  /** Google doesn't know for sure that the address is theirs. */
+  | 'unverified'
+  | 'cancelled'
+  /** It took too long, or it didn't start in this browser. */
+  | 'expired'
+  | 'too-many-tries'
+  | 'failed';
+
+/** What /auth/status says, which is not over the WebSocket: how the quiz master signs in here. */
+export interface SignInStatus {
+  /** Where to go to sign in with Google. Null where it's the password that counts. */
+  google: string | null;
+  signedIn: boolean;
+  /** Told once. */
+  problem: { why: SignInProblem; email?: string } | null;
+}
 
 export type ServerMessage =
   | { t: 'view'; now: number; seq: number; view: View }

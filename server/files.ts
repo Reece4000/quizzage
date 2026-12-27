@@ -21,7 +21,11 @@ interface File {
   cache: string;
 }
 
-export type Handler = (request: IncomingMessage, response: ServerResponse) => void;
+/** `status`: what to send the app's page with, when it will only ask to sign in. */
+export type Handler = (request: IncomingMessage, response: ServerResponse, status?: number) => void;
+
+/** Without the query. Whatever a stranger sends, this never throws, and `new URL` does. */
+export const pathOf = (request: IncomingMessage) => (request.url ?? '/').split('?')[0] ?? '/';
 
 export function serveFiles(dir: string): Handler {
   const files = new Map<string, File>();
@@ -41,8 +45,8 @@ export function serveFiles(dir: string): Handler {
   const page = files.get('/index.html');
   if (!page) throw new Error(`${dir} has no index.html`);
 
-  return (request, response) => {
-    const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+  return (request, response, status = 200) => {
+    const pathname = pathOf(request);
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       response.writeHead(405).end();
       return;
@@ -55,7 +59,7 @@ export function serveFiles(dir: string): Handler {
     }
     const zip = /\bgzip\b/.test(String(request.headers['accept-encoding'] ?? ''));
     const body = zip ? file.zipped : file.body;
-    response.writeHead(200, {
+    response.writeHead(file === page ? status : 200, {
       'content-type': file.type,
       'content-length': body.length,
       'cache-control': file.cache,
