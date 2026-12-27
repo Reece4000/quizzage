@@ -9,12 +9,11 @@ import { renderReview } from './make-review.mjs';
 
 const CHECKER = join(import.meta.dirname, 'check-questions.mjs');
 
-// A small bank with nothing wrong with it: one category, 5 questions at each difficulty.
+// A small bank with nothing wrong with it: one category of 25 questions.
 const goodList = (category = 'places') =>
   Array.from({ length: 25 }, (_, i) => ({
     id: `${category}-${String(i + 1).padStart(3, '0')}`,
     category,
-    difficulty: Math.floor(i / 5) + 1,
     question: `What is ${category} question ${i + 1}?`,
     correct: 'Right',
     wrong: ['Wrong one', 'Wrong two', 'Wrong three'],
@@ -44,13 +43,6 @@ test('fact and source can be left out', () => {
   assert.deepEqual(problemsIn(list), []);
 });
 
-test('a question can be marked for the kids or for the grandparents', () => {
-  const list = goodList();
-  list[6].for = 'kids';
-  list[7].for = 'grandparents';
-  assert.deepEqual(problemsIn(list), []);
-});
-
 test('lengths right at the limit are fine', () => {
   const list = goodList();
   list[6].question = 'é'.repeat(RULES.maxQuestion);
@@ -76,23 +68,24 @@ broken('a question that is too long', (q) => (q.question = 'a'.repeat(RULES.maxQ
 broken('an answer that is too long', (q) => (q.wrong[0] = 'a'.repeat(RULES.maxAnswer + 1)), /is 31 characters/);
 broken('a fact that is too long', (q) => (q.fact = 'a'.repeat(RULES.maxFact + 1)), /the fact is 141 characters/);
 broken('an empty fact', (q) => (q.fact = ''), /the fact is missing or empty/);
-broken('an age there is no mark for', (q) => (q.for = 'teenagers'), /"for" must be "kids" or "grandparents"/);
-broken('an age left empty', (q) => (q.for = ''), /"for" must be "kids" or "grandparents"/);
+broken('a level, which questions no longer have', (q) => (q.difficulty = 3), /"difficulty" is not a field/);
+broken('an age, which questions no longer have', (q) => (q.for = 'kids'), /"for" is not a field/);
 broken('a source that is not an address', (q) => (q.source = 'Wikipedia'), /the source must be a web address/);
 
-// One more at the same difficulty, as a question about a picture isn't counted there.
-const spare = (q, list) => list.push({ ...q, id: 'places-026', question: 'What is a spare question?' });
-broken('a file that isn’t a picture', (q, list) => (spare(q, list), q.picture = 'robin.svg'), /"picture" must be the name of a file/);
-broken('a file somewhere else', (q, list) => (spare(q, list), q.picture = '../robin.jpg'), /"picture" must be the name of a file/);
-broken('a picture for music', (q, list) => (spare(q, list), q.music = 'robin.jpg'), /"music" must be the name of a file/);
+broken('a file that isn’t a picture', (q) => (q.picture = 'robin.svg'), /"picture" must be the name of a file/);
+broken('a file somewhere else', (q) => (q.picture = '../robin.jpg'), /"picture" must be the name of a file/);
+broken('a picture for music', (q) => (q.music = 'robin.jpg'), /"music" must be the name of a file/);
 
-test('a question about a picture or a clip is extra: it makes up for no ordinary one', () => {
-  const list = goodList();
+test('a category needs enough, and a question about a picture or a clip does not count', () => {
+  const list = goodList().slice(0, RULES.atLeast);
+  assert.deepEqual(problemsIn(list), []);
   const more = { ...list[6], id: 'places-026', question: 'What is this?', picture: 'tower.jpg' };
   assert.deepEqual(problemsIn([...list, more]), []);
   list[6].music = 'tune.mp3';
-  assert.deepEqual(problemsIn([...list, more]), ['places.json: 4 at difficulty 2; it needs at least 5.']);
-  assert.match(problemsIn([...list, { ...more, music: 'tune.mp3' }])[0], /a picture or music, not both/);
+  assert.deepEqual(problemsIn([...list, more]), [
+    'places.json: 9 without a picture or a clip; it needs at least 10.',
+  ]);
+  assert.match(problemsIn([...goodList(), { ...more, music: 'tune.mp3' }])[0], /a picture or music, not both/);
 });
 
 test('the same words can be asked of another picture, and not twice of one', () => {
@@ -154,22 +147,6 @@ test('catches a question repeated in another category', () => {
   assert.match(problems[0], /history-001: this repeats the question in places-007/);
 });
 
-for (const difficulty of [0, 6, 2.5, '2', undefined]) {
-  test(`catches a difficulty of ${JSON.stringify(difficulty)}`, () => {
-    const list = goodList();
-    list[6].difficulty = difficulty;
-    const problems = problemsIn(list);
-    assert.match(problems[0], /places-007: the difficulty must be 1, 2, 3, 4 or 5/);
-    assert.match(problems[1], /places\.json: 4 at difficulty 2; it needs at least 5/);
-  });
-}
-
-test('catches a difficulty with too few questions, and allows more than enough', () => {
-  const list = goodList();
-  list[6].difficulty = 4;
-  assert.deepEqual(problemsIn(list), ['places.json: 4 at difficulty 2; it needs at least 5.']);
-});
-
 test('catches JSON that does not parse, and says which file', () => {
   const { problems } = checkQuestions({ 'places.json': '[{ "id": "places-001" "category": "places" }]' });
   assert.equal(problems.length, 1);
@@ -189,16 +166,6 @@ test('the review page shows every question, and keeps odd characters out of the 
   for (const q of list) assert.ok(page.includes(`[${q.id.slice(-3)}](https://example.org/page)`), q.id);
   assert.ok(page.includes('Is it a \\| or a \\*?'));
   assert.ok(page.includes('**Right** | Wrong one · Wrong two · Wrong three'));
-});
-
-test('the review page marks the questions for one age, and no others', () => {
-  const list = goodList();
-  list[6].for = 'kids';
-  list[7].for = 'grandparents';
-  const rows = renderReview({ places: list }).split('\n').filter((line) => line.includes('**Right**'));
-  assert.equal(rows.length, 25);
-  assert.deepEqual(rows.filter((row) => row.includes('🧒')), [rows[6]]);
-  assert.deepEqual(rows.filter((row) => row.includes('👵')), [rows[7]]);
 });
 
 test('a set has to name categories there are, and have enough for a whole game', () => {

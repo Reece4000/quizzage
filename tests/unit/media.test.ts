@@ -25,14 +25,13 @@ test('the order of a game, with both rounds, either or neither', () => {
   assert.deepEqual(withMediaRounds(DEFAULT_SETTINGS, []), DEFAULT_SETTINGS);
 });
 
-test('over many games: 6 of each, rising, and never in another round', () => {
+test('over many games: 6 of each, and never in another round', () => {
   for (let seed = 0; seed < 30; seed++) {
     const rounds = pickRounds(bankWithMedia(), everything, seeded(seed));
     for (const { kind, questions } of rounds) {
       const extra = kind === 'picture' || kind === 'music';
       for (const { media } of questions) assert.equal(media?.kind, extra ? kind : undefined);
-      if (!extra) continue;
-      assert.deepEqual(questions.map(({ difficulty }) => difficulty), [1, 1, 2, 3, 4, 5]);
+      if (extra) assert.equal(questions.length, 6);
     }
     const ids = rounds.flatMap(({ questions }) => questions.map(({ id }) => id));
     assert.equal(new Set(ids).size, ids.length);

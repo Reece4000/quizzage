@@ -1,153 +1,7 @@
 [
   {
-    "id": "science-and-nature-001",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "What can a caterpillar turn into?",
-    "correct": "A butterfly",
-    "wrong": ["A ladybird", "A bumblebee", "A grasshopper"],
-    "source": "https://en.wikipedia.org/wiki/Caterpillar"
-  },
-  {
-    "id": "science-and-nature-002",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "How many legs does a spider have?",
-    "correct": "Eight",
-    "wrong": ["Six", "Ten", "Four"],
-    "fact": "That makes it an arachnid. Insects have six.",
-    "source": "https://en.wikipedia.org/wiki/Spider"
-  },
-  {
-    "id": "science-and-nature-003",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "Which planet is famous for its big, bright rings?",
-    "correct": "Saturn",
-    "wrong": ["Mars", "Venus", "Mercury"],
-    "fact": "The rings are made of lumps of ice and rock.",
-    "source": "https://en.wikipedia.org/wiki/Saturn"
-  },
-  {
-    "id": "science-and-nature-004",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "Which is the tallest animal in the world?",
-    "correct": "Giraffe",
-    "wrong": ["Elephant", "Ostrich", "Camel"],
-    "source": "https://en.wikipedia.org/wiki/Giraffe"
-  },
-  {
-    "id": "science-and-nature-005",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "What do bees make from the nectar of flowers?",
-    "correct": "Honey",
-    "wrong": ["Syrup", "Treacle", "Jam"],
-    "fact": "They dance to tell each other where the food is.",
-    "source": "https://en.wikipedia.org/wiki/Honey_bee"
-  },
-  {
-    "id": "science-and-nature-006",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "Which is the biggest planet in the solar system?",
-    "correct": "Jupiter",
-    "wrong": ["Saturn", "Neptune", "Uranus"],
-    "fact": "It is more than twice as heavy as all the other planets put together.",
-    "source": "https://science.nasa.gov/jupiter/jupiter-facts/"
-  },
-  {
-    "id": "science-and-nature-007",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "Which gas do plants take from the air to make their food?",
-    "correct": "Carbon dioxide",
-    "wrong": ["Carbon monoxide", "Oxygen", "Hydrogen"],
-    "source": "https://en.wikipedia.org/wiki/Photosynthesis"
-  },
-  {
-    "id": "science-and-nature-008",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "How many sides or arms does a snowflake usually have?",
-    "correct": "Six",
-    "wrong": ["Five", "Seven", "Eight"],
-    "source": "https://en.wikipedia.org/wiki/Snowflake"
-  },
-  {
-    "id": "science-and-nature-009",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "Which is the only mammal that can truly fly?",
-    "correct": "Bat",
-    "wrong": ["Flying squirrel", "Sugar glider", "Flying lemur"],
-    "fact": "The others only glide.",
-    "source": "https://en.wikipedia.org/wiki/Bat"
-  },
-  {
-    "id": "science-and-nature-010",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "Which scientist came up with the equation E = mc²?",
-    "correct": "Albert Einstein",
-    "wrong": ["Isaac Newton", "Stephen Hawking", "Charles Darwin"],
-    "source": "https://en.wikipedia.org/wiki/Mass%E2%80%93energy_equivalence"
-  },
-  {
-    "id": "science-and-nature-011",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "What is the chemical symbol for gold?",
-    "correct": "Au",
-    "wrong": ["Ag", "Go", "Gd"],
-    "fact": "It comes from the Latin word for gold, aurum. Ag is silver.",
-    "source": "https://en.wikipedia.org/wiki/Gold"
-  },
-  {
-    "id": "science-and-nature-012",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "How many hearts does an octopus have?",
-    "correct": "Three",
-    "wrong": ["One", "Two", "Eight"],
-    "fact": "Its blood is blue, too.",
-    "source": "https://en.wikipedia.org/wiki/Octopus"
-  },
-  {
-    "id": "science-and-nature-013",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "Where in your body is your smallest bone?",
-    "correct": "The ear",
-    "wrong": ["The nose", "The little finger", "The little toe"],
-    "fact": "It is the stirrup, and is about 3 millimetres long.",
-    "source": "https://en.wikipedia.org/wiki/Stapes"
-  },
-  {
-    "id": "science-and-nature-014",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "Which animal does cube-shaped poos?",
-    "correct": "Wombat",
-    "wrong": ["Koala", "Hedgehog", "Armadillo"],
-    "fact": "The shape is thought to stop them rolling away.",
-    "source": "https://en.wikipedia.org/wiki/Wombat"
-  },
-  {
-    "id": "science-and-nature-015",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "What colour is a polar bear's skin, under all its fur?",
-    "correct": "Black",
-    "wrong": ["White", "Pink", "Grey"],
-    "fact": "The long outer hairs are see-through and hollow.",
-    "source": "https://en.wikipedia.org/wiki/Polar_bear"
-  },
-  {
     "id": "science-and-nature-016",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "Which part of a reindeer changes from gold in summer to blue in winter?",
     "correct": "Its eyes",
     "wrong": ["Its nose", "Its tongue", "Its hooves"],
@@ -157,7 +11,6 @@
   {
     "id": "science-and-nature-017",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "Which element was found in the Sun before it was found on Earth?",
     "correct": "Helium",
     "wrong": ["Neon", "Hydrogen", "Argon"],
@@ -167,7 +20,6 @@
   {
     "id": "science-and-nature-018",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "Which is the biggest moon in the solar system?",
     "correct": "Ganymede",
     "wrong": ["Titan", "Europa", "Callisto"],
@@ -177,7 +29,6 @@
   {
     "id": "science-and-nature-019",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "What is a group of flamingos called?",
     "correct": "A flamboyance",
     "wrong": ["A carnival", "A parade", "A murmuration"],
@@ -187,7 +38,6 @@
   {
     "id": "science-and-nature-020",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "Which mineral is the softest on the Mohs scale of hardness?",
     "correct": "Talc",
     "wrong": ["Chalk", "Graphite", "Gypsum"],
@@ -197,7 +47,6 @@
   {
     "id": "science-and-nature-021",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "Which part of the body makes melatonin, the hormone that helps you sleep?",
     "correct": "Pineal gland",
     "wrong": ["Thyroid gland", "Pituitary gland", "Adrenal gland"],
@@ -207,7 +56,6 @@
   {
     "id": "science-and-nature-022",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "Which bird has the Latin name Troglodytes troglodytes?",
     "correct": "Wren",
     "wrong": ["Robin", "Puffin", "Nightingale"],
@@ -217,7 +65,6 @@
   {
     "id": "science-and-nature-023",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "Which element is named after a village in Scotland?",
     "correct": "Strontium",
     "wrong": ["Barium", "Scandium", "Cobalt"],
@@ -227,7 +74,6 @@
   {
     "id": "science-and-nature-024",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "On which moon did the Huygens probe land in 2005?",
     "correct": "Titan",
     "wrong": ["Europa", "Enceladus", "Triton"],
@@ -237,7 +83,6 @@
   {
     "id": "science-and-nature-025",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "Who first used the word cell in biology, after looking at cork in 1665?",
     "correct": "Robert Hooke",
     "wrong": ["Robert Boyle", "Edmond Halley", "Isaac Newton"],
@@ -245,61 +90,8 @@
     "source": "https://en.wikipedia.org/wiki/Cell_(biology)"
   },
   {
-    "id": "science-and-nature-026",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "Which part of a flower makes the pollen?",
-    "correct": "The stamen",
-    "wrong": ["The stigma", "The sepal", "The petal"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Stamen"
-  },
-  {
-    "id": "science-and-nature-027",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "Which kind of rock is made when melted rock cools down?",
-    "correct": "Igneous",
-    "wrong": ["Sedimentary", "Metamorphic", "Calcareous"],
-    "for": "kids",
-    "fact": "Granite and basalt are igneous.",
-    "source": "https://en.wikipedia.org/wiki/Igneous_rock"
-  },
-  {
-    "id": "science-and-nature-028",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "Which planet is tipped so far over that it spins on its side?",
-    "correct": "Uranus",
-    "wrong": ["Saturn", "Mars", "Mercury"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Uranus"
-  },
-  {
-    "id": "science-and-nature-029",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "On which planet is Olympus Mons, a volcano more than twice as high as Everest?",
-    "correct": "Mars",
-    "wrong": ["Venus", "Mercury", "Saturn"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Olympus_Mons"
-  },
-  {
-    "id": "science-and-nature-030",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "Which of these mammals is covered in scales?",
-    "correct": "Pangolin",
-    "wrong": ["Echidna", "Anteater", "Porcupine"],
-    "for": "kids",
-    "fact": "It rolls up into a ball when it is frightened.",
-    "source": "https://en.wikipedia.org/wiki/Pangolin"
-  },
-  {
     "id": "science-and-nature-031",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "Which part of the body has the islets of Langerhans?",
     "correct": "The pancreas",
     "wrong": ["The liver", "The kidneys", "The inner ear"],
@@ -309,7 +101,6 @@
   {
     "id": "science-and-nature-032",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "At which temperature do Celsius and Fahrenheit show the same number?",
     "correct": "Minus 40",
     "wrong": ["Minus 18", "Zero", "Minus 100"],
@@ -318,7 +109,6 @@
   {
     "id": "science-and-nature-033",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "Titania, Oberon and Puck are moons of which planet?",
     "correct": "Uranus",
     "wrong": ["Neptune", "Saturn", "Jupiter"],
@@ -328,7 +118,6 @@
   {
     "id": "science-and-nature-034",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "To a botanist, which of these fruits is not a berry?",
     "correct": "Strawberry",
     "wrong": ["Banana", "Tomato", "Grape"],
@@ -337,7 +126,6 @@
   {
     "id": "science-and-nature-035",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "What is a group of vultures called when they are feeding?",
     "correct": "A wake",
     "wrong": ["A murder", "A parliament", "A banquet"],
@@ -346,7 +134,6 @@
   {
     "id": "science-and-nature-036",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "What did Foucault's famous pendulum show, in Paris in 1851?",
     "correct": "That the Earth spins",
     "wrong": ["That the Earth is round", "That light bends", "That air has weight"],
@@ -354,72 +141,8 @@
     "source": "https://en.wikipedia.org/wiki/Foucault_pendulum"
   },
   {
-    "id": "science-and-nature-037",
-    "category": "science-and-nature",
-    "difficulty": 4,
-    "question": "How many fingers did a Tyrannosaurus rex have on each hand?",
-    "correct": "Two",
-    "wrong": ["Three", "Four", "Five"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Tyrannosaurus"
-  },
-  {
-    "id": "science-and-nature-038",
-    "category": "science-and-nature",
-    "difficulty": 4,
-    "question": "Which dinosaur's name means swift thief?",
-    "correct": "Velociraptor",
-    "wrong": ["Allosaurus", "Spinosaurus", "Iguanodon"],
-    "for": "kids",
-    "fact": "It was about as big as a turkey, and it had feathers.",
-    "source": "https://en.wikipedia.org/wiki/Velociraptor"
-  },
-  {
-    "id": "science-and-nature-039",
-    "category": "science-and-nature",
-    "difficulty": 4,
-    "question": "What was the name of the little helicopter that flew on Mars?",
-    "correct": "Ingenuity",
-    "wrong": ["Perseverance", "Curiosity", "Opportunity"],
-    "for": "kids",
-    "fact": "It made 72 flights.",
-    "source": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
-  },
-  {
-    "id": "science-and-nature-040",
-    "category": "science-and-nature",
-    "difficulty": 4,
-    "question": "What can an axolotl do that you can't?",
-    "correct": "Grow a new leg",
-    "wrong": ["Change into a frog", "Sleep for a year", "Walk up walls"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Axolotl"
-  },
-  {
-    "id": "science-and-nature-041",
-    "category": "science-and-nature",
-    "difficulty": 4,
-    "question": "What do you call a triangle whose three sides are all different lengths?",
-    "correct": "Scalene",
-    "wrong": ["Isosceles", "Equilateral", "Rhomboid"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Triangle"
-  },
-  {
-    "id": "science-and-nature-042",
-    "category": "science-and-nature",
-    "difficulty": 4,
-    "question": "How many faces does a triangular prism have?",
-    "correct": "5",
-    "wrong": ["3", "4", "6"],
-    "for": "kids",
-    "fact": "Two triangles at the ends, and three sides.",
-    "source": "https://en.wikipedia.org/wiki/Triangular_prism"
-  },
-  {
     "id": "science-and-nature-043",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "On the Caribbean island of Montserrat, what kind of animal is a mountain chicken?",
     "correct": "A frog",
     "wrong": ["A lizard", "An owl", "A wild goat"],
@@ -429,7 +152,6 @@
   {
     "id": "science-and-nature-044",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "What do hoatzin chicks have on their wings, to climb trees with?",
     "correct": "Claws",
     "wrong": ["Suckers", "Hooks of bone", "Sticky feathers"],
@@ -439,7 +161,6 @@
   {
     "id": "science-and-nature-045",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "Which of these looks like a lizard, but isn't one?",
     "correct": "Tuatara",
     "wrong": ["Gecko", "Chameleon", "Komodo dragon"],
@@ -449,7 +170,6 @@
   {
     "id": "science-and-nature-046",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "The metal hafnium takes its name from the Latin name of which capital city?",
     "correct": "Copenhagen",
     "wrong": ["Helsinki", "Stockholm", "Budapest"],
@@ -459,291 +179,23 @@
   {
     "id": "science-and-nature-047",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "What are you doing if you enjoy some nephelococcygia?",
     "correct": "Finding shapes in clouds",
     "wrong": ["Listening to frogs", "Counting sheep", "Skimming stones"],
     "source": "https://en.wiktionary.org/wiki/nephelococcygia"
   },
   {
-    "id": "science-and-nature-048",
-    "category": "science-and-nature",
-    "difficulty": 5,
-    "question": "Which dwarf planet is in the asteroid belt?",
-    "correct": "Ceres",
-    "wrong": ["Pluto", "Eris", "Makemake"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Ceres_(dwarf_planet)"
-  },
-  {
-    "id": "science-and-nature-049",
-    "category": "science-and-nature",
-    "difficulty": 5,
-    "question": "Which planet takes longer to spin round once than to go round the Sun?",
-    "correct": "Venus",
-    "wrong": ["Mercury", "Mars", "Neptune"],
-    "for": "kids",
-    "fact": "One spin takes 243 Earth days, and one trip round the Sun takes 225.",
-    "source": "https://en.wikipedia.org/wiki/Venus"
-  },
-  {
     "id": "science-and-nature-050",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "What is a baby echidna called?",
     "correct": "A puggle",
     "wrong": ["A joey", "A hoglet", "A squab"],
-    "for": "kids",
     "fact": "It hatches from an egg, though the echidna is a mammal.",
     "source": "https://en.wikipedia.org/wiki/Echidna"
   },
   {
-    "id": "science-and-nature-051",
-    "category": "science-and-nature",
-    "difficulty": 5,
-    "question": "Only one of these is a prime number. Which?",
-    "correct": "97",
-    "wrong": ["51", "57", "91"],
-    "for": "kids",
-    "fact": "51 is 3 times 17, 57 is 3 times 19, and 91 is 7 times 13.",
-    "source": "https://en.wikipedia.org/wiki/List_of_prime_numbers"
-  },
-  {
-    "id": "science-and-nature-052",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "Which part of your body pumps the blood all the way round it?",
-    "correct": "The heart",
-    "wrong": ["The lungs", "The brain", "The stomach"],
-    "fact": "Even when you are resting it beats about 72 times a minute, which is over 100,000 times a day.",
-    "source": "https://en.wikipedia.org/wiki/Heart"
-  },
-  {
-    "id": "science-and-nature-053",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "Which dinosaur had three horns on its head?",
-    "correct": "Triceratops",
-    "wrong": ["Stegosaurus", "Diplodocus", "Tyrannosaurus rex"],
-    "fact": "Its name means three-horned face, and its skull could be about two and a half metres long.",
-    "source": "https://en.wikipedia.org/wiki/Triceratops"
-  },
-  {
-    "id": "science-and-nature-054",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "Which of these animals curls up and sleeps for most of the winter?",
-    "correct": "The hedgehog",
-    "wrong": ["The fox", "The rabbit", "The red squirrel"],
-    "fact": "Most of them wake up at least once in the winter and move to another nest.",
-    "source": "https://en.wikipedia.org/wiki/Hibernation"
-  },
-  {
-    "id": "science-and-nature-055",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "Which tree grows from an acorn?",
-    "correct": "An oak",
-    "wrong": ["A pine", "A willow", "A holly"],
-    "fact": "Some English oaks are thought to be more than 1,000 years old.",
-    "source": "https://en.wikipedia.org/wiki/Acorn"
-  },
-  {
-    "id": "science-and-nature-056",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "What does a thermometer tell you?",
-    "correct": "How hot or cold something is",
-    "wrong": ["How heavy something is", "How fast something is going", "How tall something is"],
-    "source": "https://en.wikipedia.org/wiki/Thermometer"
-  },
-  {
-    "id": "science-and-nature-057",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "Which of these would stick to a magnet?",
-    "correct": "An iron nail",
-    "wrong": ["A wooden spoon", "A glass marble", "A plastic brick"],
-    "fact": "The Earth is like an enormous magnet too, and that is why a compass needle points north.",
-    "source": "https://en.wikipedia.org/wiki/Magnet"
-  },
-  {
-    "id": "science-and-nature-058",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "Which animal cuts down trees with its teeth to build a dam across a river?",
-    "correct": "A beaver",
-    "wrong": ["An otter", "A badger", "A hedgehog"],
-    "fact": "There were none left in Britain for hundreds of years, but now they are back.",
-    "source": "https://en.wikipedia.org/wiki/Beaver"
-  },
-  {
-    "id": "science-and-nature-059",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "Which of these birds can't fly?",
-    "correct": "A penguin",
-    "wrong": ["A puffin", "A swan", "An owl"],
-    "fact": "It can really swim, though. A gentoo penguin can reach 22 miles an hour under water.",
-    "source": "https://en.wikipedia.org/wiki/Penguin"
-  },
-  {
-    "id": "science-and-nature-060",
-    "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "What is the red-hot melted rock that pours out of a volcano called?",
-    "correct": "Lava",
-    "wrong": ["Tar", "Coal", "Quicksand"],
-    "fact": "It can be as hot as 1,200 degrees when it comes out.",
-    "source": "https://en.wikipedia.org/wiki/Lava"
-  },
-  {
-    "id": "science-and-nature-061",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "Which tree do conkers come from?",
-    "correct": "Horse chestnut",
-    "wrong": ["Sweet chestnut", "Sycamore", "Beech"],
-    "fact": "Before anyone thought of using conkers, children played the game with snail shells.",
-    "source": "https://en.wikipedia.org/wiki/Aesculus_hippocastanum"
-  },
-  {
-    "id": "science-and-nature-062",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "Which leaves do people traditionally rub on a nettle sting?",
-    "correct": "Dock leaves",
-    "wrong": ["Ivy leaves", "Dandelion leaves", "Bramble leaves"],
-    "fact": "No science says that it works. It may just be the rubbing that helps.",
-    "source": "https://en.wikipedia.org/wiki/Rumex"
-  },
-  {
-    "id": "science-and-nature-063",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "What is a badger's home called?",
-    "correct": "A sett",
-    "wrong": ["A drey", "A holt", "A lodge"],
-    "fact": "The biggest ones have as many as 40 ways in, and 300 metres of tunnels.",
-    "source": "https://en.wikipedia.org/wiki/Sett"
-  },
-  {
-    "id": "science-and-nature-064",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "Which bird lays its eggs in other birds' nests, and leaves them to bring up its chicks?",
-    "correct": "The cuckoo",
-    "wrong": ["The magpie", "The robin", "The skylark"],
-    "fact": "The young one pushes all the other eggs out of the nest.",
-    "source": "https://en.wikipedia.org/wiki/Common_cuckoo"
-  },
-  {
-    "id": "science-and-nature-065",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "Which medicine did Alexander Fleming discover, thanks to some mould, in 1928?",
-    "correct": "Penicillin",
-    "wrong": ["Aspirin", "Insulin", "Morphine"],
-    "fact": "He came back from his holiday, saw the mould in one of his dishes, and said: That's funny.",
-    "source": "https://en.wikipedia.org/wiki/Alexander_Fleming"
-  },
-  {
-    "id": "science-and-nature-066",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "Which star is closest to the Earth?",
-    "correct": "The Sun",
-    "wrong": ["The Pole Star", "Sirius", "Proxima Centauri"],
-    "fact": "Even so, its light takes about eight minutes to reach us.",
-    "source": "https://spaceplace.nasa.gov/all-about-the-sun/en/"
-  },
-  {
-    "id": "science-and-nature-067",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "What does a camel keep in its hump?",
-    "correct": "Fat",
-    "wrong": ["Water", "Milk", "Air"],
-    "fact": "When a camel has used it all up, the hump goes limp and droops.",
-    "source": "https://en.wikipedia.org/wiki/Camel"
-  },
-  {
-    "id": "science-and-nature-068",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "How many pounds are there in a stone?",
-    "correct": "14",
-    "wrong": ["10", "12", "16"],
-    "for": "grandparents",
-    "source": "https://en.wikipedia.org/wiki/Stone_(unit)"
-  },
-  {
-    "id": "science-and-nature-069",
-    "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "What is the word for an animal that eats both plants and meat?",
-    "correct": "An omnivore",
-    "wrong": ["A herbivore", "A carnivore", "An insectivore"],
-    "for": "kids",
-    "fact": "A badger is one. It eats worms and big insects, and plants as well.",
-    "source": "https://en.wikipedia.org/wiki/Omnivore"
-  },
-  {
-    "id": "science-and-nature-070",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "About how many bones does a grown-up have?",
-    "correct": "206",
-    "wrong": ["106", "306", "406"],
-    "fact": "A new baby has around 270. Some of them join together as we grow.",
-    "source": "https://en.wikipedia.org/wiki/Human_skeleton"
-  },
-  {
-    "id": "science-and-nature-071",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "Which gas makes up most of the air we breathe?",
-    "correct": "Nitrogen",
-    "wrong": ["Oxygen", "Carbon dioxide", "Hydrogen"],
-    "fact": "It is about 78 per cent of dry air. Oxygen is about 21 per cent.",
-    "source": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth"
-  },
-  {
-    "id": "science-and-nature-072",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "What kind of animal is a slow worm?",
-    "correct": "A lizard",
-    "wrong": ["A snake", "A worm", "An eel"],
-    "fact": "It has no legs, but it can shut its eyes. Snakes can't do that.",
-    "source": "https://en.wikipedia.org/wiki/Common_slow_worm"
-  },
-  {
-    "id": "science-and-nature-073",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "If it rains on St Swithin's Day, for how many days is it supposed to go on raining?",
-    "correct": "40",
-    "wrong": ["7", "12", "100"],
-    "for": "grandparents",
-    "fact": "St Swithin asked to be buried outside his cathedral, where the rain would drip on him.",
-    "source": "https://en.wikipedia.org/wiki/St_Swithin's_Day"
-  },
-  {
-    "id": "science-and-nature-074",
-    "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "What is a shape with seven sides called?",
-    "correct": "A heptagon",
-    "wrong": ["A hexagon", "A nonagon", "An octagon"],
-    "for": "kids",
-    "fact": "The 50p and the 20p are both seven-sided, but their sides are slightly curved.",
-    "source": "https://en.wikipedia.org/wiki/Heptagon"
-  },
-  {
     "id": "science-and-nature-075",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "Which word describes the Moon when it is more than half full, but not quite full?",
     "correct": "Gibbous",
     "wrong": ["Crescent", "Eclipsed", "Harvest"],
@@ -753,7 +205,6 @@
   {
     "id": "science-and-nature-076",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "What gave a Swiss engineer the idea for Velcro?",
     "correct": "Burrs stuck to his dog",
     "wrong": ["Ivy climbing up his house", "A spider hanging on a wall", "Bristles on a hairbrush"],
@@ -763,7 +214,6 @@
   {
     "id": "science-and-nature-077",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "What is your philtrum?",
     "correct": "The groove above your lip",
     "wrong": ["The dent in your chin", "The skin between your toes", "The flap beside your ear"],
@@ -773,40 +223,15 @@
   {
     "id": "science-and-nature-078",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "Which garden plant has flat, silvery seed pods that look like coins?",
     "correct": "Honesty",
     "wrong": ["Lupin", "Wallflower", "Foxglove"],
-    "for": "grandparents",
     "fact": "It is said to have got its name because you can see right into the pods.",
     "source": "https://en.wikipedia.org/wiki/Lunaria_annua"
   },
   {
-    "id": "science-and-nature-079",
-    "category": "science-and-nature",
-    "difficulty": 4,
-    "question": "Which dinosaur had a big spike on each thumb?",
-    "correct": "Iguanodon",
-    "wrong": ["Ankylosaurus", "Diplodocus", "Triceratops"],
-    "for": "kids",
-    "fact": "When its bones were first studied, the spike was put on its nose by mistake.",
-    "source": "https://en.wikipedia.org/wiki/Iguanodon"
-  },
-  {
-    "id": "science-and-nature-080",
-    "category": "science-and-nature",
-    "difficulty": 4,
-    "question": "Which of these is a square number and a cube number as well?",
-    "correct": "64",
-    "wrong": ["27", "81", "100"],
-    "for": "kids",
-    "fact": "It is 8 times 8, and it is also 4 times 4 times 4.",
-    "source": "https://en.wikipedia.org/wiki/64_(number)"
-  },
-  {
     "id": "science-and-nature-081",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "Who came up with the word dinosaur, in 1842?",
     "correct": "Richard Owen",
     "wrong": ["Charles Darwin", "Gideon Mantell", "William Buckland"],
@@ -816,29 +241,246 @@
   {
     "id": "science-and-nature-082",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "Which bird did country people call a yaffle, because of its laughing call?",
     "correct": "The green woodpecker",
     "wrong": ["The jackdaw", "The collared dove", "The black-headed gull"],
-    "for": "grandparents",
     "fact": "Professor Yaffle, the wooden bookend in Bagpuss, was based on one.",
     "source": "https://en.wikipedia.org/wiki/European_green_woodpecker"
   },
   {
+    "id": "science-and-nature-083",
+    "category": "science-and-nature",
+    "question": "Which is the most common element in the Earth's crust?",
+    "correct": "Oxygen",
+    "wrong": ["Silicon", "Iron", "Aluminium"],
+    "source": "https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth's_crust"
+  },
+  {
+    "id": "science-and-nature-084",
+    "category": "science-and-nature",
+    "question": "Which metal has the chemical symbol Sn?",
+    "correct": "Tin",
+    "wrong": ["Antimony", "Samarium", "Zinc"],
+    "fact": "It is short for stannum, the Latin word for tin.",
+    "source": "https://en.wikipedia.org/wiki/Tin"
+  },
+  {
+    "id": "science-and-nature-085",
+    "category": "science-and-nature",
+    "question": "Which metal has the chemical symbol W?",
+    "correct": "Tungsten",
+    "wrong": ["Vanadium", "Tantalum", "Zirconium"],
+    "fact": "The W comes from wolfram, its other name.",
+    "source": "https://en.wikipedia.org/wiki/Tungsten"
+  },
+  {
+    "id": "science-and-nature-086",
+    "category": "science-and-nature",
+    "question": "Who discovered the neutron, in 1932?",
+    "correct": "James Chadwick",
+    "wrong": ["Ernest Rutherford", "Niels Bohr", "J. J. Thomson"],
+    "source": "https://en.wikipedia.org/wiki/James_Chadwick"
+  },
+  {
+    "id": "science-and-nature-087",
+    "category": "science-and-nature",
+    "question": "What does a hygrometer measure?",
+    "correct": "Humidity",
+    "wrong": ["Air pressure", "Wind speed", "Depth of water"],
+    "source": "https://en.wikipedia.org/wiki/Hygrometer"
+  },
+  {
+    "id": "science-and-nature-088",
+    "category": "science-and-nature",
+    "question": "What does a mycologist study?",
+    "correct": "Fungi",
+    "wrong": ["Mosses", "Ants", "Muscles"],
+    "source": "https://en.wikipedia.org/wiki/Mycology"
+  },
+  {
+    "id": "science-and-nature-089",
+    "category": "science-and-nature",
+    "question": "How many chromosomes are there in an ordinary human cell?",
+    "correct": "46",
+    "wrong": ["23", "44", "48"],
+    "source": "https://en.wikipedia.org/wiki/Chromosome"
+  },
+  {
+    "id": "science-and-nature-090",
+    "category": "science-and-nature",
+    "question": "Too little of which vitamin causes beriberi?",
+    "correct": "B1",
+    "wrong": ["C", "D", "K"],
+    "source": "https://en.wikipedia.org/wiki/Thiamine_deficiency"
+  },
+  {
+    "id": "science-and-nature-091",
+    "category": "science-and-nature",
+    "question": "Which blood group can be given to almost anybody in an emergency?",
+    "correct": "O negative",
+    "wrong": ["O positive", "AB negative", "AB positive"],
+    "source": "https://en.wikipedia.org/wiki/Blood_type"
+  },
+  {
+    "id": "science-and-nature-092",
+    "category": "science-and-nature",
+    "question": "Which planet has the shortest day?",
+    "correct": "Jupiter",
+    "wrong": ["Mercury", "Saturn", "Mars"],
+    "fact": "It spins round once in a little under ten hours.",
+    "source": "https://en.wikipedia.org/wiki/Jupiter"
+  },
+  {
+    "id": "science-and-nature-093",
+    "category": "science-and-nature",
+    "question": "Pieces of which comet crashed into Jupiter in 1994?",
+    "correct": "Shoemaker-Levy 9",
+    "wrong": ["Hale-Bopp", "Hyakutake", "Swift-Tuttle"],
+    "source": "https://en.wikipedia.org/wiki/Comet_Shoemaker%E2%80%93Levy_9"
+  },
+  {
+    "id": "science-and-nature-094",
+    "category": "science-and-nature",
+    "question": "Apart from the Sun, which star is closest to us?",
+    "correct": "Proxima Centauri",
+    "wrong": ["Sirius", "Barnard's Star", "Vega"],
+    "source": "https://en.wikipedia.org/wiki/Proxima_Centauri"
+  },
+  {
+    "id": "science-and-nature-095",
+    "category": "science-and-nature",
+    "question": "In which constellation is the star Betelgeuse?",
+    "correct": "Orion",
+    "wrong": ["Taurus", "Leo", "Scorpius"],
+    "source": "https://en.wikipedia.org/wiki/Betelgeuse"
+  },
+  {
+    "id": "science-and-nature-096",
+    "category": "science-and-nature",
+    "question": "What is a male swan called?",
+    "correct": "A cob",
+    "wrong": ["A pen", "A drake", "A tercel"],
+    "fact": "The female is called a pen.",
+    "source": "https://en.wikipedia.org/wiki/Swan"
+  },
+  {
+    "id": "science-and-nature-097",
+    "category": "science-and-nature",
+    "question": "Which bird lays the biggest egg for its own size?",
+    "correct": "The kiwi",
+    "wrong": ["The ostrich", "The emu", "The hummingbird"],
+    "fact": "An egg can weigh a fifth as much as the bird that lays it.",
+    "source": "https://en.wikipedia.org/wiki/Kiwi_(bird)"
+  },
+  {
+    "id": "science-and-nature-098",
+    "category": "science-and-nature",
+    "question": "Aspirin began with a remedy made from the bark of which tree?",
+    "correct": "The willow",
+    "wrong": ["The oak", "The birch", "The elm"],
+    "source": "https://en.wikipedia.org/wiki/Aspirin"
+  },
+  {
+    "id": "science-and-nature-099",
+    "category": "science-and-nature",
+    "question": "Digitalis, a drug from foxgloves, is given to help which part of the body?",
+    "correct": "The heart",
+    "wrong": ["The eyes", "The lungs", "The stomach"],
+    "source": "https://en.wikipedia.org/wiki/Digitalis"
+  },
+  {
+    "id": "science-and-nature-100",
+    "category": "science-and-nature",
+    "question": "Whose X-ray work, known as Photo 51, helped to show the shape of DNA?",
+    "correct": "Rosalind Franklin",
+    "wrong": ["Dorothy Hodgkin", "Lise Meitner", "Barbara McClintock"],
+    "source": "https://en.wikipedia.org/wiki/Photo_51"
+  },
+  {
+    "id": "science-and-nature-101",
+    "category": "science-and-nature",
+    "question": "From which part of an adult sheep did the cell come that was used to clone Dolly?",
+    "correct": "The udder",
+    "wrong": ["The ear", "The tail", "The liver"],
+    "source": "https://en.wikipedia.org/wiki/Dolly_(sheep)"
+  },
+  {
+    "id": "science-and-nature-102",
+    "category": "science-and-nature",
+    "question": "Pi begins 3.14. What are the next three digits?",
+    "correct": "159",
+    "wrong": ["195", "149", "161"],
+    "source": "https://en.wikipedia.org/wiki/Pi"
+  },
+  {
+    "id": "science-and-nature-103",
+    "category": "science-and-nature",
+    "question": "What do the angles inside a pentagon add up to, in degrees?",
+    "correct": "540",
+    "wrong": ["360", "450", "720"],
+    "source": "https://en.wikipedia.org/wiki/Pentagon"
+  },
+  {
+    "id": "science-and-nature-104",
+    "category": "science-and-nature",
+    "question": "On the Beaufort scale, what is force 12?",
+    "correct": "A hurricane",
+    "wrong": ["A gale", "A storm", "A tornado"],
+    "source": "https://en.wikipedia.org/wiki/Beaufort_scale"
+  },
+  {
+    "id": "science-and-nature-105",
+    "category": "science-and-nature",
+    "question": "What kind of animal is a pipistrelle?",
+    "correct": "A bat",
+    "wrong": ["A vole", "A moth", "A newt"],
+    "source": "https://en.wikipedia.org/wiki/Pipistrellus"
+  },
+  {
+    "id": "science-and-nature-106",
+    "category": "science-and-nature",
+    "question": "Which of these animals is a marsupial?",
+    "correct": "The Tasmanian devil",
+    "wrong": ["The platypus", "The meerkat", "The echidna"],
+    "source": "https://en.wikipedia.org/wiki/Tasmanian_devil"
+  },
+  {
+    "id": "science-and-nature-107",
+    "category": "science-and-nature",
+    "question": "Which mineral is next to diamond on the Mohs scale of hardness?",
+    "correct": "Corundum",
+    "wrong": ["Topaz", "Quartz", "Garnet"],
+    "source": "https://en.wikipedia.org/wiki/Corundum"
+  },
+  {
+    "id": "science-and-nature-108",
+    "category": "science-and-nature",
+    "question": "Which acid, found in the sting of some ants, takes its name from them?",
+    "correct": "Formic acid",
+    "wrong": ["Citric acid", "Lactic acid", "Malic acid"],
+    "source": "https://en.wikipedia.org/wiki/Formic_acid"
+  },
+  {
+    "id": "science-and-nature-109",
+    "category": "science-and-nature",
+    "question": "What is a polar bear's closest relative?",
+    "correct": "The brown bear",
+    "wrong": ["The black bear", "The giant panda", "The walrus"],
+    "source": "https://en.wikipedia.org/wiki/Polar_bear"
+  },
+  {
     "id": "science-and-nature-901",
     "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "Which bird is this?",
+    "question": "The Latin name for this bird is Fratercula. What does it mean?",
     "picture": "puffin.webp",
-    "correct": "A puffin",
-    "wrong": ["A penguin", "A toucan", "A pelican"],
-    "fact": "Its beak is only so bright in spring and summer.",
-    "source": "https://en.wikipedia.org/wiki/Atlantic_puffin"
+    "correct": "Little brother",
+    "wrong": ["Sea parrot", "Painted beak", "Little clown"],
+    "fact": "It is a puffin. Its beak is only so bright in spring and summer.",
+    "source": "https://en.wikipedia.org/wiki/Puffin"
   },
   {
     "id": "science-and-nature-902",
     "category": "science-and-nature",
-    "difficulty": 3,
     "question": "What is this vegetable called?",
     "picture": "romanesco.webp",
     "correct": "Romanesco",
@@ -849,18 +491,16 @@
   {
     "id": "science-and-nature-903",
     "category": "science-and-nature",
-    "difficulty": 3,
-    "question": "What do people call this tiny creature, seen here through a microscope?",
+    "question": "A water bear, seen through a microscope. What do scientists call it?",
     "picture": "tardigrade.webp",
-    "correct": "A water bear",
-    "wrong": ["A dust mite", "A sea cow", "A head louse"],
-    "fact": "Its proper name is a tardigrade, and it has survived a trip into open space.",
+    "correct": "A tardigrade",
+    "wrong": ["A rotifer", "A copepod", "A nematode"],
+    "fact": "It has survived a trip into open space.",
     "source": "https://en.wikipedia.org/wiki/Tardigrade"
   },
   {
     "id": "science-and-nature-904",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "Which animal is the closest living relative of this one?",
     "picture": "okapi.webp",
     "correct": "The giraffe",
@@ -871,7 +511,6 @@
   {
     "id": "science-and-nature-905",
     "category": "science-and-nature",
-    "difficulty": 5,
     "question": "On which island does this animal live in the wild?",
     "picture": "aye-aye.webp",
     "correct": "Madagascar",
@@ -882,28 +521,26 @@
   {
     "id": "science-and-nature-906",
     "category": "science-and-nature",
-    "difficulty": 1,
-    "question": "Which animal is this?",
+    "question": "What is the Latin name of this animal?",
     "music": "wolf.mp3",
-    "correct": "A wolf",
-    "wrong": ["A fox", "A seal", "An owl"],
+    "correct": "Canis lupus",
+    "wrong": ["Canis latrans", "Lycaon pictus", "Vulpes vulpes"],
+    "fact": "It is a wolf.",
     "source": "https://en.wikipedia.org/wiki/Wolf"
   },
   {
     "id": "science-and-nature-907",
     "category": "science-and-nature",
-    "difficulty": 2,
-    "question": "Which animal is this?",
+    "question": "This is a kookaburra. Which family of birds does it belong to?",
     "music": "kookaburra.mp3",
-    "correct": "A kookaburra",
-    "wrong": ["A hyena", "A chimpanzee", "A donkey"],
+    "correct": "Kingfishers",
+    "wrong": ["Crows", "Parrots", "Cuckoos"],
     "fact": "It is a bird from Australia. The noise tells other birds to keep away.",
-    "source": "https://en.wikipedia.org/wiki/Laughing_kookaburra"
+    "source": "https://en.wikipedia.org/wiki/Kookaburra"
   },
   {
     "id": "science-and-nature-908",
     "category": "science-and-nature",
-    "difficulty": 3,
     "question": "Which bird is this?",
     "music": "tawny-owl.mp3",
     "correct": "A tawny owl",
@@ -914,7 +551,6 @@
   {
     "id": "science-and-nature-909",
     "category": "science-and-nature",
-    "difficulty": 4,
     "question": "Which animal is this?",
     "music": "howler-monkey.mp3",
     "correct": "A howler monkey",

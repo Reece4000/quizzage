@@ -1521,6 +1521,8 @@ dialog .danger {
   grid-template-areas: 'question question question' 'picture answers answers';
   grid-template-rows: auto minmax(min-content, 1fr);
   grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto;
+  /* Room for a credit and two rows of jokers as well, in a wide font. */
+  row-gap: 0.35rem;
 }
 
 .screen .stage:has(> .picture) {

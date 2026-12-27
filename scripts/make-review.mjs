@@ -6,16 +6,6 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const LEVELS = {
-  1: 'most seven-year-olds get it',
-  2: 'most adults get it',
-  3: 'a good pub quiz question',
-  4: 'hard',
-  5: 'one or two teams in the room',
-};
-
-// Beside a question that one age is likely to find easier than everyone else.
-const MARKS = { kids: '🧒', grandparents: '👵' };
 // In front of a question about a picture or a clip, with a link to it.
 const MEDIA = { picture: '🖼️', music: '🎵' };
 
@@ -37,9 +27,7 @@ export function renderReview(bank) {
   const lines = [
     '# Every question, to skim',
     '',
-    `${total} questions in ${categories.length} categories, easiest first. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.`,
-    '',
-    `${MARKS.kids} marks one that the children may find easier than the adults do, and ${MARKS.grandparents} one that the grandparents may.`,
+    `${total} questions in ${categories.length} categories. The line under a question is the fact shown at the reveal. The id links to where the answer was checked.`,
     '',
     ...(media.some(([, count]) => count > 0)
       ? [
@@ -53,19 +41,14 @@ export function renderReview(bank) {
   ];
   for (const category of categories) {
     lines.push('', `## ${title(category)}`);
-    for (const [level, meaning] of Object.entries(LEVELS)) {
-      const questions = bank[category].filter((q) => q.difficulty === Number(level));
-      if (questions.length === 0) continue;
-      lines.push('', `### ${title(category)} ${level}: ${meaning}`, '', '| Question | Right | Wrong | Id |', '| --- | --- | --- | --- |');
-      for (const q of questions) {
-        const mark = q.for ? `${MARKS[q.for]} ` : '';
-        const kind = Object.keys(MEDIA).find((name) => q[name]);
-        const about = kind ? `[${MEDIA[kind]}](media/${q[kind]}) ` : '';
-        const question = mark + about + cell(q.question) + (q.fact ? `<br><sub>${cell(q.fact)}</sub>` : '');
-        const number = q.id.slice(category.length + 1);
-        const id = q.source ? `[${number}](${q.source.replaceAll('(', '%28').replaceAll(')', '%29')})` : number;
-        lines.push(`| ${question} | **${cell(q.correct)}** | ${q.wrong.map(cell).join(' · ')} | ${id} |`);
-      }
+    lines.push('', '| Question | Right | Wrong | Id |', '| --- | --- | --- | --- |');
+    for (const q of bank[category]) {
+      const kind = Object.keys(MEDIA).find((name) => q[name]);
+      const about = kind ? `[${MEDIA[kind]}](media/${q[kind]}) ` : '';
+      const question = about + cell(q.question) + (q.fact ? `<br><sub>${cell(q.fact)}</sub>` : '');
+      const number = q.id.slice(category.length + 1);
+      const id = q.source ? `[${number}](${q.source.replaceAll('(', '%28').replaceAll(')', '%29')})` : number;
+      lines.push(`| ${question} | **${cell(q.correct)}** | ${q.wrong.map(cell).join(' · ')} | ${id} |`);
     }
   }
   return lines.join('\n') + '\n';

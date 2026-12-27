@@ -2,7 +2,6 @@
   {
     "id": "fixture-christmas-001",
     "category": "christmas",
-    "difficulty": 1,
     "question": "What colour is Rudolph's nose?",
     "correct": "Red",
     "wrong": [
@@ -14,7 +13,6 @@
   {
     "id": "fixture-christmas-002",
     "category": "christmas",
-    "difficulty": 1,
     "question": "What do people hang on the end of the bed on Christmas Eve?",
     "correct": "Stockings",
     "wrong": [
@@ -26,7 +24,6 @@
   {
     "id": "fixture-christmas-003",
     "category": "christmas",
-    "difficulty": 1,
     "question": "What does a snowman usually have for a nose?",
     "correct": "A carrot",
     "wrong": [
@@ -38,7 +35,6 @@
   {
     "id": "fixture-christmas-004",
     "category": "christmas",
-    "difficulty": 1,
     "question": "What goes on the very top of a Christmas tree?",
     "correct": "A star",
     "wrong": [
@@ -50,7 +46,6 @@
   {
     "id": "fixture-christmas-005",
     "category": "christmas",
-    "difficulty": 1,
     "question": "What pulls Father Christmas's sleigh?",
     "correct": "Reindeer",
     "wrong": [
@@ -62,7 +57,6 @@
   {
     "id": "fixture-christmas-006",
     "category": "christmas",
-    "difficulty": 2,
     "question": "Which bird is on the most British Christmas cards?",
     "correct": "Robin",
     "wrong": [
@@ -74,7 +68,6 @@
   {
     "id": "fixture-christmas-007",
     "category": "christmas",
-    "difficulty": 2,
     "question": "What do two people pull at the Christmas table?",
     "correct": "A cracker",
     "wrong": [
@@ -86,7 +79,6 @@
   {
     "id": "fixture-christmas-008",
     "category": "christmas",
-    "difficulty": 2,
     "question": "What is a mince pie filled with?",
     "correct": "Dried fruit and spices",
     "wrong": [
@@ -98,7 +90,6 @@
   {
     "id": "fixture-christmas-009",
     "category": "christmas",
-    "difficulty": 2,
     "question": "How many doors are on most advent calendars?",
     "correct": "24",
     "wrong": [
@@ -110,7 +101,6 @@
   {
     "id": "fixture-christmas-010",
     "category": "christmas",
-    "difficulty": 2,
     "question": "Which vegetable do people argue about at Christmas dinner?",
     "correct": "Brussels sprouts",
     "wrong": [
@@ -122,7 +112,6 @@
   {
     "id": "fixture-christmas-011",
     "category": "christmas",
-    "difficulty": 3,
     "question": "Which country gives London the tree in Trafalgar Square?",
     "correct": "Norway",
     "wrong": [
@@ -135,7 +124,6 @@
   {
     "id": "fixture-christmas-012",
     "category": "christmas",
-    "difficulty": 3,
     "question": "In the song, what did my true love give me on the fifth day?",
     "correct": "Gold rings",
     "wrong": [
@@ -147,7 +135,6 @@
   {
     "id": "fixture-christmas-013",
     "category": "christmas",
-    "difficulty": 3,
     "question": "Who wrote A Christmas Carol?",
     "correct": "Charles Dickens",
     "wrong": [
@@ -159,7 +146,6 @@
   {
     "id": "fixture-christmas-014",
     "category": "christmas",
-    "difficulty": 4,
     "question": "What is the name of Scrooge's clerk, who is Tiny Tim's father?",
     "correct": "Bob Cratchit",
     "wrong": [
@@ -171,7 +157,6 @@
   {
     "id": "fixture-christmas-015",
     "category": "christmas",
-    "difficulty": 4,
     "question": "In which year was A Christmas Carol first published?",
     "correct": "1843",
     "wrong": [
@@ -183,7 +168,6 @@
   {
     "id": "fixture-christmas-016",
     "category": "christmas",
-    "difficulty": 4,
     "question": "Which plant's Latin name is Viscum album?",
     "correct": "Mistletoe",
     "wrong": [
@@ -195,7 +179,6 @@
   {
     "id": "fixture-christmas-017",
     "category": "christmas",
-    "difficulty": 5,
     "question": "How many gifts are given in all in The Twelve Days of Christmas?",
     "correct": "364",
     "wrong": [
@@ -208,7 +191,6 @@
   {
     "id": "fixture-christmas-018",
     "category": "christmas",
-    "difficulty": 5,
     "question": "Who first sold Christmas crackers, in Victorian London?",
     "correct": "Tom Smith",
     "wrong": [

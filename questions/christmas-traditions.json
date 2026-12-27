@@ -1,122 +1,7 @@
 [
   {
-    "id": "christmas-traditions-001",
-    "category": "christmas-traditions",
-    "difficulty": 1,
-    "question": "Which plant do people kiss under at Christmas?",
-    "correct": "Mistletoe",
-    "wrong": ["Holly", "Ivy", "Poinsettia"],
-    "fact": "It grows on the branches of other trees.",
-    "source": "https://en.wikipedia.org/wiki/Mistletoe"
-  },
-  {
-    "id": "christmas-traditions-002",
-    "category": "christmas-traditions",
-    "difficulty": 1,
-    "question": "What has a little door to open on each day of December until Christmas?",
-    "correct": "An Advent calendar",
-    "wrong": ["A Christmas cracker", "A snow globe", "A Christmas stocking"],
-    "source": "https://en.wikipedia.org/wiki/Advent_calendar"
-  },
-  {
-    "id": "christmas-traditions-003",
-    "category": "christmas-traditions",
-    "difficulty": 1,
-    "question": "What do children hang up on Christmas Eve for Father Christmas to fill?",
-    "correct": "A stocking",
-    "wrong": ["A mitten", "A bobble hat", "A scarf"],
-    "source": "https://en.wikipedia.org/wiki/Christmas_stocking"
-  },
-  {
-    "id": "christmas-traditions-004",
-    "category": "christmas-traditions",
-    "difficulty": 1,
-    "question": "In the Nativity story, what do the wise men follow?",
-    "correct": "A star",
-    "wrong": ["A rainbow", "A river", "A bird"],
-    "source": "https://en.wikipedia.org/wiki/Star_of_Bethlehem"
-  },
-  {
-    "id": "christmas-traditions-005",
-    "category": "christmas-traditions",
-    "difficulty": 1,
-    "question": "In Britain, what is the day after Christmas Day called?",
-    "correct": "Boxing Day",
-    "wrong": ["Pancake Day", "Bonfire Night", "New Year's Eve"],
-    "source": "https://en.wikipedia.org/wiki/Boxing_Day"
-  },
-  {
-    "id": "christmas-traditions-006",
-    "category": "christmas-traditions",
-    "difficulty": 2,
-    "question": "The wise men brought gold, frankincense and what?",
-    "correct": "Myrrh",
-    "wrong": ["Silver", "Amber", "Ivory"],
-    "fact": "It is a scented resin that comes from a small, thorny tree.",
-    "source": "https://en.wikipedia.org/wiki/Myrrh"
-  },
-  {
-    "id": "christmas-traditions-007",
-    "category": "christmas-traditions",
-    "difficulty": 2,
-    "question": "Which country gives London the Christmas tree in Trafalgar Square every year?",
-    "correct": "Norway",
-    "wrong": ["Sweden", "Finland", "Denmark"],
-    "fact": "It is a thank you for Britain's help in the Second World War.",
-    "source": "https://en.wikipedia.org/wiki/Trafalgar_Square_Christmas_tree"
-  },
-  {
-    "id": "christmas-traditions-008",
-    "category": "christmas-traditions",
-    "difficulty": 2,
-    "question": "Feliz Navidad means Merry Christmas in which language?",
-    "correct": "Spanish",
-    "wrong": ["Portuguese", "Italian", "French"],
-    "source": "https://en.wikipedia.org/wiki/Feliz_Navidad_(song)"
-  },
-  {
-    "id": "christmas-traditions-009",
-    "category": "christmas-traditions",
-    "difficulty": 2,
-    "question": "What season is it in Australia on Christmas Day?",
-    "correct": "Summer",
-    "wrong": ["Autumn", "Winter", "Spring"],
-    "source": "https://en.wikipedia.org/wiki/Christmas_in_Australia"
-  },
-  {
-    "id": "christmas-traditions-010",
-    "category": "christmas-traditions",
-    "difficulty": 2,
-    "question": "The custom of decorating a Christmas tree came to Britain from which country?",
-    "correct": "Germany",
-    "wrong": ["Norway", "Russia", "France"],
-    "fact": "A picture of Queen Victoria and Prince Albert with their tree made it a craze.",
-    "source": "https://en.wikipedia.org/wiki/Christmas_tree"
-  },
-  {
-    "id": "christmas-traditions-011",
-    "category": "christmas-traditions",
-    "difficulty": 3,
-    "question": "Who is La Befana, who brings treats to Italian children on Epiphany Eve?",
-    "correct": "A kindly witch",
-    "wrong": ["A talking donkey", "A snowman", "A wise queen"],
-    "fact": "She flies on a broomstick, and leaves coal for anyone who has been naughty.",
-    "source": "https://en.wikipedia.org/wiki/Befana"
-  },
-  {
-    "id": "christmas-traditions-012",
-    "category": "christmas-traditions",
-    "difficulty": 3,
-    "question": "Which saint do people in Sweden celebrate on 13 December, with crowns of candles?",
-    "correct": "St Lucia",
-    "wrong": ["St Bridget", "St Catherine", "St Barbara"],
-    "fact": "In English she is also called St Lucy.",
-    "source": "https://en.wikipedia.org/wiki/Saint_Lucy%27s_Day"
-  },
-  {
     "id": "christmas-traditions-013",
     "category": "christmas-traditions",
-    "difficulty": 3,
     "question": "Tom Smith invented the Christmas cracker in Victorian London. What else did he make?",
     "correct": "Sweets",
     "wrong": ["Clocks", "Candles", "Soap"],
@@ -126,7 +11,6 @@
   {
     "id": "christmas-traditions-014",
     "category": "christmas-traditions",
-    "difficulty": 3,
     "question": "Which king gave the first royal Christmas broadcast, in 1932?",
     "correct": "George V",
     "wrong": ["George VI", "Edward VII", "Edward VIII"],
@@ -134,19 +18,8 @@
     "source": "https://en.wikipedia.org/wiki/Royal_Christmas_Message"
   },
   {
-    "id": "christmas-traditions-015",
-    "category": "christmas-traditions",
-    "difficulty": 3,
-    "question": "Who tracks Father Christmas on his journey round the world every Christmas Eve?",
-    "correct": "NORAD",
-    "wrong": ["NASA", "Interpol", "UNESCO"],
-    "fact": "It has done so every year since 1955.",
-    "source": "https://en.wikipedia.org/wiki/NORAD_Tracks_Santa"
-  },
-  {
     "id": "christmas-traditions-016",
     "category": "christmas-traditions",
-    "difficulty": 4,
     "question": "In the Dutch story, Sinterklaas arrives by steamboat from which country?",
     "correct": "Spain",
     "wrong": ["Turkey", "Finland", "Portugal"],
@@ -155,7 +28,6 @@
   {
     "id": "christmas-traditions-017",
     "category": "christmas-traditions",
-    "difficulty": 4,
     "question": "How many Yule Lads visit the children of Iceland before Christmas?",
     "correct": "Thirteen",
     "wrong": ["Seven", "Nine", "Twenty-four"],
@@ -165,7 +37,6 @@
   {
     "id": "christmas-traditions-018",
     "category": "christmas-traditions",
-    "difficulty": 4,
     "question": "Which giant straw animal is built each Advent in Gävle, in Sweden?",
     "correct": "A goat",
     "wrong": ["A moose", "A bear", "A horse"],
@@ -175,7 +46,6 @@
   {
     "id": "christmas-traditions-019",
     "category": "christmas-traditions",
-    "difficulty": 4,
     "question": "The Mari Lwyd goes from house to house in Wales at Christmas. What animal is it?",
     "correct": "A horse",
     "wrong": ["A dragon", "A ram", "A hare"],
@@ -185,7 +55,6 @@
   {
     "id": "christmas-traditions-020",
     "category": "christmas-traditions",
-    "difficulty": 4,
     "question": "In Ukraine, what is it lucky to find on your Christmas tree?",
     "correct": "A spider's web",
     "wrong": ["A ladybird", "A fir cone", "A feather"],
@@ -195,7 +64,6 @@
   {
     "id": "christmas-traditions-021",
     "category": "christmas-traditions",
-    "difficulty": 5,
     "question": "Who wrote the words of the first royal Christmas broadcast, in 1932?",
     "correct": "Rudyard Kipling",
     "wrong": ["J. M. Barrie", "G. K. Chesterton", "A. A. Milne"],
@@ -204,7 +72,6 @@
   {
     "id": "christmas-traditions-022",
     "category": "christmas-traditions",
-    "difficulty": 5,
     "question": "Who commissioned the first commercial Christmas card, in 1843?",
     "correct": "Henry Cole",
     "wrong": ["Rowland Hill", "Charles Dickens", "William Morris"],
@@ -214,7 +81,6 @@
   {
     "id": "christmas-traditions-023",
     "category": "christmas-traditions",
-    "difficulty": 5,
     "question": "Finland's name for Father Christmas is Joulupukki. What does it mean, word for word?",
     "correct": "Christmas goat",
     "wrong": ["Winter grandfather", "Snow king", "Gift bringer"],
@@ -223,7 +89,6 @@
   {
     "id": "christmas-traditions-024",
     "category": "christmas-traditions",
-    "difficulty": 5,
     "question": "In Catalonia, what do children hit with sticks at Christmas until it poos out sweets?",
     "correct": "A log",
     "wrong": ["A pumpkin", "A straw donkey", "A snowman"],
@@ -233,7 +98,6 @@
   {
     "id": "christmas-traditions-025",
     "category": "christmas-traditions",
-    "difficulty": 5,
     "question": "The Peter Pan Cup is a Christmas Day race in London's Hyde Park. What is the sport?",
     "correct": "Swimming",
     "wrong": ["Rowing", "Running", "Cycling"],
@@ -241,132 +105,17 @@
     "source": "https://en.wikipedia.org/wiki/Serpentine_(lake)"
   },
   {
-    "id": "christmas-traditions-026",
-    "category": "christmas-traditions",
-    "difficulty": 1,
-    "question": "Which bird with a red breast is on lots of Christmas cards?",
-    "correct": "A robin",
-    "wrong": ["A blackbird", "A penguin", "A blue tit"],
-    "fact": "It has been on Christmas cards since Victorian times.",
-    "source": "https://en.wikipedia.org/wiki/European_robin"
-  },
-  {
-    "id": "christmas-traditions-027",
-    "category": "christmas-traditions",
-    "difficulty": 1,
-    "question": "What do you call the long, sparkly stuff that people wind round a Christmas tree?",
-    "correct": "Tinsel",
-    "wrong": ["Bunting", "Confetti", "Velcro"],
-    "fact": "The first tinsel was made of real silver.",
-    "source": "https://en.wikipedia.org/wiki/Tinsel"
-  },
-  {
-    "id": "christmas-traditions-028",
-    "category": "christmas-traditions",
-    "difficulty": 1,
-    "question": "What can you usually find in a Christmas cracker, to wear on your head?",
-    "correct": "A paper crown",
-    "wrong": ["A woolly hat", "A pirate's hat", "A curly wig"],
-    "fact": "Funny hats at this time of year may go right back to the Romans.",
-    "source": "https://en.wikipedia.org/wiki/Christmas_cracker"
-  },
-  {
-    "id": "christmas-traditions-029",
-    "category": "christmas-traditions",
-    "difficulty": 1,
-    "question": "What do people wear for Save the Children's special day every December?",
-    "correct": "A Christmas jumper",
-    "wrong": ["A red nose", "Odd socks", "Their pyjamas"],
-    "fact": "The slogan is: Make the world better with a sweater.",
-    "source": "https://en.wikipedia.org/wiki/Christmas_jumper"
-  },
-  {
-    "id": "christmas-traditions-030",
-    "category": "christmas-traditions",
-    "difficulty": 1,
-    "question": "At the pantomime, somebody says, Oh no it isn't! What do you shout back?",
-    "correct": "Oh yes it is!",
-    "wrong": ["He's behind you!", "Bah, humbug!", "Hip hip hooray!"],
-    "fact": "By custom, the good fairy and the villain come on from opposite sides of the stage.",
-    "source": "https://en.wikipedia.org/wiki/Pantomime"
-  },
-  {
-    "id": "christmas-traditions-031",
-    "category": "christmas-traditions",
-    "difficulty": 2,
-    "question": "By tradition, it is unlucky to leave your decorations up after which night?",
-    "correct": "Twelfth Night",
-    "wrong": ["New Year's Eve", "Burns Night", "Boxing Night"],
-    "fact": "There used to be a cake that night. If you found the bean in it, you were king.",
-    "source": "https://en.wikipedia.org/wiki/Twelfth_Night_(holiday)"
-  },
-  {
-    "id": "christmas-traditions-032",
-    "category": "christmas-traditions",
-    "difficulty": 2,
-    "question": "Widow Twankey is a character in which pantomime?",
-    "correct": "Aladdin",
-    "wrong": ["Cinderella", "Dick Whittington", "Jack and the Beanstalk"],
-    "fact": "She is named after a cheap kind of tea.",
-    "source": "https://en.wikipedia.org/wiki/Widow_Twankey"
-  },
-  {
-    "id": "christmas-traditions-033",
-    "category": "christmas-traditions",
-    "difficulty": 2,
-    "question": "Which Christmas plant from Mexico has bright red leaves that look like petals?",
-    "correct": "Poinsettia",
-    "wrong": ["Cyclamen", "Holly", "Geranium"],
-    "fact": "The Aztecs grew it, and used it as a medicine.",
-    "source": "https://en.wikipedia.org/wiki/Poinsettia"
-  },
-  {
-    "id": "christmas-traditions-034",
-    "category": "christmas-traditions",
-    "difficulty": 2,
-    "question": "If you gave the postman a Christmas box in the old days, what did he get?",
-    "correct": "A tip",
-    "wrong": ["A telling-off", "An empty crate", "A lift home"],
-    "for": "grandparents",
-    "fact": "Samuel Pepys mentions the custom in his diary, in 1663.",
-    "source": "https://en.wikipedia.org/wiki/Boxing_Day"
-  },
-  {
-    "id": "christmas-traditions-035",
-    "category": "christmas-traditions",
-    "difficulty": 2,
-    "question": "In the Nativity story, which angel tells Mary that she is going to have a baby?",
-    "correct": "Gabriel",
-    "wrong": ["Michael", "Raphael", "Uriel"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Gabriel"
-  },
-  {
     "id": "christmas-traditions-036",
     "category": "christmas-traditions",
-    "difficulty": 3,
     "question": "In which decade did England's Football League last have a big day of matches on Christmas Day?",
     "correct": "The 1950s",
     "wrong": ["The 1910s", "The 1930s", "The 1970s"],
-    "for": "grandparents",
     "fact": "Teams often played each other on Christmas Day, and then again the day after.",
     "source": "https://www.90min.com/posts/the-last-time-football-was-played-christmas-day-england"
   },
   {
-    "id": "christmas-traditions-037",
-    "category": "christmas-traditions",
-    "difficulty": 3,
-    "question": "At a Christingle service, what does the orange stand for?",
-    "correct": "The world",
-    "wrong": ["The Sun", "The star", "The stable"],
-    "for": "kids",
-    "fact": "The candle in it stands for Jesus, the Light of the World.",
-    "source": "https://en.wikipedia.org/wiki/Christingle"
-  },
-  {
     "id": "christmas-traditions-038",
     "category": "christmas-traditions",
-    "difficulty": 4,
     "question": "In Caracas, in Venezuela, how did people traditionally go to early church at Christmas time?",
     "correct": "On roller skates",
     "wrong": ["On donkeys", "In cable cars", "On stilts"],
@@ -376,7 +125,6 @@
   {
     "id": "christmas-traditions-039",
     "category": "christmas-traditions",
-    "difficulty": 4,
     "question": "What is gunfire, which British Army officers serve to soldiers in bed on Christmas Day?",
     "correct": "Tea with rum",
     "wrong": ["Cocoa with brandy", "Porridge with whisky", "Coffee with gin"],
@@ -386,51 +134,45 @@
   {
     "id": "christmas-traditions-040",
     "category": "christmas-traditions",
-    "difficulty": 4,
     "question": "In which year was the Queen's Christmas message first shown on television?",
     "correct": "1957",
     "wrong": ["1952", "1954", "1961"],
-    "for": "grandparents",
     "fact": "She read it in the library at Sandringham.",
     "source": "https://en.wikipedia.org/wiki/Royal_Christmas_Message"
   },
   {
     "id": "christmas-traditions-901",
     "category": "christmas-traditions",
-    "difficulty": 1,
-    "question": "Which animal is this?",
+    "question": "What does this animal mostly live on in winter?",
     "picture": "reindeer.webp",
-    "correct": "A reindeer",
-    "wrong": ["A moose", "A fallow deer", "A mountain goat"],
-    "fact": "Reindeer are the only deer whose females grow antlers too.",
+    "correct": "Lichen",
+    "wrong": ["Pine needles", "Berries", "Birch bark"],
+    "fact": "It is a reindeer. They are the only deer whose females grow antlers too.",
     "source": "https://en.wikipedia.org/wiki/Reindeer"
   },
   {
     "id": "christmas-traditions-902",
     "category": "christmas-traditions",
-    "difficulty": 1,
-    "question": "Which prickly Christmas plant is this?",
+    "question": "What do botanists call this plant?",
     "picture": "holly.webp",
-    "correct": "Holly",
-    "wrong": ["Ivy", "Mistletoe", "A thistle"],
-    "fact": "Only the female trees have berries.",
-    "source": "https://en.wikipedia.org/wiki/Ilex_aquifolium"
+    "correct": "Ilex",
+    "wrong": ["Hedera", "Viscum", "Taxus"],
+    "fact": "It is holly. Only the female trees have berries.",
+    "source": "https://en.wikipedia.org/wiki/Holly"
   },
   {
     "id": "christmas-traditions-903",
     "category": "christmas-traditions",
-    "difficulty": 2,
-    "question": "Which Christmas plant is this?",
+    "question": "Which country does this Christmas plant come from?",
     "picture": "poinsettia.webp",
-    "correct": "A poinsettia",
-    "wrong": ["An amaryllis", "A cyclamen", "A Christmas cactus"],
-    "fact": "The red parts are leaves. The flowers are the little yellow dots in the middle.",
+    "correct": "Mexico",
+    "wrong": ["Brazil", "South Africa", "China"],
+    "fact": "It is a poinsettia. The red parts are leaves. The flowers are the little yellow dots in the middle.",
     "source": "https://en.wikipedia.org/wiki/Poinsettia"
   },
   {
     "id": "christmas-traditions-904",
     "category": "christmas-traditions",
-    "difficulty": 3,
     "question": "A Swedish town builds this straw goat every Advent. What do vandals often do to it?",
     "picture": "gavle-goat.webp",
     "correct": "Burn it down",
@@ -441,7 +183,6 @@
   {
     "id": "christmas-traditions-905",
     "category": "christmas-traditions",
-    "difficulty": 3,
     "question": "What makes this German Christmas decoration turn round?",
     "picture": "christmas-pyramid.webp",
     "correct": "The heat of its candles",
@@ -452,7 +193,6 @@
   {
     "id": "christmas-traditions-906",
     "category": "christmas-traditions",
-    "difficulty": 4,
     "question": "This tree flowers in December. Which country calls it its Christmas tree?",
     "picture": "pohutukawa.webp",
     "correct": "New Zealand",
@@ -463,7 +203,6 @@
   {
     "id": "christmas-traditions-907",
     "category": "christmas-traditions",
-    "difficulty": 5,
     "question": "Thomas Nast drew this Santa in 1881. Which symbol did he also make famous?",
     "picture": "nast-santa.webp",
     "correct": "The Republican elephant",
@@ -474,11 +213,10 @@
   {
     "id": "christmas-traditions-908",
     "category": "christmas-traditions",
-    "difficulty": 1,
-    "question": "When do people link arms and sing this?",
+    "question": "Word for word, what does the title of this song mean?",
     "music": "auld-lang-syne.mp3",
-    "correct": "At New Year",
-    "wrong": ["On Bonfire Night", "At Easter", "On Pancake Day"],
+    "correct": "Old long since",
+    "wrong": ["All good friends", "Long may you live", "One last time"],
     "fact": "It is Auld Lang Syne, and Robert Burns wrote it down.",
     "source": "https://en.wikipedia.org/wiki/Auld_Lang_Syne"
   }

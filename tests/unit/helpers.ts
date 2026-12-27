@@ -33,25 +33,19 @@ export function seeded(seed: number): Random {
   };
 }
 
-export function bank(perLevel = 30, categories = ['carols', 'films', 'food', 'snow']) {
-  const out: BankQuestion[] = [];
-  for (const difficulty of [1, 2, 3, 4, 5]) {
-    for (let i = 0; i < perLevel; i++) {
-      const category = categories[i % categories.length] ?? 'carols';
-      const id = `${category}-${difficulty}-${i}`;
-      out.push({
-        id,
-        category,
-        difficulty,
-        question: `Question ${id}?`,
-        correct: `${id} yes`,
-        wrong: [`${id} no 1`, `${id} no 2`, `${id} no 3`],
-        fact: `Fact about ${id}.`,
-      });
-    }
-  }
-  return out;
-}
+export const bank = (size = 150, categories = ['carols', 'films', 'food', 'snow']): BankQuestion[] =>
+  Array.from({ length: size }, (_, i) => {
+    const category = categories[i % categories.length] ?? 'carols';
+    const id = `${category}-${i}`;
+    return {
+      id,
+      category,
+      question: `Question ${id}?`,
+      correct: `${id} yes`,
+      wrong: [`${id} no 1`, `${id} no 2`, `${id} no 3`],
+      fact: `Fact about ${id}.`,
+    };
+  });
 
 /** Every right answer 10, whatever the order. The tests say so themselves, whatever the defaults. */
 export const FLAT: Scoring = { right: [], rightAfter: 10, wrong: 0 };
@@ -75,15 +69,11 @@ export const hand = (fifty: number, double: number, thief: number, block: number
   block,
 });
 
-/** A bank with this many pictures and as many clips in it too, over all the difficulties. */
+/** A bank with this many pictures and as many clips in it too. */
 export const bankWithMedia = (each = 15): BankQuestion[] => [
   ...bank(),
-  ...bank(Math.ceil(each / 5), ['pictures'])
-    .slice(0, each)
-    .map((q) => ({ ...q, picture: `${q.id}-file.jpg`, credit: `Maker of ${q.id}, CC BY 4.0` })),
-  ...bank(Math.ceil(each / 5), ['clips'])
-    .slice(0, each)
-    .map((q) => ({ ...q, music: `${q.id}-file.mp3`, credit: `Maker of ${q.id}, CC BY 4.0` })),
+  ...bank(each, ['pictures']).map((q) => ({ ...q, picture: `${q.id}-file.jpg`, credit: `Maker of ${q.id}, CC BY 4.0` })),
+  ...bank(each, ['clips']).map((q) => ({ ...q, music: `${q.id}-file.mp3`, credit: `Maker of ${q.id}, CC BY 4.0` })),
 ];
 
 /** The settings of a game with a picture round and a music round. */

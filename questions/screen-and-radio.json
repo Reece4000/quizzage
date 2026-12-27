@@ -1,195 +1,7 @@
 [
   {
-    "id": "screen-and-radio-001",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "What kind of fish is Nemo in Finding Nemo?",
-    "correct": "A clownfish",
-    "wrong": ["A goldfish", "A shark", "A pufferfish"],
-    "source": "https://en.wikipedia.org/wiki/Finding_Nemo"
-  },
-  {
-    "id": "screen-and-radio-002",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "In Toy Story, what is the space ranger called?",
-    "correct": "Buzz Lightyear",
-    "wrong": ["Woody", "Rex", "Mr Potato Head"],
-    "fact": "He is named after Buzz Aldrin, the second person to walk on the Moon.",
-    "source": "https://en.wikipedia.org/wiki/Buzz_Lightyear"
-  },
-  {
-    "id": "screen-and-radio-003",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "What colour are the Minions?",
-    "correct": "Yellow",
-    "wrong": ["Green", "Purple", "Orange"],
-    "source": "https://en.wikipedia.org/wiki/Minions_(Despicable_Me)"
-  },
-  {
-    "id": "screen-and-radio-004",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "What is the name of Wallace's clever dog?",
-    "correct": "Gromit",
-    "wrong": ["Shaun", "Snoopy", "Scooby"],
-    "fact": "He never says a word.",
-    "source": "https://en.wikipedia.org/wiki/Wallace_&_Gromit"
-  },
-  {
-    "id": "screen-and-radio-005",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "In The Lion King, what is the name of the cub who grows up to be king?",
-    "correct": "Simba",
-    "wrong": ["Mufasa", "Scar", "Timon"],
-    "fact": "Simba means lion in Swahili.",
-    "source": "https://en.wikipedia.org/wiki/Simba"
-  },
-  {
-    "id": "screen-and-radio-006",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "In which film does Robin Williams dress up as an old lady to see his children?",
-    "correct": "Mrs. Doubtfire",
-    "wrong": ["Nanny McPhee", "Mary Poppins", "Jumanji"],
-    "source": "https://en.wikipedia.org/wiki/Mrs._Doubtfire"
-  },
-  {
-    "id": "screen-and-radio-007",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "Which crumbly cheese does Wallace love, in Wallace and Gromit?",
-    "correct": "Wensleydale",
-    "wrong": ["Cheddar", "Stilton", "Gouda"],
-    "fact": "It was hardly selling in the early 1990s. Then Wallace talked about it.",
-    "source": "https://en.wikipedia.org/wiki/Wensleydale_cheese"
-  },
-  {
-    "id": "screen-and-radio-008",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "In which country were the Lord of the Rings films made?",
-    "correct": "New Zealand",
-    "wrong": ["Scotland", "Iceland", "Canada"],
-    "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series)"
-  },
-  {
-    "id": "screen-and-radio-009",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "What does Dorothy follow to find the Wizard of Oz?",
-    "correct": "The yellow brick road",
-    "wrong": ["A shooting star", "A trail of crumbs", "The river"],
-    "source": "https://en.wikipedia.org/wiki/Yellow_brick_road"
-  },
-  {
-    "id": "screen-and-radio-010",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "Who played Mary Poppins in the 1964 film?",
-    "correct": "Julie Andrews",
-    "wrong": ["Audrey Hepburn", "Emily Blunt", "Angela Lansbury"],
-    "fact": "She won an Oscar for it. It was her first film.",
-    "source": "https://en.wikipedia.org/wiki/Mary_Poppins_(film)"
-  },
-  {
-    "id": "screen-and-radio-011",
-    "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "In which seaside town is the hotel in Fawlty Towers?",
-    "correct": "Torquay",
-    "wrong": ["Bournemouth", "Eastbourne", "Blackpool"],
-    "fact": "A stay at a real hotel there gave John Cleese the idea.",
-    "source": "https://en.wikipedia.org/wiki/Fawlty_Towers"
-  },
-  {
-    "id": "screen-and-radio-012",
-    "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "Who played Willy Wonka in the 1971 film?",
-    "correct": "Gene Wilder",
-    "wrong": ["Johnny Depp", "Dick Van Dyke", "Mel Brooks"],
-    "fact": "The limp and the somersault when he first comes out were his idea.",
-    "source": "https://en.wikipedia.org/wiki/Willy_Wonka_&_the_Chocolate_Factory"
-  },
-  {
-    "id": "screen-and-radio-013",
-    "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "In Back to the Future, how fast must the car go to travel through time?",
-    "correct": "88 miles an hour",
-    "wrong": ["66 miles an hour", "77 miles an hour", "100 miles an hour"],
-    "source": "https://en.wikipedia.org/wiki/DeLorean_time_machine"
-  },
-  {
-    "id": "screen-and-radio-014",
-    "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "What did a muscly man strike at the start of J. Arthur Rank films?",
-    "correct": "A gong",
-    "wrong": ["A drum", "A match", "A bell"],
-    "for": "grandparents",
-    "fact": "The gong was made of plaster or papier-mâché. A real one was played for the sound.",
-    "source": "https://en.wikipedia.org/wiki/Gongman"
-  },
-  {
-    "id": "screen-and-radio-015",
-    "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "Which puppet mule danced on top of Annette Mills's piano?",
-    "correct": "Muffin",
-    "wrong": ["Dobbin", "Neddy", "Crumpet"],
-    "for": "grandparents",
-    "source": "https://en.wikipedia.org/wiki/Muffin_the_Mule"
-  },
-  {
-    "id": "screen-and-radio-016",
-    "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "In Dad's Army, who keeps saying that they are all doomed?",
-    "correct": "Private Frazer",
-    "wrong": ["Corporal Jones", "Private Godfrey", "Private Pike"],
-    "for": "grandparents",
-    "fact": "He was a Scottish undertaker.",
-    "source": "https://en.wikipedia.org/wiki/Private_Frazer"
-  },
-  {
-    "id": "screen-and-radio-017",
-    "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "Which of these was not one of the Goons on the radio?",
-    "correct": "Kenneth Williams",
-    "wrong": ["Spike Milligan", "Harry Secombe", "Peter Sellers"],
-    "for": "grandparents",
-    "source": "https://en.wikipedia.org/wiki/The_Goon_Show"
-  },
-  {
-    "id": "screen-and-radio-018",
-    "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "What is Bluey's little sister called?",
-    "correct": "Bingo",
-    "wrong": ["Chilli", "Muffin", "Coco"],
-    "for": "kids",
-    "fact": "Chilli is their mum, and Bandit is their dad.",
-    "source": "https://en.wikipedia.org/wiki/Bluey_(TV_series)"
-  },
-  {
-    "id": "screen-and-radio-019",
-    "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "Who presents Deadly 60, the programme about dangerous animals?",
-    "correct": "Steve Backshall",
-    "wrong": ["Chris Packham", "Bear Grylls", "Gordon Buchanan"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Deadly_(franchise)"
-  },
-  {
     "id": "screen-and-radio-020",
     "category": "screen-and-radio",
-    "difficulty": 4,
     "question": "Who was the first actor to play the Doctor in Doctor Who?",
     "correct": "William Hartnell",
     "wrong": ["Patrick Troughton", "Jon Pertwee", "Peter Cushing"],
@@ -197,114 +9,43 @@
     "source": "https://en.wikipedia.org/wiki/William_Hartnell"
   },
   {
-    "id": "screen-and-radio-021",
-    "category": "screen-and-radio",
-    "difficulty": 4,
-    "question": "Which television policeman greeted everyone with Evening, all?",
-    "correct": "George Dixon",
-    "wrong": ["Charlie Barlow", "Jack Regan", "Fancy Smith"],
-    "for": "grandparents",
-    "source": "https://en.wikipedia.org/wiki/Dixon_of_Dock_Green"
-  },
-  {
-    "id": "screen-and-radio-022",
-    "category": "screen-and-radio",
-    "difficulty": 4,
-    "question": "Which television cook was helped by a man called Johnnie?",
-    "correct": "Fanny Cradock",
-    "wrong": ["Marguerite Patten", "Delia Smith", "Zena Skinner"],
-    "for": "grandparents",
-    "source": "https://en.wikipedia.org/wiki/Fanny_Cradock"
-  },
-  {
     "id": "screen-and-radio-023",
     "category": "screen-and-radio",
-    "difficulty": 4,
     "question": "Which newsreader surprised everyone by dancing with Morecambe and Wise in 1976?",
     "correct": "Angela Rippon",
     "wrong": ["Anna Ford", "Moira Stuart", "Jan Leeming"],
-    "for": "grandparents",
     "fact": "It was on their Christmas show. She came out from behind a news desk.",
     "source": "https://en.wikipedia.org/wiki/Angela_Rippon"
   },
   {
     "id": "screen-and-radio-024",
     "category": "screen-and-radio",
-    "difficulty": 4,
     "question": "In which comedy film do robbers rent rooms from old Mrs Wilberforce?",
     "correct": "The Ladykillers",
     "wrong": ["The Lavender Hill Mob", "Whisky Galore!", "Passport to Pimlico"],
-    "for": "grandparents",
     "fact": "Alec Guinness led the gang, which had Peter Sellers in it.",
     "source": "https://en.wikipedia.org/wiki/The_Ladykillers_(1955_film)"
   },
   {
     "id": "screen-and-radio-025",
     "category": "screen-and-radio",
-    "difficulty": 4,
     "question": "What is the girl playing on the BBC's old test card?",
     "correct": "Noughts and crosses",
     "wrong": ["Snakes and ladders", "Hopscotch", "Solitaire"],
-    "for": "grandparents",
     "fact": "She is Carole Hersee. With her on the card is Bubbles the Clown.",
     "source": "https://en.wikipedia.org/wiki/Test_Card_F"
   },
   {
-    "id": "screen-and-radio-026",
-    "category": "screen-and-radio",
-    "difficulty": 4,
-    "question": "Which radio programme asked, Are you sitting comfortably? Then I'll begin?",
-    "correct": "Listen with Mother",
-    "wrong": ["Children's Hour", "Music and Movement", "Woman's Hour"],
-    "for": "grandparents",
-    "source": "https://en.wikipedia.org/wiki/Listen_with_Mother"
-  },
-  {
     "id": "screen-and-radio-027",
     "category": "screen-and-radio",
-    "difficulty": 4,
     "question": "Which comedian lived at 23 Railway Cuttings, East Cheam, on the radio?",
     "correct": "Tony Hancock",
     "wrong": ["Kenneth Horne", "Jimmy Edwards", "Ted Ray"],
-    "for": "grandparents",
     "source": "https://en.wikipedia.org/wiki/Hancock's_Half_Hour"
-  },
-  {
-    "id": "screen-and-radio-028",
-    "category": "screen-and-radio",
-    "difficulty": 4,
-    "question": "What is Mr Krabs's first name in SpongeBob SquarePants?",
-    "correct": "Eugene",
-    "wrong": ["Sheldon", "Horace", "Squilliam"],
-    "for": "kids",
-    "fact": "Sheldon is Plankton's first name.",
-    "source": "https://en.wikipedia.org/wiki/Mr._Krabs"
-  },
-  {
-    "id": "screen-and-radio-029",
-    "category": "screen-and-radio",
-    "difficulty": 4,
-    "question": "In Inside Out 2, which new feeling takes over Riley's mind?",
-    "correct": "Anxiety",
-    "wrong": ["Envy", "Embarrassment", "Boredom"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Inside_Out_2"
-  },
-  {
-    "id": "screen-and-radio-030",
-    "category": "screen-and-radio",
-    "difficulty": 4,
-    "question": "In Wicked, what is the name of the witch with green skin?",
-    "correct": "Elphaba",
-    "wrong": ["Glinda", "Nessarose", "Dorothy"],
-    "for": "kids",
-    "fact": "Her name comes from the initials of L. Frank Baum, who wrote the first Oz book.",
-    "source": "https://en.wikipedia.org/wiki/Elphaba"
   },
   {
     "id": "screen-and-radio-031",
     "category": "screen-and-radio",
-    "difficulty": 5,
     "question": "Which animal did Disney add to Winnie-the-Pooh, who isn't in the books?",
     "correct": "Gopher",
     "wrong": ["Tigger", "Kanga", "Owl"],
@@ -314,7 +55,6 @@
   {
     "id": "screen-and-radio-032",
     "category": "screen-and-radio",
-    "difficulty": 5,
     "question": "How did the makers of The Wizard of Oz colour the horse that changes colour?",
     "correct": "With jelly powder",
     "wrong": ["With face paint", "With coloured chalk", "With wet paper"],
@@ -323,7 +63,6 @@
   {
     "id": "screen-and-radio-033",
     "category": "screen-and-radio",
-    "difficulty": 5,
     "question": "Who wrote the theme tune of Doctor Who?",
     "correct": "Ron Grainer",
     "wrong": ["Barry Gray", "Ronnie Hazlehurst", "Laurie Johnson"],
@@ -333,7 +72,6 @@
   {
     "id": "screen-and-radio-034",
     "category": "screen-and-radio",
-    "difficulty": 5,
     "question": "Which was the first film Alfred Hitchcock made in colour?",
     "correct": "Rope",
     "wrong": ["Vertigo", "Rear Window", "Psycho"],
@@ -342,293 +80,24 @@
   {
     "id": "screen-and-radio-035",
     "category": "screen-and-radio",
-    "difficulty": 5,
     "question": "Until 1957, what did British television do between six and seven in the evening?",
     "correct": "It went off the air",
     "wrong": ["It showed only cartoons", "It showed only hymns", "It played only records"],
-    "for": "grandparents",
     "fact": "It was the Toddlers' Truce, to help parents get children to bed.",
     "source": "https://en.wikipedia.org/wiki/Toddlers'_Truce"
   },
   {
-    "id": "screen-and-radio-036",
-    "category": "screen-and-radio",
-    "difficulty": 5,
-    "question": "In the radio serial about Mrs Dale, who was she always worried about?",
-    "correct": "Jim",
-    "wrong": ["Walter", "Reggie", "Arthur"],
-    "for": "grandparents",
-    "fact": "He was her husband, a doctor.",
-    "source": "https://en.wikipedia.org/wiki/Mrs_Dale's_Diary"
-  },
-  {
     "id": "screen-and-radio-037",
     "category": "screen-and-radio",
-    "difficulty": 5,
     "question": "Peter Brough was a ventriloquist on the radio. What was his dummy called?",
     "correct": "Archie Andrews",
     "wrong": ["Lord Charles", "Charlie McCarthy", "Orville"],
-    "for": "grandparents",
     "fact": "It was on the radio, so nobody could see whose lips were moving.",
     "source": "https://en.wikipedia.org/wiki/Educating_Archie"
   },
   {
-    "id": "screen-and-radio-038",
-    "category": "screen-and-radio",
-    "difficulty": 5,
-    "question": "Who hosts the Horrible Histories programmes on television?",
-    "correct": "A talking rat",
-    "wrong": ["A talking skull", "A singing knight", "A ghostly queen"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Horrible_Histories_(2009_TV_series)"
-  },
-  {
-    "id": "screen-and-radio-039",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "What is the name of Peppa Pig's little brother?",
-    "correct": "George",
-    "wrong": ["Danny", "Pedro", "Freddy"],
-    "fact": "They have a baby sister as well, called Evie.",
-    "source": "https://en.wikipedia.org/wiki/Peppa_Pig"
-  },
-  {
-    "id": "screen-and-radio-040",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "What do the Teletubbies have on their tummies?",
-    "correct": "A television",
-    "wrong": ["A clock", "A mirror", "A zip"],
-    "fact": "The rabbits that hop about near them were real ones, called Flemish Giants.",
-    "source": "https://en.wikipedia.org/wiki/Teletubbies"
-  },
-  {
-    "id": "screen-and-radio-041",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "Who is Scooby-Doo's best friend, who is always hungry too?",
-    "correct": "Shaggy",
-    "wrong": ["Fred", "Velma", "Daphne"],
-    "fact": "Scooby got his name from Frank Sinatra singing doo-be-doo-be-doo.",
-    "source": "https://en.wikipedia.org/wiki/Shaggy_Rogers"
-  },
-  {
-    "id": "screen-and-radio-042",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "In Tom and Jerry, what kind of animal is Jerry?",
-    "correct": "A mouse",
-    "wrong": ["A rabbit", "A squirrel", "A dog"],
-    "fact": "Their cartoons have won seven Oscars.",
-    "source": "https://en.wikipedia.org/wiki/Tom_and_Jerry"
-  },
-  {
-    "id": "screen-and-radio-043",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "In Doctor Who, what does the TARDIS look like from the outside?",
-    "correct": "A blue police box",
-    "wrong": ["A red post box", "A green garden shed", "A black London taxi"],
-    "fact": "The letters stand for Time And Relative Dimension In Space.",
-    "source": "https://en.wikipedia.org/wiki/Doctor_Who"
-  },
-  {
-    "id": "screen-and-radio-044",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "In Hey Duggee, what kind of animal is Duggee?",
-    "correct": "A dog",
-    "wrong": ["A bear", "A beaver", "A badger"],
-    "fact": "The children in his club are called the Squirrels, but one is a crocodile.",
-    "source": "https://en.wikipedia.org/wiki/Hey_Duggee"
-  },
-  {
-    "id": "screen-and-radio-045",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "In PAW Patrol, which pup is the police dog?",
-    "correct": "Chase",
-    "wrong": ["Marshall", "Skye", "Rubble"],
-    "source": "https://en.wikipedia.org/wiki/PAW_Patrol"
-  },
-  {
-    "id": "screen-and-radio-046",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "Where do the bakers do their baking in The Great British Bake Off?",
-    "correct": "In a big tent",
-    "wrong": ["On a boat", "In a school hall", "In a supermarket"],
-    "fact": "It is meant to look like a village fete.",
-    "source": "https://en.wikipedia.org/wiki/The_Great_British_Bake_Off"
-  },
-  {
-    "id": "screen-and-radio-047",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "What kind of animal goes with Postman Pat to deliver the post?",
-    "correct": "A cat",
-    "wrong": ["A dog", "A parrot", "A goat"],
-    "fact": "The cat is black and white, and is called Jess.",
-    "source": "https://en.wikipedia.org/wiki/Postman_Pat"
-  },
-  {
-    "id": "screen-and-radio-048",
-    "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "Who is the baby in The Simpsons?",
-    "correct": "Maggie",
-    "wrong": ["Lisa", "Bart", "Marge"],
-    "fact": "At the start of the programme, she goes through the till at the supermarket by mistake.",
-    "source": "https://en.wikipedia.org/wiki/Maggie_Simpson"
-  },
-  {
-    "id": "screen-and-radio-049",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "What is the name of the pub in Coronation Street?",
-    "correct": "The Rovers Return",
-    "wrong": ["The Queen Vic", "The Woolpack", "The Nag's Head"],
-    "fact": "In the story, it was going to be called The Coronation, but the street took the name.",
-    "source": "https://en.wikipedia.org/wiki/Rovers_Return_Inn"
-  },
-  {
-    "id": "screen-and-radio-050",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "In which part of London do Del Boy and Rodney live, in Only Fools and Horses?",
-    "correct": "Peckham",
-    "wrong": ["Brixton", "Hackney", "Tooting"],
-    "fact": "The writer was going to call the programme Readies.",
-    "source": "https://en.wikipedia.org/wiki/Only_Fools_and_Horses"
-  },
-  {
-    "id": "screen-and-radio-051",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "In Countdown, how long do the players get before the clock stops?",
-    "correct": "30 seconds",
-    "wrong": ["20 seconds", "45 seconds", "60 seconds"],
-    "fact": "It was the first programme ever shown on Channel 4.",
-    "source": "https://en.wikipedia.org/wiki/Countdown_(game_show)"
-  },
-  {
-    "id": "screen-and-radio-052",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "Bagpuss was meant to be ginger. What colour did he turn out, by mistake?",
-    "correct": "Pink and cream",
-    "wrong": ["Blue and white", "Green and yellow", "Purple and grey"],
-    "fact": "Only 13 episodes were ever made.",
-    "source": "https://en.wikipedia.org/wiki/Bagpuss"
-  },
-  {
-    "id": "screen-and-radio-053",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "How do the Clangers talk to each other?",
-    "correct": "By whistling",
-    "wrong": ["By humming", "By clicking", "By tapping"],
-    "fact": "They live on green soup, from the Soup Dragon, and blue string pudding.",
-    "source": "https://en.wikipedia.org/wiki/Clangers"
-  },
-  {
-    "id": "screen-and-radio-054",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "In which city is the detective series Inspector Morse set?",
-    "correct": "Oxford",
-    "wrong": ["Cambridge", "Bath", "York"],
-    "fact": "Colin Dexter, who wrote the books, can be spotted in nearly every episode.",
-    "source": "https://en.wikipedia.org/wiki/Inspector_Morse_(TV_series)"
-  },
-  {
-    "id": "screen-and-radio-055",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "In Thunderbirds, who drives Lady Penelope's pink car?",
-    "correct": "Parker",
-    "wrong": ["Brains", "Virgil", "Tin-Tin"],
-    "fact": "Lady Penelope's voice was Sylvia Anderson, who helped to make the series.",
-    "source": "https://en.wikipedia.org/wiki/Aloysius_Parker"
-  },
-  {
-    "id": "screen-and-radio-056",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "Which puppet shouts Boom! Boom! whenever he has told a joke?",
-    "correct": "Basil Brush",
-    "wrong": ["Sooty", "Lenny the Lion", "Orville"],
-    "for": "grandparents",
-    "fact": "His voice was copied from the actor Terry-Thomas.",
-    "source": "https://en.wikipedia.org/wiki/Basil_Brush"
-  },
-  {
-    "id": "screen-and-radio-057",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "What kind of sea creature is SpongeBob's best friend, Patrick?",
-    "correct": "A starfish",
-    "wrong": ["A jellyfish", "A sea urchin", "A squid"],
-    "for": "kids",
-    "fact": "He lives under a rock.",
-    "source": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants"
-  },
-  {
-    "id": "screen-and-radio-058",
-    "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "In PAW Patrol, what is the name of the boy who is in charge of the pups?",
-    "correct": "Ryder",
-    "wrong": ["Rocky", "Zuma", "Tracker"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/PAW_Patrol"
-  },
-  {
-    "id": "screen-and-radio-059",
-    "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "On BBC radio, how many pips usually mark the start of the hour?",
-    "correct": "Six",
-    "wrong": ["Three", "Four", "Eight"],
-    "fact": "The last one is longer. The new hour begins when it begins.",
-    "source": "https://en.wikipedia.org/wiki/Greenwich_Time_Signal"
-  },
-  {
-    "id": "screen-and-radio-060",
-    "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "In Life on Earth, in 1979, which wild animals played with David Attenborough?",
-    "correct": "Gorillas",
-    "wrong": ["Orangutans", "Lion cubs", "Sea lions"],
-    "fact": "What he whispered to the camera about them wasn't in the script.",
-    "source": "https://en.wikipedia.org/wiki/Life_on_Earth_(TV_series)"
-  },
-  {
-    "id": "screen-and-radio-061",
-    "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "On April Fool's Day 1957, what did Panorama show being picked from trees?",
-    "correct": "Spaghetti",
-    "wrong": ["Sausages", "Doughnuts", "Sliced bread"],
-    "for": "grandparents",
-    "fact": "To grow your own, the BBC said, put a sprig of spaghetti in a tin of tomato sauce.",
-    "source": "https://en.wikipedia.org/wiki/Spaghetti-tree_hoax"
-  },
-  {
-    "id": "screen-and-radio-062",
-    "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "In Phineas and Ferb, what kind of animal is Perry, their pet?",
-    "correct": "A platypus",
-    "wrong": ["A beaver", "An otter", "A duck"],
-    "for": "kids",
-    "fact": "He is secretly a spy, called Agent P.",
-    "source": "https://en.wikipedia.org/wiki/Phineas_and_Ferb"
-  },
-  {
     "id": "screen-and-radio-063",
     "category": "screen-and-radio",
-    "difficulty": 4,
     "question": "On I'm Sorry I Haven't a Clue, naming which Tube station wins a very silly game?",
     "correct": "Mornington Crescent",
     "wrong": ["Elephant and Castle", "Cockfosters", "Tooting Bec"],
@@ -638,7 +107,6 @@
   {
     "id": "screen-and-radio-064",
     "category": "screen-and-radio",
-    "difficulty": 4,
     "question": "In the cartoon at the start of Grange Hill, what flew in on a fork?",
     "correct": "A sausage",
     "wrong": ["A fried egg", "A potato", "A fish finger"],
@@ -646,41 +114,8 @@
     "source": "https://www.ravensbourne.ac.uk/bbc-motion-graphics-archive/grange-hill-1978"
   },
   {
-    "id": "screen-and-radio-065",
-    "category": "screen-and-radio",
-    "difficulty": 4,
-    "question": "On Crackerjack, what prize did every runner-up take home?",
-    "correct": "A pencil",
-    "wrong": ["A yo-yo", "A badge", "A comic"],
-    "for": "grandparents",
-    "fact": "In 1961 the Queen was given some, for Prince Charles and Princess Anne.",
-    "source": "https://en.wikipedia.org/wiki/Crackerjack_(TV_series)"
-  },
-  {
-    "id": "screen-and-radio-066",
-    "category": "screen-and-radio",
-    "difficulty": 4,
-    "question": "In the 1960s comedy Steptoe and Son, what was the name of their horse?",
-    "correct": "Hercules",
-    "wrong": ["Dobbin", "Captain", "Goliath"],
-    "for": "grandparents",
-    "source": "https://en.wikipedia.org/wiki/List_of_Steptoe_and_Son_episodes"
-  },
-  {
-    "id": "screen-and-radio-067",
-    "category": "screen-and-radio",
-    "difficulty": 4,
-    "question": "In which Australian city does Bluey live?",
-    "correct": "Brisbane",
-    "wrong": ["Sydney", "Melbourne", "Perth"],
-    "for": "kids",
-    "fact": "The people who make the programme work in Brisbane too.",
-    "source": "https://en.wikipedia.org/wiki/Bluey_(character)"
-  },
-  {
     "id": "screen-and-radio-068",
     "category": "screen-and-radio",
-    "difficulty": 5,
     "question": "In 1925, whose face was in the first clear television picture John Logie Baird sent?",
     "correct": "A ventriloquist's dummy",
     "wrong": ["His next-door neighbour", "King George V", "A London policeman"],
@@ -690,73 +125,385 @@
   {
     "id": "screen-and-radio-069",
     "category": "screen-and-radio",
-    "difficulty": 5,
     "question": "In 1953, where was the monster at the end of The Quatermass Experiment?",
     "correct": "Westminster Abbey",
     "wrong": ["St Paul's Cathedral", "The Tower of London", "Buckingham Palace"],
-    "for": "grandparents",
     "fact": "Judith Kerr helped to make it. She later wrote the books about Mog the cat.",
     "source": "https://en.wikipedia.org/wiki/The_Quatermass_Experiment"
   },
   {
-    "id": "screen-and-radio-070",
+    "id": "screen-and-radio-071",
     "category": "screen-and-radio",
-    "difficulty": 5,
-    "question": "In Avatar: The Last Airbender, what is the name of Aang's flying bison?",
-    "correct": "Appa",
-    "wrong": ["Momo", "Naga", "Pabu"],
-    "for": "kids",
-    "fact": "He was drawn as a cross between a bison and a manatee.",
-    "source": "https://en.wikipedia.org/wiki/Appa_(Avatar:_The_Last_Airbender)"
+    "question": "What was the first programme shown on Channel 4, in 1982?",
+    "correct": "Countdown",
+    "wrong": ["Brookside", "The Tube", "Treasure Hunt"],
+    "source": "https://en.wikipedia.org/wiki/Countdown_(game_show)"
+  },
+  {
+    "id": "screen-and-radio-072",
+    "category": "screen-and-radio",
+    "question": "What was Coronation Street going to be called, at first?",
+    "correct": "Florizel Street",
+    "wrong": ["Albert Street", "Victoria Road", "Jubilee Terrace"],
+    "source": "https://en.wikipedia.org/wiki/Tony_Warren"
+  },
+  {
+    "id": "screen-and-radio-073",
+    "category": "screen-and-radio",
+    "question": "Who wrote Only Fools and Horses?",
+    "correct": "John Sullivan",
+    "wrong": ["Ray Galton", "Jimmy Perry", "Roy Clarke"],
+    "source": "https://en.wikipedia.org/wiki/Only_Fools_and_Horses"
+  },
+  {
+    "id": "screen-and-radio-074",
+    "category": "screen-and-radio",
+    "question": "What is the prison called in Porridge?",
+    "correct": "Slade",
+    "wrong": ["Wentworth", "Larkhall", "Oswald"],
+    "source": "https://en.wikipedia.org/wiki/Porridge_(1974_TV_series)"
+  },
+  {
+    "id": "screen-and-radio-075",
+    "category": "screen-and-radio",
+    "question": "Who played Captain Darling in Blackadder Goes Forth?",
+    "correct": "Tim McInnerny",
+    "wrong": ["Hugh Laurie", "Stephen Fry", "Tony Robinson"],
+    "source": "https://en.wikipedia.org/wiki/Blackadder_Goes_Forth"
+  },
+  {
+    "id": "screen-and-radio-076",
+    "category": "screen-and-radio",
+    "question": "How long has Dave Lister been asleep when he wakes up in Red Dwarf?",
+    "correct": "Three million years",
+    "wrong": ["300 years", "30,000 years", "Three billion years"],
+    "source": "https://en.wikipedia.org/wiki/Red_Dwarf"
+  },
+  {
+    "id": "screen-and-radio-077",
+    "category": "screen-and-radio",
+    "question": "Who directed Cathy Come Home, the 1966 play about homelessness?",
+    "correct": "Ken Loach",
+    "wrong": ["Mike Leigh", "Alan Clarke", "Lindsay Anderson"],
+    "source": "https://en.wikipedia.org/wiki/Cathy_Come_Home"
+  },
+  {
+    "id": "screen-and-radio-078",
+    "category": "screen-and-radio",
+    "question": "In The Good Life, what is the surname of the neighbours, Margo and Jerry?",
+    "correct": "Leadbetter",
+    "wrong": ["Fletcher", "Parkinson", "Hodges"],
+    "source": "https://en.wikipedia.org/wiki/The_Good_Life_(1975_TV_series)"
+  },
+  {
+    "id": "screen-and-radio-079",
+    "category": "screen-and-radio",
+    "question": "What was Captain Mainwaring's first name in Dad's Army?",
+    "correct": "George",
+    "wrong": ["Arthur", "Wilfred", "Cuthbert"],
+    "source": "https://en.wikipedia.org/wiki/Captain_Mainwaring"
+  },
+  {
+    "id": "screen-and-radio-080",
+    "category": "screen-and-radio",
+    "question": "In which street do the Simpsons live?",
+    "correct": "Evergreen Terrace",
+    "wrong": ["Wisteria Lane", "Elm Street", "Spooner Street"],
+    "source": "https://en.wikipedia.org/wiki/The_Simpsons_house"
+  },
+  {
+    "id": "screen-and-radio-081",
+    "category": "screen-and-radio",
+    "question": "In which war is M*A*S*H set?",
+    "correct": "The Korean War",
+    "wrong": ["The Vietnam War", "The Second World War", "The First World War"],
+    "source": "https://en.wikipedia.org/wiki/M*A*S*H_(TV_series)"
+  },
+  {
+    "id": "screen-and-radio-082",
+    "category": "screen-and-radio",
+    "question": "Whose murder is investigated in Twin Peaks?",
+    "correct": "Laura Palmer",
+    "wrong": ["Audrey Horne", "Donna Hayward", "Shelly Johnson"],
+    "source": "https://en.wikipedia.org/wiki/Twin_Peaks"
+  },
+  {
+    "id": "screen-and-radio-083",
+    "category": "screen-and-radio",
+    "question": "In which American city is Breaking Bad set?",
+    "correct": "Albuquerque",
+    "wrong": ["Phoenix", "El Paso", "Tucson"],
+    "source": "https://en.wikipedia.org/wiki/Breaking_Bad"
+  },
+  {
+    "id": "screen-and-radio-084",
+    "category": "screen-and-radio",
+    "question": "In which American city is The Wire set?",
+    "correct": "Baltimore",
+    "wrong": ["Philadelphia", "Detroit", "Chicago"],
+    "source": "https://en.wikipedia.org/wiki/The_Wire"
+  },
+  {
+    "id": "screen-and-radio-085",
+    "category": "screen-and-radio",
+    "question": "Who created The West Wing?",
+    "correct": "Aaron Sorkin",
+    "wrong": ["David Chase", "Steven Bochco", "David Simon"],
+    "source": "https://en.wikipedia.org/wiki/The_West_Wing"
+  },
+  {
+    "id": "screen-and-radio-086",
+    "category": "screen-and-radio",
+    "question": "Which paper company does David Brent work for in The Office?",
+    "correct": "Wernham Hogg",
+    "wrong": ["Dunder Mifflin", "Reynholm Industries", "Prince Paper"],
+    "source": "https://en.wikipedia.org/wiki/The_Office_(British_TV_series)"
+  },
+  {
+    "id": "screen-and-radio-087",
+    "category": "screen-and-radio",
+    "question": "In which Yorkshire town was Last of the Summer Wine filmed?",
+    "correct": "Holmfirth",
+    "wrong": ["Haworth", "Hebden Bridge", "Skipton"],
+    "source": "https://en.wikipedia.org/wiki/Last_of_the_Summer_Wine"
+  },
+  {
+    "id": "screen-and-radio-088",
+    "category": "screen-and-radio",
+    "question": "In The Archers, what is the pub in Ambridge called?",
+    "correct": "The Bull",
+    "wrong": ["The Plough", "The Crown", "The Woolpack"],
+    "source": "https://en.wikipedia.org/wiki/The_Archers"
+  },
+  {
+    "id": "screen-and-radio-089",
+    "category": "screen-and-radio",
+    "question": "Who was the first castaway on Desert Island Discs, in 1942?",
+    "correct": "Vic Oliver",
+    "wrong": ["Noël Coward", "Arthur Askey", "Richard Dimbleby"],
+    "source": "https://en.wikipedia.org/wiki/Desert_Island_Discs"
+  },
+  {
+    "id": "screen-and-radio-090",
+    "category": "screen-and-radio",
+    "question": "What was the name of the first Blue Peter dog?",
+    "correct": "Petra",
+    "wrong": ["Shep", "Goldie", "Bonnie"],
+    "source": "https://en.wikipedia.org/wiki/Blue_Peter_pets"
+  },
+  {
+    "id": "screen-and-radio-091",
+    "category": "screen-and-radio",
+    "question": "In Thunderbirds, which of the Tracy brothers mans the space station?",
+    "correct": "John",
+    "wrong": ["Scott", "Virgil", "Gordon"],
+    "source": "https://en.wikipedia.org/wiki/List_of_Thunderbirds_vehicles"
+  },
+  {
+    "id": "screen-and-radio-092",
+    "category": "screen-and-radio",
+    "question": "Which planet do the Daleks come from?",
+    "correct": "Skaro",
+    "wrong": ["Gallifrey", "Mondas", "Telos"],
+    "source": "https://en.wikipedia.org/wiki/Dalek"
+  },
+  {
+    "id": "screen-and-radio-093",
+    "category": "screen-and-radio",
+    "question": "What colour is Mr Spock's blood in Star Trek?",
+    "correct": "Green",
+    "wrong": ["Blue", "Yellow", "Black"],
+    "source": "https://en.wikipedia.org/wiki/Vulcan_(Star_Trek)"
+  },
+  {
+    "id": "screen-and-radio-094",
+    "category": "screen-and-radio",
+    "question": "What was the first advertisement on ITV, in 1955, for?",
+    "correct": "Toothpaste",
+    "wrong": ["Soap powder", "Cocoa", "Cigarettes"],
+    "source": "https://en.wikipedia.org/wiki/Television_advertisement"
+  },
+  {
+    "id": "screen-and-radio-095",
+    "category": "screen-and-radio",
+    "question": "Which quiz, made in Norwich, did Nicholas Parsons host in the 1970s?",
+    "correct": "Sale of the Century",
+    "wrong": ["Mr & Mrs", "The Golden Shot", "Double Your Money"],
+    "source": "https://en.wikipedia.org/wiki/Sale_of_the_Century_(British_game_show)"
+  },
+  {
+    "id": "screen-and-radio-096",
+    "category": "screen-and-radio",
+    "question": "Mastermind's inventor based its black chair on something in his own life. What?",
+    "correct": "Wartime interrogations",
+    "wrong": ["A driving test", "Visits to the dentist", "Being a witness in court"],
+    "fact": "Bill Wright had been questioned by the Gestapo in the war.",
+    "source": "https://en.wikipedia.org/wiki/Mastermind_(British_game_show)"
+  },
+  {
+    "id": "screen-and-radio-097",
+    "category": "screen-and-radio",
+    "question": "What is Father Ted's surname?",
+    "correct": "Crilly",
+    "wrong": ["Hackett", "Maguire", "Stone"],
+    "source": "https://en.wikipedia.org/wiki/Father_Ted"
+  },
+  {
+    "id": "screen-and-radio-098",
+    "category": "screen-and-radio",
+    "question": "Which make of car does Columbo drive?",
+    "correct": "Peugeot",
+    "wrong": ["Citroën", "Renault", "Fiat"],
+    "source": "https://en.wikipedia.org/wiki/Columbo"
+  },
+  {
+    "id": "screen-and-radio-099",
+    "category": "screen-and-radio",
+    "question": "In which country was Big Brother first shown?",
+    "correct": "The Netherlands",
+    "wrong": ["Sweden", "The United States", "Germany"],
+    "source": "https://en.wikipedia.org/wiki/Big_Brother_(franchise)"
+  },
+  {
+    "id": "screen-and-radio-100",
+    "category": "screen-and-radio",
+    "question": "Who played Rumpole of the Bailey?",
+    "correct": "Leo McKern",
+    "wrong": ["George Cole", "Rupert Davies", "John Thaw"],
+    "source": "https://en.wikipedia.org/wiki/Rumpole_of_the_Bailey"
+  },
+  {
+    "id": "screen-and-radio-101",
+    "category": "screen-and-radio",
+    "question": "Who wrote The Singing Detective and Pennies from Heaven?",
+    "correct": "Dennis Potter",
+    "wrong": ["Alan Bleasdale", "Harold Pinter", "Jack Rosenthal"],
+    "source": "https://en.wikipedia.org/wiki/Dennis_Potter"
+  },
+  {
+    "id": "screen-and-radio-102",
+    "category": "screen-and-radio",
+    "question": "What is the Welsh village called in the radio play Under Milk Wood?",
+    "correct": "Llareggub",
+    "wrong": ["Pontypandy", "Cwmderi", "Aberdovey"],
+    "fact": "Read the name backwards.",
+    "source": "https://en.wikipedia.org/wiki/Under_Milk_Wood"
+  },
+  {
+    "id": "screen-and-radio-103",
+    "category": "screen-and-radio",
+    "question": "What was Captain Pugwash's ship called?",
+    "correct": "The Black Pig",
+    "wrong": ["The Jolly Roger", "The Hispaniola", "The Flying Dutchman"],
+    "source": "https://en.wikipedia.org/wiki/Captain_Pugwash"
+  },
+  {
+    "id": "screen-and-radio-104",
+    "category": "screen-and-radio",
+    "question": "In Dallas, who turned out to have shot J.R.?",
+    "correct": "Kristin Shepard",
+    "wrong": ["Sue Ellen Ewing", "Cliff Barnes", "Bobby Ewing"],
+    "source": "https://en.wikipedia.org/wiki/Who_shot_J.R.%3F"
+  },
+  {
+    "id": "screen-and-radio-105",
+    "category": "screen-and-radio",
+    "question": "What was the ranch called in Bonanza?",
+    "correct": "Ponderosa",
+    "wrong": ["Southfork", "Shiloh", "High Chaparral"],
+    "source": "https://en.wikipedia.org/wiki/Bonanza"
+  },
+  {
+    "id": "screen-and-radio-106",
+    "category": "screen-and-radio",
+    "question": "What is the dog called in Frasier?",
+    "correct": "Eddie",
+    "wrong": ["Max", "Murray", "Buster"],
+    "source": "https://en.wikipedia.org/wiki/Frasier"
+  },
+  {
+    "id": "screen-and-radio-107",
+    "category": "screen-and-radio",
+    "question": "Who was the first host of University Challenge?",
+    "correct": "Bamber Gascoigne",
+    "wrong": ["Magnus Magnusson", "Robert Robinson", "Ned Sherrin"],
+    "source": "https://en.wikipedia.org/wiki/University_Challenge"
+  },
+  {
+    "id": "screen-and-radio-108",
+    "category": "screen-and-radio",
+    "question": "In Yes Minister, which made-up government department does Jim Hacker run?",
+    "correct": "Administrative Affairs",
+    "wrong": ["Social Affairs", "Public Works", "Trade and Fisheries"],
+    "source": "https://en.wikipedia.org/wiki/Yes_Minister"
+  },
+  {
+    "id": "screen-and-radio-109",
+    "category": "screen-and-radio",
+    "question": "How many episodes of Fawlty Towers were made?",
+    "correct": "12",
+    "wrong": ["6", "18", "24"],
+    "source": "https://en.wikipedia.org/wiki/Fawlty_Towers"
+  },
+  {
+    "id": "screen-and-radio-110",
+    "category": "screen-and-radio",
+    "question": "Which detective did Raymond Burr play from a wheelchair?",
+    "correct": "Ironside",
+    "wrong": ["Cannon", "Kojak", "Perry Mason"],
+    "source": "https://en.wikipedia.org/wiki/Ironside_(1967_TV_series)"
+  },
+  {
+    "id": "screen-and-radio-111",
+    "category": "screen-and-radio",
+    "question": "In I, Claudius, who played the Emperor Claudius?",
+    "correct": "Derek Jacobi",
+    "wrong": ["John Hurt", "Brian Blessed", "Patrick Stewart"],
+    "source": "https://en.wikipedia.org/wiki/I,_Claudius_(TV_series)"
   },
   {
     "id": "screen-and-radio-901",
     "category": "screen-and-radio",
-    "difficulty": 1,
-    "question": "Which film turned a car like this into a time machine?",
+    "question": "Where was this car made, before it became a time machine in a film?",
     "picture": "delorean.webp",
-    "correct": "Back to the Future",
-    "wrong": ["Ghostbusters", "The Terminator", "E.T."],
+    "correct": "Northern Ireland",
+    "wrong": ["Michigan", "Italy", "West Germany"],
     "fact": "It is a DeLorean, and it was built near Belfast.",
     "source": "https://en.wikipedia.org/wiki/DMC_DeLorean"
   },
   {
     "id": "screen-and-radio-902",
     "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "Which train crosses this bridge in the Harry Potter films?",
+    "question": "The Hogwarts Express crosses this viaduct. What is it called?",
     "picture": "glenfinnan.webp",
-    "correct": "The Hogwarts Express",
-    "wrong": ["The Orient Express", "The Polar Express", "The Flying Scotsman"],
+    "correct": "Glenfinnan",
+    "wrong": ["Ribblehead", "Ballochmyle", "Leaderfoot"],
     "fact": "It is the Glenfinnan Viaduct, in the Scottish Highlands.",
     "source": "https://en.wikipedia.org/wiki/Glenfinnan_Viaduct"
   },
   {
     "id": "screen-and-radio-903",
     "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "Who lives in this village in the films?",
+    "question": "The hobbits' village was built in New Zealand. On what kind of land?",
     "picture": "hobbiton.webp",
-    "correct": "Hobbits",
-    "wrong": ["Ewoks", "Munchkins", "Oompa-Loompas"],
+    "correct": "A sheep farm",
+    "wrong": ["A golf course", "An army base", "A vineyard"],
     "fact": "It is Hobbiton, built on a sheep farm in New Zealand.",
     "source": "https://en.wikipedia.org/wiki/Hobbiton_Movie_Set"
   },
   {
     "id": "screen-and-radio-904",
     "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "Which television series was filmed at this house?",
+    "question": "This house was Downton Abbey on television. What is its real name?",
     "picture": "highclere.webp",
-    "correct": "Downton Abbey",
-    "wrong": ["Brideshead Revisited", "Upstairs, Downstairs", "To the Manor Born"],
+    "correct": "Highclere Castle",
+    "wrong": ["Castle Howard", "Chatsworth House", "Blenheim Palace"],
     "fact": "It is Highclere Castle, in Hampshire.",
     "source": "https://en.wikipedia.org/wiki/Highclere_Castle"
   },
   {
     "id": "screen-and-radio-905",
     "category": "screen-and-radio",
-    "difficulty": 3,
     "question": "Which 1960s television series was filmed in this Welsh village?",
     "picture": "portmeirion.webp",
     "correct": "The Prisoner",
@@ -767,7 +514,6 @@
   {
     "id": "screen-and-radio-906",
     "category": "screen-and-radio",
-    "difficulty": 4,
     "question": "This castle was part of Hogwarts in the first Harry Potter films. What is it called?",
     "picture": "alnwick.webp",
     "correct": "Alnwick Castle",
@@ -778,7 +524,6 @@
   {
     "id": "screen-and-radio-907",
     "category": "screen-and-radio",
-    "difficulty": 5,
     "question": "Luke Skywalker was hiding on this island in Star Wars. Which country is it in?",
     "picture": "skellig.webp",
     "correct": "Ireland",
@@ -789,74 +534,66 @@
   {
     "id": "screen-and-radio-908",
     "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "Which film about space begins with this music?",
+    "question": "Who wrote this music, which opens 2001: A Space Odyssey?",
     "music": "sunrise.mp3",
-    "correct": "2001: A Space Odyssey",
-    "wrong": ["Star Wars", "Alien", "Apollo 13"],
+    "correct": "Richard Strauss",
+    "wrong": ["Johann Strauss", "Gustav Holst", "Richard Wagner"],
     "fact": "It is Also sprach Zarathustra, by Richard Strauss.",
     "source": "https://en.wikipedia.org/wiki/Also_sprach_Zarathustra"
   },
   {
     "id": "screen-and-radio-909",
     "category": "screen-and-radio",
-    "difficulty": 2,
-    "for": "grandparents",
-    "question": "Which masked cowboy rode to this on television?",
+    "question": "The Lone Ranger rode to this. Which opera is it from?",
     "music": "william-tell.mp3",
-    "correct": "The Lone Ranger",
-    "wrong": ["Zorro", "The Milky Bar Kid", "Roy Rogers"],
+    "correct": "William Tell",
+    "wrong": ["The Barber of Seville", "The Thieving Magpie", "Nabucco"],
     "fact": "It is the end of Rossini's William Tell Overture.",
     "source": "https://en.wikipedia.org/wiki/William_Tell_Overture"
   },
   {
     "id": "screen-and-radio-910",
     "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "Which cartoon enemies won an Oscar for a fight over a piano and this music?",
+    "question": "Tom and Jerry fought over a piano to this music. Who wrote it?",
     "music": "rhapsody.mp3",
-    "correct": "Tom and Jerry",
-    "wrong": ["Sylvester and Tweety", "Itchy and Scratchy", "Danger Mouse and Penfold"],
+    "correct": "Liszt",
+    "wrong": ["Chopin", "Rachmaninoff", "Brahms"],
     "fact": "It is Liszt's Hungarian Rhapsody No. 2, in The Cat Concerto of 1947.",
     "source": "https://en.wikipedia.org/wiki/The_Cat_Concerto"
   },
   {
     "id": "screen-and-radio-911",
     "category": "screen-and-radio",
-    "difficulty": 2,
-    "question": "Which television comedy began with this march, and a giant foot?",
+    "question": "Who wrote this march, which became the tune of Monty Python?",
     "music": "liberty-bell.mp3",
-    "correct": "Monty Python's Flying Circus",
-    "wrong": ["Dad's Army", "The Goodies", "Fawlty Towers"],
+    "correct": "John Philip Sousa",
+    "wrong": ["Edward Elgar", "Kenneth Alford", "Eric Coates"],
     "fact": "It is The Liberty Bell, by John Philip Sousa, from 1893.",
     "source": "https://en.wikipedia.org/wiki/The_Liberty_Bell_(march)"
   },
   {
     "id": "screen-and-radio-912",
     "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "In which war film do helicopters attack to this music?",
+    "question": "Who directed the war film in which helicopters attack to this music?",
     "music": "valkyries.mp3",
-    "correct": "Apocalypse Now",
-    "wrong": ["Platoon", "Where Eagles Dare", "The Deer Hunter"],
+    "correct": "Francis Ford Coppola",
+    "wrong": ["Oliver Stone", "Stanley Kubrick", "Michael Cimino"],
     "fact": "It is Wagner's Ride of the Valkyries.",
-    "source": "https://en.wikipedia.org/wiki/Ride_of_the_Valkyries"
+    "source": "https://en.wikipedia.org/wiki/Apocalypse_Now"
   },
   {
     "id": "screen-and-radio-913",
     "category": "screen-and-radio",
-    "difficulty": 3,
-    "question": "Which 1973 film with Paul Newman and Robert Redford made this old tune a hit again?",
+    "question": "This tune was used in the film The Sting. Who wrote it?",
     "music": "entertainer.mp3",
-    "correct": "The Sting",
-    "wrong": ["Butch Cassidy", "Cabaret", "Chinatown"],
+    "correct": "Scott Joplin",
+    "wrong": ["Jelly Roll Morton", "Irving Berlin", "George Gershwin"],
     "fact": "It is The Entertainer, by Scott Joplin, from 1902.",
-    "source": "https://en.wikipedia.org/wiki/The_Entertainer_(rag)"
+    "source": "https://en.wikipedia.org/wiki/The_Entertainer"
   },
   {
     "id": "screen-and-radio-914",
     "category": "screen-and-radio",
-    "difficulty": 4,
     "question": "Which Disney film begins with this piece by Bach?",
     "music": "toccata.mp3",
     "correct": "Fantasia",
