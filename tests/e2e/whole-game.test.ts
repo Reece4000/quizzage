@@ -163,7 +163,7 @@ async function question(
     if (i === 0) await expect(party.row(phone.name)).toHaveClass(/answered/);
   }
   await revealed(party, phones);
-  await allFits(party);
+  await allFits(party, key);
   return undefined;
 }
 
@@ -176,7 +176,8 @@ async function revealed(party: Party, phones: Phone[]) {
 }
 
 /** Last, because it waits for everything to land, and by then the phones may have moved on. */
-const allFits = async ({ display }: Party) => expect(await fits(display)).toBe(true);
+const allFits = async ({ display }: Party, key: string) =>
+  expect(await fits(display), `the display fits at ${key}`).toBe(true);
 
 /** One phone's Wi-Fi dies in the middle of a question. It taps all the same, and it counts. */
 async function dropped(party: Party, phones: Phone[], far: Phone) {
@@ -193,7 +194,7 @@ async function dropped(party: Party, phones: Phone[], far: Phone) {
   await revealed(party, phones);
   await expect(far.page.getByRole('heading', { name: 'Right!' })).toBeVisible();
   await expect(far.page.getByText('5th right answer')).toBeVisible();
-  await allFits(party);
+  await allFits(party, '1.5');
 }
 
 async function speedRound(party: Party, number: number) {
