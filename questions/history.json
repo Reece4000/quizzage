@@ -1,154 +1,7 @@
 [
   {
-    "id": "history-001",
-    "category": "history",
-    "difficulty": 1,
-    "question": "What kind of shop did the Great Fire of London start in?",
-    "correct": "A bakery",
-    "wrong": ["A butcher's", "A toy shop", "A shoe shop"],
-    "fact": "It was in Pudding Lane, in 1666.",
-    "source": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
-  },
-  {
-    "id": "history-002",
-    "category": "history",
-    "difficulty": 1,
-    "question": "Who do we remember on Bonfire Night?",
-    "correct": "Guy Fawkes",
-    "wrong": ["Robin Hood", "Dick Turpin", "King Arthur"],
-    "fact": "He was found under the House of Lords, guarding 36 barrels of gunpowder.",
-    "source": "https://en.wikipedia.org/wiki/Gunpowder_Plot"
-  },
-  {
-    "id": "history-003",
-    "category": "history",
-    "difficulty": 1,
-    "question": "What did the Vikings sail across the sea in?",
-    "correct": "Longships",
-    "wrong": ["Submarines", "Steamships", "Rafts"],
-    "source": "https://en.wikipedia.org/wiki/Viking_ships"
-  },
-  {
-    "id": "history-004",
-    "category": "history",
-    "difficulty": 1,
-    "question": "What were the kings of ancient Egypt called?",
-    "correct": "Pharaohs",
-    "wrong": ["Knights", "Emperors", "Sultans"],
-    "source": "https://en.wikipedia.org/wiki/Pharaoh"
-  },
-  {
-    "id": "history-005",
-    "category": "history",
-    "difficulty": 1,
-    "question": "What was Florence Nightingale's job?",
-    "correct": "Nurse",
-    "wrong": ["Teacher", "Pilot", "Painter"],
-    "fact": "She was known as the Lady with the Lamp.",
-    "source": "https://en.wikipedia.org/wiki/Florence_Nightingale"
-  },
-  {
-    "id": "history-006",
-    "category": "history",
-    "difficulty": 2,
-    "question": "Who was the first person to walk on the Moon?",
-    "correct": "Neil Armstrong",
-    "wrong": ["Buzz Aldrin", "Yuri Gagarin", "Michael Collins"],
-    "fact": "Buzz Aldrin followed him about 20 minutes later.",
-    "source": "https://en.wikipedia.org/wiki/Apollo_11"
-  },
-  {
-    "id": "history-007",
-    "category": "history",
-    "difficulty": 2,
-    "question": "How many wives did Henry VIII have?",
-    "correct": "Six",
-    "wrong": ["Four", "Five", "Eight"],
-    "fact": "Three of them were called Catherine.",
-    "source": "https://en.wikipedia.org/wiki/Wives_of_Henry_VIII"
-  },
-  {
-    "id": "history-008",
-    "category": "history",
-    "difficulty": 2,
-    "question": "In which year was the Battle of Hastings?",
-    "correct": "1066",
-    "wrong": ["966", "1166", "1266"],
-    "source": "https://en.wikipedia.org/wiki/Battle_of_Hastings"
-  },
-  {
-    "id": "history-009",
-    "category": "history",
-    "difficulty": 2,
-    "question": "Who built Hadrian's Wall?",
-    "correct": "The Romans",
-    "wrong": ["The Vikings", "The Normans", "The Saxons"],
-    "fact": "It was 73 miles long, from one side of the country to the other.",
-    "source": "https://en.wikipedia.org/wiki/Hadrian%27s_Wall"
-  },
-  {
-    "id": "history-010",
-    "category": "history",
-    "difficulty": 2,
-    "question": "Who was queen of the United Kingdom from 1837 to 1901?",
-    "correct": "Victoria",
-    "wrong": ["Anne", "Mary II", "Elizabeth I"],
-    "fact": "She was 18 when she became queen.",
-    "source": "https://en.wikipedia.org/wiki/Queen_Victoria"
-  },
-  {
-    "id": "history-011",
-    "category": "history",
-    "difficulty": 3,
-    "question": "Which king put his seal on Magna Carta in 1215?",
-    "correct": "John",
-    "wrong": ["Richard I", "Henry III", "Edward I"],
-    "fact": "It happened at Runnymede, near Windsor.",
-    "source": "https://en.wikipedia.org/wiki/Magna_Carta"
-  },
-  {
-    "id": "history-012",
-    "category": "history",
-    "difficulty": 3,
-    "question": "Who was crowned King of England on Christmas Day 1066?",
-    "correct": "William the Conqueror",
-    "wrong": ["Edward the Confessor", "Harold Godwinson", "Alfred the Great"],
-    "fact": "It was in Westminster Abbey.",
-    "source": "https://en.wikipedia.org/wiki/William_the_Conqueror"
-  },
-  {
-    "id": "history-013",
-    "category": "history",
-    "difficulty": 3,
-    "question": "Whose tomb did Howard Carter find in Egypt in 1922?",
-    "correct": "Tutankhamun",
-    "wrong": ["Cleopatra", "Ramesses the Great", "Nefertiti"],
-    "fact": "It took him and his team about ten years to empty it.",
-    "source": "https://en.wikipedia.org/wiki/Howard_Carter"
-  },
-  {
-    "id": "history-014",
-    "category": "history",
-    "difficulty": 3,
-    "question": "Which animals did Hannibal take over the Alps to fight the Romans?",
-    "correct": "Elephants",
-    "wrong": ["Camels", "Lions", "Bears"],
-    "source": "https://en.wikipedia.org/wiki/Hannibal"
-  },
-  {
-    "id": "history-015",
-    "category": "history",
-    "difficulty": 3,
-    "question": "Who led the first expedition to reach the South Pole, in 1911?",
-    "correct": "Roald Amundsen",
-    "wrong": ["Robert Scott", "Ernest Shackleton", "Robert Peary"],
-    "fact": "He beat Captain Scott's team by about five weeks.",
-    "source": "https://en.wikipedia.org/wiki/Amundsen%27s_South_Pole_expedition"
-  },
-  {
     "id": "history-016",
     "category": "history",
-    "difficulty": 4,
     "question": "What was the name of Captain Cook's ship on his first great voyage?",
     "correct": "Endeavour",
     "wrong": ["Discovery", "Resolution", "Adventure"],
@@ -158,7 +11,6 @@
   {
     "id": "history-017",
     "category": "history",
-    "difficulty": 4,
     "question": "Which country was the first to give all women the vote in national elections?",
     "correct": "New Zealand",
     "wrong": ["Norway", "Finland", "Australia"],
@@ -168,7 +20,6 @@
   {
     "id": "history-018",
     "category": "history",
-    "difficulty": 4,
     "question": "Which town was the first capital of Roman Britain?",
     "correct": "Colchester",
     "wrong": ["Chester", "Lincoln", "St Albans"],
@@ -177,7 +28,6 @@
   {
     "id": "history-019",
     "category": "history",
-    "difficulty": 4,
     "question": "Who was the first British person in space?",
     "correct": "Helen Sharman",
     "wrong": ["Tim Peake", "Michael Foale", "Piers Sellers"],
@@ -187,7 +37,6 @@
   {
     "id": "history-020",
     "category": "history",
-    "difficulty": 4,
     "question": "When Britain changed its calendar in 1752, how many days were skipped?",
     "correct": "11",
     "wrong": ["3", "7", "30"],
@@ -197,7 +46,6 @@
   {
     "id": "history-021",
     "category": "history",
-    "difficulty": 5,
     "question": "Britain's war of 1896, the shortest in history, lasted under an hour. Who was it with?",
     "correct": "Zanzibar",
     "wrong": ["Tonga", "Madagascar", "Brunei"],
@@ -207,7 +55,6 @@
   {
     "id": "history-022",
     "category": "history",
-    "difficulty": 5,
     "question": "Who designed the Crystal Palace for the Great Exhibition of 1851?",
     "correct": "Joseph Paxton",
     "wrong": ["Charles Barry", "Augustus Pugin", "Gilbert Scott"],
@@ -217,7 +64,6 @@
   {
     "id": "history-023",
     "category": "history",
-    "difficulty": 5,
     "question": "Which wonder of the ancient world stood at Halicarnassus?",
     "correct": "The Mausoleum",
     "wrong": ["The Colossus", "The Lighthouse", "The Hanging Gardens"],
@@ -227,7 +73,6 @@
   {
     "id": "history-024",
     "category": "history",
-    "difficulty": 5,
     "question": "Who was crowned emperor in Rome on Christmas Day in the year 800?",
     "correct": "Charlemagne",
     "wrong": ["Otto the Great", "Justinian", "Constantine"],
@@ -237,7 +82,6 @@
   {
     "id": "history-025",
     "category": "history",
-    "difficulty": 5,
     "question": "In which year was Henry VIII's ship the Mary Rose lifted from the sea?",
     "correct": "1982",
     "wrong": ["1962", "1972", "1992"],
@@ -245,92 +89,8 @@
     "source": "https://en.wikipedia.org/wiki/Mary_Rose"
   },
   {
-    "id": "history-026",
-    "category": "history",
-    "difficulty": 3,
-    "question": "Which farm machine did Jethro Tull make in 1701?",
-    "correct": "A seed drill",
-    "wrong": ["A threshing machine", "A combine harvester", "A milking machine"],
-    "fact": "It sowed the seeds in neat rows. A rock band took his name.",
-    "source": "https://en.wikipedia.org/wiki/Jethro_Tull_(agriculturist)"
-  },
-  {
-    "id": "history-027",
-    "category": "history",
-    "difficulty": 3,
-    "question": "Which king was killed at the Battle of Bosworth Field in 1485?",
-    "correct": "Richard III",
-    "wrong": ["Henry VI", "Edward IV", "Richard II"],
-    "fact": "In 2012 his bones were found under a car park in Leicester.",
-    "source": "https://en.wikipedia.org/wiki/Richard_III_of_England"
-  },
-  {
-    "id": "history-028",
-    "category": "history",
-    "difficulty": 3,
-    "question": "To which island was Napoleon sent after he lost the Battle of Waterloo?",
-    "correct": "St Helena",
-    "wrong": ["Elba", "Corsica", "Malta"],
-    "fact": "He had escaped from Elba, so this one was in the middle of the Atlantic.",
-    "source": "https://en.wikipedia.org/wiki/Napoleon"
-  },
-  {
-    "id": "history-029",
-    "category": "history",
-    "difficulty": 3,
-    "question": "Which of his wives was Henry VIII married to for longest?",
-    "correct": "Catherine of Aragon",
-    "wrong": ["Anne Boleyn", "Jane Seymour", "Catherine Parr"],
-    "fact": "Almost 24 years. The other five marriages came to about ten between them.",
-    "source": "https://en.wikipedia.org/wiki/Wives_of_Henry_VIII"
-  },
-  {
-    "id": "history-030",
-    "category": "history",
-    "difficulty": 3,
-    "question": "Which designer helped to make the miniskirt famous, from her shop in Chelsea?",
-    "correct": "Mary Quant",
-    "wrong": ["Barbara Hulanicki", "Laura Ashley", "Vivienne Westwood"],
-    "for": "grandparents",
-    "fact": "She is said to have named it after her favourite car, the Mini.",
-    "source": "https://en.wikipedia.org/wiki/Mary_Quant"
-  },
-  {
-    "id": "history-031",
-    "category": "history",
-    "difficulty": 3,
-    "question": "Whose report led to the closing of so many railway lines in the 1960s?",
-    "correct": "Dr Beeching",
-    "wrong": ["Ernest Marples", "Barbara Castle", "Lord Reith"],
-    "for": "grandparents",
-    "source": "https://en.wikipedia.org/wiki/Richard_Beeching"
-  },
-  {
-    "id": "history-032",
-    "category": "history",
-    "difficulty": 3,
-    "question": "What does the machine called ERNIE pick?",
-    "correct": "Premium Bond winners",
-    "wrong": ["Lottery balls", "Postcodes", "Jury members"],
-    "for": "grandparents",
-    "fact": "It has done it since 1957.",
-    "source": "https://en.wikipedia.org/wiki/Premium_Bonds"
-  },
-  {
-    "id": "history-033",
-    "category": "history",
-    "difficulty": 3,
-    "question": "When making a mummy, what did the Egyptians pull out through the nose?",
-    "correct": "The brain",
-    "wrong": ["The heart", "The tongue", "The lungs"],
-    "for": "kids",
-    "fact": "They left the heart in, because they thought it did the thinking.",
-    "source": "https://en.wikipedia.org/wiki/Mummy"
-  },
-  {
     "id": "history-034",
     "category": "history",
-    "difficulty": 4,
     "question": "Which King of England faced the Peasants' Revolt of 1381?",
     "correct": "Richard II",
     "wrong": ["Edward III", "Henry IV", "Henry V"],
@@ -340,7 +100,6 @@
   {
     "id": "history-035",
     "category": "history",
-    "difficulty": 4,
     "question": "Which was the last Apollo mission to land people on the Moon?",
     "correct": "Apollo 17",
     "wrong": ["Apollo 13", "Apollo 15", "Apollo 18"],
@@ -350,7 +109,6 @@
   {
     "id": "history-036",
     "category": "history",
-    "difficulty": 4,
     "question": "What did angry Protestants in Prague do to two of the emperor's men in 1618?",
     "correct": "Threw them out of a window",
     "wrong": ["Locked them in a cellar", "Pushed them in the river", "Tied them to their horses"],
@@ -360,7 +118,6 @@
   {
     "id": "history-037",
     "category": "history",
-    "difficulty": 4,
     "question": "Kublai Khan sent two fleets to invade Japan. What wrecked them?",
     "correct": "Storms",
     "wrong": ["Earthquakes", "Whirlpools", "Icebergs"],
@@ -370,7 +127,6 @@
   {
     "id": "history-038",
     "category": "history",
-    "difficulty": 4,
     "question": "Whose polio vaccine was announced to the world in 1955?",
     "correct": "Jonas Salk",
     "wrong": ["Edward Jenner", "Alexander Fleming", "Louis Pasteur"],
@@ -378,125 +134,26 @@
     "source": "https://en.wikipedia.org/wiki/Jonas_Salk"
   },
   {
-    "id": "history-039",
-    "category": "history",
-    "difficulty": 4,
-    "question": "Before 1971, how many pennies were there in a pound?",
-    "correct": "240",
-    "wrong": ["100", "120", "144"],
-    "for": "grandparents",
-    "fact": "Twelve pennies made a shilling, and 20 shillings made a pound.",
-    "source": "https://en.wikipedia.org/wiki/%C2%A3sd"
-  },
-  {
-    "id": "history-040",
-    "category": "history",
-    "difficulty": 4,
-    "question": "How much was a guinea worth?",
-    "correct": "21 shillings",
-    "wrong": ["19 shillings", "24 shillings", "30 shillings"],
-    "for": "grandparents",
-    "fact": "That is £1.05 now. Racehorses are still sold in guineas.",
-    "source": "https://en.wikipedia.org/wiki/Guinea_(coin)"
-  },
-  {
-    "id": "history-041",
-    "category": "history",
-    "difficulty": 4,
-    "question": "Which coin did people call a tanner?",
-    "correct": "A sixpence",
-    "wrong": ["A shilling", "A threepenny bit", "A half-crown"],
-    "for": "grandparents",
-    "fact": "A shilling was a bob.",
-    "source": "https://en.wikipedia.org/wiki/Sixpence_(British_coin)"
-  },
-  {
     "id": "history-042",
     "category": "history",
-    "difficulty": 4,
     "question": "Which news reached Britain on the morning of the Queen's coronation in 1953?",
     "correct": "Everest had been climbed",
     "wrong": ["The four-minute mile was run", "Rationing had ended", "Sputnik was in space"],
-    "for": "grandparents",
     "fact": "Hillary and Tenzing had reached the top four days before.",
     "source": "https://en.wikipedia.org/wiki/1953_British_Mount_Everest_expedition"
   },
   {
-    "id": "history-043",
-    "category": "history",
-    "difficulty": 4,
-    "question": "What did shoppers collect from the till and stick into books, to swap for gifts?",
-    "correct": "Green Shield Stamps",
-    "wrong": ["Luncheon Vouchers", "Premium Bonds", "Cigarette cards"],
-    "for": "grandparents",
-    "source": "https://en.wikipedia.org/wiki/Green_Shield_Stamps"
-  },
-  {
-    "id": "history-044",
-    "category": "history",
-    "difficulty": 4,
-    "question": "What were Spangles?",
-    "correct": "Boiled sweets",
-    "wrong": ["Hair slides", "Dancing shoes", "Breakfast cereal"],
-    "for": "grandparents",
-    "source": "https://en.wikipedia.org/wiki/Spangles_(sweets)"
-  },
-  {
-    "id": "history-045",
-    "category": "history",
-    "difficulty": 4,
-    "question": "In ancient Egypt, what were the jars that held a mummy's insides called?",
-    "correct": "Canopic jars",
-    "wrong": ["Amphoras", "Reliquaries", "Scarabs"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Canopic_jar"
-  },
-  {
-    "id": "history-046",
-    "category": "history",
-    "difficulty": 4,
-    "question": "Which ancient Egyptian god has the head of a jackal?",
-    "correct": "Anubis",
-    "wrong": ["Horus", "Thoth", "Ra"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Anubis"
-  },
-  {
     "id": "history-047",
     "category": "history",
-    "difficulty": 4,
     "question": "Which Stone Age village came to light in Orkney after a storm in 1850?",
     "correct": "Skara Brae",
     "wrong": ["Sutton Hoo", "Star Carr", "Maiden Castle"],
-    "for": "kids",
     "fact": "The houses have beds and dressers made of stone.",
     "source": "https://en.wikipedia.org/wiki/Skara_Brae"
   },
   {
-    "id": "history-048",
-    "category": "history",
-    "difficulty": 4,
-    "question": "Roman soldiers made a testudo out of their shields. Which animal is it named after?",
-    "correct": "A tortoise",
-    "wrong": ["A hedgehog", "A crab", "A beetle"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Testudo_formation"
-  },
-  {
-    "id": "history-049",
-    "category": "history",
-    "difficulty": 4,
-    "question": "What did the Maya use as money, as well as to make a drink?",
-    "correct": "Cacao beans",
-    "wrong": ["Coffee beans", "Vanilla pods", "Dried chillies"],
-    "for": "kids",
-    "fact": "Some people made fakes. Chocolate is made from the real ones.",
-    "source": "https://en.wikipedia.org/wiki/Maya_civilization"
-  },
-  {
     "id": "history-050",
     "category": "history",
-    "difficulty": 5,
     "question": "Which English king was the husband of Eleanor of Aquitaine?",
     "correct": "Henry II",
     "wrong": ["Henry I", "Stephen", "Edward I"],
@@ -506,7 +163,6 @@
   {
     "id": "history-051",
     "category": "history",
-    "difficulty": 5,
     "question": "After a huge volcano erupted, which year became known as the Year Without a Summer?",
     "correct": "1816",
     "wrong": ["1784", "1851", "1884"],
@@ -514,317 +170,50 @@
     "source": "https://en.wikipedia.org/wiki/Year_Without_a_Summer"
   },
   {
-    "id": "history-052",
-    "category": "history",
-    "difficulty": 5,
-    "question": "Which coin was worth two shillings, the same as the first 10p?",
-    "correct": "A florin",
-    "wrong": ["A crown", "A half-crown", "A farthing"],
-    "for": "grandparents",
-    "source": "https://en.wikipedia.org/wiki/Florin_(British_coin)"
-  },
-  {
     "id": "history-053",
     "category": "history",
-    "difficulty": 5,
     "question": "Which bird was on the back of the old farthing?",
     "correct": "A wren",
     "wrong": ["A robin", "A sparrow", "An owl"],
-    "for": "grandparents",
     "source": "https://en.wikipedia.org/wiki/Farthing_(British_coin)"
   },
   {
     "id": "history-054",
     "category": "history",
-    "difficulty": 5,
     "question": "Food rationing ended in 1954. What was the last thing to come off it?",
     "correct": "Meat",
     "wrong": ["Sugar", "Butter", "Tea"],
-    "for": "grandparents",
     "source": "https://en.wikipedia.org/wiki/Rationing_in_the_United_Kingdom"
-  },
-  {
-    "id": "history-055",
-    "category": "history",
-    "difficulty": 5,
-    "question": "In the old phone boxes, what was Button B for?",
-    "correct": "Getting your money back",
-    "wrong": ["Calling the operator", "Calling the police", "Ringing another country"],
-    "for": "grandparents",
-    "fact": "You pressed Button A when somebody answered.",
-    "source": "https://en.wikipedia.org/wiki/Payphone"
-  },
-  {
-    "id": "history-056",
-    "category": "history",
-    "difficulty": 5,
-    "question": "In London, which letters did you dial to hear the speaking clock?",
-    "correct": "TIM",
-    "wrong": ["CLK", "BEN", "HRS"],
-    "for": "grandparents",
-    "fact": "At the third stroke, it will be ...",
-    "source": "https://en.wikipedia.org/wiki/Speaking_clock"
   },
   {
     "id": "history-057",
     "category": "history",
-    "difficulty": 5,
     "question": "Britain's first stretch of motorway opened in 1958. Which town did it go round?",
     "correct": "Preston",
     "wrong": ["Luton", "Doncaster", "Stafford"],
-    "for": "grandparents",
     "source": "https://en.wikipedia.org/wiki/Preston_Bypass"
   },
   {
     "id": "history-058",
     "category": "history",
-    "difficulty": 5,
     "question": "What did the Vikings call the meeting where they made their laws?",
     "correct": "A thing",
     "wrong": ["A saga", "A rune", "A wyrm"],
-    "for": "kids",
     "fact": "Iceland's parliament is still called the Althing.",
     "source": "https://en.wikipedia.org/wiki/Thing_(assembly)"
   },
   {
     "id": "history-059",
     "category": "history",
-    "difficulty": 5,
     "question": "Mary Anning was 12 when she dug up which sea reptile at Lyme Regis?",
     "correct": "An ichthyosaur",
     "wrong": ["A plesiosaur", "A megalodon", "A mosasaur"],
-    "for": "kids",
     "fact": "Her brother Joseph had found its skull.",
     "source": "https://en.wikipedia.org/wiki/Mary_Anning"
   },
   {
-    "id": "history-060",
-    "category": "history",
-    "difficulty": 1,
-    "question": "What do you call the deep ditch round a castle, often full of water?",
-    "correct": "A moat",
-    "wrong": ["A dungeon", "A drawbridge", "A turret"],
-    "source": "https://en.wikipedia.org/wiki/Moat"
-  },
-  {
-    "id": "history-061",
-    "category": "history",
-    "difficulty": 1,
-    "question": "In ancient Rome, who fought in front of the crowds at the Colosseum?",
-    "correct": "Gladiators",
-    "wrong": ["Pirates", "Samurai", "Musketeers"],
-    "fact": "Roman writers say that it was once filled with water for a show, with swimming horses.",
-    "source": "https://en.wikipedia.org/wiki/Colosseum"
-  },
-  {
-    "id": "history-062",
-    "category": "history",
-    "difficulty": 1,
-    "question": "In the Stone Age, where did people paint pictures of horses and bison?",
-    "correct": "On cave walls",
-    "wrong": ["On castle walls", "On paper", "On glass"],
-    "fact": "They left the shapes of their hands there too.",
-    "source": "https://en.wikipedia.org/wiki/Cave_painting"
-  },
-  {
-    "id": "history-063",
-    "category": "history",
-    "difficulty": 1,
-    "question": "What picture is usually on the pirate flag called the Jolly Roger?",
-    "correct": "A skull and crossbones",
-    "wrong": ["A parrot and a sword", "A ship and an anchor", "A shark and a star"],
-    "fact": "Some pirates had an hourglass on theirs, to say that time was running out.",
-    "source": "https://en.wikipedia.org/wiki/Jolly_Roger"
-  },
-  {
-    "id": "history-064",
-    "category": "history",
-    "difficulty": 1,
-    "question": "What did the Wright brothers build and fly in 1903?",
-    "correct": "An aeroplane",
-    "wrong": ["A helicopter", "A space rocket", "A hot-air balloon"],
-    "fact": "Their first flight lasted 12 seconds, and was shorter than the wings of a jumbo jet.",
-    "source": "https://en.wikipedia.org/wiki/Wright_Flyer"
-  },
-  {
-    "id": "history-065",
-    "category": "history",
-    "difficulty": 1,
-    "question": "Thousands of years ago, what were the great pyramids built for?",
-    "correct": "Burying kings in",
-    "wrong": ["Keeping camels in", "Teaching children in", "Playing games in"],
-    "fact": "More than a hundred of them have been found.",
-    "source": "https://en.wikipedia.org/wiki/Egyptian_pyramids"
-  },
-  {
-    "id": "history-066",
-    "category": "history",
-    "difficulty": 1,
-    "question": "What did the Apollo astronauts collect on the Moon and bring home?",
-    "correct": "Rocks",
-    "wrong": ["Plants", "Shells", "Bones"],
-    "fact": "They brought back 381 kilograms, on six trips. A few museums have a piece that you can touch.",
-    "source": "https://en.wikipedia.org/wiki/Moon_rock"
-  },
-  {
-    "id": "history-067",
-    "category": "history",
-    "difficulty": 1,
-    "question": "Long ago, people wrote with a quill pen. What was it made from?",
-    "correct": "A feather",
-    "wrong": ["A twig", "A bone", "A thorn"],
-    "fact": "Most came from geese. Swan feathers cost more, and were used for big letters.",
-    "source": "https://en.wikipedia.org/wiki/Quill"
-  },
-  {
-    "id": "history-068",
-    "category": "history",
-    "difficulty": 1,
-    "question": "In the stories, which forest does Robin Hood live in?",
-    "correct": "Sherwood Forest",
-    "wrong": ["The New Forest", "Epping Forest", "The Forest of Dean"],
-    "source": "https://en.wikipedia.org/wiki/Sherwood_Forest"
-  },
-  {
-    "id": "history-069",
-    "category": "history",
-    "difficulty": 2,
-    "question": "What was Stephenson's Rocket, built in 1829?",
-    "correct": "A railway engine",
-    "wrong": ["A hot-air balloon", "A racing bicycle", "A paddle steamer"],
-    "fact": "It won a competition to find an engine for the railway from Liverpool to Manchester.",
-    "source": "https://en.wikipedia.org/wiki/Stephenson%27s_Rocket"
-  },
-  {
-    "id": "history-070",
-    "category": "history",
-    "difficulty": 2,
-    "question": "Which city was divided by a wall from 1961 to 1989?",
-    "correct": "Berlin",
-    "wrong": ["Vienna", "Prague", "Warsaw"],
-    "fact": "The wall opened early by mistake. Nobody had told the man who announced it to wait a day.",
-    "source": "https://en.wikipedia.org/wiki/Berlin_Wall"
-  },
-  {
-    "id": "history-071",
-    "category": "history",
-    "difficulty": 2,
-    "question": "What colour was the world's first sticky postage stamp, sold in Britain from 1840?",
-    "correct": "Black",
-    "wrong": ["Red", "Blue", "Green"],
-    "fact": "It was changed to red the next year, because the postmark was hard to see on it.",
-    "source": "https://en.wikipedia.org/wiki/Penny_Black"
-  },
-  {
-    "id": "history-072",
-    "category": "history",
-    "difficulty": 2,
-    "question": "Who was the first person to go into space, in 1961?",
-    "correct": "Yuri Gagarin",
-    "wrong": ["Neil Armstrong", "John Glenn", "Alan Shepard"],
-    "fact": "He went once round the Earth. The whole trip took 108 minutes.",
-    "source": "https://en.wikipedia.org/wiki/Yuri_Gagarin"
-  },
-  {
-    "id": "history-073",
-    "category": "history",
-    "difficulty": 2,
-    "question": "Which ship took the Pilgrims from England to America in 1620?",
-    "correct": "The Mayflower",
-    "wrong": ["The Golden Hind", "The Cutty Sark", "The Santa Maria"],
-    "fact": "A baby was born on the way across, and was called Oceanus.",
-    "source": "https://en.wikipedia.org/wiki/Mayflower"
-  },
-  {
-    "id": "history-074",
-    "category": "history",
-    "difficulty": 2,
-    "question": "What came off the ration in February 1953, to the joy of Britain's children?",
-    "correct": "Sweets",
-    "wrong": ["Bread", "Butter", "Sugar"],
-    "for": "grandparents",
-    "fact": "They came off in 1949 too, but there was such a rush on the shops that rationing came back.",
-    "source": "https://en.wikipedia.org/wiki/Rationing_in_the_United_Kingdom"
-  },
-  {
-    "id": "history-075",
-    "category": "history",
-    "difficulty": 2,
-    "question": "For which job around the house did people use a mangle?",
-    "correct": "Doing the washing",
-    "wrong": ["Beating the carpets", "Making the butter", "Lighting the fire"],
-    "for": "grandparents",
-    "fact": "You turned a handle, and two rollers squeezed the water out.",
-    "source": "https://en.wikipedia.org/wiki/Mangle_(machine)"
-  },
-  {
-    "id": "history-076",
-    "category": "history",
-    "difficulty": 2,
-    "question": "In Victorian schools, what did children write on and then wipe clean?",
-    "correct": "Slates",
-    "wrong": ["Wax tablets", "Papyrus", "Parchment"],
-    "for": "kids",
-    "fact": "Nearly every school in the world had them then.",
-    "source": "https://en.wikipedia.org/wiki/Slate_(writing)"
-  },
-  {
-    "id": "history-077",
-    "category": "history",
-    "difficulty": 2,
-    "question": "In the Second World War, what were children sent from the cities to the country called?",
-    "correct": "Evacuees",
-    "wrong": ["Land girls", "Boarders", "Wardens"],
-    "for": "kids",
-    "fact": "They had labels round their necks. That gave Michael Bond the idea for Paddington Bear's label.",
-    "source": "https://en.wikipedia.org/wiki/Paddington_Bear"
-  },
-  {
-    "id": "history-078",
-    "category": "history",
-    "difficulty": 3,
-    "question": "Which country sold Alaska to the United States in 1867?",
-    "correct": "Russia",
-    "wrong": ["Canada", "Britain", "Spain"],
-    "fact": "The price was 7.2 million dollars, which is about two cents an acre.",
-    "source": "https://en.wikipedia.org/wiki/Alaska_Purchase"
-  },
-  {
-    "id": "history-079",
-    "category": "history",
-    "difficulty": 3,
-    "question": "Which of these is named after a Viking king?",
-    "correct": "Bluetooth",
-    "wrong": ["Volvo", "Nokia", "Ikea"],
-    "fact": "He was Harald Bluetooth, King of Denmark. The logo is his initials, in runes.",
-    "source": "https://en.wikipedia.org/wiki/Bluetooth"
-  },
-  {
-    "id": "history-080",
-    "category": "history",
-    "difficulty": 3,
-    "question": "In the Second World War, where did families put an Anderson shelter?",
-    "correct": "In the garden",
-    "wrong": ["In the attic", "Under the stairs", "In the kitchen"],
-    "for": "grandparents",
-    "fact": "It could hold six people. After the war, many were turned into garden sheds.",
-    "source": "https://en.wikipedia.org/wiki/Anderson_shelter"
-  },
-  {
-    "id": "history-081",
-    "category": "history",
-    "difficulty": 3,
-    "question": "Which food did Samuel Pepys bury in a garden to save it from the Great Fire of London?",
-    "correct": "Cheese",
-    "wrong": ["Ham", "Honey", "Butter"],
-    "for": "kids",
-    "fact": "It was Parmesan, from Italy. He wrote about it in his diary.",
-    "source": "https://en.wikipedia.org/wiki/Samuel_Pepys"
-  },
-  {
     "id": "history-082",
     "category": "history",
-    "difficulty": 4,
     "question": "Which Roman emperor's nickname means little boot?",
     "correct": "Caligula",
     "wrong": ["Nero", "Claudius", "Augustus"],
@@ -834,7 +223,6 @@
   {
     "id": "history-083",
     "category": "history",
-    "difficulty": 4,
     "question": "In 1783, a hot-air balloon took up a sheep, a duck and which other animal?",
     "correct": "A cockerel",
     "wrong": ["A rabbit", "A goat", "A piglet"],
@@ -842,20 +230,8 @@
     "source": "https://en.wikipedia.org/wiki/Montgolfier_brothers"
   },
   {
-    "id": "history-084",
-    "category": "history",
-    "difficulty": 4,
-    "question": "Rich Romans had a hypocaust at home. What was it?",
-    "correct": "Underfloor heating",
-    "wrong": ["A cold swimming pool", "A wine cellar", "A private chapel"],
-    "for": "kids",
-    "fact": "Hot air from a fire flowed under the floor, and sometimes through pipes in the walls too.",
-    "source": "https://en.wikipedia.org/wiki/Hypocaust"
-  },
-  {
     "id": "history-085",
     "category": "history",
-    "difficulty": 5,
     "question": "How did the Incas keep a record of numbers?",
     "correct": "With knots in string",
     "wrong": ["With beads in a jar", "With ink on bark", "With marks on clay"],
@@ -865,7 +241,6 @@
   {
     "id": "history-086",
     "category": "history",
-    "difficulty": 5,
     "question": "Which African empire did the very rich king Mansa Musa rule in the 1320s?",
     "correct": "Mali",
     "wrong": ["Benin", "Ethiopia", "Zimbabwe"],
@@ -875,7 +250,6 @@
   {
     "id": "history-087",
     "category": "history",
-    "difficulty": 5,
     "question": "What was Cleopatra's first language?",
     "correct": "Greek",
     "wrong": ["Egyptian", "Latin", "Arabic"],
@@ -883,53 +257,256 @@
     "source": "https://en.wikipedia.org/wiki/Cleopatra"
   },
   {
+    "id": "history-088",
+    "category": "history",
+    "question": "What was the nickname of Richard Cromwell, who ruled after his father Oliver?",
+    "correct": "Tumbledown Dick",
+    "wrong": ["Old Rowley", "Farmer George", "Silly Billy"],
+    "source": "https://en.wikipedia.org/wiki/Richard_Cromwell"
+  },
+  {
+    "id": "history-089",
+    "category": "history",
+    "question": "Who was Prime Minister when Britain entered the First World War?",
+    "correct": "H. H. Asquith",
+    "wrong": ["David Lloyd George", "Arthur Balfour", "Andrew Bonar Law"],
+    "source": "https://en.wikipedia.org/wiki/H._H._Asquith"
+  },
+  {
+    "id": "history-090",
+    "category": "history",
+    "question": "Who is the only British Prime Minister to have been assassinated?",
+    "correct": "Spencer Perceval",
+    "wrong": ["Lord Liverpool", "George Canning", "William Pitt"],
+    "source": "https://en.wikipedia.org/wiki/Spencer_Perceval"
+  },
+  {
+    "id": "history-091",
+    "category": "history",
+    "question": "Who was king just before Queen Victoria?",
+    "correct": "William IV",
+    "wrong": ["George IV", "George III", "Edward VII"],
+    "source": "https://en.wikipedia.org/wiki/William_IV"
+  },
+  {
+    "id": "history-092",
+    "category": "history",
+    "question": "Which treaty of 1494 shared out the New World between Spain and Portugal?",
+    "correct": "Tordesillas",
+    "wrong": ["Utrecht", "Westphalia", "Ghent"],
+    "source": "https://en.wikipedia.org/wiki/Treaty_of_Tordesillas"
+  },
+  {
+    "id": "history-093",
+    "category": "history",
+    "question": "At which castle was Mary, Queen of Scots, beheaded?",
+    "correct": "Fotheringhay",
+    "wrong": ["Bolton", "Kenilworth", "Loch Leven"],
+    "source": "https://en.wikipedia.org/wiki/Mary,_Queen_of_Scots"
+  },
+  {
+    "id": "history-094",
+    "category": "history",
+    "question": "At which battle did King Harold beat the Norwegians, weeks before Hastings?",
+    "correct": "Stamford Bridge",
+    "wrong": ["Maldon", "Edington", "Towton"],
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Stamford_Bridge"
+  },
+  {
+    "id": "history-095",
+    "category": "history",
+    "question": "Which leader of the Gauls surrendered to Julius Caesar at Alesia?",
+    "correct": "Vercingetorix",
+    "wrong": ["Arminius", "Spartacus", "Caratacus"],
+    "source": "https://en.wikipedia.org/wiki/Vercingetorix"
+  },
+  {
+    "id": "history-096",
+    "category": "history",
+    "question": "Who was emperor when the Colosseum opened, in AD 80?",
+    "correct": "Titus",
+    "wrong": ["Vespasian", "Nero", "Trajan"],
+    "source": "https://en.wikipedia.org/wiki/Colosseum"
+  },
+  {
+    "id": "history-097",
+    "category": "history",
+    "question": "In which year did Constantinople fall to the Ottomans?",
+    "correct": "1453",
+    "wrong": ["1204", "1492", "1529"],
+    "source": "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+  },
+  {
+    "id": "history-098",
+    "category": "history",
+    "question": "Which dynasty was ruling China when the Forbidden City was built?",
+    "correct": "Ming",
+    "wrong": ["Qing", "Tang", "Han"],
+    "source": "https://en.wikipedia.org/wiki/Forbidden_City"
+  },
+  {
+    "id": "history-099",
+    "category": "history",
+    "question": "Who was the American president when Wall Street crashed in 1929?",
+    "correct": "Herbert Hoover",
+    "wrong": ["Calvin Coolidge", "Franklin D. Roosevelt", "Warren Harding"],
+    "source": "https://en.wikipedia.org/wiki/Herbert_Hoover"
+  },
+  {
+    "id": "history-100",
+    "category": "history",
+    "question": "Which was the first state to ratify the United States Constitution?",
+    "correct": "Delaware",
+    "wrong": ["Pennsylvania", "Virginia", "Massachusetts"],
+    "source": "https://en.wikipedia.org/wiki/Delaware"
+  },
+  {
+    "id": "history-101",
+    "category": "history",
+    "question": "What was the code name for Germany's invasion of the Soviet Union in 1941?",
+    "correct": "Barbarossa",
+    "wrong": ["Sea Lion", "Citadel", "Market Garden"],
+    "source": "https://en.wikipedia.org/wiki/Operation_Barbarossa"
+  },
+  {
+    "id": "history-102",
+    "category": "history",
+    "question": "In which London cemetery is Karl Marx buried?",
+    "correct": "Highgate",
+    "wrong": ["Kensal Green", "Brompton", "Abney Park"],
+    "source": "https://en.wikipedia.org/wiki/Highgate_Cemetery"
+  },
+  {
+    "id": "history-103",
+    "category": "history",
+    "question": "In which modern country was Simón Bolívar born?",
+    "correct": "Venezuela",
+    "wrong": ["Bolivia", "Colombia", "Peru"],
+    "source": "https://en.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar"
+  },
+  {
+    "id": "history-104",
+    "category": "history",
+    "question": "Who was the first woman in space?",
+    "correct": "Valentina Tereshkova",
+    "wrong": ["Sally Ride", "Svetlana Savitskaya", "Helen Sharman"],
+    "source": "https://en.wikipedia.org/wiki/Valentina_Tereshkova"
+  },
+  {
+    "id": "history-105",
+    "category": "history",
+    "question": "Who was the first woman elected to the House of Commons, though she never took her seat?",
+    "correct": "Constance Markievicz",
+    "wrong": ["Nancy Astor", "Margaret Bondfield", "Christabel Pankhurst"],
+    "source": "https://en.wikipedia.org/wiki/Constance_Markievicz"
+  },
+  {
+    "id": "history-106",
+    "category": "history",
+    "question": "What was Francis Drake's Golden Hind called when it set sail?",
+    "correct": "Pelican",
+    "wrong": ["Revenge", "Marigold", "Mary Rose"],
+    "source": "https://en.wikipedia.org/wiki/Golden_Hind"
+  },
+  {
+    "id": "history-107",
+    "category": "history",
+    "question": "Who is the Dickin Medal given to?",
+    "correct": "Animals",
+    "wrong": ["Nurses", "Firefighters", "Children"],
+    "source": "https://en.wikipedia.org/wiki/Dickin_Medal"
+  },
+  {
+    "id": "history-108",
+    "category": "history",
+    "question": "Which was the last pitched battle fought on British soil, in 1746?",
+    "correct": "Culloden",
+    "wrong": ["Prestonpans", "Sedgemoor", "Killiecrankie"],
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Culloden"
+  },
+  {
+    "id": "history-109",
+    "category": "history",
+    "question": "Which American president was a peanut farmer?",
+    "correct": "Jimmy Carter",
+    "wrong": ["Lyndon B. Johnson", "Gerald Ford", "Harry S. Truman"],
+    "source": "https://en.wikipedia.org/wiki/Jimmy_Carter"
+  },
+  {
+    "id": "history-110",
+    "category": "history",
+    "question": "Which city was the capital of West Germany?",
+    "correct": "Bonn",
+    "wrong": ["Frankfurt", "Cologne", "Munich"],
+    "source": "https://en.wikipedia.org/wiki/Bonn"
+  },
+  {
+    "id": "history-111",
+    "category": "history",
+    "question": "Which scientist is said to have lost a fortune in the South Sea Bubble of 1720?",
+    "correct": "Isaac Newton",
+    "wrong": ["Edmond Halley", "Christopher Wren", "Hans Sloane"],
+    "source": "https://en.wikipedia.org/wiki/South_Sea_Company"
+  },
+  {
+    "id": "history-112",
+    "category": "history",
+    "question": "Which former slave led the Haitian Revolution in the 1790s?",
+    "correct": "Toussaint Louverture",
+    "wrong": ["Nat Turner", "Olaudah Equiano", "Frederick Douglass"],
+    "source": "https://en.wikipedia.org/wiki/Toussaint_Louverture"
+  },
+  {
+    "id": "history-113",
+    "category": "history",
+    "question": "In which year was the General Strike in Britain?",
+    "correct": "1926",
+    "wrong": ["1911", "1931", "1936"],
+    "source": "https://en.wikipedia.org/wiki/1926_United_Kingdom_general_strike"
+  },
+  {
     "id": "history-901",
     "category": "history",
-    "difficulty": 2,
-    "question": "Who is on this stamp, the first in the world?",
+    "question": "In which year did this, the world's first stamp, go on sale?",
     "picture": "penny-black.webp",
-    "correct": "Queen Victoria",
-    "wrong": ["Queen Anne", "Queen Mary", "Florence Nightingale"],
+    "correct": "1840",
+    "wrong": ["1815", "1861", "1878"],
     "fact": "It is the Penny Black, from 1840.",
     "source": "https://en.wikipedia.org/wiki/Penny_Black"
   },
   {
     "id": "history-902",
     "category": "history",
-    "difficulty": 2,
-    "question": "In which country was this army of clay soldiers found?",
+    "question": "Which emperor's tomb was this army made to guard?",
     "picture": "terracotta-army.webp",
-    "correct": "China",
-    "wrong": ["Mongolia", "India", "Vietnam"],
+    "correct": "Qin Shi Huang",
+    "wrong": ["Kublai Khan", "Puyi", "Wu of Han"],
     "fact": "Farmers who were digging a well found it in 1974.",
     "source": "https://en.wikipedia.org/wiki/Terracotta_Army"
   },
   {
     "id": "history-903",
     "category": "history",
-    "difficulty": 3,
-    "question": "What did the Germans use this machine for in the war?",
+    "question": "Which country's codebreakers were the first to read this machine's messages, in 1932?",
     "picture": "enigma.webp",
-    "correct": "Writing in secret code",
-    "wrong": ["Forging banknotes", "Listening for aeroplanes", "Working out wages"],
+    "correct": "Poland",
+    "wrong": ["Britain", "France", "Sweden"],
     "fact": "It is an Enigma machine. Bletchley Park read many of its messages.",
     "source": "https://en.wikipedia.org/wiki/Enigma_machine"
   },
   {
     "id": "history-904",
     "category": "history",
-    "difficulty": 3,
-    "question": "Who painted this?",
+    "question": "The man who painted this said he had sensed a scream. What was screaming?",
     "picture": "the-scream.webp",
-    "correct": "Edvard Munch",
-    "wrong": ["Vincent van Gogh", "Salvador Dalí", "Gustav Klimt"],
+    "correct": "Nature",
+    "wrong": ["A gull", "A madman", "A train"],
     "fact": "It is The Scream, from 1893. He painted it more than once.",
     "source": "https://en.wikipedia.org/wiki/The_Scream"
   },
   {
     "id": "history-905",
     "category": "history",
-    "difficulty": 4,
     "question": "This is a copy of a helmet from the ship burial at Sutton Hoo. Which county is that in?",
     "picture": "sutton-hoo.webp",
     "correct": "Suffolk",
@@ -940,7 +517,6 @@
   {
     "id": "history-906",
     "category": "history",
-    "difficulty": 5,
     "question": "These chess pieces were found on the Isle of Lewis. What are most of them made of?",
     "picture": "lewis-chessmen.webp",
     "correct": "Walrus ivory",
@@ -951,12 +527,11 @@
   {
     "id": "history-907",
     "category": "history",
-    "difficulty": 2,
-    "question": "You often heard this at home in the 1990s. What were you waiting for?",
+    "question": "This machine's name is made from two words. Which?",
     "music": "dial-up.mp3",
-    "correct": "The internet",
-    "wrong": ["The television to warm up", "A video to rewind", "A taxi"],
+    "correct": "Modulator, demodulator",
+    "wrong": ["Mode, emitter", "Modern, telegram", "Mobile, terminal"],
     "fact": "It is a modem, calling another computer over the telephone.",
-    "source": "https://en.wikipedia.org/wiki/Dial-up_Internet_access"
+    "source": "https://en.wikipedia.org/wiki/Modem"
   }
 ]

@@ -1,104 +1,7 @@
 [
   {
-    "id": "christmas-food-001",
-    "category": "christmas-food",
-    "difficulty": 1,
-    "question": "Which Christmas dinner vegetable looks like a tiny cabbage?",
-    "correct": "Brussels sprout",
-    "wrong": ["Parsnip", "Green bean", "Broad bean"],
-    "fact": "They grow in rows up a tall, thick stalk.",
-    "source": "https://en.wikipedia.org/wiki/Brussels_sprout"
-  },
-  {
-    "id": "christmas-food-002",
-    "category": "christmas-food",
-    "difficulty": 1,
-    "question": "Which bird is the usual roast for a British Christmas dinner?",
-    "correct": "Turkey",
-    "wrong": ["Duck", "Pheasant", "Pigeon"],
-    "source": "https://en.wikipedia.org/wiki/Christmas_dinner"
-  },
-  {
-    "id": "christmas-food-003",
-    "category": "christmas-food",
-    "difficulty": 1,
-    "question": "Which sweet is shaped like a walking stick, with red and white stripes?",
-    "correct": "Candy cane",
-    "wrong": ["Gobstopper", "Sherbet lemon", "Humbug"],
-    "fact": "It usually tastes of peppermint.",
-    "source": "https://en.wikipedia.org/wiki/Candy_cane"
-  },
-  {
-    "id": "christmas-food-004",
-    "category": "christmas-food",
-    "difficulty": 1,
-    "question": "In Britain, what is wrapped round the sausage to make a pig in a blanket?",
-    "correct": "Bacon",
-    "wrong": ["Pastry", "Cabbage", "Cheese"],
-    "source": "https://en.wikipedia.org/wiki/Pigs_in_blankets"
-  },
-  {
-    "id": "christmas-food-005",
-    "category": "christmas-food",
-    "difficulty": 1,
-    "question": "What do many children leave out for the reindeer on Christmas Eve?",
-    "correct": "A carrot",
-    "wrong": ["A banana", "A sandwich", "A boiled egg"],
-    "fact": "In one survey, three out of four children said they did.",
-    "source": "https://yougov.com/en-gb/articles/19945-what-food-and-drink-do-children-leave-out-santa"
-  },
-  {
-    "id": "christmas-food-006",
-    "category": "christmas-food",
-    "difficulty": 2,
-    "question": "Which sauce usually goes with roast turkey?",
-    "correct": "Cranberry",
-    "wrong": ["Mint", "Horseradish", "Tartare"],
-    "fact": "An American cookbook put the two together as long ago as 1796.",
-    "source": "https://en.wikipedia.org/wiki/Cranberry_sauce"
-  },
-  {
-    "id": "christmas-food-007",
-    "category": "christmas-food",
-    "difficulty": 2,
-    "question": "Which coin was often hidden in a Christmas pudding to bring luck?",
-    "correct": "A sixpence",
-    "wrong": ["A half-crown", "A guinea", "A pound"],
-    "fact": "Finding it was said to bring you wealth in the year ahead.",
-    "source": "https://en.wikipedia.org/wiki/Christmas_pudding"
-  },
-  {
-    "id": "christmas-food-008",
-    "category": "christmas-food",
-    "difficulty": 2,
-    "question": "Which nut is used to make marzipan?",
-    "correct": "Almond",
-    "wrong": ["Hazelnut", "Walnut", "Cashew"],
-    "source": "https://en.wikipedia.org/wiki/Marzipan"
-  },
-  {
-    "id": "christmas-food-009",
-    "category": "christmas-food",
-    "difficulty": 2,
-    "question": "Which country does stollen, the Christmas cake, come from?",
-    "correct": "Germany",
-    "wrong": ["Denmark", "Belgium", "Sweden"],
-    "fact": "The city of Dresden holds a festival for it every year.",
-    "source": "https://en.wikipedia.org/wiki/Stollen"
-  },
-  {
-    "id": "christmas-food-010",
-    "category": "christmas-food",
-    "difficulty": 2,
-    "question": "What did mince pies once contain that they usually don't now?",
-    "correct": "Meat",
-    "wrong": ["Chocolate", "Cheese", "Potato"],
-    "source": "https://en.wikipedia.org/wiki/Mince_pie"
-  },
-  {
     "id": "christmas-food-011",
     "category": "christmas-food",
-    "difficulty": 3,
     "question": "Which Italian city gave us panettone?",
     "correct": "Milan",
     "wrong": ["Rome", "Naples", "Turin"],
@@ -107,7 +10,6 @@
   {
     "id": "christmas-food-012",
     "category": "christmas-food",
-    "difficulty": 3,
     "question": "In which city was Terry's Chocolate Orange first made?",
     "correct": "York",
     "wrong": ["Bristol", "Birmingham", "Norwich"],
@@ -115,39 +17,8 @@
     "source": "https://en.wikipedia.org/wiki/Terry%27s_Chocolate_Orange"
   },
   {
-    "id": "christmas-food-013",
-    "category": "christmas-food",
-    "difficulty": 3,
-    "question": "Food from which fast food chain is a Christmas tradition in Japan?",
-    "correct": "KFC",
-    "wrong": ["Subway", "Wendy's", "McDonald's"],
-    "fact": "It took off with an advertising campaign in 1974.",
-    "source": "https://en.wikipedia.org/wiki/KFC_Japan"
-  },
-  {
-    "id": "christmas-food-014",
-    "category": "christmas-food",
-    "difficulty": 3,
-    "question": "Gravlax, a favourite on Christmas tables in Sweden, is which fish?",
-    "correct": "Salmon",
-    "wrong": ["Herring", "Cod", "Mackerel"],
-    "fact": "It is cured with salt, sugar and dill.",
-    "source": "https://visitsweden.com/what-to-do/food-drink/recipes/cured-salmon-aka-gravad-lax-recipe"
-  },
-  {
-    "id": "christmas-food-015",
-    "category": "christmas-food",
-    "difficulty": 3,
-    "question": "What do people traditionally make on Stir-up Sunday?",
-    "correct": "Christmas pudding",
-    "wrong": ["Gingerbread", "Mince pies", "Cranberry sauce"],
-    "fact": "It is the last Sunday before Advent.",
-    "source": "https://en.wikipedia.org/wiki/Stir-up_Sunday"
-  },
-  {
     "id": "christmas-food-016",
     "category": "christmas-food",
-    "difficulty": 4,
     "question": "Which German city is most famous for its Lebkuchen, or gingerbread?",
     "correct": "Nuremberg",
     "wrong": ["Hamburg", "Frankfurt", "Stuttgart"],
@@ -157,7 +28,6 @@
   {
     "id": "christmas-food-017",
     "category": "christmas-food",
-    "difficulty": 4,
     "question": "Pandoro, the star-shaped Christmas cake, comes from which Italian city?",
     "correct": "Verona",
     "wrong": ["Milan", "Venice", "Bologna"],
@@ -167,7 +37,6 @@
   {
     "id": "christmas-food-018",
     "category": "christmas-food",
-    "difficulty": 4,
     "question": "How many dishes are traditionally served at a Polish Christmas Eve supper?",
     "correct": "Twelve",
     "wrong": ["Six", "Ten", "Twenty"],
@@ -177,7 +46,6 @@
   {
     "id": "christmas-food-019",
     "category": "christmas-food",
-    "difficulty": 4,
     "question": "In the old name plum pudding, what were the plums?",
     "correct": "Raisins",
     "wrong": ["Cherries", "Figs", "Apricots"],
@@ -186,7 +54,6 @@
   {
     "id": "christmas-food-020",
     "category": "christmas-food",
-    "difficulty": 4,
     "question": "Melomakarona are honey-soaked Christmas biscuits from which country?",
     "correct": "Greece",
     "wrong": ["Italy", "Portugal", "Malta"],
@@ -196,7 +63,6 @@
   {
     "id": "christmas-food-021",
     "category": "christmas-food",
-    "difficulty": 5,
     "question": "What is the main ingredient of Jansson's temptation, a Swedish Christmas dish?",
     "correct": "Potatoes",
     "wrong": ["Cabbage", "Rice", "Beetroot"],
@@ -206,7 +72,6 @@
   {
     "id": "christmas-food-022",
     "category": "christmas-food",
-    "difficulty": 5,
     "question": "Bibingka, a rice cake sold outside churches at Christmas, is from which country?",
     "correct": "Philippines",
     "wrong": ["Thailand", "Vietnam", "Sri Lanka"],
@@ -215,7 +80,6 @@
   {
     "id": "christmas-food-023",
     "category": "christmas-food",
-    "difficulty": 5,
     "question": "How many desserts end the traditional Christmas supper in Provence?",
     "correct": "Thirteen",
     "wrong": ["Three", "Seven", "Twenty"],
@@ -225,7 +89,6 @@
   {
     "id": "christmas-food-024",
     "category": "christmas-food",
-    "difficulty": 5,
     "question": "Hallacas, wrapped in plantain leaves, are a Christmas dish from which country?",
     "correct": "Venezuela",
     "wrong": ["Chile", "Argentina", "Uruguay"],
@@ -234,7 +97,6 @@
   {
     "id": "christmas-food-025",
     "category": "christmas-food",
-    "difficulty": 5,
     "question": "Lutefisk, eaten at Christmas in Norway, is dried fish that has been soaked in what?",
     "correct": "Lye",
     "wrong": ["Vinegar", "Sour milk", "Beetroot juice"],
@@ -242,108 +104,8 @@
     "source": "https://en.wikipedia.org/wiki/Lutefisk"
   },
   {
-    "id": "christmas-food-026",
-    "category": "christmas-food",
-    "difficulty": 1,
-    "question": "Which chocolate cake is made to look like a piece of wood at Christmas?",
-    "correct": "Yule log",
-    "wrong": ["Angel cake", "Battenberg", "Fairy cake"],
-    "fact": "It is named after a real log, which people burned on the fire at Christmas.",
-    "source": "https://en.wikipedia.org/wiki/Yule_log_(cake)"
-  },
-  {
-    "id": "christmas-food-027",
-    "category": "christmas-food",
-    "difficulty": 1,
-    "question": "Under the shiny foil, what are the gold coins in a Christmas stocking usually made of?",
-    "correct": "Chocolate",
-    "wrong": ["Toffee", "Biscuit", "Marzipan"],
-    "fact": "Children are given them at the Jewish festival of Hanukkah too.",
-    "source": "https://en.wikipedia.org/wiki/Chocolate_coin"
-  },
-  {
-    "id": "christmas-food-028",
-    "category": "christmas-food",
-    "difficulty": 1,
-    "question": "What usually holds the walls of a gingerbread house together?",
-    "correct": "Icing",
-    "wrong": ["Jam", "Butter", "Custard"],
-    "fact": "German bakers began to make them after the story of Hansel and Gretel came out.",
-    "source": "https://en.wikipedia.org/wiki/Gingerbread_house"
-  },
-  {
-    "id": "christmas-food-029",
-    "category": "christmas-food",
-    "difficulty": 1,
-    "question": "A sprig of which plant usually goes on top of a Christmas pudding?",
-    "correct": "Holly",
-    "wrong": ["Mistletoe", "Ivy", "Fir"],
-    "source": "https://en.wikipedia.org/wiki/Christmas_pudding"
-  },
-  {
-    "id": "christmas-food-030",
-    "category": "christmas-food",
-    "difficulty": 1,
-    "question": "At Christmas dinner in Britain, what do people pour over their roast potatoes?",
-    "correct": "Gravy",
-    "wrong": ["Custard", "Vinegar", "Salad cream"],
-    "source": "https://en.wikipedia.org/wiki/Christmas_dinner"
-  },
-  {
-    "id": "christmas-food-031",
-    "category": "christmas-food",
-    "difficulty": 2,
-    "question": "At the end of A Christmas Carol, which bird does Scrooge buy for the Cratchit family?",
-    "correct": "A turkey",
-    "wrong": ["A goose", "A duck", "A pheasant"],
-    "fact": "Scrooge says that it is twice the size of Tiny Tim.",
-    "source": "https://www.gutenberg.org/files/46/46-h/46-h.htm"
-  },
-  {
-    "id": "christmas-food-032",
-    "category": "christmas-food",
-    "difficulty": 2,
-    "question": "What do you call leftover sprouts, cabbage and potato, all fried up together?",
-    "correct": "Bubble and squeak",
-    "wrong": ["Toad in the hole", "Welsh rarebit", "Bangers and mash"],
-    "fact": "It is named after the noise it makes in the pan.",
-    "source": "https://www.bbcgoodfood.com/recipes/bubble-squeak"
-  },
-  {
-    "id": "christmas-food-033",
-    "category": "christmas-food",
-    "difficulty": 2,
-    "question": "Which herb goes with onion in the best-known stuffing for a Christmas roast?",
-    "correct": "Sage",
-    "wrong": ["Mint", "Dill", "Basil"],
-    "fact": "Paxo stuffing was thought up by a butcher near Manchester in 1901.",
-    "source": "https://en.wikipedia.org/wiki/Stuffing"
-  },
-  {
-    "id": "christmas-food-034",
-    "category": "christmas-food",
-    "difficulty": 2,
-    "question": "In the film Elf, what does the hero tip all over his spaghetti at dinner?",
-    "correct": "Maple syrup",
-    "wrong": ["Tomato ketchup", "Gravy", "Hot custard"],
-    "fact": "He says that the four main food groups are candy, candy canes, candy corn and syrup.",
-    "source": "https://www.dallasobserver.com/food-drink/we-tried-buddy-the-elfs-spaghetti-and-maple-syrup-18163523/"
-  },
-  {
-    "id": "christmas-food-035",
-    "category": "christmas-food",
-    "difficulty": 2,
-    "question": "Which Christmas chocolates used to have a soldier and a lady in old-fashioned dress on the tin?",
-    "correct": "Quality Street",
-    "wrong": ["Roses", "Milk Tray", "All Gold"],
-    "for": "grandparents",
-    "fact": "They were called Major Quality and Miss Sweetly.",
-    "source": "https://en.wikipedia.org/wiki/Quality_Street_(confectionery)"
-  },
-  {
     "id": "christmas-food-036",
     "category": "christmas-food",
-    "difficulty": 3,
     "question": "The head of which animal was carried in to Christmas feasts, and has its own old carol?",
     "correct": "A boar",
     "wrong": ["A stag", "A ram", "An ox"],
@@ -351,20 +113,8 @@
     "source": "https://en.wikipedia.org/wiki/Boar's_Head_Carol"
   },
   {
-    "id": "christmas-food-037",
-    "category": "christmas-food",
-    "difficulty": 3,
-    "question": "Which yellow drink do you mix with lemonade to make a Snowball?",
-    "correct": "Advocaat",
-    "wrong": ["Limoncello", "Ginger wine", "Galliano"],
-    "for": "grandparents",
-    "fact": "It is Dutch, and is made from eggs, sugar and brandy.",
-    "source": "https://en.wikipedia.org/wiki/Snowball_(cocktail)"
-  },
-  {
     "id": "christmas-food-038",
     "category": "christmas-food",
-    "difficulty": 4,
     "question": "In Denmark, what do people hope to find in their rice pudding on Christmas Eve?",
     "correct": "A whole almond",
     "wrong": ["A silver coin", "A gold ring", "A dried bean"],
@@ -374,18 +124,15 @@
   {
     "id": "christmas-food-039",
     "category": "christmas-food",
-    "difficulty": 4,
     "question": "The Purple One in Quality Street has a hazelnut in it. Which nut did it have to begin with?",
     "correct": "A Brazil nut",
     "wrong": ["An almond", "A walnut", "A pecan"],
-    "for": "grandparents",
     "fact": "It was still the shape of a Brazil nut until 2024.",
     "source": "https://en.wikipedia.org/wiki/Quality_Street_(confectionery)"
   },
   {
     "id": "christmas-food-040",
     "category": "christmas-food",
-    "difficulty": 5,
     "question": "On a trek towards the South Pole in 1902, where had Shackleton hidden a Christmas pudding?",
     "correct": "In a sock",
     "wrong": ["Under his hat", "In a teapot", "In a snow hole"],
@@ -395,54 +142,50 @@
   {
     "id": "christmas-food-901",
     "category": "christmas-food",
-    "difficulty": 1,
-    "question": "What is this sweet called?",
+    "question": "Legend says these were first given to choirboys in 1670. In which cathedral?",
     "picture": "candy-cane.webp",
-    "correct": "A candy cane",
-    "wrong": ["A sherbet dip", "A gobstopper", "A toffee apple"],
+    "correct": "Cologne",
+    "wrong": ["Strasbourg", "Salzburg", "Canterbury"],
+    "fact": "They are candy canes.",
     "source": "https://en.wikipedia.org/wiki/Candy_cane"
   },
   {
     "id": "christmas-food-902",
     "category": "christmas-food",
-    "difficulty": 1,
-    "question": "Which vegetable is this?",
+    "question": "Three of these are the same species as this vegetable. Which one isn't?",
     "picture": "brussels-sprouts.webp",
-    "correct": "Brussels sprouts",
-    "wrong": ["Peas", "Broccoli", "Lettuces"],
-    "fact": "They grow up the side of one tall, thick stalk, dozens at a time.",
-    "source": "https://en.wikipedia.org/wiki/Brussels_sprout"
+    "correct": "Turnip",
+    "wrong": ["Kale", "Cauliflower", "Kohlrabi"],
+    "fact": "They are Brussels sprouts. They grow up the side of one tall, thick stalk, dozens at a time.",
+    "source": "https://en.wikipedia.org/wiki/Brassica_oleracea"
   },
   {
     "id": "christmas-food-903",
     "category": "christmas-food",
-    "difficulty": 2,
-    "question": "Which country does this Christmas cake come from?",
+    "question": "What does the name of this Italian Christmas cake mean?",
     "picture": "panettone.webp",
-    "correct": "Italy",
-    "wrong": ["France", "Spain", "Germany"],
+    "correct": "Big loaf",
+    "wrong": ["Golden bread", "Holy bread", "Sweet dome"],
     "fact": "It is a panettone, from Milan.",
     "source": "https://en.wikipedia.org/wiki/Panettone"
   },
   {
     "id": "christmas-food-904",
     "category": "christmas-food",
-    "difficulty": 2,
-    "question": "What is this Christmas cake called?",
+    "question": "In France, what is often made of meringue to go on this Christmas cake?",
     "picture": "yule-log.webp",
-    "correct": "A yule log",
-    "wrong": ["A Battenberg", "A Dundee cake", "A Black Forest gateau"],
+    "correct": "Mushrooms",
+    "wrong": ["Snowflakes", "Robins", "Pine cones"],
     "fact": "In France it is a bûche de Noël, and that means a Christmas log.",
     "source": "https://en.wikipedia.org/wiki/Yule_log_(cake)"
   },
   {
     "id": "christmas-food-905",
     "category": "christmas-food",
-    "difficulty": 3,
-    "question": "Which country does this Christmas cake come from?",
+    "question": "Which German city is best known for this Christmas cake?",
     "picture": "stollen.webp",
-    "correct": "Germany",
-    "wrong": ["Denmark", "Poland", "Hungary"],
+    "correct": "Dresden",
+    "wrong": ["Nuremberg", "Cologne", "Munich"],
     "fact": "It is a stollen. Every December, Dresden parades a giant one through the streets.",
     "source": "https://en.wikipedia.org/wiki/Stollen"
   }

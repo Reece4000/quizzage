@@ -1,124 +1,7 @@
 [
   {
-    "id": "christmas-music-001",
-    "category": "christmas-music",
-    "difficulty": 1,
-    "question": "In the song, which reindeer has a very shiny nose?",
-    "correct": "Rudolph",
-    "wrong": ["Dasher", "Prancer", "Blitzen"],
-    "source": "https://en.wikipedia.org/wiki/Rudolph_the_Red-Nosed_Reindeer_(song)"
-  },
-  {
-    "id": "christmas-music-002",
-    "category": "christmas-music",
-    "difficulty": 1,
-    "question": "In the Christmas song, what is Frosty?",
-    "correct": "A snowman",
-    "wrong": ["A penguin", "A polar bear", "An elf"],
-    "fact": "He comes to life when a magic hat is put on his head.",
-    "source": "https://en.wikipedia.org/wiki/Frosty_the_Snowman"
-  },
-  {
-    "id": "christmas-music-003",
-    "category": "christmas-music",
-    "difficulty": 1,
-    "question": "In The Twelve Days of Christmas, which bird is in the pear tree?",
-    "correct": "A partridge",
-    "wrong": ["A robin", "A turtle dove", "An owl"],
-    "source": "https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)"
-  },
-  {
-    "id": "christmas-music-004",
-    "category": "christmas-music",
-    "difficulty": 1,
-    "question": "Which song begins with dashing through the snow?",
-    "correct": "Jingle Bells",
-    "wrong": ["Let It Snow", "Sleigh Ride", "White Christmas"],
-    "source": "https://en.wikipedia.org/wiki/Jingle_Bells"
-  },
-  {
-    "id": "christmas-music-005",
-    "category": "christmas-music",
-    "difficulty": 1,
-    "question": "In Away in a Manger, what is the baby Jesus asleep on?",
-    "correct": "Hay",
-    "wrong": ["Wool", "Leaves", "Feathers"],
-    "source": "https://en.wikipedia.org/wiki/Away_in_a_Manger"
-  },
-  {
-    "id": "christmas-music-006",
-    "category": "christmas-music",
-    "difficulty": 2,
-    "question": "Who first sang All I Want for Christmas Is You, in 1994?",
-    "correct": "Mariah Carey",
-    "wrong": ["Whitney Houston", "Celine Dion", "Janet Jackson"],
-    "fact": "It took 26 years to reach number one in the UK, in 2020.",
-    "source": "https://en.wikipedia.org/wiki/All_I_Want_for_Christmas_Is_You"
-  },
-  {
-    "id": "christmas-music-007",
-    "category": "christmas-music",
-    "difficulty": 2,
-    "question": "Who sang Last Christmas in 1984?",
-    "correct": "Wham!",
-    "wrong": ["A-ha", "Bros", "Duran Duran"],
-    "fact": "George Michael wrote it, sang it and played every part himself.",
-    "source": "https://en.wikipedia.org/wiki/Last_Christmas"
-  },
-  {
-    "id": "christmas-music-008",
-    "category": "christmas-music",
-    "difficulty": 2,
-    "question": "Which band had the 1973 Christmas number one, Merry Xmas Everybody?",
-    "correct": "Slade",
-    "wrong": ["Wizzard", "Mud", "T. Rex"],
-    "fact": "It was recorded in New York, in the late summer.",
-    "source": "https://en.wikipedia.org/wiki/Merry_Xmas_Everybody"
-  },
-  {
-    "id": "christmas-music-009",
-    "category": "christmas-music",
-    "difficulty": 2,
-    "question": "Good King Wenceslas looked out on the feast of which saint?",
-    "correct": "Stephen",
-    "wrong": ["Nicholas", "Andrew", "Patrick"],
-    "fact": "St Stephen's Day is 26 December.",
-    "source": "https://en.wikipedia.org/wiki/Good_King_Wenceslas"
-  },
-  {
-    "id": "christmas-music-010",
-    "category": "christmas-music",
-    "difficulty": 2,
-    "question": "Which film gave us the song Walking in the Air?",
-    "correct": "The Snowman",
-    "wrong": ["The Polar Express", "The Grinch", "The Snow Queen"],
-    "fact": "A choirboy, Peter Auty, sang it in the film. Aled Jones had the hit.",
-    "source": "https://en.wikipedia.org/wiki/Walking_in_the_Air"
-  },
-  {
-    "id": "christmas-music-011",
-    "category": "christmas-music",
-    "difficulty": 3,
-    "question": "In The Twelve Days of Christmas, how many lords are a-leaping?",
-    "correct": "Ten",
-    "wrong": ["Nine", "Eleven", "Twelve"],
-    "fact": "Add up every present in the song and you get 364.",
-    "source": "https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)"
-  },
-  {
-    "id": "christmas-music-012",
-    "category": "christmas-music",
-    "difficulty": 3,
-    "question": "Which children's TV character had the UK Christmas number one in 2000?",
-    "correct": "Bob the Builder",
-    "wrong": ["Mr Blobby", "Postman Pat", "Fireman Sam"],
-    "fact": "The song was Can We Fix It? It was the UK's best-selling single of the year.",
-    "source": "https://en.wikipedia.org/wiki/Can_We_Fix_It%3F"
-  },
-  {
     "id": "christmas-music-013",
     "category": "christmas-music",
-    "difficulty": 3,
     "question": "Who sang the original Rockin' Around the Christmas Tree?",
     "correct": "Brenda Lee",
     "wrong": ["Connie Francis", "Patsy Cline", "Dusty Springfield"],
@@ -128,7 +11,6 @@
   {
     "id": "christmas-music-014",
     "category": "christmas-music",
-    "difficulty": 3,
     "question": "Who wrote the song White Christmas?",
     "correct": "Irving Berlin",
     "wrong": ["Cole Porter", "George Gershwin", "Bing Crosby"],
@@ -138,7 +20,6 @@
   {
     "id": "christmas-music-015",
     "category": "christmas-music",
-    "difficulty": 3,
     "question": "In which country was Silent Night first sung, in 1818?",
     "correct": "Austria",
     "wrong": ["Germany", "Switzerland", "Norway"],
@@ -148,7 +29,6 @@
   {
     "id": "christmas-music-016",
     "category": "christmas-music",
-    "difficulty": 4,
     "question": "Which poet wrote the words of In the Bleak Midwinter?",
     "correct": "Christina Rossetti",
     "wrong": ["Emily Brontë", "Emily Dickinson", "Thomas Hardy"],
@@ -158,7 +38,6 @@
   {
     "id": "christmas-music-017",
     "category": "christmas-music",
-    "difficulty": 4,
     "question": "Which instrument plays the tune in the Dance of the Sugar Plum Fairy?",
     "correct": "Celesta",
     "wrong": ["Harpsichord", "Xylophone", "Harp"],
@@ -168,7 +47,6 @@
   {
     "id": "christmas-music-018",
     "category": "christmas-music",
-    "difficulty": 4,
     "question": "Who composed Walking in the Air?",
     "correct": "Howard Blake",
     "wrong": ["Mike Batt", "John Rutter", "Andrew Lloyd Webber"],
@@ -177,7 +55,6 @@
   {
     "id": "christmas-music-019",
     "category": "christmas-music",
-    "difficulty": 4,
     "question": "Which composer's music became the usual tune for Hark! The Herald Angels Sing?",
     "correct": "Mendelssohn",
     "wrong": ["Schubert", "Haydn", "Beethoven"],
@@ -187,7 +64,6 @@
   {
     "id": "christmas-music-020",
     "category": "christmas-music",
-    "difficulty": 4,
     "question": "Have Yourself a Merry Little Christmas was first sung in which film?",
     "correct": "Meet Me in St. Louis",
     "wrong": ["It's a Wonderful Life", "Miracle on 34th Street", "The Wizard of Oz"],
@@ -197,7 +73,6 @@
   {
     "id": "christmas-music-021",
     "category": "christmas-music",
-    "difficulty": 5,
     "question": "St Winifred's School Choir had the 1980 Christmas number one. Which town was it from?",
     "correct": "Stockport",
     "wrong": ["Rochdale", "Wigan", "Blackburn"],
@@ -207,7 +82,6 @@
   {
     "id": "christmas-music-022",
     "category": "christmas-music",
-    "difficulty": 5,
     "question": "Who wrote A Holly Jolly Christmas and Rockin' Around the Christmas Tree?",
     "correct": "Johnny Marks",
     "wrong": ["Sammy Cahn", "Mel Tormé", "Leroy Anderson"],
@@ -217,7 +91,6 @@
   {
     "id": "christmas-music-023",
     "category": "christmas-music",
-    "difficulty": 5,
     "question": "When it was first published in 1857, what was Jingle Bells called?",
     "correct": "One Horse Open Sleigh",
     "wrong": ["Over the Fields We Go", "The Sleighing Song", "Bells Across the Snow"],
@@ -227,7 +100,6 @@
   {
     "id": "christmas-music-024",
     "category": "christmas-music",
-    "difficulty": 5,
     "question": "The tune of Good King Wenceslas began as a medieval song about what?",
     "correct": "Spring",
     "wrong": ["Harvest", "Sailing", "Hunting"],
@@ -237,7 +109,6 @@
   {
     "id": "christmas-music-025",
     "category": "christmas-music",
-    "difficulty": 5,
     "question": "Which cathedral held the first Nine Lessons and Carols, on Christmas Eve 1880?",
     "correct": "Truro",
     "wrong": ["Canterbury", "Exeter", "Winchester"],
@@ -245,131 +116,17 @@
     "source": "https://en.wikipedia.org/wiki/Nine_Lessons_and_Carols"
   },
   {
-    "id": "christmas-music-026",
-    "category": "christmas-music",
-    "difficulty": 1,
-    "question": "Which Christmas song goes, Fa la la la la, la la la la?",
-    "correct": "Deck the Halls",
-    "wrong": ["Silent Night", "We Three Kings", "Away in a Manger"],
-    "fact": "The tune came from Wales, more than 400 years ago.",
-    "source": "https://en.wikipedia.org/wiki/Deck_the_Halls"
-  },
-  {
-    "id": "christmas-music-027",
-    "category": "christmas-music",
-    "difficulty": 1,
-    "question": "Which carol has the words, All is calm, all is bright?",
-    "correct": "Silent Night",
-    "wrong": ["Jingle Bells", "The First Noel", "The Holly and the Ivy"],
-    "fact": "It was written to be sung to a guitar, on Christmas Eve in 1818.",
-    "source": "https://en.wikipedia.org/wiki/Silent_Night"
-  },
-  {
-    "id": "christmas-music-028",
-    "category": "christmas-music",
-    "difficulty": 1,
-    "question": "In the carol Little Donkey, who is the donkey carrying to Bethlehem?",
-    "correct": "Mary",
-    "wrong": ["A king", "A shepherd", "An angel"],
-    "fact": "It sounds like an old carol, but it was written in 1959.",
-    "source": "https://en.wikipedia.org/wiki/Little_Donkey"
-  },
-  {
-    "id": "christmas-music-029",
-    "category": "christmas-music",
-    "difficulty": 1,
-    "question": "In We Wish You a Merry Christmas, what do the singers ask somebody to bring them?",
-    "correct": "Figgy pudding",
-    "wrong": ["Hot chocolate", "Mince pies", "Roast turkey"],
-    "fact": "In spite of its name, it didn't always have figs in it.",
-    "source": "https://en.wikipedia.org/wiki/We_Wish_You_a_Merry_Christmas"
-  },
-  {
-    "id": "christmas-music-030",
-    "category": "christmas-music",
-    "difficulty": 1,
-    "question": "In the carol The Holly and the Ivy, which of the trees in the wood bears the crown?",
-    "correct": "The holly",
-    "wrong": ["The ivy", "The oak", "The fir"],
-    "source": "https://en.wikipedia.org/wiki/The_Holly_and_the_Ivy"
-  },
-  {
-    "id": "christmas-music-031",
-    "category": "christmas-music",
-    "difficulty": 2,
-    "question": "In the song, what does Frosty have for a nose?",
-    "correct": "A button",
-    "wrong": ["A carrot", "A cherry", "A lump of coal"],
-    "fact": "The coal is for his eyes.",
-    "source": "https://en.wikipedia.org/wiki/Snowman"
-  },
-  {
-    "id": "christmas-music-032",
-    "category": "christmas-music",
-    "difficulty": 2,
-    "question": "What did the pop stars who sang Do They Know It's Christmas? in 1984 call themselves?",
-    "correct": "Band Aid",
-    "wrong": ["Live Aid", "Comic Relief", "USA for Africa"],
-    "fact": "They recorded it on 25 November, only a month before Christmas Day.",
-    "source": "https://en.wikipedia.org/wiki/Do_They_Know_It%27s_Christmas%3F"
-  },
-  {
-    "id": "christmas-music-033",
-    "category": "christmas-music",
-    "difficulty": 2,
-    "question": "Which ballet begins at a party on Christmas Eve?",
-    "correct": "The Nutcracker",
-    "wrong": ["Swan Lake", "Giselle", "Coppélia"],
-    "fact": "When it opened in 1892, it wasn't a success.",
-    "source": "https://en.wikipedia.org/wiki/The_Nutcracker"
-  },
-  {
-    "id": "christmas-music-034",
-    "category": "christmas-music",
-    "difficulty": 2,
-    "question": "Who had the Christmas number one in 1988 with Mistletoe and Wine?",
-    "correct": "Cliff Richard",
-    "wrong": ["Shakin' Stevens", "Paul McCartney", "Chris Rea"],
-    "fact": "The song came from a musical of The Little Match Girl.",
-    "source": "https://en.wikipedia.org/wiki/Mistletoe_and_Wine"
-  },
-  {
-    "id": "christmas-music-035",
-    "category": "christmas-music",
-    "difficulty": 2,
-    "question": "What food did LadBaby sing about in their Christmas number ones?",
-    "correct": "Sausage rolls",
-    "wrong": ["Mince pies", "Fish and chips", "Brussels sprouts"],
-    "for": "kids",
-    "fact": "They had five Christmas number ones in a row. The Beatles had four altogether.",
-    "source": "https://en.wikipedia.org/wiki/LadBaby"
-  },
-  {
     "id": "christmas-music-036",
     "category": "christmas-music",
-    "difficulty": 3,
     "question": "Who took Mary's Boy Child to number one at Christmas in 1957?",
     "correct": "Harry Belafonte",
     "wrong": ["Nat King Cole", "Johnny Mathis", "Perry Como"],
-    "for": "grandparents",
     "fact": "Boney M. took it back to number one at Christmas in 1978.",
     "source": "https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones"
   },
   {
-    "id": "christmas-music-037",
-    "category": "christmas-music",
-    "difficulty": 3,
-    "question": "Sparkle and Shine is a song from which Christmas film?",
-    "correct": "Nativity!",
-    "wrong": ["Arthur Christmas", "The Grinch", "The Polar Express"],
-    "for": "kids",
-    "fact": "The film was later made into a musical for the stage.",
-    "source": "https://en.wikipedia.org/wiki/Nativity!_The_Musical"
-  },
-  {
     "id": "christmas-music-038",
     "category": "christmas-music",
-    "difficulty": 4,
     "question": "In 1965, two astronauts played Jingle Bells in space. One had bells. What did the other play?",
     "correct": "A harmonica",
     "wrong": ["A ukulele", "A tin whistle", "A kazoo"],
@@ -379,114 +136,95 @@
   {
     "id": "christmas-music-039",
     "category": "christmas-music",
-    "difficulty": 4,
     "question": "Which singing sisters had a British hit with Little Drummer Boy in 1959?",
     "correct": "The Beverley Sisters",
     "wrong": ["The Andrews Sisters", "The McGuire Sisters", "The Kaye Sisters"],
-    "for": "grandparents",
     "fact": "Babs and Teddie were twins. Joy had the same birthday, three years earlier.",
     "source": "https://en.wikipedia.org/wiki/The_Little_Drummer_Boy"
   },
   {
-    "id": "christmas-music-040",
-    "category": "christmas-music",
-    "difficulty": 5,
-    "question": "Who had the Christmas number one in 1955, with Christmas Alphabet?",
-    "correct": "Dickie Valentine",
-    "wrong": ["Frankie Vaughan", "David Whitfield", "Ronnie Hilton"],
-    "for": "grandparents",
-    "fact": "It was the first Christmas number one that was about Christmas.",
-    "source": "https://en.wikipedia.org/wiki/Christmas_Alphabet"
-  },
-  {
     "id": "christmas-music-901",
     "category": "christmas-music",
-    "difficulty": 1,
-    "question": "Which Christmas song is this?",
+    "question": "In the second verse of this song, who sits beside the driver?",
     "music": "jingle-bells.mp3",
-    "correct": "Jingle Bells",
-    "wrong": ["Deck the Halls", "Frosty the Snowman", "Winter Wonderland"],
+    "correct": "Miss Fanny Bright",
+    "wrong": ["Miss Kitty White", "Miss Molly Light", "Miss Annie Wright"],
+    "fact": "It is Jingle Bells.",
     "source": "https://en.wikipedia.org/wiki/Jingle_Bells"
   },
   {
     "id": "christmas-music-902",
     "category": "christmas-music",
-    "difficulty": 1,
-    "question": "What does this song wish you, besides a merry Christmas?",
+    "question": "Which part of England is this song thought to come from?",
     "music": "we-wish-you.mp3",
-    "correct": "A happy New Year",
-    "wrong": ["A good night", "A long life", "Lots of presents"],
-    "fact": "It goes on to ask for figgy pudding, and to say that nobody will leave until they get some.",
+    "correct": "The West Country",
+    "wrong": ["Yorkshire", "Kent", "East Anglia"],
+    "fact": "It is We Wish You a Merry Christmas.",
     "source": "https://en.wikipedia.org/wiki/We_Wish_You_a_Merry_Christmas"
   },
   {
     "id": "christmas-music-903",
     "category": "christmas-music",
-    "difficulty": 1,
-    "question": "Which carol is this?",
+    "question": "Which instrument accompanied this carol, the first time it was sung?",
     "music": "silent-night.mp3",
-    "correct": "Silent Night",
-    "wrong": ["Away in a Manger", "The First Noel", "Once in Royal David's City"],
+    "correct": "A guitar",
+    "wrong": ["A harp", "A violin", "A flute"],
+    "fact": "It is Silent Night.",
     "source": "https://en.wikipedia.org/wiki/Silent_Night"
   },
   {
     "id": "christmas-music-904",
     "category": "christmas-music",
-    "difficulty": 2,
-    "question": "What are you told to deck the halls with, in this song?",
+    "question": "Which country does the tune of this carol come from?",
     "music": "deck-the-halls.mp3",
-    "correct": "Boughs of holly",
-    "wrong": ["Paper chains", "Sprigs of mistletoe", "Strings of lights"],
+    "correct": "Wales",
+    "wrong": ["Germany", "Sweden", "Scotland"],
     "fact": "The tune is Welsh, and was first a song for the New Year.",
     "source": "https://en.wikipedia.org/wiki/Deck_the_Halls"
   },
   {
     "id": "christmas-music-905",
     "category": "christmas-music",
-    "difficulty": 2,
-    "question": "In this carol, what lay round about, deep and crisp and even?",
+    "question": "The man this carol is about was a real duke. Where did he rule?",
     "music": "good-king-wenceslas.mp3",
-    "correct": "The snow",
-    "wrong": ["The frost", "The holly", "The mud"],
+    "correct": "Bohemia",
+    "wrong": ["Bavaria", "Saxony", "Hungary"],
+    "fact": "It is Good King Wenceslas.",
     "source": "https://en.wikipedia.org/wiki/Good_King_Wenceslas"
   },
   {
     "id": "christmas-music-906",
     "category": "christmas-music",
-    "difficulty": 2,
-    "question": "Which carol is this?",
+    "question": "What is this carol called in Latin?",
     "music": "o-come-all-ye-faithful.mp3",
-    "correct": "O Come, All Ye Faithful",
-    "wrong": ["Joy to the World", "Hark! The Herald", "Good King Wenceslas"],
+    "correct": "Adeste Fideles",
+    "wrong": ["Gaudete", "In Dulci Jubilo", "Veni Emmanuel"],
     "fact": "Its Latin name is Adeste Fideles.",
     "source": "https://en.wikipedia.org/wiki/O_Come,_All_Ye_Faithful"
   },
   {
     "id": "christmas-music-907",
     "category": "christmas-music",
-    "difficulty": 2,
-    "question": "Which ballet is this from?",
+    "question": "In which city was the ballet with this music first danced, in 1892?",
     "music": "sugar-plum.mp3",
-    "correct": "The Nutcracker",
-    "wrong": ["Swan Lake", "Sleeping Beauty", "Cinderella"],
+    "correct": "St Petersburg",
+    "wrong": ["Moscow", "Paris", "Vienna"],
     "fact": "It is the Dance of the Sugar Plum Fairy, by Tchaikovsky.",
-    "source": "https://en.wikipedia.org/wiki/Dance_of_the_Sugar_Plum_Fairy"
+    "source": "https://en.wikipedia.org/wiki/The_Nutcracker"
   },
   {
     "id": "christmas-music-908",
     "category": "christmas-music",
-    "difficulty": 3,
-    "question": "Which carol is this?",
+    "question": "Who wrote the words of this carol?",
     "music": "joy-to-the-world.mp3",
-    "correct": "Joy to the World",
-    "wrong": ["O Come, All Ye Faithful", "While Shepherds Watched", "I Saw Three Ships"],
+    "correct": "Isaac Watts",
+    "wrong": ["Charles Wesley", "John Newton", "Cecil Frances Alexander"],
+    "fact": "It is Joy to the World.",
     "source": "https://en.wikipedia.org/wiki/Joy_to_the_World"
   },
   {
     "id": "christmas-music-909",
     "category": "christmas-music",
-    "difficulty": 3,
-    "for": "grandparents",
     "question": "A political song goes to the same tune as this one. Which?",
     "music": "o-christmas-tree.mp3",
     "correct": "The Red Flag",
@@ -497,29 +235,26 @@
   {
     "id": "christmas-music-910",
     "category": "christmas-music",
-    "difficulty": 3,
-    "question": "Who were the first to hear the news, in this carol?",
+    "question": "Which English county is this carol thought to come from?",
     "music": "the-first-noel.mp3",
-    "correct": "Poor shepherds",
-    "wrong": ["Three kings", "The innkeepers", "Little children"],
+    "correct": "Cornwall",
+    "wrong": ["Norfolk", "Yorkshire", "Kent"],
     "fact": "It is The First Noel, and it may have come from Cornwall.",
     "source": "https://en.wikipedia.org/wiki/The_First_Noel"
   },
   {
     "id": "christmas-music-911",
     "category": "christmas-music",
-    "difficulty": 3,
-    "question": "Which word do you sing for the long run of notes in this carol?",
+    "question": "The tune of this carol began as a French what?",
     "music": "ding-dong-merrily.mp3",
-    "correct": "Gloria",
-    "wrong": ["Hallelujah", "Hosanna", "Noel"],
+    "correct": "Dance",
+    "wrong": ["Drinking song", "Lullaby", "Army march"],
     "fact": "It is Ding Dong Merrily on High, and the tune is an old French dance.",
     "source": "https://en.wikipedia.org/wiki/Ding_Dong_Merrily_on_High"
   },
   {
     "id": "christmas-music-912",
     "category": "christmas-music",
-    "difficulty": 4,
     "question": "In A Christmas Carol, a boy sings this through the keyhole to Scrooge. What is it?",
     "music": "god-rest-ye-merry.mp3",
     "correct": "God Rest Ye Merry, Gentlemen",
@@ -530,18 +265,16 @@
   {
     "id": "christmas-music-913",
     "category": "christmas-music",
-    "difficulty": 4,
-    "question": "Which carol is this?",
+    "question": "Who wrote the words of this carol?",
     "music": "hark-the-herald.mp3",
-    "correct": "Hark! The Herald Angels Sing",
-    "wrong": ["O Come, All Ye Faithful", "Once in Royal David's City", "See, Amid the Winter's Snow"],
+    "correct": "Charles Wesley",
+    "wrong": ["Isaac Watts", "William Blake", "John Newton"],
     "fact": "The words are by Charles Wesley. His first line was Hark, how all the welkin rings.",
     "source": "https://en.wikipedia.org/wiki/Hark!_The_Herald_Angels_Sing"
   },
   {
     "id": "christmas-music-914",
     "category": "christmas-music",
-    "difficulty": 4,
     "question": "In which country was this carol written?",
     "music": "we-three-kings.mp3",
     "correct": "The United States",
@@ -552,7 +285,6 @@
   {
     "id": "christmas-music-915",
     "category": "christmas-music",
-    "difficulty": 5,
     "question": "This carol began as a Ukrainian song. Which bird was it about?",
     "music": "carol-of-the-bells.mp3",
     "correct": "A swallow",

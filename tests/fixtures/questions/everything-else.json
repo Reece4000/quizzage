@@ -2,7 +2,6 @@
   {
     "id": "fixture-everything-else-001",
     "category": "everything-else",
-    "difficulty": 1,
     "question": "How many legs does a spider have?",
     "correct": "Eight",
     "wrong": [
@@ -14,7 +13,6 @@
   {
     "id": "fixture-everything-else-002",
     "category": "everything-else",
-    "difficulty": 1,
     "question": "What colour do you get if you mix blue and yellow?",
     "correct": "Green",
     "wrong": [
@@ -26,7 +24,6 @@
   {
     "id": "fixture-everything-else-003",
     "category": "everything-else",
-    "difficulty": 1,
     "question": "What is a baby dog called?",
     "correct": "A puppy",
     "wrong": [
@@ -38,7 +35,6 @@
   {
     "id": "fixture-everything-else-004",
     "category": "everything-else",
-    "difficulty": 2,
     "question": "How many minutes are there in an hour and a half?",
     "correct": "90",
     "wrong": [
@@ -50,7 +46,6 @@
   {
     "id": "fixture-everything-else-005",
     "category": "everything-else",
-    "difficulty": 2,
     "question": "What is the capital of France?",
     "correct": "Paris",
     "wrong": [
@@ -62,7 +57,6 @@
   {
     "id": "fixture-everything-else-006",
     "category": "everything-else",
-    "difficulty": 2,
     "question": "Which planet do we live on?",
     "correct": "Earth",
     "wrong": [
@@ -74,7 +68,6 @@
   {
     "id": "fixture-everything-else-007",
     "category": "everything-else",
-    "difficulty": 3,
     "question": "Which is the largest ocean in the world?",
     "correct": "Pacific",
     "wrong": [
@@ -86,7 +79,6 @@
   {
     "id": "fixture-everything-else-008",
     "category": "everything-else",
-    "difficulty": 3,
     "question": "How many players does a rugby union team have on the pitch?",
     "correct": "15",
     "wrong": [
@@ -98,7 +90,6 @@
   {
     "id": "fixture-everything-else-009",
     "category": "everything-else",
-    "difficulty": 4,
     "question": "What is the chemical symbol for tin?",
     "correct": "Sn",
     "wrong": [
@@ -110,7 +101,6 @@
   {
     "id": "fixture-everything-else-010",
     "category": "everything-else",
-    "difficulty": 4,
     "question": "Which composer wrote The Nutcracker?",
     "correct": "Tchaikovsky",
     "wrong": [
@@ -122,7 +112,6 @@
   {
     "id": "fixture-everything-else-011",
     "category": "everything-else",
-    "difficulty": 5,
     "question": "What is the smallest prime number bigger than 100?",
     "correct": "101",
     "wrong": [
@@ -134,7 +123,6 @@
   {
     "id": "fixture-everything-else-012",
     "category": "everything-else",
-    "difficulty": 5,
     "question": "Which is the longest bone in the human body?",
     "correct": "Femur",
     "wrong": [

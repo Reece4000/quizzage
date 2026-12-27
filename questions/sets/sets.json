@@ -21,6 +21,14 @@
     "id": "general-knowledge",
     "name": "General knowledge",
     "emoji": "🧠",
-    "categories": ["books-and-stories", "history", "places", "science-and-nature", "sport-and-games"]
+    "categories": [
+      "art-and-theatre",
+      "books-and-stories",
+      "food-and-drink",
+      "history",
+      "places",
+      "science-and-nature",
+      "sport-and-games"
+    ]
   }
 ]

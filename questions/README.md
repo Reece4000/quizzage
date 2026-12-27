@@ -23,10 +23,9 @@ Copy a whole question, from `{` to `}`, paste it below another, and change every
 {
   "id": "christmas-films-043",
   "category": "christmas-films",
-  "difficulty": 2,
-  "question": "In Home Alone, which city does the family fly to, leaving one son behind?",
-  "correct": "Paris",
-  "wrong": ["London", "Rome", "Madrid"],
+  "question": "Who directed the original Home Alone?",
+  "correct": "Chris Columbus",
+  "wrong": ["John Hughes", "Steven Spielberg", "Ron Howard"],
   "fact": "One line to show with the answer. Leave this line out if you have none.",
   "source": "https://where-you-checked-it"
 }
@@ -35,14 +34,13 @@ Copy a whole question, from `{` to `}`, paste it below another, and change every
 - Give it the next free number, and a comma between it and its neighbours. The last one in the file has no comma after it.
 - The order in the file doesn't matter, and the game shuffles the answers.
 - `fact` and `source` can be left out.
-- `for` is for a question that one age finds easier than the rest do. See [For one age](#for-one-age).
 - Most characters: 110 in a question, 30 in an answer, 140 in a fact.
 - `picture` or `music` is for the picture round or the music round. See [With a picture or a clip](#with-a-picture-or-a-clip).
 - Two questions with the same `source` are taken to be about the same thing. When one of them has a picture or a clip, a game won't also ask the other, unless it has run out.
 
 ## Remove one
 
-Delete it, from `{` to `}`, and its comma. Every category needs at least 5 questions at each difficulty, so put another in its place. To do with fewer, lower `atLeastPerDifficulty` at the top of `scripts/check-questions.mjs`.
+Delete it, from `{` to `}`, and its comma. Every category needs at least 10, without the ones that have a picture or a clip. To do with fewer, lower `atLeast` at the top of `scripts/check-questions.mjs`.
 
 ## With a picture or a clip
 
@@ -56,7 +54,7 @@ Put the file in [media/](media/), and name it in the question, under `question`:
   "music": "jingle-bells.mp3",
 ```
 
-- The question is then only for the picture round or the music round. It doesn't count towards the 5 at each difficulty.
+- The question is then only for the picture round or the music round. It doesn't count towards the 10 that a category needs.
 - A picture is a `.jpg`, `.png` or `.webp` of up to 400 KB. About 1300 pixels wide is plenty for a television.
 - A clip is an `.mp3` of up to 500 KB. Between 10 and 20 seconds is best, and it should start at once. It plays over and over until the question ends.
 - File names are in small letters, with hyphens for spaces. Nobody playing sees them.
@@ -85,42 +83,25 @@ Whoever sets up a quiz chooses what it's about. **Everything** is always there a
 - **To change one**, edit its lines. To remove one, delete it and its comma.
 - `id` is in small letters, with hyphens for spaces, and no two are the same. `name` has 24 characters at most.
 - `categories` are the names of the question files, without `.json`. A category can be in any number of sets.
-- A set needs enough for a whole game: 40 questions, with at least 10 of them at difficulty 1 or 2 for the speed rounds. One with fewer is listed, but can't be chosen. With only just enough, two games will share most of their questions.
+- A set needs enough for a whole game: 40 questions. One with fewer is listed, but can't be chosen. With only just enough, two games will share most of their questions.
 
-`node scripts/check-questions.mjs` checks the sets too, and lists how many questions each has at each difficulty.
+`node scripts/check-questions.mjs` checks the sets too, and lists how many questions each has.
 
-## Difficulty
+## How hard
 
-| | |
-| --- | --- |
-| 1 | Most seven-year-olds get it |
-| 2 | Most adults get it |
-| 3 | A good pub quiz question |
-| 4 | Hard |
-| 5 | One or two teams in the room |
+As hard as Trivial Pursuit. There is one level, and a game draws its questions in no order.
 
-## For one age
-
-Some questions are hard for most of the room and easy for one age. They have one more line, under `wrong`:
-
-```json
-  "for": "kids",
-```
-
-- `"kids"`: children from about 7 to 12 have the edge, such as with a book or a game of theirs, or something from school.
-- `"grandparents"`: somebody who grew up in Britain in the 1950s and 1960s has it, such as with old money or the radio.
-- Leave the line out when the question is for everyone.
-- `difficulty` is still how hard it is for the whole room.
-
-The last round starts at difficulty 2 and has two of each. The other rounds of 10 start at 1 and have one of each. Speed rounds don't look at it. To change how many, see `forEachAgeInLastRound` and `forEachAgeInOtherRounds` in [game/settings.ts](../game/settings.ts). Nobody playing sees the mark.
+- A grown-up who likes quizzes should have to think, and often be unsure between two of the answers.
+- Leave out anything that nearly everyone in the room would get at once, and anything written for children.
+- It shouldn't take a specialist either. When the answer comes up, people should say "of course".
 
 ## A good one
 
 - One answer is right beyond argument, and still will be next year.
-- The three wrong ones are tempting, the same kind of thing and about as long.
+- The three wrong ones are tempting, the same kind of thing and about as long. They do most of the work of making it hard.
 - Nothing to upset a child, or to spoil Father Christmas.
 - In your own words, and checked: this repository is public. [CREDITS.md](CREDITS.md) lists the questions that began somewhere else.
 
 ## A new category
 
-Add a file named in small letters with hyphens, such as `sport-and-games.json`, with 5 questions at each difficulty. The category in each question is the file name without `.json`. It's in Everything at once. Add it to any other [set](#sets) it belongs in.
+Add a file named in small letters with hyphens, such as `sport-and-games.json`, with at least 10 questions. The category in each question is the file name without `.json`. It's in Everything at once. Add it to any other [set](#sets) it belongs in.

@@ -13,7 +13,7 @@ import { renderReview } from './make-review.mjs';
 
 // Change these here and nowhere else.
 export const RULES = {
-  atLeastPerDifficulty: 5, // in each category, at each difficulty
+  atLeast: 10, // in each category, without the ones about a picture or a clip
   maxQuestion: 110, // characters, so it reads on a TV in a few seconds
   maxAnswer: 30,
   maxFact: 140,
@@ -21,13 +21,11 @@ export const RULES = {
   maxBytes: { picture: 400_000, music: 500_000 },
 };
 
-const DIFFICULTIES = [1, 2, 3, 4, 5];
-const REQUIRED = ['id', 'category', 'difficulty', 'question', 'correct', 'wrong'];
+const REQUIRED = ['id', 'category', 'question', 'correct', 'wrong'];
 const MEDIA = ['picture', 'music'];
-const OPTIONAL = ['for', 'fact', 'source', ...MEDIA];
+const OPTIONAL = ['fact', 'source', ...MEDIA];
 /** Such a question is only asked in its own round, so it makes up for no ordinary one. */
 const hasMedia = (q) => MEDIA.some((kind) => q?.[kind] !== undefined);
-const AGES = ['kids', 'grandparents'];
 
 // "The Beatles?" and "the beatles" count as the same.
 const sameAs = (text) => {
@@ -95,7 +93,6 @@ export function checkQuestions(files, rules = RULES) {
       }
 
       if (q.category !== category) problem(`the category must be "${category}", the same as the file name.`);
-      if (!DIFFICULTIES.includes(q.difficulty)) problem('the difficulty must be 1, 2, 3, 4 or 5, without quotes.');
 
       if (textIsFine(q.question, 'the question', rules.maxQuestion)) {
         // "Which bird is this?" can be asked of many pictures, but only once of each.
@@ -120,9 +117,6 @@ export function checkQuestions(files, rules = RULES) {
         answerSeen.add(sameAs(answer));
       }
 
-      if ('for' in q && !AGES.includes(q.for)) {
-        problem('"for" must be "kids" or "grandparents". Leave it out when the question is for everyone.');
-      }
       if ('fact' in q) textIsFine(q.fact, 'the fact', rules.maxFact);
       if ('source' in q && !(typeof q.source === 'string' && /^https?:\/\/\S+$/.test(q.source) && URL.canParse(q.source))) {
         problem('the source must be a web address, starting with https://.');
@@ -136,11 +130,9 @@ export function checkQuestions(files, rules = RULES) {
       if (MEDIA.every((kind) => kind in q)) problem('it can have a picture or music, not both.');
     });
 
-    for (const difficulty of DIFFICULTIES) {
-      const count = list.filter((q) => q?.difficulty === difficulty && !hasMedia(q)).length;
-      if (count < rules.atLeastPerDifficulty) {
-        problems.push(`${file}: ${count} at difficulty ${difficulty}; it needs at least ${rules.atLeastPerDifficulty}.`);
-      }
+    const count = list.filter((q) => !hasMedia(q)).length;
+    if (count < rules.atLeast) {
+      problems.push(`${file}: ${count} without a picture or a clip; it needs at least ${rules.atLeast}.`);
     }
   }
   return { problems, bank };
@@ -156,7 +148,7 @@ export function checkSets(text, bank) {
   for (const set of sets) {
     const own = questionsIn(all, set);
     if (!makesAGame(own, DEFAULT_SETTINGS)) {
-      problems.push(`${set.id}: its ${own.length} questions are too few for a whole game, or too few of them are easy.`);
+      problems.push(`${set.id}: its ${own.length} questions are too few for a whole game.`);
     }
   }
   return { sets, problems: problems.map((problem) => `sets/sets.json, ${problem}`) };
@@ -239,17 +231,14 @@ if (import.meta.main) {
   } else {
     const line = (name, list) => {
       const plain = list.filter((q) => !hasMedia(q));
-      const spread = DIFFICULTIES.map((d) => plain.filter((q) => q.difficulty === d).length).join(' ');
       const [pictures, clips] = MEDIA.map((kind) => list.filter((q) => q[kind]).length);
       const more = pictures + clips > 0 ? `   and ${pictures} with a picture, ${clips} with music` : '';
-      console.log(`${name.padEnd(22)} ${String(plain.length).padStart(3)}   by difficulty: ${spread}${more}`);
+      console.log(`${name.padEnd(22)} ${String(plain.length).padStart(3)}${more}`);
     };
     for (const [category, list] of Object.entries(bank)) line(category, list);
     if (sets.length > 0) console.log('\nThe sets:');
     for (const set of sets) line(set.id, questionsIn(Object.values(bank).flat(), set));
     console.log();
-    const forAge = AGES.map((age) => `${Object.values(bank).flat().filter((q) => q.for === age).length} for ${age}`);
-    console.log(`${'marked for an age'.padEnd(22)} ${forAge.join(', ')}`);
     console.log(`All ${total} questions are fine, and REVIEW.md is up to date.`);
   }
 }

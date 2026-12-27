@@ -2,7 +2,6 @@
   {
     "id": "fixture-on-the-big-screen-001",
     "category": "on-the-big-screen",
-    "difficulty": 1,
     "question": "What colour is picture 1, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Red",
     "wrong": [
@@ -16,7 +15,6 @@
   {
     "id": "fixture-on-the-big-screen-002",
     "category": "on-the-big-screen",
-    "difficulty": 2,
     "question": "What colour is picture 2, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Blue",
     "wrong": [
@@ -30,7 +28,6 @@
   {
     "id": "fixture-on-the-big-screen-003",
     "category": "on-the-big-screen",
-    "difficulty": 3,
     "question": "What colour is picture 3, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Green",
     "wrong": [
@@ -44,7 +41,6 @@
   {
     "id": "fixture-on-the-big-screen-004",
     "category": "on-the-big-screen",
-    "difficulty": 4,
     "question": "What colour is picture 4, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Gold",
     "wrong": [
@@ -58,7 +54,6 @@
   {
     "id": "fixture-on-the-big-screen-005",
     "category": "on-the-big-screen",
-    "difficulty": 5,
     "question": "What colour is picture 5, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "White",
     "wrong": [
@@ -72,7 +67,6 @@
   {
     "id": "fixture-on-the-big-screen-006",
     "category": "on-the-big-screen",
-    "difficulty": 5,
     "question": "What colour is picture 6, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Purple",
     "wrong": [
@@ -86,7 +80,6 @@
   {
     "id": "fixture-on-the-big-screen-007",
     "category": "on-the-big-screen",
-    "difficulty": 1,
     "question": "How high is note 1, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Low",
     "wrong": [
@@ -100,7 +93,6 @@
   {
     "id": "fixture-on-the-big-screen-008",
     "category": "on-the-big-screen",
-    "difficulty": 2,
     "question": "How high is note 2, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Middle",
     "wrong": [
@@ -114,7 +106,6 @@
   {
     "id": "fixture-on-the-big-screen-009",
     "category": "on-the-big-screen",
-    "difficulty": 3,
     "question": "How high is note 3, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "High",
     "wrong": [
@@ -128,7 +119,6 @@
   {
     "id": "fixture-on-the-big-screen-010",
     "category": "on-the-big-screen",
-    "difficulty": 4,
     "question": "How high is note 4, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Higher",
     "wrong": [
@@ -142,7 +132,6 @@
   {
     "id": "fixture-on-the-big-screen-011",
     "category": "on-the-big-screen",
-    "difficulty": 5,
     "question": "How high is note 5, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Highest",
     "wrong": [
@@ -156,7 +145,6 @@
   {
     "id": "fixture-on-the-big-screen-012",
     "category": "on-the-big-screen",
-    "difficulty": 5,
     "question": "How high is note 6, in a question that is as long as any of the real ones can be, so that it fits?",
     "correct": "Lowest",
     "wrong": [
