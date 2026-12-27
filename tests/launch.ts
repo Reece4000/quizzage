@@ -34,7 +34,11 @@ export interface Launched {
   finish: () => Promise<void>;
 }
 
-export async function launch(settings: object = {}): Promise<Launched> {
+/** `more`: other settings from .env.example, such as those for Google. */
+export async function launch(
+  settings: object = {},
+  more: Record<string, string> = {},
+): Promise<Launched> {
   const port = await freePort();
   const data = mkdtempSync(join(tmpdir(), 'quizzage-'));
   const url = `http://localhost:${port}`;
@@ -52,6 +56,7 @@ export async function launch(settings: object = {}): Promise<Launched> {
         QUIZZAGE_DATA: data,
         QUIZZAGE_QUESTIONS: QUESTIONS,
         QUIZZAGE_SETTINGS: JSON.stringify(settings),
+        ...more,
       },
     });
     const { stdout } = child;

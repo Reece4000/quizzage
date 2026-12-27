@@ -8,14 +8,18 @@ try {
   const { questions, problems } = loadQuestions(config.questionsDir);
   const { port, url, hostKey, close } = await startServer(config);
   // A key someone chose is theirs to know. One made up here has to be shown somewhere.
-  const key = config.hostKey ? '' : `#key=${hostKey}`;
+  const madeUp = hostKey !== undefined && !config.hostKey;
+  const key = madeUp ? `#key=${hostKey}` : '';
+  const how = config.google
+    ? 'Sign in with Google, with an account that’s in QUIZZAGE_GOOGLE_EMAILS.'
+    : 'Sign in with your password (QUIZZAGE_HOST_KEY).';
 
   console.log(`
   quizzage is running.
 
   Open this on the screen everyone can see:  http://localhost:${port}/screen${key}
 
-  ${config.hostKey ? 'Sign in with your password (QUIZZAGE_HOST_KEY).' : 'Keep the link to yourself: whoever has it runs the game.'}
+  ${madeUp ? 'Keep the link to yourself: whoever has it runs the game.' : how}
   A remote control for a phone, if you want one: ${url}/host${key}
   ${config.publicUrl ? `Phones join at ${url}` : 'Phones must be on the same Wi-Fi as this computer.'}
   ${questions.length} questions, from ${config.questionsDir}
