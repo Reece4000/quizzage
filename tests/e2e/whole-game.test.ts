@@ -270,7 +270,7 @@ function noSecrets(heard: Heard[], rounds: ReturnType<typeof roundsOf>) {
     }
     if (stage.name === 'reveal') continue;
     const asked = rounds[round - 1]?.questions ?? [];
-    never(/"(correct|fact|difficulty|earned)":|"right":(true|false)/);
+    never(/"(correct|fact|earned)":|"right":(true|false)/);
     for (const { fact } of asked.slice(racing ? 0 : n - 1, racing ? undefined : n)) hidden(fact);
   }
   expect([...leaks]).toEqual([]);

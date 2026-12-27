@@ -26,7 +26,6 @@ export interface Media {
 export interface Question {
   id: string;
   category: string;
-  difficulty: number;
   text: string;
   choices: string[];
   /** Which of `choices` is right. */

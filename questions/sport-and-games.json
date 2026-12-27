@@ -1,131 +1,7 @@
 [
   {
-    "id": "sport-and-games-001",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "How many do you need in a row to win at noughts and crosses?",
-    "correct": "Three",
-    "wrong": ["Two", "Four", "Five"],
-    "source": "https://en.wikipedia.org/wiki/Tic-tac-toe"
-  },
-  {
-    "id": "sport-and-games-002",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "Which sport do people play at Wimbledon?",
-    "correct": "Tennis",
-    "wrong": ["Golf", "Cricket", "Rugby"],
-    "source": "https://en.wikipedia.org/wiki/Wimbledon_Championships"
-  },
-  {
-    "id": "sport-and-games-003",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "Which chess piece looks like a horse's head?",
-    "correct": "The knight",
-    "wrong": ["The rook", "The bishop", "The pawn"],
-    "fact": "It can jump over other pieces.",
-    "source": "https://en.wikipedia.org/wiki/Knight_(chess)"
-  },
-  {
-    "id": "sport-and-games-004",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "In snakes and ladders, what do you do when you land at the foot of a ladder?",
-    "correct": "Climb up it",
-    "wrong": ["Slide down it", "Miss a turn", "Go back to the start"],
-    "fact": "The game came to Britain from India.",
-    "source": "https://en.wikipedia.org/wiki/Snakes_and_ladders"
-  },
-  {
-    "id": "sport-and-games-005",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "How many rings are on the Olympic flag?",
-    "correct": "Five",
-    "wrong": ["Four", "Six", "Seven"],
-    "source": "https://en.wikipedia.org/wiki/Olympic_symbols"
-  },
-  {
-    "id": "sport-and-games-006",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "In cricket, what is it called when a batter is out without scoring?",
-    "correct": "A duck",
-    "wrong": ["A maiden", "A googly", "A bouncer"],
-    "fact": "It is short for duck's egg, because of the shape of the 0.",
-    "source": "https://en.wikipedia.org/wiki/Duck_(cricket)"
-  },
-  {
-    "id": "sport-and-games-007",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "In Monopoly, what happens if you throw three doubles one after another?",
-    "correct": "You go to jail",
-    "wrong": ["You win £200", "You miss a turn", "You go to Mayfair"],
-    "source": "https://en.wikipedia.org/wiki/Monopoly_(game)"
-  },
-  {
-    "id": "sport-and-games-008",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "How many cards are in a full pack, without the jokers?",
-    "correct": "52",
-    "wrong": ["48", "50", "54"],
-    "source": "https://en.wikipedia.org/wiki/Standard_52-card_deck"
-  },
-  {
-    "id": "sport-and-games-009",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "How long is a marathon?",
-    "correct": "Just over 26 miles",
-    "wrong": ["Just over 13 miles", "Just over 20 miles", "Just over 30 miles"],
-    "fact": "In 1908 the race was made longer, so that it could start at Windsor Castle.",
-    "source": "https://en.wikipedia.org/wiki/Marathon"
-  },
-  {
-    "id": "sport-and-games-010",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "Which of these is not a suspect in Cluedo?",
-    "correct": "Captain Blue",
-    "wrong": ["Colonel Mustard", "Professor Plum", "Miss Scarlett"],
-    "source": "https://en.wikipedia.org/wiki/Cluedo"
-  },
-  {
-    "id": "sport-and-games-011",
-    "category": "sport-and-games",
-    "difficulty": 3,
-    "question": "How many points is a Z worth in Scrabble?",
-    "correct": "10",
-    "wrong": ["4", "5", "8"],
-    "fact": "Only Q is worth as much.",
-    "source": "https://en.wikipedia.org/wiki/Scrabble_letter_distributions"
-  },
-  {
-    "id": "sport-and-games-012",
-    "category": "sport-and-games",
-    "difficulty": 3,
-    "question": "In chess, the queen moves like which two other pieces put together?",
-    "correct": "Rook and bishop",
-    "wrong": ["Rook and knight", "Bishop and knight", "King and knight"],
-    "source": "https://en.wikipedia.org/wiki/Queen_(chess)"
-  },
-  {
-    "id": "sport-and-games-013",
-    "category": "sport-and-games",
-    "difficulty": 3,
-    "question": "Which was the first city to hold the Summer Olympics three times?",
-    "correct": "London",
-    "wrong": ["Paris", "Tokyo", "Los Angeles"],
-    "fact": "They were in 1908, 1948 and 2012.",
-    "source": "https://en.wikipedia.org/wiki/2012_Summer_Olympics"
-  },
-  {
     "id": "sport-and-games-014",
     "category": "sport-and-games",
-    "difficulty": 3,
     "question": "At which bridge does the Oxford and Cambridge Boat Race start?",
     "correct": "Putney Bridge",
     "wrong": ["Hammersmith Bridge", "Tower Bridge", "Chiswick Bridge"],
@@ -135,48 +11,14 @@
   {
     "id": "sport-and-games-015",
     "category": "sport-and-games",
-    "difficulty": 3,
     "question": "Who won the women's singles at Wimbledon nine times, a record?",
     "correct": "Martina Navratilova",
     "wrong": ["Billie Jean King", "Steffi Graf", "Serena Williams"],
     "source": "https://en.wikipedia.org/wiki/Martina_Navratilova"
   },
   {
-    "id": "sport-and-games-016",
-    "category": "sport-and-games",
-    "difficulty": 3,
-    "question": "Who was the first to run a mile in under four minutes, in 1954?",
-    "correct": "Roger Bannister",
-    "wrong": ["Chris Chataway", "Gordon Pirie", "Sebastian Coe"],
-    "for": "grandparents",
-    "fact": "It took him 3 minutes 59.4 seconds, in Oxford.",
-    "source": "https://en.wikipedia.org/wiki/Roger_Bannister"
-  },
-  {
-    "id": "sport-and-games-017",
-    "category": "sport-and-games",
-    "difficulty": 3,
-    "question": "Which horse won the Grand National three times in the 1970s?",
-    "correct": "Red Rum",
-    "wrong": ["Arkle", "Shergar", "Foinavon"],
-    "for": "grandparents",
-    "source": "https://en.wikipedia.org/wiki/Red_Rum"
-  },
-  {
-    "id": "sport-and-games-018",
-    "category": "sport-and-games",
-    "difficulty": 3,
-    "question": "Which green monster in Minecraft creeps up on you and explodes?",
-    "correct": "A creeper",
-    "wrong": ["An enderman", "A zombie", "A slime"],
-    "for": "kids",
-    "fact": "It came from a mistake. Its maker was trying to make a pig.",
-    "source": "https://en.wikipedia.org/wiki/Creeper_(Minecraft)"
-  },
-  {
     "id": "sport-and-games-019",
     "category": "sport-and-games",
-    "difficulty": 4,
     "question": "Which king in a pack of cards has no moustache?",
     "correct": "The king of hearts",
     "wrong": ["The king of spades", "The king of clubs", "The king of diamonds"],
@@ -186,7 +28,6 @@
   {
     "id": "sport-and-games-020",
     "category": "sport-and-games",
-    "difficulty": 4,
     "question": "In curling, what is the last stone of an end called?",
     "correct": "The hammer",
     "wrong": ["The anvil", "The button", "The broom"],
@@ -196,7 +37,6 @@
   {
     "id": "sport-and-games-021",
     "category": "sport-and-games",
-    "difficulty": 4,
     "question": "Which football club is nicknamed the Tigers?",
     "correct": "Hull City",
     "wrong": ["Norwich City", "Watford", "Leicester City"],
@@ -206,72 +46,32 @@
   {
     "id": "sport-and-games-022",
     "category": "sport-and-games",
-    "difficulty": 4,
     "question": "Which team did England beat in the semi-final of the 1966 World Cup?",
     "correct": "Portugal",
     "wrong": ["Argentina", "Brazil", "The Soviet Union"],
-    "for": "grandparents",
     "fact": "It was 2-1. Bobby Charlton scored both of England's goals.",
     "source": "https://en.wikipedia.org/wiki/1966_FIFA_World_Cup"
   },
   {
     "id": "sport-and-games-023",
     "category": "sport-and-games",
-    "difficulty": 4,
     "question": "What was the wrestler Shirley Crabtree better known as?",
     "correct": "Big Daddy",
     "wrong": ["Giant Haystacks", "Kendo Nagasaki", "Mick McManus"],
-    "for": "grandparents",
     "source": "https://en.wikipedia.org/wiki/Big_Daddy_(wrestler)"
   },
   {
     "id": "sport-and-games-024",
     "category": "sport-and-games",
-    "difficulty": 4,
     "question": "The World Cup was stolen in London in 1966. Who found it?",
     "correct": "A dog called Pickles",
     "wrong": ["A bus driver", "Two schoolboys", "A window cleaner"],
-    "for": "grandparents",
     "fact": "It was beside a parked car, wrapped in newspaper.",
     "source": "https://en.wikipedia.org/wiki/Pickles_(dog)"
   },
   {
-    "id": "sport-and-games-025",
-    "category": "sport-and-games",
-    "difficulty": 4,
-    "question": "What does Pikachu turn into when it evolves?",
-    "correct": "Raichu",
-    "wrong": ["Pichu", "Eevee", "Jolteon"],
-    "for": "kids",
-    "fact": "Pichu is what it was before.",
-    "source": "https://en.wikipedia.org/wiki/Pikachu"
-  },
-  {
-    "id": "sport-and-games-026",
-    "category": "sport-and-games",
-    "difficulty": 4,
-    "question": "What is the money called in Roblox?",
-    "correct": "Robux",
-    "wrong": ["V-Bucks", "Blockcoins", "Minecoins"],
-    "for": "kids",
-    "fact": "V-Bucks are the money in Fortnite.",
-    "source": "https://en.wikipedia.org/wiki/Roblox"
-  },
-  {
-    "id": "sport-and-games-027",
-    "category": "sport-and-games",
-    "difficulty": 4,
-    "question": "In the Legend of Zelda games, what is the name of the hero you usually play?",
-    "correct": "Link",
-    "wrong": ["Zelda", "Ganon", "Epona"],
-    "for": "kids",
-    "fact": "Zelda is the princess. Epona is his horse.",
-    "source": "https://en.wikipedia.org/wiki/Link_(The_Legend_of_Zelda)"
-  },
-  {
     "id": "sport-and-games-028",
     "category": "sport-and-games",
-    "difficulty": 5,
     "question": "In Monopoly, where do you land if your very first throw is a double six?",
     "correct": "Electric Company",
     "wrong": ["Pall Mall", "Whitehall", "King's Cross Station"],
@@ -280,7 +80,6 @@
   {
     "id": "sport-and-games-029",
     "category": "sport-and-games",
-    "difficulty": 5,
     "question": "What was Don Bradman's average in Test cricket?",
     "correct": "99.94",
     "wrong": ["89.94", "96.49", "100.01"],
@@ -290,7 +89,6 @@
   {
     "id": "sport-and-games-030",
     "category": "sport-and-games",
-    "difficulty": 5,
     "question": "The name Lego comes from two Danish words. What do they mean?",
     "correct": "Play well",
     "wrong": ["Build high", "Little brick", "Good house"],
@@ -300,295 +98,24 @@
   {
     "id": "sport-and-games-031",
     "category": "sport-and-games",
-    "difficulty": 5,
     "question": "The FA Cup final of 1953 is known by the name of which player?",
     "correct": "Stanley Matthews",
     "wrong": ["Tom Finney", "Nat Lofthouse", "Billy Wright"],
-    "for": "grandparents",
     "fact": "Blackpool were 3-1 down and won 4-3. Stan Mortensen scored three of the goals.",
     "source": "https://en.wikipedia.org/wiki/1953_FA_Cup_final"
   },
   {
-    "id": "sport-and-games-032",
-    "category": "sport-and-games",
-    "difficulty": 5,
-    "question": "In Minecraft, which block do you use to build a portal to the Nether?",
-    "correct": "Obsidian",
-    "wrong": ["Bedrock", "Netherite", "Redstone"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Minecraft"
-  },
-  {
-    "id": "sport-and-games-033",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "How many players does each football team have on the pitch at kick-off?",
-    "correct": "11",
-    "wrong": ["9", "10", "12"],
-    "source": "https://en.wikipedia.org/wiki/Association_football"
-  },
-  {
-    "id": "sport-and-games-034",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "Which card does the referee hold up to send a footballer off?",
-    "correct": "Red",
-    "wrong": ["Yellow", "Green", "Blue"],
-    "fact": "The idea of yellow and red cards came from traffic lights.",
-    "source": "https://en.wikipedia.org/wiki/Penalty_card"
-  },
-  {
-    "id": "sport-and-games-035",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "In hide-and-seek, what does the seeker do while everyone else is hiding?",
-    "correct": "Counts",
-    "wrong": ["Sings", "Hops", "Claps"],
-    "source": "https://en.wikipedia.org/wiki/Hide-and-seek"
-  },
-  {
-    "id": "sport-and-games-036",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "What do you win for coming third at the Olympics?",
-    "correct": "A bronze medal",
-    "wrong": ["A gold medal", "A silver medal", "A silver cup"],
-    "source": "https://en.wikipedia.org/wiki/Bronze_medal"
-  },
-  {
-    "id": "sport-and-games-037",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "What do people ride in the Tour de France?",
-    "correct": "Bicycles",
-    "wrong": ["Horses", "Motorbikes", "Skateboards"],
-    "fact": "Whoever is winning the race wears a yellow jersey.",
-    "source": "https://en.wikipedia.org/wiki/Tour_de_France"
-  },
-  {
-    "id": "sport-and-games-038",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "Which of these swimming strokes has the same name as an insect?",
-    "correct": "Butterfly",
-    "wrong": ["Front crawl", "Backstroke", "Breaststroke"],
-    "source": "https://en.wikipedia.org/wiki/Butterfly_stroke"
-  },
-  {
-    "id": "sport-and-games-039",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "In musical chairs, what must you do when the music stops?",
-    "correct": "Sit down",
-    "wrong": ["Stand very still", "Lie down", "Turn round"],
-    "fact": "The game used to be called Going to Jerusalem.",
-    "source": "https://en.wikipedia.org/wiki/Musical_chairs"
-  },
-  {
-    "id": "sport-and-games-040",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "Which toy goes up and down on a string that you loop round your finger?",
-    "correct": "A yo-yo",
-    "wrong": ["A kite", "A spinning top", "A skipping rope"],
-    "fact": "Children in ancient Greece had them too. You can see them on old Greek vases.",
-    "source": "https://en.wikipedia.org/wiki/Yo-yo"
-  },
-  {
-    "id": "sport-and-games-041",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "In the video games, what is Mario's brother called?",
-    "correct": "Luigi",
-    "wrong": ["Toad", "Yoshi", "Bowser"],
-    "fact": "They are twins, but Mario is slightly older.",
-    "source": "https://en.wikipedia.org/wiki/Luigi_(character)"
-  },
-  {
-    "id": "sport-and-games-042",
-    "category": "sport-and-games",
-    "difficulty": 1,
-    "question": "In rock, paper, scissors, how does paper beat rock?",
-    "correct": "It wraps it up",
-    "wrong": ["It cuts it up", "It knocks it over", "It hides from it"],
-    "fact": "The game began in China.",
-    "source": "https://en.wikipedia.org/wiki/Rock_paper_scissors"
-  },
-  {
-    "id": "sport-and-games-043",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "What is it called when a footballer scores three goals in one match?",
-    "correct": "A hat-trick",
-    "wrong": ["A grand slam", "A triple crown", "A full house"],
-    "fact": "It comes from cricket. In 1858 a bowler took three wickets in a row, and fans bought him a hat.",
-    "source": "https://en.wikipedia.org/wiki/Hat-trick"
-  },
-  {
-    "id": "sport-and-games-044",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "What is the highest score you can get with three darts?",
-    "correct": "180",
-    "wrong": ["150", "170", "200"],
-    "source": "https://en.wikipedia.org/wiki/Darts"
-  },
-  {
-    "id": "sport-and-games-045",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "In snooker, which ball is worth the most points?",
-    "correct": "The black",
-    "wrong": ["The pink", "The blue", "The red"],
-    "fact": "It was British army officers in India who first played the game.",
-    "source": "https://en.wikipedia.org/wiki/Snooker"
-  },
-  {
-    "id": "sport-and-games-046",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "What does a golfer call a score of one under par on a hole?",
-    "correct": "A birdie",
-    "wrong": ["An eagle", "A bogey", "An albatross"],
-    "fact": "It goes up in birds: three under par is an albatross.",
-    "source": "https://en.wikipedia.org/wiki/Par_(score)"
-  },
-  {
-    "id": "sport-and-games-047",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "In tennis, which word means a score of nothing?",
-    "correct": "Love",
-    "wrong": ["Let", "Deuce", "Fault"],
-    "source": "https://en.wikipedia.org/wiki/Tennis_scoring_system"
-  },
-  {
-    "id": "sport-and-games-048",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "How many players start the match for a rugby union team?",
-    "correct": "15",
-    "wrong": ["11", "12", "18"],
-    "fact": "There are only 13 in rugby league.",
-    "source": "https://en.wikipedia.org/wiki/Rugby_union"
-  },
-  {
-    "id": "sport-and-games-049",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "In which game do you pull wooden blocks out of a tower, and hope that it stays up?",
-    "correct": "Jenga",
-    "wrong": ["Buckaroo", "Kerplunk", "Mousetrap"],
-    "fact": "The name comes from the Swahili word for build.",
-    "source": "https://en.wikipedia.org/wiki/Jenga"
-  },
-  {
-    "id": "sport-and-games-050",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "In cricket, which country do England play for the Ashes?",
-    "correct": "Australia",
-    "wrong": ["India", "New Zealand", "South Africa"],
-    "fact": "It began with a newspaper joke: English cricket had died, and its ashes would go to Australia.",
-    "source": "https://en.wikipedia.org/wiki/The_Ashes"
-  },
-  {
-    "id": "sport-and-games-051",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "In bingo, which number is called two fat ladies?",
-    "correct": "88",
-    "wrong": ["11", "22", "77"],
-    "for": "grandparents",
-    "fact": "The number 22 is two little ducks. The players can shout back: quack, quack.",
-    "source": "https://en.wikipedia.org/wiki/List_of_British_bingo_nicknames"
-  },
-  {
-    "id": "sport-and-games-052",
-    "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "In Mario Kart, which of these can you drop to make the kart behind you spin?",
-    "correct": "A banana",
-    "wrong": ["A mushroom", "A coin", "A star"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Super_Mario_Kart"
-  },
-  {
-    "id": "sport-and-games-053",
-    "category": "sport-and-games",
-    "difficulty": 3,
-    "question": "In which event do athletes use the Fosbury flop?",
-    "correct": "High jump",
-    "wrong": ["Long jump", "Pole vault", "Triple jump"],
-    "fact": "Dick Fosbury went over the bar backwards, and it won him the gold medal in 1968.",
-    "source": "https://en.wikipedia.org/wiki/Fosbury_flop"
-  },
-  {
-    "id": "sport-and-games-054",
-    "category": "sport-and-games",
-    "difficulty": 3,
-    "question": "Which country does the man who invented the Rubik's Cube come from?",
-    "correct": "Hungary",
-    "wrong": ["Germany", "Japan", "Russia"],
-    "fact": "Ernő Rubik was a professor of architecture.",
-    "source": "https://en.wikipedia.org/wiki/Rubik's_Cube"
-  },
-  {
-    "id": "sport-and-games-055",
-    "category": "sport-and-games",
-    "difficulty": 3,
-    "question": "In the first ever game of basketball, what did the players throw the ball into?",
-    "correct": "Peach baskets",
-    "wrong": ["Fishing nets", "Milk churns", "Coal buckets"],
-    "fact": "Nobody had cut the bottoms out, so somebody had to fetch the ball back every time.",
-    "source": "https://en.wikipedia.org/wiki/Basketball"
-  },
-  {
-    "id": "sport-and-games-056",
-    "category": "sport-and-games",
-    "difficulty": 3,
-    "question": "Which of these was a sport at the Olympics until 1920?",
-    "correct": "Tug of war",
-    "wrong": ["Arm wrestling", "Conkers", "Darts"],
-    "fact": "In 1908 the gold medal went to the City of London Police.",
-    "source": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics"
-  },
-  {
-    "id": "sport-and-games-057",
-    "category": "sport-and-games",
-    "difficulty": 3,
-    "question": "In which game do you flick little footballers across a cloth pitch with your finger?",
-    "correct": "Subbuteo",
-    "wrong": ["Blow Football", "Escalado", "Shove Ha'penny"],
-    "for": "grandparents",
-    "fact": "It is named after a bird of prey called the hobby. The inventor wanted to call the game Hobby.",
-    "source": "https://en.wikipedia.org/wiki/Subbuteo"
-  },
-  {
     "id": "sport-and-games-058",
     "category": "sport-and-games",
-    "difficulty": 3,
     "question": "Which British boxer knocked Cassius Clay down at Wembley in 1963?",
     "correct": "Henry Cooper",
     "wrong": ["Joe Bugner", "Brian London", "Randolph Turpin"],
-    "for": "grandparents",
     "fact": "Clay got up and won. He was later known as Muhammad Ali.",
     "source": "https://en.wikipedia.org/wiki/Henry_Cooper"
   },
   {
-    "id": "sport-and-games-059",
-    "category": "sport-and-games",
-    "difficulty": 3,
-    "question": "In Among Us, what do you call the baddie who is hiding among the crew?",
-    "correct": "The Impostor",
-    "wrong": ["The Traitor", "The Spy", "The Alien"],
-    "for": "kids",
-    "source": "https://en.wikipedia.org/wiki/Among_Us"
-  },
-  {
     "id": "sport-and-games-060",
     "category": "sport-and-games",
-    "difficulty": 4,
     "question": "In ten-pin bowling, what do you call three strikes in a row?",
     "correct": "A turkey",
     "wrong": ["An eagle", "A royal flush", "A full house"],
@@ -598,7 +125,6 @@
   {
     "id": "sport-and-games-061",
     "category": "sport-and-games",
-    "difficulty": 4,
     "question": "Which board game was invented by an American architect called Alfred Butts?",
     "correct": "Scrabble",
     "wrong": ["Monopoly", "Cluedo", "Risk"],
@@ -608,7 +134,6 @@
   {
     "id": "sport-and-games-062",
     "category": "sport-and-games",
-    "difficulty": 4,
     "question": "How many dominoes are there in an ordinary set, which goes up to double six?",
     "correct": "28",
     "wrong": ["21", "24", "36"],
@@ -617,7 +142,6 @@
   {
     "id": "sport-and-games-063",
     "category": "sport-and-games",
-    "difficulty": 4,
     "question": "What did the King of Scotland say that people should practise instead of golf, in 1457?",
     "correct": "Archery",
     "wrong": ["Sword fighting", "Bagpipes", "Horse riding"],
@@ -627,29 +151,15 @@
   {
     "id": "sport-and-games-064",
     "category": "sport-and-games",
-    "difficulty": 4,
     "question": "Who was riding the Queen Mother's horse, Devon Loch, in the 1956 Grand National?",
     "correct": "Dick Francis",
     "wrong": ["Lester Piggott", "Fred Winter", "Gordon Richards"],
-    "for": "grandparents",
     "fact": "The horse was winning when it suddenly fell. Francis went on to write best-selling thrillers.",
     "source": "https://en.wikipedia.org/wiki/Devon_Loch"
   },
   {
-    "id": "sport-and-games-065",
-    "category": "sport-and-games",
-    "difficulty": 4,
-    "question": "In Animal Crossing, who sells you your house?",
-    "correct": "Tom Nook",
-    "wrong": ["K.K. Slider", "Isabelle", "Blathers"],
-    "for": "kids",
-    "fact": "In Japan he is a tanuki, or raccoon dog. Everywhere else he is a raccoon.",
-    "source": "https://en.wikipedia.org/wiki/Tom_Nook"
-  },
-  {
     "id": "sport-and-games-066",
     "category": "sport-and-games",
-    "difficulty": 5,
     "question": "Which playing card is known as the Curse of Scotland?",
     "correct": "The nine of diamonds",
     "wrong": ["The ace of spades", "The queen of spades", "The six of clubs"],
@@ -659,7 +169,6 @@
   {
     "id": "sport-and-games-067",
     "category": "sport-and-games",
-    "difficulty": 5,
     "question": "Which sport is played with a ball called a sliotar?",
     "correct": "Hurling",
     "wrong": ["Lacrosse", "Shinty", "Pelota"],
@@ -669,40 +178,295 @@
   {
     "id": "sport-and-games-068",
     "category": "sport-and-games",
-    "difficulty": 5,
     "question": "Which British woman won the Olympic long jump in 1964, with a world record?",
     "correct": "Mary Rand",
     "wrong": ["Ann Packer", "Mary Peters", "Dorothy Hyman"],
-    "for": "grandparents",
     "fact": "She was the first British woman to win an Olympic gold medal in athletics.",
     "source": "https://en.wikipedia.org/wiki/Mary_Rand"
   },
   {
-    "id": "sport-and-games-069",
+    "id": "sport-and-games-070",
     "category": "sport-and-games",
-    "difficulty": 5,
-    "question": "In the Sonic the Hedgehog games, what is the real name of his friend Tails?",
-    "correct": "Miles Prower",
-    "wrong": ["Rusty Swift", "Felix Brushton", "Toby Foxley"],
-    "for": "kids",
-    "fact": "Say it quickly. It is a joke about miles per hour.",
-    "source": "https://en.wikipedia.org/wiki/Tails_(Sonic_the_Hedgehog)"
+    "question": "Which country won the first football World Cup, in 1930?",
+    "correct": "Uruguay",
+    "wrong": ["Argentina", "Brazil", "Italy"],
+    "source": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup"
+  },
+  {
+    "id": "sport-and-games-071",
+    "category": "sport-and-games",
+    "question": "Who was the top scorer at the 1966 World Cup?",
+    "correct": "Eusébio",
+    "wrong": ["Geoff Hurst", "Bobby Charlton", "Pelé"],
+    "source": "https://en.wikipedia.org/wiki/1966_FIFA_World_Cup"
+  },
+  {
+    "id": "sport-and-games-072",
+    "category": "sport-and-games",
+    "question": "Which was the first British football club to win the European Cup?",
+    "correct": "Celtic",
+    "wrong": ["Manchester United", "Liverpool", "Rangers"],
+    "source": "https://en.wikipedia.org/wiki/1967_European_Cup_final"
+  },
+  {
+    "id": "sport-and-games-073",
+    "category": "sport-and-games",
+    "question": "Which goalkeeper broke his neck in the 1956 FA Cup Final, and played on?",
+    "correct": "Bert Trautmann",
+    "wrong": ["Gordon Banks", "Frank Swift", "Pat Jennings"],
+    "fact": "An X-ray three days later showed what he had done.",
+    "source": "https://en.wikipedia.org/wiki/Bert_Trautmann"
+  },
+  {
+    "id": "sport-and-games-074",
+    "category": "sport-and-games",
+    "question": "Who scored the first goal in the Premier League, in 1992?",
+    "correct": "Brian Deane",
+    "wrong": ["Alan Shearer", "Ian Wright", "Teddy Sheringham"],
+    "source": "https://en.wikipedia.org/wiki/Brian_Deane"
+  },
+  {
+    "id": "sport-and-games-075",
+    "category": "sport-and-games",
+    "question": "Which football club plays at Tannadice?",
+    "correct": "Dundee United",
+    "wrong": ["Aberdeen", "Hibernian", "St Johnstone"],
+    "source": "https://en.wikipedia.org/wiki/Tannadice_Park"
+  },
+  {
+    "id": "sport-and-games-076",
+    "category": "sport-and-games",
+    "question": "How many points is a try worth in rugby league?",
+    "correct": "Four",
+    "wrong": ["Three", "Five", "Six"],
+    "source": "https://en.wikipedia.org/wiki/Try_(rugby)"
+  },
+  {
+    "id": "sport-and-games-077",
+    "category": "sport-and-games",
+    "question": "Which two countries play each other for the Calcutta Cup?",
+    "correct": "England and Scotland",
+    "wrong": ["England and India", "India and Pakistan", "Wales and Ireland"],
+    "source": "https://en.wikipedia.org/wiki/Calcutta_Cup"
+  },
+  {
+    "id": "sport-and-games-078",
+    "category": "sport-and-games",
+    "question": "Who was the first cricketer to hit six sixes in one over in a first-class match?",
+    "correct": "Garfield Sobers",
+    "wrong": ["Viv Richards", "Ravi Shastri", "Ian Botham"],
+    "source": "https://en.wikipedia.org/wiki/Garfield_Sobers"
+  },
+  {
+    "id": "sport-and-games-079",
+    "category": "sport-and-games",
+    "question": "Who won the first cricket World Cup, in 1975?",
+    "correct": "West Indies",
+    "wrong": ["Australia", "England", "India"],
+    "source": "https://en.wikipedia.org/wiki/1975_Cricket_World_Cup"
+  },
+  {
+    "id": "sport-and-games-080",
+    "category": "sport-and-games",
+    "question": "In English cricket, which unlucky score is called Nelson?",
+    "correct": "111",
+    "wrong": ["87", "99", "222"],
+    "source": "https://en.wikipedia.org/wiki/Nelson_(cricket)"
+  },
+  {
+    "id": "sport-and-games-081",
+    "category": "sport-and-games",
+    "question": "Who won the men's singles at Wimbledon in 2001 as a wild card?",
+    "correct": "Goran Ivanišević",
+    "wrong": ["Boris Becker", "Patrick Rafter", "Richard Krajicek"],
+    "fact": "He was ranked 125th in the world at the time.",
+    "source": "https://en.wikipedia.org/wiki/Goran_Ivani%C5%A1evi%C4%87"
+  },
+  {
+    "id": "sport-and-games-082",
+    "category": "sport-and-games",
+    "question": "Who was the last British man to win Wimbledon before Andy Murray?",
+    "correct": "Fred Perry",
+    "wrong": ["Bunny Austin", "Roger Taylor", "Tim Henman"],
+    "source": "https://en.wikipedia.org/wiki/Fred_Perry"
+  },
+  {
+    "id": "sport-and-games-083",
+    "category": "sport-and-games",
+    "question": "Which golfer has won the most majors?",
+    "correct": "Jack Nicklaus",
+    "wrong": ["Tiger Woods", "Arnold Palmer", "Gary Player"],
+    "source": "https://en.wikipedia.org/wiki/Jack_Nicklaus"
+  },
+  {
+    "id": "sport-and-games-084",
+    "category": "sport-and-games",
+    "question": "In golf, what is three under par on one hole called?",
+    "correct": "An albatross",
+    "wrong": ["An eagle", "A birdie", "A condor"],
+    "source": "https://en.wikipedia.org/wiki/Par_(score)"
+  },
+  {
+    "id": "sport-and-games-085",
+    "category": "sport-and-games",
+    "question": "Who won the Olympic 800 metres in Moscow in 1980?",
+    "correct": "Steve Ovett",
+    "wrong": ["Sebastian Coe", "Steve Cram", "Allan Wells"],
+    "fact": "Sebastian Coe was the favourite for it, and won the 1500 metres instead.",
+    "source": "https://en.wikipedia.org/wiki/Steve_Ovett"
+  },
+  {
+    "id": "sport-and-games-086",
+    "category": "sport-and-games",
+    "question": "What is the last event of the decathlon?",
+    "correct": "The 1500 metres",
+    "wrong": ["The javelin", "The pole vault", "The 400 metres"],
+    "source": "https://en.wikipedia.org/wiki/Decathlon"
+  },
+  {
+    "id": "sport-and-games-087",
+    "category": "sport-and-games",
+    "question": "How many times did Lester Piggott win the Derby?",
+    "correct": "Nine",
+    "wrong": ["Five", "Seven", "Eleven"],
+    "fact": "He won 4,493 flat races in Britain.",
+    "source": "https://en.wikipedia.org/wiki/Lester_Piggott"
+  },
+  {
+    "id": "sport-and-games-088",
+    "category": "sport-and-games",
+    "question": "At which racecourse is the St Leger run?",
+    "correct": "Doncaster",
+    "wrong": ["Epsom", "Newmarket", "York"],
+    "source": "https://en.wikipedia.org/wiki/St_Leger_Stakes"
+  },
+  {
+    "id": "sport-and-games-089",
+    "category": "sport-and-games",
+    "question": "In the Tour de France, what does the wearer of the green jersey lead?",
+    "correct": "The points table",
+    "wrong": ["The mountain climbing", "The young riders", "The whole race"],
+    "source": "https://en.wikipedia.org/wiki/Points_classification_in_the_Tour_de_France"
+  },
+  {
+    "id": "sport-and-games-090",
+    "category": "sport-and-games",
+    "question": "Who is the only Formula One driver to become champion after his death?",
+    "correct": "Jochen Rindt",
+    "wrong": ["Ayrton Senna", "Gilles Villeneuve", "Jim Clark"],
+    "source": "https://en.wikipedia.org/wiki/Jochen_Rindt"
+  },
+  {
+    "id": "sport-and-games-091",
+    "category": "sport-and-games",
+    "question": "How many points is the brown ball worth in snooker?",
+    "correct": "Four",
+    "wrong": ["Three", "Five", "Six"],
+    "source": "https://en.wikipedia.org/wiki/Snooker"
+  },
+  {
+    "id": "sport-and-games-092",
+    "category": "sport-and-games",
+    "question": "How many spaces are there round a Monopoly board?",
+    "correct": "40",
+    "wrong": ["36", "44", "48"],
+    "source": "https://en.wikipedia.org/wiki/Monopoly_(game)"
+  },
+  {
+    "id": "sport-and-games-093",
+    "category": "sport-and-games",
+    "question": "Which is the only street on the London Monopoly board south of the Thames?",
+    "correct": "Old Kent Road",
+    "wrong": ["Whitechapel Road", "Vine Street", "Northumberland Avenue"],
+    "source": "https://en.wikipedia.org/wiki/Old_Kent_Road"
+  },
+  {
+    "id": "sport-and-games-094",
+    "category": "sport-and-games",
+    "question": "In Cluedo, who has been murdered?",
+    "correct": "Dr Black",
+    "wrong": ["Colonel Grey", "Professor Plum", "Lord White"],
+    "fact": "In America he is called Mr Boddy.",
+    "source": "https://en.wikipedia.org/wiki/Cluedo"
+  },
+  {
+    "id": "sport-and-games-095",
+    "category": "sport-and-games",
+    "question": "How many pieces does each player have in backgammon?",
+    "correct": "15",
+    "wrong": ["12", "16", "24"],
+    "source": "https://en.wikipedia.org/wiki/Backgammon"
+  },
+  {
+    "id": "sport-and-games-096",
+    "category": "sport-and-games",
+    "question": "Which poker hand comes just above a flush?",
+    "correct": "A full house",
+    "wrong": ["A straight", "Four of a kind", "Three of a kind"],
+    "source": "https://en.wikipedia.org/wiki/List_of_poker_hands"
+  },
+  {
+    "id": "sport-and-games-097",
+    "category": "sport-and-games",
+    "question": "In poker, which two pairs are the dead man's hand?",
+    "correct": "Aces and eights",
+    "wrong": ["Aces and kings", "Jacks and tens", "Queens and sevens"],
+    "fact": "Wild Bill Hickok is said to have been holding it when he was shot.",
+    "source": "https://en.wikipedia.org/wiki/Dead_man's_hand"
+  },
+  {
+    "id": "sport-and-games-098",
+    "category": "sport-and-games",
+    "question": "Which number is at the very bottom of a dartboard?",
+    "correct": "3",
+    "wrong": ["6", "11", "19"],
+    "source": "https://en.wikipedia.org/wiki/Darts"
+  },
+  {
+    "id": "sport-and-games-099",
+    "category": "sport-and-games",
+    "question": "How many players does each side have in the water in water polo?",
+    "correct": "Seven",
+    "wrong": ["Five", "Six", "Nine"],
+    "source": "https://en.wikipedia.org/wiki/Water_polo"
+  },
+  {
+    "id": "sport-and-games-100",
+    "category": "sport-and-games",
+    "question": "Which boxer beat Muhammad Ali in 1971, in the Fight of the Century?",
+    "correct": "Joe Frazier",
+    "wrong": ["George Foreman", "Ken Norton", "Sonny Liston"],
+    "source": "https://en.wikipedia.org/wiki/Fight_of_the_Century"
+  },
+  {
+    "id": "sport-and-games-101",
+    "category": "sport-and-games",
+    "question": "Where did Ali fight Foreman in the Rumble in the Jungle?",
+    "correct": "Kinshasa",
+    "wrong": ["Manila", "Lagos", "Nairobi"],
+    "source": "https://en.wikipedia.org/wiki/The_Rumble_in_the_Jungle"
+  },
+  {
+    "id": "sport-and-games-102",
+    "category": "sport-and-games",
+    "question": "Which bridge convention for asking about aces is named after its American inventor?",
+    "correct": "Blackwood",
+    "wrong": ["Stayman", "Jacoby", "Yarborough"],
+    "source": "https://en.wikipedia.org/wiki/Blackwood_convention"
   },
   {
     "id": "sport-and-games-901",
     "category": "sport-and-games",
-    "difficulty": 2,
-    "question": "Which country does this bobsleigh team come from?",
+    "question": "In which city did this Jamaican team first race at the Winter Olympics?",
     "picture": "bobsleigh.webp",
-    "correct": "Jamaica",
-    "wrong": ["Brazil", "South Africa", "Ghana"],
+    "correct": "Calgary",
+    "wrong": ["Lillehammer", "Albertville", "Sarajevo"],
     "fact": "The first Jamaican team, in 1988, inspired the film Cool Runnings.",
     "source": "https://en.wikipedia.org/wiki/Jamaica_national_bobsleigh_team"
   },
   {
     "id": "sport-and-games-902",
     "category": "sport-and-games",
-    "difficulty": 5,
     "question": "Which sport is played on this court?",
     "picture": "real-tennis.webp",
     "correct": "Real tennis",

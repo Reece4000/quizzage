@@ -386,7 +386,6 @@ test('a bad question is left out, and the rest are used', () => {
   const good = (id: string) => ({
     id,
     category: 'x',
-    difficulty: 1,
     question: `${id}?`,
     correct: 'a',
     wrong: ['b', 'c', 'd'],

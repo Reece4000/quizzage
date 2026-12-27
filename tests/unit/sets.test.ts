@@ -60,8 +60,9 @@ test('a set that names a category there isn’t goes without it, and says so', (
 
 test('whether a set makes a whole game', () => {
   assert.ok(makesAGame(bank(), DEFAULT_SETTINGS));
-  assert.ok(!makesAGame(bank(2), DEFAULT_SETTINGS));
-  assert.ok(!makesAGame(bank().filter((q) => q.difficulty > 2), DEFAULT_SETTINGS), 'none are easy');
+  // Three rounds of 10, and two speed rounds of 5.
+  assert.ok(makesAGame(bank(40), DEFAULT_SETTINGS));
+  assert.ok(!makesAGame(bank(39), DEFAULT_SETTINGS));
   assert.ok(!makesAGame([], DEFAULT_SETTINGS));
 });
 
@@ -81,7 +82,7 @@ test('every real set makes whole games, with only its own questions, speed round
       for (const { category } of drawn) assert.ok(set.categories.includes(category), category);
       for (const { kind, questions: asked } of rounds) {
         if (kind === 'round') assert.equal(asked.length, 10);
-        else assert.ok(asked.length >= 5 && asked.every(({ difficulty }) => difficulty <= 2));
+        else assert.ok(asked.length > 5, `${set.id} has none to spare for a wrong answer`);
       }
     }
   }

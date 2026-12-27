@@ -26,7 +26,7 @@ A Christmas quiz for a room of family or colleagues. The big screen runs the gam
 
 ## The rules
 
-There are three rounds of 10 questions, with a speed round between them. Questions get harder through a round. A picture round comes after the first, and a music round after the second.
+There are three rounds of 10 questions, with a speed round between them. A picture round comes after the first, and a music round after the second.
 
 | Round | Right answer | Wrong answer |
 |---|---|---|
@@ -55,9 +55,9 @@ Both are on unless you switch them off where you set up a quiz. With both off, a
 
 ## The questions
 
-There are 790, in 12 categories: four about Christmas, and the rest on books, films, history, places, science, music, screen and radio, and sport and games. Another 52 have a picture and 43 have a clip, for those two rounds. Each is graded from 1, which most seven-year-olds get, to 5, which one or two teams in the room will.
+There are 595, in 14 categories: four about Christmas, and the rest on art and theatre, books, films, food and drink, history, places, science, music, screen and radio, and sport and games. Another 52 have a picture and 43 have a clip, for those two rounds.
 
-Some give one age the edge. Children get their own books, games and school work, and whoever remembers the 1950s and 1960s gets old money and the radio. Every round of 10 has at least one for each age. The last has two, and starts harder.
+They are meant to be hard, like Trivial Pursuit: general knowledge for grown-ups, with wrong answers that could be right. All of them are at that one level, and a game draws them in no order.
 
 A quiz is about all of them, or about one of the sets in [questions/sets/sets.json](questions/sets/sets.json): Christmas, Film and TV, Music, and General knowledge.
 

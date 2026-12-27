@@ -1,0 +1,211 @@
+[
+  {
+    "id": "art-and-theatre-001",
+    "category": "art-and-theatre",
+    "question": "Who painted The Birth of Venus?",
+    "correct": "Botticelli",
+    "wrong": ["Titian", "Raphael", "Caravaggio"],
+    "source": "https://en.wikipedia.org/wiki/The_Birth_of_Venus"
+  },
+  {
+    "id": "art-and-theatre-002",
+    "category": "art-and-theatre",
+    "question": "Who painted The Night Watch?",
+    "correct": "Rembrandt",
+    "wrong": ["Vermeer", "Frans Hals", "Rubens"],
+    "source": "https://en.wikipedia.org/wiki/The_Night_Watch"
+  },
+  {
+    "id": "art-and-theatre-003",
+    "category": "art-and-theatre",
+    "question": "Who painted The Garden of Earthly Delights, full of strange creatures?",
+    "correct": "Hieronymus Bosch",
+    "wrong": ["Pieter Bruegel", "Albrecht Dürer", "Jan van Eyck"],
+    "source": "https://en.wikipedia.org/wiki/The_Garden_of_Earthly_Delights"
+  },
+  {
+    "id": "art-and-theatre-004",
+    "category": "art-and-theatre",
+    "question": "In which city can you see Picasso's Guernica?",
+    "correct": "Madrid",
+    "wrong": ["Barcelona", "Bilbao", "Paris"],
+    "source": "https://en.wikipedia.org/wiki/Guernica_(Picasso)"
+  },
+  {
+    "id": "art-and-theatre-005",
+    "category": "art-and-theatre",
+    "question": "Who painted The Hay Wain?",
+    "correct": "John Constable",
+    "wrong": ["J. M. W. Turner", "Thomas Gainsborough", "George Stubbs"],
+    "source": "https://en.wikipedia.org/wiki/The_Hay_Wain"
+  },
+  {
+    "id": "art-and-theatre-006",
+    "category": "art-and-theatre",
+    "question": "In which French town was Van Gogh living when he cut his ear?",
+    "correct": "Arles",
+    "wrong": ["Avignon", "Giverny", "Aix-en-Provence"],
+    "source": "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
+  },
+  {
+    "id": "art-and-theatre-007",
+    "category": "art-and-theatre",
+    "question": "Who painted American Gothic, the farmer with a pitchfork?",
+    "correct": "Grant Wood",
+    "wrong": ["Edward Hopper", "Norman Rockwell", "Andrew Wyeth"],
+    "source": "https://en.wikipedia.org/wiki/American_Gothic"
+  },
+  {
+    "id": "art-and-theatre-008",
+    "category": "art-and-theatre",
+    "question": "Who painted The Kiss, covered in gold leaf, in 1908?",
+    "correct": "Gustav Klimt",
+    "wrong": ["Egon Schiele", "Alphonse Mucha", "Marc Chagall"],
+    "source": "https://en.wikipedia.org/wiki/The_Kiss_(Klimt)"
+  },
+  {
+    "id": "art-and-theatre-009",
+    "category": "art-and-theatre",
+    "question": "Which artist wrapped up the Reichstag in Berlin in 1995?",
+    "correct": "Christo",
+    "wrong": ["Joseph Beuys", "Jeff Koons", "Anselm Kiefer"],
+    "source": "https://en.wikipedia.org/wiki/Wrapped_Reichstag"
+  },
+  {
+    "id": "art-and-theatre-010",
+    "category": "art-and-theatre",
+    "question": "Who designed the Sydney Opera House?",
+    "correct": "Jørn Utzon",
+    "wrong": ["Alvar Aalto", "Arne Jacobsen", "Eero Saarinen"],
+    "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  },
+  {
+    "id": "art-and-theatre-011",
+    "category": "art-and-theatre",
+    "question": "Who designed the Guggenheim Museum in Bilbao?",
+    "correct": "Frank Gehry",
+    "wrong": ["Frank Lloyd Wright", "Zaha Hadid", "Norman Foster"],
+    "fact": "Frank Lloyd Wright designed the one in New York.",
+    "source": "https://en.wikipedia.org/wiki/Guggenheim_Museum_Bilbao"
+  },
+  {
+    "id": "art-and-theatre-012",
+    "category": "art-and-theatre",
+    "question": "Who designed the Cenotaph in Whitehall?",
+    "correct": "Edwin Lutyens",
+    "wrong": ["Christopher Wren", "Charles Barry", "Aston Webb"],
+    "source": "https://en.wikipedia.org/wiki/The_Cenotaph"
+  },
+  {
+    "id": "art-and-theatre-013",
+    "category": "art-and-theatre",
+    "question": "Who designed the red telephone box?",
+    "correct": "Giles Gilbert Scott",
+    "wrong": ["Edwin Lutyens", "Harry Beck", "Clough Williams-Ellis"],
+    "source": "https://en.wikipedia.org/wiki/Red_telephone_box"
+  },
+  {
+    "id": "art-and-theatre-014",
+    "category": "art-and-theatre",
+    "question": "What did Harry Beck design in 1931?",
+    "correct": "The Tube map",
+    "wrong": ["The Belisha beacon", "The Penguin logo", "The Routemaster bus"],
+    "source": "https://en.wikipedia.org/wiki/Harry_Beck"
+  },
+  {
+    "id": "art-and-theatre-015",
+    "category": "art-and-theatre",
+    "question": "Who painted A Sunday Afternoon on the Island of La Grande Jatte?",
+    "correct": "Georges Seurat",
+    "wrong": ["Paul Signac", "Camille Pissarro", "Claude Monet"],
+    "source": "https://en.wikipedia.org/wiki/A_Sunday_Afternoon_on_the_Island_of_La_Grande_Jatte"
+  },
+  {
+    "id": "art-and-theatre-016",
+    "category": "art-and-theatre",
+    "question": "Who painted the ceiling of the Banqueting House in Whitehall?",
+    "correct": "Rubens",
+    "wrong": ["Van Dyck", "Holbein", "Canaletto"],
+    "source": "https://en.wikipedia.org/wiki/Banqueting_House"
+  },
+  {
+    "id": "art-and-theatre-017",
+    "category": "art-and-theatre",
+    "question": "In which city is Leonardo da Vinci's Last Supper?",
+    "correct": "Milan",
+    "wrong": ["Florence", "Rome", "Venice"],
+    "source": "https://en.wikipedia.org/wiki/The_Last_Supper_(Leonardo)"
+  },
+  {
+    "id": "art-and-theatre-018",
+    "category": "art-and-theatre",
+    "question": "Which ballet dancer defected from the Soviet Union at a Paris airport in 1961?",
+    "correct": "Rudolf Nureyev",
+    "wrong": ["Mikhail Baryshnikov", "Natalia Makarova", "Alexander Godunov"],
+    "source": "https://en.wikipedia.org/wiki/Rudolf_Nureyev"
+  },
+  {
+    "id": "art-and-theatre-019",
+    "category": "art-and-theatre",
+    "question": "Who wrote Waiting for Godot?",
+    "correct": "Samuel Beckett",
+    "wrong": ["Harold Pinter", "Eugène Ionesco", "Tom Stoppard"],
+    "source": "https://en.wikipedia.org/wiki/Waiting_for_Godot"
+  },
+  {
+    "id": "art-and-theatre-020",
+    "category": "art-and-theatre",
+    "question": "Who wrote A Streetcar Named Desire?",
+    "correct": "Tennessee Williams",
+    "wrong": ["Arthur Miller", "Eugene O'Neill", "Edward Albee"],
+    "source": "https://en.wikipedia.org/wiki/A_Streetcar_Named_Desire"
+  },
+  {
+    "id": "art-and-theatre-021",
+    "category": "art-and-theatre",
+    "question": "In The Importance of Being Earnest, at which station was Jack found in a handbag?",
+    "correct": "Victoria",
+    "wrong": ["Paddington", "Waterloo", "Charing Cross"],
+    "source": "https://en.wikipedia.org/wiki/The_Importance_of_Being_Earnest"
+  },
+  {
+    "id": "art-and-theatre-022",
+    "category": "art-and-theatre",
+    "question": "Which Shakespeare play is the musical Kiss Me, Kate based on?",
+    "correct": "The Taming of the Shrew",
+    "wrong": ["Much Ado About Nothing", "Twelfth Night", "All's Well That Ends Well"],
+    "source": "https://en.wikipedia.org/wiki/Kiss_Me,_Kate"
+  },
+  {
+    "id": "art-and-theatre-023",
+    "category": "art-and-theatre",
+    "question": "In which seaside town have most of Alan Ayckbourn's plays been performed first?",
+    "correct": "Scarborough",
+    "wrong": ["Brighton", "Southwold", "Chichester"],
+    "source": "https://en.wikipedia.org/wiki/Alan_Ayckbourn"
+  },
+  {
+    "id": "art-and-theatre-024",
+    "category": "art-and-theatre",
+    "question": "Who sculpted The Ecstasy of Saint Teresa, in a chapel in Rome?",
+    "correct": "Bernini",
+    "wrong": ["Canova", "Donatello", "Cellini"],
+    "source": "https://en.wikipedia.org/wiki/Ecstasy_of_Saint_Teresa"
+  },
+  {
+    "id": "art-and-theatre-025",
+    "category": "art-and-theatre",
+    "question": "Who won the Turner Prize in 1999, when Tracey Emin's bed was on show?",
+    "correct": "Steve McQueen",
+    "wrong": ["Damien Hirst", "Chris Ofili", "Rachel Whiteread"],
+    "source": "https://en.wikipedia.org/wiki/Steve_McQueen_(director)"
+  },
+  {
+    "id": "art-and-theatre-026",
+    "category": "art-and-theatre",
+    "question": "Which animals did George Stubbs mostly paint?",
+    "correct": "Horses",
+    "wrong": ["Dogs", "Cattle", "Lions"],
+    "source": "https://en.wikipedia.org/wiki/George_Stubbs"
+  }
+]

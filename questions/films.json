@@ -1,400 +1,7 @@
 [
   {
-    "id": "films-001",
-    "category": "films",
-    "difficulty": 1,
-    "question": "What is the name of the friendly snowman in Frozen?",
-    "correct": "Olaf",
-    "wrong": ["Sven", "Hans", "Kristoff"],
-    "fact": "He loves warm hugs, and he can't wait for summer.",
-    "source": "https://en.wikipedia.org/wiki/Frozen_(2013_film)"
-  },
-  {
-    "id": "films-002",
-    "category": "films",
-    "difficulty": 1,
-    "question": "What kind of creature is Shrek?",
-    "correct": "An ogre",
-    "wrong": ["A goblin", "A dragon", "A wizard"],
-    "fact": "His name comes from a Yiddish word meaning fear or fright.",
-    "source": "https://en.wikipedia.org/wiki/Shrek"
-  },
-  {
-    "id": "films-003",
-    "category": "films",
-    "difficulty": 1,
-    "question": "How many eyes does Mike have in Monsters, Inc.?",
-    "correct": "One",
-    "wrong": ["Two", "Three", "Five"],
-    "fact": "Sulley, his furry best friend, was given 2,320,413 hairs.",
-    "source": "https://en.wikipedia.org/wiki/Monsters,_Inc."
-  },
-  {
-    "id": "films-004",
-    "category": "films",
-    "difficulty": 1,
-    "question": "In the film Up, what carries the old man's house into the sky?",
-    "correct": "Balloons",
-    "wrong": ["A giant bird", "A rocket", "A tornado"],
-    "fact": "The animators made about 10,000 of them to fly the house.",
-    "source": "https://en.wikipedia.org/wiki/Up_(2009_film)"
-  },
-  {
-    "id": "films-005",
-    "category": "films",
-    "difficulty": 1,
-    "question": "In the Disney cartoon, what kind of animal is Mowgli's friend Baloo?",
-    "correct": "A bear",
-    "wrong": ["A panther", "A tiger", "An elephant"],
-    "source": "https://en.wikipedia.org/wiki/The_Jungle_Book_(1967_film)"
-  },
-  {
-    "id": "films-006",
-    "category": "films",
-    "difficulty": 1,
-    "question": "What is the name of the red racing car in the film Cars?",
-    "correct": "Lightning McQueen",
-    "wrong": ["Doc Hudson", "Chick Hicks", "Mater"],
-    "fact": "He is named after Glenn McQueen, who made cartoons at Pixar.",
-    "source": "https://en.wikipedia.org/wiki/Cars_(film)"
-  },
-  {
-    "id": "films-007",
-    "category": "films",
-    "difficulty": 1,
-    "question": "In Inside Out, what colour is the feeling called Sadness?",
-    "correct": "Blue",
-    "wrong": ["Red", "Green", "Yellow"],
-    "source": "https://en.wikipedia.org/wiki/Inside_Out_(2015_film)"
-  },
-  {
-    "id": "films-008",
-    "category": "films",
-    "difficulty": 1,
-    "question": "What is Scrat always chasing in the Ice Age films?",
-    "correct": "An acorn",
-    "wrong": ["A banana", "A butterfly", "A snowball"],
-    "fact": "He is part squirrel and part rat, and that is how he got his name.",
-    "source": "https://en.wikipedia.org/wiki/Ice_Age_(2002_film)"
-  },
-  {
-    "id": "films-009",
-    "category": "films",
-    "difficulty": 1,
-    "question": "In Despicable Me, what does Gru want to steal from the sky?",
-    "correct": "The Moon",
-    "wrong": ["The Sun", "A rainbow", "A cloud"],
-    "fact": "He needs a shrink ray first, to make it small enough to carry.",
-    "source": "https://en.wikipedia.org/wiki/Despicable_Me_(film)"
-  },
-  {
-    "id": "films-010",
-    "category": "films",
-    "difficulty": 1,
-    "question": "In Disney's Beauty and the Beast, what has little Chip been turned into?",
-    "correct": "A teacup",
-    "wrong": ["A candlestick", "A clock", "A wardrobe"],
-    "fact": "He was meant to have only one line, but the film makers loved the boy's voice.",
-    "source": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)"
-  },
-  {
-    "id": "films-011",
-    "category": "films",
-    "difficulty": 1,
-    "question": "In Zootropolis, what kind of animal is the police officer Judy Hopps?",
-    "correct": "A rabbit",
-    "wrong": ["A fox", "A sloth", "A mouse"],
-    "fact": "In America the film has a different name: Zootopia.",
-    "source": "https://en.wikipedia.org/wiki/Zootopia"
-  },
-  {
-    "id": "films-012",
-    "category": "films",
-    "difficulty": 1,
-    "question": "What does Dumbo learn to do with his enormous ears?",
-    "correct": "Fly",
-    "wrong": ["Swim", "Juggle", "Paint"],
-    "fact": "He doesn't say a single word in the 1941 cartoon.",
-    "source": "https://en.wikipedia.org/wiki/Dumbo"
-  },
-  {
-    "id": "films-013",
-    "category": "films",
-    "difficulty": 1,
-    "question": "In Star Wars, what is a Jedi's glowing sword called?",
-    "correct": "A lightsaber",
-    "wrong": ["A starblade", "A moonsword", "A firelance"],
-    "fact": "Its hum was made from the sounds of old film projectors and a television.",
-    "source": "https://en.wikipedia.org/wiki/Lightsaber"
-  },
-  {
-    "id": "films-014",
-    "category": "films",
-    "difficulty": 1,
-    "question": "In Toy Story, what kind of toy animal is Rex?",
-    "correct": "A dinosaur",
-    "wrong": ["A dog", "A pig", "A horse"],
-    "fact": "Toy Story was the first full-length film made entirely on computers.",
-    "source": "https://en.wikipedia.org/wiki/Toy_Story"
-  },
-  {
-    "id": "films-015",
-    "category": "films",
-    "difficulty": 1,
-    "question": "At the start of Pixar films, what hops along and squashes the letter I?",
-    "correct": "A lamp",
-    "wrong": ["A frog", "A football", "A kangaroo"],
-    "fact": "Its name is Luxo Jr. It was the star of a short film in 1986.",
-    "source": "https://en.wikipedia.org/wiki/Luxo_Jr._(character)"
-  },
-  {
-    "id": "films-016",
-    "category": "films",
-    "difficulty": 2,
-    "question": "Which skyscraper does King Kong climb in the 1933 film?",
-    "correct": "The Empire State Building",
-    "wrong": ["The Chrysler Building", "The Woolworth Building", "The Flatiron Building"],
-    "fact": "Most of the time, the giant ape was a model less than 50 cm tall.",
-    "source": "https://en.wikipedia.org/wiki/King_Kong_(1933_film)"
-  },
-  {
-    "id": "films-017",
-    "category": "films",
-    "difficulty": 2,
-    "question": "Which country does Black Panther rule in the Marvel films?",
-    "correct": "Wakanda",
-    "wrong": ["Zamunda", "Genovia", "Agrabah"],
-    "fact": "Black Panther was the first superhero film to be up for the Best Picture Oscar.",
-    "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
-  },
-  {
-    "id": "films-018",
-    "category": "films",
-    "difficulty": 2,
-    "question": "Who played Harry in all eight Harry Potter films?",
-    "correct": "Daniel Radcliffe",
-    "wrong": ["Rupert Grint", "Tom Felton", "Freddie Highmore"],
-    "fact": "When he was ten, he had been the young David Copperfield on the BBC.",
-    "source": "https://en.wikipedia.org/wiki/Daniel_Radcliffe"
-  },
-  {
-    "id": "films-019",
-    "category": "films",
-    "difficulty": 2,
-    "question": "In Jaws, what does the police chief say they need, once he has seen the shark?",
-    "correct": "A bigger boat",
-    "wrong": ["A longer rope", "A stronger cage", "A faster engine"],
-    "fact": "The film crew nicknamed the mechanical shark Bruce, after the director's lawyer.",
-    "source": "https://en.wikipedia.org/wiki/Jaws_(film)"
-  },
-  {
-    "id": "films-020",
-    "category": "films",
-    "difficulty": 2,
-    "question": "Who played both Han Solo and Indiana Jones?",
-    "correct": "Harrison Ford",
-    "wrong": ["Mark Hamill", "Kurt Russell", "Mel Gibson"],
-    "fact": "Before Star Wars he earned his living as a carpenter.",
-    "source": "https://en.wikipedia.org/wiki/Harrison_Ford"
-  },
-  {
-    "id": "films-021",
-    "category": "films",
-    "difficulty": 2,
-    "question": "Which make of car, with an ejector seat, does James Bond drive in Goldfinger?",
-    "correct": "Aston Martin",
-    "wrong": ["Lotus", "Jaguar", "Rolls-Royce"],
-    "fact": "The model of it was the best-selling toy of 1964.",
-    "source": "https://en.wikipedia.org/wiki/Goldfinger_(film)"
-  },
-  {
-    "id": "films-022",
-    "category": "films",
-    "difficulty": 2,
-    "question": "In Grease, what is the girls' gang called?",
-    "correct": "The Pink Ladies",
-    "wrong": ["The Plastics", "The Heathers", "The Jets"],
-    "fact": "Olivia Newton-John worried that, at 28, she was too old to play a schoolgirl.",
-    "source": "https://en.wikipedia.org/wiki/Grease_(film)"
-  },
-  {
-    "id": "films-023",
-    "category": "films",
-    "difficulty": 2,
-    "question": "In The Sound of Music, what does Maria make play clothes for the children out of?",
-    "correct": "Curtains",
-    "wrong": ["Tablecloths", "Flour sacks", "Old uniforms"],
-    "source": "https://en.wikipedia.org/wiki/The_Sound_of_Music_(film)"
-  },
-  {
-    "id": "films-024",
-    "category": "films",
-    "difficulty": 2,
-    "question": "Which star of silent films was the Tramp, with his bowler hat, cane and moustache?",
-    "correct": "Charlie Chaplin",
-    "wrong": ["Buster Keaton", "Harold Lloyd", "Stan Laurel"],
-    "fact": "He was born in London, and was made Sir Charles in 1975.",
-    "source": "https://en.wikipedia.org/wiki/The_Tramp"
-  },
-  {
-    "id": "films-025",
-    "category": "films",
-    "difficulty": 2,
-    "question": "What does the penguin in The Wrong Trousers put on his head to look like a chicken?",
-    "correct": "A rubber glove",
-    "wrong": ["A tea cosy", "A paper crown", "A woolly sock"],
-    "fact": "His name is Feathers McGraw. The film won an Oscar.",
-    "source": "https://en.wikipedia.org/wiki/The_Wrong_Trousers"
-  },
-  {
-    "id": "films-026",
-    "category": "films",
-    "difficulty": 2,
-    "question": "What was Disney's first full-length cartoon film, from 1937?",
-    "correct": "Snow White",
-    "wrong": ["Pinocchio", "Bambi", "Cinderella"],
-    "fact": "Walt Disney was given a special Oscar for it: a big one, and seven little ones.",
-    "source": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)"
-  },
-  {
-    "id": "films-027",
-    "category": "films",
-    "difficulty": 2,
-    "question": "In which film does Bill Murray have to live the same day again and again?",
-    "correct": "Groundhog Day",
-    "wrong": ["Ghostbusters", "Lost in Translation", "Scrooged"],
-    "fact": "The groundhog bit him twice while they were filming, in the same place.",
-    "source": "https://en.wikipedia.org/wiki/Groundhog_Day_(film)"
-  },
-  {
-    "id": "films-028",
-    "category": "films",
-    "difficulty": 2,
-    "question": "In The Great Escape, what does Steve McQueen ride to try to reach Switzerland?",
-    "correct": "A motorbike",
-    "wrong": ["A horse", "A bicycle", "A goods train"],
-    "fact": "A friend of his, Bud Ekins, did the famous jump over the fence.",
-    "source": "https://en.wikipedia.org/wiki/The_Great_Escape_(film)"
-  },
-  {
-    "id": "films-029",
-    "category": "films",
-    "difficulty": 2,
-    "question": "What kind of race is the most famous scene in Ben-Hur, from 1959?",
-    "correct": "A chariot race",
-    "wrong": ["A camel race", "A rowing race", "A running race"],
-    "for": "grandparents",
-    "fact": "The race lasts nine minutes. The film won eleven Oscars.",
-    "source": "https://en.wikipedia.org/wiki/Ben-Hur_(1959_film)"
-  },
-  {
-    "id": "films-030",
-    "category": "films",
-    "difficulty": 2,
-    "question": "In The Lion King, what kind of animal is Timon?",
-    "correct": "A meerkat",
-    "wrong": ["A squirrel", "A weasel", "A lemur"],
-    "for": "kids",
-    "fact": "Pumbaa, his best friend, is a warthog.",
-    "source": "https://en.wikipedia.org/wiki/The_Lion_King"
-  },
-  {
-    "id": "films-031",
-    "category": "films",
-    "difficulty": 3,
-    "question": "Who is the voice of Paddington in the films?",
-    "correct": "Ben Whishaw",
-    "wrong": ["Colin Firth", "Eddie Redmayne", "Hugh Bonneville"],
-    "fact": "In Ukraine, his voice was Volodymyr Zelenskyy, who is better known as the president.",
-    "source": "https://en.wikipedia.org/wiki/Paddington_(film)"
-  },
-  {
-    "id": "films-032",
-    "category": "films",
-    "difficulty": 3,
-    "question": "At the end of Hitchcock's North by Northwest, which landmark is the hero chased across?",
-    "correct": "Mount Rushmore",
-    "wrong": ["The Statue of Liberty", "The Golden Gate Bridge", "The Hoover Dam"],
-    "source": "https://en.wikipedia.org/wiki/North_by_Northwest"
-  },
-  {
-    "id": "films-033",
-    "category": "films",
-    "difficulty": 3,
-    "question": "What is the name of the piano player in Casablanca?",
-    "correct": "Sam",
-    "wrong": ["Rick", "Louis", "Victor"],
-    "fact": "The actor, Dooley Wilson, was a drummer, and couldn't play the piano.",
-    "source": "https://en.wikipedia.org/wiki/Casablanca_(film)"
-  },
-  {
-    "id": "films-034",
-    "category": "films",
-    "difficulty": 3,
-    "question": "In Monty Python and the Holy Grail, what makes the sound of the horses' hooves?",
-    "correct": "Coconut shells",
-    "wrong": ["Wooden spoons", "Saucepan lids", "Tap shoes"],
-    "fact": "The joke came from radio, where coconuts were the usual way to make the sound.",
-    "source": "https://en.wikipedia.org/wiki/Monty_Python_and_the_Holy_Grail"
-  },
-  {
-    "id": "films-035",
-    "category": "films",
-    "difficulty": 3,
-    "question": "In a famous scene from 1923, what is Harold Lloyd hanging from, high above the street?",
-    "correct": "A clock",
-    "wrong": ["A bridge", "A crane", "An aeroplane"],
-    "fact": "The film is Safety Last! He did some of the climbing himself.",
-    "source": "https://en.wikipedia.org/wiki/Safety_Last!"
-  },
-  {
-    "id": "films-036",
-    "category": "films",
-    "difficulty": 3,
-    "question": "Who played Eliza Doolittle in the 1964 film of My Fair Lady?",
-    "correct": "Audrey Hepburn",
-    "wrong": ["Julie Andrews", "Leslie Caron", "Grace Kelly"],
-    "for": "grandparents",
-    "fact": "Most of Eliza's singing was really done by someone else, Marni Nixon.",
-    "source": "https://en.wikipedia.org/wiki/My_Fair_Lady_(film)"
-  },
-  {
-    "id": "films-037",
-    "category": "films",
-    "difficulty": 3,
-    "question": "Which British actress played Scarlett O'Hara in Gone with the Wind?",
-    "correct": "Vivien Leigh",
-    "wrong": ["Greer Garson", "Deborah Kerr", "Margaret Lockwood"],
-    "for": "grandparents",
-    "fact": "The film makers had interviewed 1,400 unknown women for the part.",
-    "source": "https://en.wikipedia.org/wiki/Gone_with_the_Wind_(film)"
-  },
-  {
-    "id": "films-038",
-    "category": "films",
-    "difficulty": 3,
-    "question": "In Frozen, what is the name of Anna and Elsa's kingdom?",
-    "correct": "Arendelle",
-    "wrong": ["Corona", "DunBroch", "Auradon"],
-    "for": "kids",
-    "fact": "It was based on Norway, and the film makers went there to get ideas.",
-    "source": "https://en.wikipedia.org/wiki/Frozen_(2013_film)"
-  },
-  {
-    "id": "films-039",
-    "category": "films",
-    "difficulty": 3,
-    "question": "In Finding Dory, how many arms does Hank the octopus have?",
-    "correct": "Seven",
-    "wrong": ["Six", "Eight", "Nine"],
-    "for": "kids",
-    "fact": "Pixar said he was the hardest character they had ever had to animate.",
-    "source": "https://en.wikipedia.org/wiki/Finding_Dory"
-  },
-  {
     "id": "films-040",
     "category": "films",
-    "difficulty": 4,
     "question": "Charlie Chaplin eats his boot in The Gold Rush. What was the boot made of?",
     "correct": "Liquorice",
     "wrong": ["Chocolate", "Gingerbread", "Marzipan"],
@@ -404,7 +11,6 @@
   {
     "id": "films-041",
     "category": "films",
-    "difficulty": 4,
     "question": "Which children's author wrote the script of the Bond film You Only Live Twice?",
     "correct": "Roald Dahl",
     "wrong": ["Michael Bond", "C. S. Lewis", "Richard Adams"],
@@ -414,7 +20,6 @@
   {
     "id": "films-042",
     "category": "films",
-    "difficulty": 4,
     "question": "In the Japanese cartoon Spirited Away, what do Chihiro's parents turn into?",
     "correct": "Pigs",
     "wrong": ["Frogs", "Crows", "Goats"],
@@ -424,7 +29,6 @@
   {
     "id": "films-043",
     "category": "films",
-    "difficulty": 4,
     "question": "Which was the first cartoon to be up for the Oscar for Best Picture?",
     "correct": "Beauty and the Beast",
     "wrong": ["Snow White", "Fantasia", "The Lion King"],
@@ -433,62 +37,24 @@
   {
     "id": "films-044",
     "category": "films",
-    "difficulty": 4,
     "question": "In the 1953 comedy film Genevieve, what is Genevieve?",
     "correct": "A car",
     "wrong": ["A racehorse", "A yacht", "A steam engine"],
-    "for": "grandparents",
     "fact": "She takes part in the run from London to Brighton. She was called Annie before the film.",
     "source": "https://en.wikipedia.org/wiki/Genevieve_(film)"
   },
   {
     "id": "films-045",
     "category": "films",
-    "difficulty": 4,
     "question": "In Kind Hearts and Coronets, who plays one member of a noble family after another?",
     "correct": "Alec Guinness",
     "wrong": ["Peter Sellers", "Alastair Sim", "Terry-Thomas"],
-    "for": "grandparents",
     "fact": "One of his parts is Lady Agatha, whose balloon is shot down with an arrow.",
     "source": "https://en.wikipedia.org/wiki/Kind_Hearts_and_Coronets"
   },
   {
-    "id": "films-046",
-    "category": "films",
-    "difficulty": 4,
-    "question": "In Lilo & Stitch, what is Stitch's number as an experiment?",
-    "correct": "626",
-    "wrong": ["101", "404", "747"],
-    "for": "kids",
-    "fact": "Lilo adopts him from an animal shelter, because he is pretending to be a dog.",
-    "source": "https://en.wikipedia.org/wiki/Lilo_%26_Stitch"
-  },
-  {
-    "id": "films-047",
-    "category": "films",
-    "difficulty": 4,
-    "question": "In the films of How to Train Your Dragon, what kind of dragon is Toothless?",
-    "correct": "Night Fury",
-    "wrong": ["Deadly Nadder", "Monstrous Nightmare", "Gronckle"],
-    "for": "kids",
-    "fact": "He does have teeth. He can hide them when he likes.",
-    "source": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(2010_film)"
-  },
-  {
-    "id": "films-048",
-    "category": "films",
-    "difficulty": 4,
-    "question": "What is the name of the island where Moana lives?",
-    "correct": "Motunui",
-    "wrong": ["Motufetu", "Lalotai", "Te Fiti"],
-    "for": "kids",
-    "fact": "There is a real island called Motu Nui. It is a tiny one, near Easter Island.",
-    "source": "https://en.wikipedia.org/wiki/Moana_(2016_film)"
-  },
-  {
     "id": "films-049",
     "category": "films",
-    "difficulty": 5,
     "question": "The code A113 is hidden in most Pixar films. What was A113 to the people who made them?",
     "correct": "A classroom",
     "wrong": ["A camera", "A bus", "A parking space"],
@@ -498,7 +64,6 @@
   {
     "id": "films-050",
     "category": "films",
-    "difficulty": 5,
     "question": "Who brought the fighting skeletons to life in Jason and the Argonauts, in 1963?",
     "correct": "Ray Harryhausen",
     "wrong": ["Willis O'Brien", "Gerry Anderson", "Stanley Kubrick"],
@@ -508,7 +73,6 @@
   {
     "id": "films-051",
     "category": "films",
-    "difficulty": 5,
     "question": "Which film star helped to invent a way to guide torpedoes in the Second World War?",
     "correct": "Hedy Lamarr",
     "wrong": ["Greta Garbo", "Rita Hayworth", "Ingrid Bergman"],
@@ -518,7 +82,6 @@
   {
     "id": "films-052",
     "category": "films",
-    "difficulty": 5,
     "question": "What is the Wilhelm, a sound heard in Star Wars and many other films?",
     "correct": "A scream",
     "wrong": ["A gunshot", "A creaky door", "A wolf's howl"],
@@ -528,23 +91,450 @@
   {
     "id": "films-053",
     "category": "films",
-    "difficulty": 5,
     "question": "In the film Passport to Pimlico, which old dukedom does Pimlico turn out to belong to?",
     "correct": "Burgundy",
     "wrong": ["Normandy", "Brittany", "Savoy"],
-    "for": "grandparents",
     "fact": "The idea came from the war, when Canada made a hospital ward foreign soil for a Dutch princess.",
     "source": "https://en.wikipedia.org/wiki/Passport_to_Pimlico"
   },
   {
     "id": "films-054",
     "category": "films",
-    "difficulty": 5,
     "question": "Which was the first of the Carry On films, in 1958?",
     "correct": "Carry On Sergeant",
     "wrong": ["Carry On Nurse", "Carry On Teacher", "Carry On Constable"],
-    "for": "grandparents",
     "fact": "It is about young men doing their National Service.",
     "source": "https://en.wikipedia.org/wiki/Carry_On_Sergeant"
+  },
+  {
+    "id": "films-055",
+    "category": "films",
+    "question": "Which film won the first ever Oscar for Best Picture?",
+    "correct": "Wings",
+    "wrong": ["The Jazz Singer", "The Broadway Melody", "Metropolis"],
+    "source": "https://en.wikipedia.org/wiki/Wings_(1927_film)"
+  },
+  {
+    "id": "films-056",
+    "category": "films",
+    "question": "Who directed The Third Man, set in Vienna after the war?",
+    "correct": "Carol Reed",
+    "wrong": ["David Lean", "Orson Welles", "Michael Powell"],
+    "fact": "Orson Welles acted in it. Many people think that he directed it too.",
+    "source": "https://en.wikipedia.org/wiki/The_Third_Man"
+  },
+  {
+    "id": "films-057",
+    "category": "films",
+    "question": "In Citizen Kane, what does Rosebud turn out to be?",
+    "correct": "A sledge",
+    "wrong": ["A rowing boat", "A pony", "A music box"],
+    "source": "https://en.wikipedia.org/wiki/Citizen_Kane"
+  },
+  {
+    "id": "films-058",
+    "category": "films",
+    "question": "Who wrote the music for Lawrence of Arabia?",
+    "correct": "Maurice Jarre",
+    "wrong": ["John Barry", "Ennio Morricone", "Elmer Bernstein"],
+    "source": "https://en.wikipedia.org/wiki/Lawrence_of_Arabia_(film)"
+  },
+  {
+    "id": "films-059",
+    "category": "films",
+    "question": "Who won an Oscar for playing the writer Truman Capote?",
+    "correct": "Philip Seymour Hoffman",
+    "wrong": ["Toby Jones", "Sean Penn", "Jeff Bridges"],
+    "source": "https://en.wikipedia.org/wiki/Philip_Seymour_Hoffman"
+  },
+  {
+    "id": "films-060",
+    "category": "films",
+    "question": "Which was the first film not in English to win the Oscar for Best Picture?",
+    "correct": "Parasite",
+    "wrong": ["Roma", "Amour", "Life Is Beautiful"],
+    "fact": "It was also the first South Korean film to be up for Best Picture.",
+    "source": "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
+  },
+  {
+    "id": "films-061",
+    "category": "films",
+    "question": "Which actress won four Oscars for acting, more than anyone else?",
+    "correct": "Katharine Hepburn",
+    "wrong": ["Meryl Streep", "Ingrid Bergman", "Bette Davis"],
+    "source": "https://en.wikipedia.org/wiki/Katharine_Hepburn"
+  },
+  {
+    "id": "films-062",
+    "category": "films",
+    "question": "What is the name of the spaceship in the first Alien film?",
+    "correct": "Nostromo",
+    "wrong": ["Sulaco", "Event Horizon", "Prometheus"],
+    "source": "https://en.wikipedia.org/wiki/Alien_(film)"
+  },
+  {
+    "id": "films-063",
+    "category": "films",
+    "question": "Who wrote the novel that Blade Runner is based on?",
+    "correct": "Philip K. Dick",
+    "wrong": ["Isaac Asimov", "Arthur C. Clarke", "Ray Bradbury"],
+    "source": "https://en.wikipedia.org/wiki/Blade_Runner"
+  },
+  {
+    "id": "films-064",
+    "category": "films",
+    "question": "Who directed Some Like It Hot?",
+    "correct": "Billy Wilder",
+    "wrong": ["Howard Hawks", "Frank Capra", "Preston Sturges"],
+    "source": "https://en.wikipedia.org/wiki/Some_Like_It_Hot"
+  },
+  {
+    "id": "films-065",
+    "category": "films",
+    "question": "In Jaws, what is Quint's boat called?",
+    "correct": "Orca",
+    "wrong": ["Albatross", "Neptune", "Marlin"],
+    "source": "https://en.wikipedia.org/wiki/Jaws_(film)"
+  },
+  {
+    "id": "films-066",
+    "category": "films",
+    "question": "Which writer and painter did Daniel Day-Lewis play in My Left Foot?",
+    "correct": "Christy Brown",
+    "wrong": ["Brendan Behan", "Patrick Kavanagh", "Jack Yeats"],
+    "source": "https://en.wikipedia.org/wiki/My_Left_Foot"
+  },
+  {
+    "id": "films-067",
+    "category": "films",
+    "question": "Whose piano concerto is heard all through Brief Encounter?",
+    "correct": "Rachmaninoff",
+    "wrong": ["Tchaikovsky", "Grieg", "Chopin"],
+    "source": "https://en.wikipedia.org/wiki/Brief_Encounter"
+  },
+  {
+    "id": "films-068",
+    "category": "films",
+    "question": "Who played the faded star Norma Desmond in Sunset Boulevard?",
+    "correct": "Gloria Swanson",
+    "wrong": ["Bette Davis", "Joan Crawford", "Mary Pickford"],
+    "source": "https://en.wikipedia.org/wiki/Sunset_Boulevard_(film)"
+  },
+  {
+    "id": "films-069",
+    "category": "films",
+    "question": "How much money does Marion Crane steal at the start of Psycho?",
+    "correct": "$40,000",
+    "wrong": ["$10,000", "$25,000", "$100,000"],
+    "source": "https://en.wikipedia.org/wiki/Psycho_(1960_film)"
+  },
+  {
+    "id": "films-070",
+    "category": "films",
+    "question": "Who was the first actor to win an Oscar after he had died?",
+    "correct": "Peter Finch",
+    "wrong": ["Heath Ledger", "James Dean", "Spencer Tracy"],
+    "fact": "It was for Network. He had died two months before the ceremony.",
+    "source": "https://en.wikipedia.org/wiki/Peter_Finch"
+  },
+  {
+    "id": "films-071",
+    "category": "films",
+    "question": "For which film did Alec Guinness win the Oscar for Best Actor?",
+    "correct": "The Bridge on the River Kwai",
+    "wrong": ["Lawrence of Arabia", "Great Expectations", "Tunes of Glory"],
+    "source": "https://en.wikipedia.org/wiki/Alec_Guinness"
+  },
+  {
+    "id": "films-072",
+    "category": "films",
+    "question": "In which Scottish film does an American oil company try to buy a whole village?",
+    "correct": "Local Hero",
+    "wrong": ["Gregory's Girl", "Whisky Galore!", "Restless Natives"],
+    "source": "https://en.wikipedia.org/wiki/Local_Hero_(film)"
+  },
+  {
+    "id": "films-073",
+    "category": "films",
+    "question": "Who played Begbie in Trainspotting?",
+    "correct": "Robert Carlyle",
+    "wrong": ["Ewen Bremner", "Jonny Lee Miller", "Peter Mullan"],
+    "source": "https://en.wikipedia.org/wiki/Trainspotting_(film)"
+  },
+  {
+    "id": "films-074",
+    "category": "films",
+    "question": "What is the pub on the moors called in An American Werewolf in London?",
+    "correct": "The Slaughtered Lamb",
+    "wrong": ["The Prancing Pony", "The Green Man", "The Winchester"],
+    "source": "https://en.wikipedia.org/wiki/An_American_Werewolf_in_London"
+  },
+  {
+    "id": "films-075",
+    "category": "films",
+    "question": "In which city does the thriller Don't Look Now take place?",
+    "correct": "Venice",
+    "wrong": ["Prague", "Lisbon", "Bruges"],
+    "source": "https://en.wikipedia.org/wiki/Don't_Look_Now"
+  },
+  {
+    "id": "films-076",
+    "category": "films",
+    "question": "In which film did Al Pacino and Robert De Niro first share a scene?",
+    "correct": "Heat",
+    "wrong": ["The Godfather Part II", "Righteous Kill", "The Irishman"],
+    "fact": "They were both in The Godfather Part II, but never together.",
+    "source": "https://en.wikipedia.org/wiki/Heat_(1995_film)"
+  },
+  {
+    "id": "films-077",
+    "category": "films",
+    "question": "Who directed the 1927 silent film Metropolis?",
+    "correct": "Fritz Lang",
+    "wrong": ["F. W. Murnau", "G. W. Pabst", "Robert Wiene"],
+    "source": "https://en.wikipedia.org/wiki/Metropolis_(1927_film)"
+  },
+  {
+    "id": "films-078",
+    "category": "films",
+    "question": "What was Lauren Bacall's first film, in which she met Humphrey Bogart?",
+    "correct": "To Have and Have Not",
+    "wrong": ["The Big Sleep", "Key Largo", "Dark Passage"],
+    "source": "https://en.wikipedia.org/wiki/Lauren_Bacall"
+  },
+  {
+    "id": "films-079",
+    "category": "films",
+    "question": "What is Indiana Jones's real first name?",
+    "correct": "Henry",
+    "wrong": ["Harrison", "Walter", "Marcus"],
+    "fact": "Indiana was the name of the dog.",
+    "source": "https://en.wikipedia.org/wiki/Indiana_Jones_(character)"
+  },
+  {
+    "id": "films-080",
+    "category": "films",
+    "question": "What was the first film made in CinemaScope, in 1953?",
+    "correct": "The Robe",
+    "wrong": ["Ben-Hur", "Oklahoma!", "Quo Vadis"],
+    "source": "https://en.wikipedia.org/wiki/CinemaScope"
+  },
+  {
+    "id": "films-081",
+    "category": "films",
+    "question": "Three films have won 11 Oscars: Ben-Hur, Titanic and which other?",
+    "correct": "The Return of the King",
+    "wrong": ["West Side Story", "Gone with the Wind", "The Last Emperor"],
+    "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King"
+  },
+  {
+    "id": "films-082",
+    "category": "films",
+    "question": "Who directed Seven Samurai?",
+    "correct": "Akira Kurosawa",
+    "wrong": ["Yasujiro Ozu", "Hayao Miyazaki", "Takeshi Kitano"],
+    "source": "https://en.wikipedia.org/wiki/Seven_Samurai"
+  },
+  {
+    "id": "films-083",
+    "category": "films",
+    "question": "Which Clint Eastwood film is an unofficial remake of the Japanese film Yojimbo?",
+    "correct": "A Fistful of Dollars",
+    "wrong": ["For a Few Dollars More", "Hang 'Em High", "High Plains Drifter"],
+    "source": "https://en.wikipedia.org/wiki/A_Fistful_of_Dollars"
+  },
+  {
+    "id": "films-084",
+    "category": "films",
+    "question": "Who wrote the music for Chariots of Fire?",
+    "correct": "Vangelis",
+    "wrong": ["Jean-Michel Jarre", "Mike Oldfield", "Giorgio Moroder"],
+    "source": "https://en.wikipedia.org/wiki/Chariots_of_Fire"
+  },
+  {
+    "id": "films-085",
+    "category": "films",
+    "question": "Who sang the theme of the Bond film Thunderball?",
+    "correct": "Tom Jones",
+    "wrong": ["Matt Monro", "Engelbert Humperdinck", "Paul McCartney"],
+    "fact": "The story goes that he fainted in the recording booth on the last note.",
+    "source": "https://en.wikipedia.org/wiki/Thunderball_(film)"
+  },
+  {
+    "id": "films-086",
+    "category": "films",
+    "question": "Who played Rosa Klebb, with a blade in her shoe, in From Russia with Love?",
+    "correct": "Lotte Lenya",
+    "wrong": ["Honor Blackman", "Ursula Andress", "Lois Maxwell"],
+    "source": "https://en.wikipedia.org/wiki/Rosa_Klebb"
+  },
+  {
+    "id": "films-087",
+    "category": "films",
+    "question": "Which song does the computer HAL sing as it is shut down in 2001: A Space Odyssey?",
+    "correct": "Daisy Bell",
+    "wrong": ["Blue Moon", "Auld Lang Syne", "Moon River"],
+    "source": "https://en.wikipedia.org/wiki/Daisy_Bell"
+  },
+  {
+    "id": "films-088",
+    "category": "films",
+    "question": "Who wrote the story that Hitchcock's film The Birds is based on?",
+    "correct": "Daphne du Maurier",
+    "wrong": ["Patricia Highsmith", "Shirley Jackson", "Agatha Christie"],
+    "source": "https://en.wikipedia.org/wiki/The_Birds_(film)"
+  },
+  {
+    "id": "films-089",
+    "category": "films",
+    "question": "Which Hitchcock film is based on Patricia Highsmith's first novel?",
+    "correct": "Strangers on a Train",
+    "wrong": ["Rebecca", "Marnie", "Suspicion"],
+    "source": "https://en.wikipedia.org/wiki/Strangers_on_a_Train_(novel)"
+  },
+  {
+    "id": "films-090",
+    "category": "films",
+    "question": "What was the last film that Marilyn Monroe finished?",
+    "correct": "The Misfits",
+    "wrong": ["Some Like It Hot", "Niagara", "Let's Make Love"],
+    "source": "https://en.wikipedia.org/wiki/The_Misfits_(1961_film)"
+  },
+  {
+    "id": "films-091",
+    "category": "films",
+    "question": "James Dean starred in only three films. East of Eden, Rebel Without a Cause and which other?",
+    "correct": "Giant",
+    "wrong": ["The Wild One", "Shane", "Hud"],
+    "source": "https://en.wikipedia.org/wiki/James_Dean"
+  },
+  {
+    "id": "films-092",
+    "category": "films",
+    "question": "Which is the only film that the actor Charles Laughton directed?",
+    "correct": "The Night of the Hunter",
+    "wrong": ["Cape Fear", "Touch of Evil", "Mutiny on the Bounty"],
+    "source": "https://en.wikipedia.org/wiki/The_Night_of_the_Hunter"
+  },
+  {
+    "id": "films-093",
+    "category": "films",
+    "question": "In Buster Keaton's silent film The General, what is the General?",
+    "correct": "A railway engine",
+    "wrong": ["A soldier", "A warship", "A racehorse"],
+    "source": "https://en.wikipedia.org/wiki/The_General_(1926_film)"
+  },
+  {
+    "id": "films-094",
+    "category": "films",
+    "question": "Which film star was born Archibald Leach?",
+    "correct": "Cary Grant",
+    "wrong": ["David Niven", "Rex Harrison", "Clark Gable"],
+    "source": "https://en.wikipedia.org/wiki/Cary_Grant"
+  },
+  {
+    "id": "films-095",
+    "category": "films",
+    "question": "Which film star was born Issur Danielovitch?",
+    "correct": "Kirk Douglas",
+    "wrong": ["Tony Curtis", "Yul Brynner", "Edward G. Robinson"],
+    "source": "https://en.wikipedia.org/wiki/Kirk_Douglas"
+  },
+  {
+    "id": "films-096",
+    "category": "films",
+    "question": "What was Grace Kelly's last film, before she became a princess?",
+    "correct": "High Society",
+    "wrong": ["To Catch a Thief", "Rear Window", "High Noon"],
+    "source": "https://en.wikipedia.org/wiki/Grace_Kelly"
+  },
+  {
+    "id": "films-097",
+    "category": "films",
+    "question": "Who directed La Dolce Vita?",
+    "correct": "Federico Fellini",
+    "wrong": ["Roberto Rossellini", "Vittorio De Sica", "Luchino Visconti"],
+    "source": "https://en.wikipedia.org/wiki/La_Dolce_Vita"
+  },
+  {
+    "id": "films-098",
+    "category": "films",
+    "question": "Who directed The Seventh Seal, in which a knight plays chess with Death?",
+    "correct": "Ingmar Bergman",
+    "wrong": ["Carl Dreyer", "Andrei Tarkovsky", "Fritz Lang"],
+    "source": "https://en.wikipedia.org/wiki/The_Seventh_Seal"
+  },
+  {
+    "id": "films-099",
+    "category": "films",
+    "question": "For which film did Halle Berry win the Oscar for Best Actress?",
+    "correct": "Monster's Ball",
+    "wrong": ["Gothika", "Swordfish", "Die Another Day"],
+    "source": "https://en.wikipedia.org/wiki/Halle_Berry"
+  },
+  {
+    "id": "films-100",
+    "category": "films",
+    "question": "Who wrote the shrieking violin music for the shower scene in Psycho?",
+    "correct": "Bernard Herrmann",
+    "wrong": ["Max Steiner", "Miklós Rózsa", "Dimitri Tiomkin"],
+    "source": "https://en.wikipedia.org/wiki/Bernard_Herrmann"
+  },
+  {
+    "id": "films-101",
+    "category": "films",
+    "question": "Get Carter, with Michael Caine, takes place mostly in which English city?",
+    "correct": "Newcastle upon Tyne",
+    "wrong": ["Liverpool", "Leeds", "Sheffield"],
+    "source": "https://en.wikipedia.org/wiki/Get_Carter"
+  },
+  {
+    "id": "films-102",
+    "category": "films",
+    "question": "On which made-up island does The Wicker Man take place?",
+    "correct": "Summerisle",
+    "wrong": ["Todday", "Craggy Island", "Skull Island"],
+    "source": "https://en.wikipedia.org/wiki/The_Wicker_Man"
+  },
+  {
+    "id": "films-103",
+    "category": "films",
+    "question": "What is the name of Robert De Niro's character in Taxi Driver?",
+    "correct": "Travis Bickle",
+    "wrong": ["Jake LaMotta", "Rupert Pupkin", "Max Cady"],
+    "fact": "The other three are all people that Robert De Niro has played too.",
+    "source": "https://en.wikipedia.org/wiki/Taxi_Driver"
+  },
+  {
+    "id": "films-104",
+    "category": "films",
+    "question": "Which of his films did Stanley Kubrick have withdrawn in Britain?",
+    "correct": "A Clockwork Orange",
+    "wrong": ["Lolita", "Full Metal Jacket", "Barry Lyndon"],
+    "source": "https://en.wikipedia.org/wiki/A_Clockwork_Orange_(film)"
+  },
+  {
+    "id": "films-105",
+    "category": "films",
+    "question": "Who played Hannibal Lecter first, five years before Anthony Hopkins?",
+    "correct": "Brian Cox",
+    "wrong": ["Ian McKellen", "Malcolm McDowell", "Tom Wilkinson"],
+    "source": "https://en.wikipedia.org/wiki/Manhunter_(film)"
+  },
+  {
+    "id": "films-106",
+    "category": "films",
+    "question": "In Withnail and I, whose cottage do the two friends stay at?",
+    "correct": "Uncle Monty's",
+    "wrong": ["Uncle Albert's", "Uncle Toby's", "Uncle Vernon's"],
+    "source": "https://en.wikipedia.org/wiki/Withnail_and_I"
+  },
+  {
+    "id": "films-107",
+    "category": "films",
+    "question": "Which wartime song plays at the very end of Dr. Strangelove?",
+    "correct": "We'll Meet Again",
+    "wrong": ["Goodnight Sweetheart", "The White Cliffs of Dover", "Run Rabbit Run"],
+    "source": "https://en.wikipedia.org/wiki/Dr._Strangelove"
   }
 ]
